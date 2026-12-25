@@ -1,0 +1,584 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Does arithmetic comparison select the ground profile?},pdfsubject={ATG comparison, winding and ground multiplicity}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}GROUND PROFILES \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Comparing ground spaces over \(\mathbb Q\)}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.08}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\UU}{\widehat{\Z}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\hgt}{\mathsf h}
+\newcommand{\cost}{\mathfrak c}
+\newcommand{\ind}{\operatorname{Index}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\al}{\mathcal A}
+\newcommand{\D}{D_\Delta}
+\newcommand{\La}{\Lambda}
+\newcommand{\GammaQ}{\Q^\times}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Af}{\A_f}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\HQ}{\mathcal B}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Hh}{\HH_{\rm H}}
+\newcommand{\Hs}{\HH_0}
+\newcommand{\TP}{T_{\rm H}}
+\newcommand{\Pg}{P_{\rm abs}}
+\newcommand{\PPP}{P_{\rm pos}}
+\newcommand{\dg}{D_{\rm geom}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\im}{\mathrm i}
+
+\newcommand{\wire}{\mathsf I}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\preM}{\preceq_{\mathrm M}}
+\newcommand{\Dtrim}{D_{\rm trim}}
+\newcommand{\Dthin}{D_{\rm narrow}}
+\newcommand{\Dopp}{D_{\rm opp}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\Win}{\mathcal W}
+\newcommand{\ex}{\mathcal E}
+\newcommand{\sfrac}{\tfrac12}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\defect}{\mathcal L}
+
+\heading{01}{Does ATG force the least ground profile?}{A COMPARISON THEOREM AND TWO CHANGES OF OPERATOR}
+The previous note [1] showed how to count the marked pairs of a self-dual Dirac operator from its ground projection and the position algebra. Can arithmetic tensor geometry (ATG) force exactly one pair per prime without a separate selection principle?
+
+\panel{\topic{Answer}Within the calibrated construction, the one-prime windings specify an explicit comparison tensor. It is a lower bound for the ground spaces and the rational diagonal attains it at every denominator. The reverse comparison is equivalent to minimality. The ATG inequalities provide no requirement that this reverse comparison hold.
+
+\smallskip
+If we keep the observable geometric conditions but allow the ground bands to change, even the lower bound can fail. We can keep every winding, the spectrum with multiplicities, the primitive crossings and the transverse metric while decreasing the measured counts.}
+
+\subh{Four operators over the same ad\`ele class algebra}
+At denominator \(15\), let \(N\) count the bands seen by the absolute ground windows of [1]. Let \(J\) be the index at \(1\bmod 15\), and \(J_{\rm win}\) the difference of the two signed window counts there. The four models give the following values.
+\begin{center}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Operator & \(N\)& \(J\)& \(J_{\rm win}\)& Change from \(\D\)\\
+\midrule
+\(\Dopp\) & 64 & 6 & 6 & Add opposite copies at \(5\)\\
+\(\D\)    & 32 & 6 & 6 & Original diagonal model\\
+\(\Dtrim\)& 24 & 6 & 6 & Raise two cancelling labels at \(15\)\\
+\(\Dthin\)& 0  & 6 & 0 & Keep only the unit frequency band at ground\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last row still has a nonempty, infinitely degenerate ground space. The zero refers to the number of eigenvalues passing a particular localization threshold. The third row is the stronger test of the winding argument. There the window identity still holds at every residue and denominator.
+
+\subh{An arithmetic test at large denominators}
+Even within the calibrated construction, pooling the windows up to \(X\) can obscure the extra copies. The difference in logarithmic costs can tend to zero. We compute the first correction on the scale \(1/\log\log X\). It is nonnegative and vanishes exactly for the minimal profile. The distinction between tensor powers and increasing the denominator cutoff is important here.
+\newpage
+\heading{02}{What is held fixed?}{TWO MEANINGS OF ADMISSIBILITY}
+Write \(\A=\R\times\Af\), \(\UU=\prod_p\Z_p\), and \(\HQ=C_0(\A)\rtimes_r\Q^\times\), with its distinguished position algebra. The diagonal triple of [2] is odd. Write \(M_f\) for position multiplication, \(\JJ\) for stabilized additive Fourier transform and \(\RR\) for real reflection. Set
+\[
+ g=\sfrac,\qquad \delta=2^{-20},\qquad E_j=g+\delta(\sqrt j-1),\quad j\ge1 .
+\]
+
+\subh{Geometric conditions}
+We use the following explicit list to test the scope of the question. All four examples on page 1 have these properties.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item The same faithful represented actions up to unitary identification, locally compact resolvent and bounded commutators on the common dense algebra of [2].
+\item \(\JJ D\JJ^*=D\), \(\RR D\RR^*=-D\), the transverse ATG distances on the expectation states, and the full spectrum of \(\D\) with multiplicities.
+\item At each prime the specified primitive character crossing of [2, p.~11], between the original opposite ground bands at frequencies \((0,1)\) and \((-1,0)\). The energy transfer is \(2g=1\).
+\item With \(U_B=(\Z/B\Z)^\times\), the one-prime winding tables at \(P=p^k\) are \(\mu_P=4([1]-[-1])\), where brackets denote point masses on \(U_P\). At \(P=2\) this is zero. These indices are taken on the ideal away from the fixed ad\`ele.
+\end{itemize}
+In fact the examples on page 1 have the same entire ordinary odd \(K\)-homology class. We do not assume that every admissible operator is a scalar function of one fixed seed.
+
+\subh{Calibrated contrast family}
+For the narrower result we keep the actual construction of [1--3]. This includes the ordinary division bits, the band function, the full list of eligible ground labels in each sector, the Haar embedding, the eight symmetry copies and the common metric summand. We allow general marks and repetitions as on page 3.
+
+\panel{The first two rows on page 1 belong to this family. The last two change the assignment of energy to seed bands. In particular they lie outside the scalar functional calculus with fixed spacings of [2, p.~14]. If that assignment is part of admissibility, the first two rows already settle the question of forced equality.}
+
+The word \emph{profile} below means the sequence of totals \(N_D(B)\), one per exact denominator. The finer array retaining each residue has a different order property on page 7.
+\newpage
+\heading{03}{From the operator to a finite space}{THE INPUT TO ARITHMETIC COMPARISON}
+Let \(U_1=\{0\}\). For \(r\in U_B\), set
+\[
+ I=[32,32+1/128),\quad X=M_{\one_{I\times(r/B+\UU)}},\quad
+ P=\one_{\{g\}}(|D|),\quad P_+=\one_{\{g\}}(D).
+\]
+Let \(S\) translate functions by \(1/32\) on the real line, \(Sv(t)=v(t-1/32)\). Fourier duality supplies it from a position character. Define
+\[
+ A=XPX,\qquad K=X(P_+S-S^*P_+)X/(2\im),\qquad
+ \mathcal H_{B,r}=\ran\one_{(1/8,\infty)}(A).
+\]
+These compressions are compact by local compactness and a continuous compactly supported cutoff equal to one on the window. Put \(n_{B,r}=\dim\mathcal H_{B,r}\), and let \(n^\pm_{B,r}\) count eigenvalues of \(\pm K\) above \(1/32\). The raw total is \(N_D(B)=\sum_{r\in U_B}n_{B,r}\).
+
+\subh{The counting input from [1, pp.~4--9]}
+A sector \(C\) marks a finite prime set \(T\), with distinct integer units \(u_p,v_p\) at each mark, and orientation \(\epsilon_C=\pm1\). Define
+\[
+ d_C=\prod_{p\in T}p^{1+\ord_p(u_p-v_p)},\qquad
+ m_d=\#\{C:d_C=d\}<\infty,\qquad w(B)=2^{\omega(B)} ,
+\]
+where \(\omega\) counts distinct prime divisors. Empty marks have conductor \(1\). For \(d_C\mid B\), choose a subset \(E\) of the primes of \(B\), put \(e=\prod_{q\in E\setminus T}q\) and \(b=B/e\). This gives a ground label at rational \(1/b\). At \(P=p^k\Vert B\) its residue \(r_0\) equals
+\[
+ \begin{cases}
+ e\,u_p\ \text{or}\ e\,v_p &p\in T,\quad\text{according as }p\notin E\text{ or }p\in E,\\
+ e/p & p\in E\setminus T,\\
+ e & p\notin T\cup E
+ \end{cases}
+ \pmod P .
+\]
+Every ground label is counted once. Each contributes twice with sign \(\epsilon_C(-1)^{|E|}\) at \(r_0\), and twice with opposite sign at \(-r_0\). Thus in this family
+\panel{\[
+ \begin{aligned}
+ n_{B,r}&=n^+_{B,r}+n^-_{B,r},\qquad
+ \mu_B(r)=n^+_{B,r}-n^-_{B,r},\\
+ N_D(B)&=4w(B)\sum_{d\mid B}m_d .
+ \end{aligned}\tag{1}
+\]}
+Here \(\mu_B(r)\) is the positive real winding index over \(r+B\UU\). For general triples the equality with the signed measurement needs proof.
+\newpage
+\heading{04}{What ATG can compare directly}{THE IDENTITY TENSOR AND A TWO-ERROR RANK BOUND}
+The finite space \(\mathcal H_B=\bigoplus_r\mathcal H_{B,r}\) has a canonical identity tensor \(\sum_j v_j\otimes\overline v_j\) in \(\mathcal H_B\otimes\overline{\mathcal H_B}\) for any orthonormal basis. Its coordinate matrix in these paired bases is \(\wire_{N_D(B)}\), the identity. Use this integer matrix as a shared label at two sites one unit apart. This retains every detected direction. It does not assign an arithmetic lattice to the infinite Hilbert space.
+
+Write \(X\preM Y\) when \(X\) can be produced from \(Y\) in the modular preorder of [4, \S31]. For each \(\eta>0\) and positive integer \(c\), all sufficiently large \(n\) must permit a local restriction \(Z\) of at most \(2^{\eta n}\) direct copies of \(Y^{\otimes n}\), with dyadic maps of bit height \(O(n)\), such that \(X^{\otimes n}=Z+G+L\), \(G\in2^{cn}\Z\) entrywise and \(|L_{ij}|\le2^{-cn}\).
+
+\panel{\topic{Matrix bound}Suppose \(\wire_m=Z+G+L\), with \(2^b Z\) integral, \(G\) divisible by \(2^q\), \(b\ge0,\ q>0\) integers, and \(\|L\|_F=\eps\sqrt m\) for \(0\le\eps<1\). Then
+\[
+ \frac{\rk Z}{m}\ \ge\ (1-\eps^2)
+ \left[\frac{q-\frac12\log_2((1+\eps)/(1-\eps))}{q+b}\right]_+ .       \tag{2}
+\]}
+Let \(h=\rk(\wire_m-L)\), \(k=\rk Z\). On the kernel of \(\wire_m-L\), \(L\) is the identity, so \(h\ge(1-\eps^2)m\). For \(k<h\), expand a nonzero \(h\)-minor of \(Z+G\) by columns. Each nonzero term uses at most \(k\) columns from \(Z\), so every term is an integer multiple of \(2^{q(h-k)-bk}\) and the nonzero sum has at least this magnitude. Its upper bound by the arithmetic-geometric mean of squared singular values is
+\[
+ \left((1+\eps)\sqrt{m/h}\right)^h
+       \le\left((1+\eps)/(1-\eps)\right)^{h/2}.
+\]
+Taking logarithms proves (2). For \(k\ge h\) it holds immediately.\markend
+
+\subh{The exact order}
+For \(m=r^n\), choose \(c>\frac12\log_2 r\). Then \(\eps\to0,\ b=O(n),\ q=cn\), so (2) requires a positive fraction of \(r^n\) directions. With \(s\) source labels the rank is at most \(2^{\eta n}s^n\). Letting \(\eta\downarrow0\) gives \(r\le s\). The converse is coordinate projection. Thus
+\[
+      \wire_r\preM\wire_s\ \Longleftrightarrow\ r\le s.
+\]
+The zero space is least. For positive ranks the exact number of source copies is \(\lceil(r/s)^n\rceil\) without errors, and (2) protects its exponential rate.
+
+\newpage
+\heading{05}{A reference from the one-prime data}{THE SHARP COMPARISON IN THE CALIBRATED FAMILY}
+Take one independent direction for each unit of absolute one-prime winding at \(P=p^k\Vert B\). For every other prime of \(B\), tensor it with the two ordinary bit choices. Add over the selected prime. The identity tensor on the resulting finite space has size
+\[
+        R(B)=2^{\omega(B)-1}\sum_{P\Vert B}\norm{\mu_P}_1,\qquad R(1)=0. \tag{3}
+\]
+The sum in (3) is over the maximal prime powers of \(B\). This construction uses only the single-prime windings and the ordinary bits. It does not require the joint index or the unknown multiplicities.
+
+\subh{Where the excess can enter}
+For \(P=p^k\) put \(a_P=\sum_{j=1}^k m_{p^j}\). The empty mark has vanishing one-prime winding since its two choices have opposite signs at the same residue. Each active single-prime sector contributes eight bands there. Thus \(\norm{\mu_P}_1\le8a_P\). Partition the divisor sum in (1) by the number of marked primes to obtain
+\[
+\begin{aligned}
+ N_D(B)-R(B)
+   ={}&4w(B)\left(m_1+\sum_{\substack{d\mid B\\\omega(d)\ge2}}m_d\right)\\
+     &+2^{\omega(B)-1}\sum_{P\Vert B}\big(8a_P-\norm{\mu_P}_1\big).
+\end{aligned}                                                       \tag{4}
+\]
+Every term is nonnegative. Equation (4) separates contributions with no mark or several marks from cancellation within the single-prime sectors.
+
+\panel{\topic{Least profile}With the prescribed \(\mu_P\), let \(f_2=4\) and \(f_p=p\) for odd primes. Then
+\[
+   R(B)=4w(B)\sum_p\one_{f_p\mid B}=N_\Delta(B),\qquad
+             \wire_{R(B)}\preM\wire_{N_D(B)} .
+\]
+The reverse comparison holds for every \(B\) exactly when \(m_{f_p}=1\) for each prime and every other \(m_d\) is zero.}
+
+Indeed \(\norm{\mu_P}_1=8\) for \(P>2\), and is zero at \(2\). At \(f_p\) the local index requires \(m_{f_p}\ge1\), since two units cannot separate modulo \(2\). Equation (1) now gives
+\[
+ N_D(B)-R(B)=4w(B)\sum_{d\mid B}e_d,\qquad
+ e_d=m_d-\one_{\{d=f_p\ \text{for some }p\}}\ \ge0 .              \tag{5}
+\]
+An excess at \(d\) is detected already at \(B=d\). At equality the single pair must have signed coefficient \([1]-[-1]\) at every depth by saturation [5, p.~8]. This recovers the least-height correlations with the given ordinary bits.
+\newpage
+\heading{06}{Comparison does not require equality}{OPPOSITE COPIES AND THE ADELIC PRICE TEST}
+Let \(X_5\) denote the complete calibrated index summand of \(\D\) at \(5\), including all Haar and symmetry copies. Form
+\[
+             \Dopp=\D\oplus X_5\oplus(-X_5).
+\]
+This example from [1, p.~13] lies in the calibrated family. The extra phases are additive inverses in odd \(K\)-homology. The representation and symmetries can absorb both copies by relabelling the countable multiplicity space. All matrix commutator norms are unchanged because the norm of a direct sum is a maximum and \(X_5\) is already a reducing summand. Every added level already has infinite multiplicity.
+
+\panel{At \(5\), the observed identity has size \(24\) and the local reference has size \(8\). At \(15\) the sizes are \(64\) and \(32\). From the respective references one needs exactly \(3^n\) and \(2^n\) copies for exact reproduction at power \(n\). Page 4 shows that even modular approximation cannot achieve a smaller exponential rate. Both operators obey the comparison theorem.}
+
+\subh{What finite-place arithmetic adds}
+For an integral matrix of rank \(r>0\) with nonzero Smith factors \(d_j\), the simultaneous adelic matrix estimate [4, \S46] is
+\[
+     \sum_p\log\frac{r}{\sum_{j=1}^{r}|d_j|_p^\lambda}
+                      \le\lambda\log\norm{T}_F,\qquad\lambda>0 .
+\]
+Use natural logarithms here. For \(\wire_r\) every Smith factor is one. All finite losses are exactly zero at every scale for \emph{every} \(r\). The right side is \((\lambda/2)\log r\). Even demanding zero finite loss would leave the example intact. The global two-site value \(\log r\) distinguishes the sizes but imposes no upper bound tied to the one-prime windings.
+
+\subh{Why the tensor itself matters}
+Repeat the entire index summand with \(k\) positive and \(k\) negative extra copies. Every absolute count is multiplied by \(2k+1\), while every index stays fixed. A finite table of counts encoded as scalar entries is simply rescaled. In modular comparison this can be undone on a single leg by a rational map, using dyadic rounding to \(O(n)\) bits at power \(n\) for any fixed accuracy rate. Its projective height is unchanged by the product formula.
+
+The direction space on page 4 instead has \(2k+1\) times as many independent labels. Its logarithmic cost increases by \(\log(2k+1)\) whenever it is nonzero. Passing from a dimension to a scalar entry discards this information.
+
+\newpage
+\heading{07}{Keeping the residues separate}{THERE IS NO LEAST ARRAY FOR THE ONE-PRIME CONSTRAINTS}
+Suppose the comparison is required separately at every \((B,r)\). This retains more position information than the single space \(\mathcal H_B\). Even among calibrated lifts with the prescribed one-prime indices the resulting order has no least array.
+
+\subh{A replacement at five}
+Replace the single contrast \((1,-1)\) at \(5\) by the two positive contrasts \((1,2)\) and \((1,-2)\). Both have conductor \(5\) and retain the unit at the unflipped label, so the primitive crossing remains available. At every \(P=5^k\) the signed coefficient changes by
+\[
+    2[1]-[2]-[-2]-\big([1]-[-1]\big)
+            =[1]+[-1]-[2]-[-2].
+\]
+This is even under negation. Thus applying \(2(1-[-1])\) kills the change at every depth. At the other primes it contributes zero. The construction and norm bound of [3, pp.~11--12] apply to the replacement itself. Each prime still supplies every signed level through its seed at the reciprocal conductor.
+
+At \(55=5\cdot11\), the unmarked choice at \(11\) translates the \(5\)-label by \(11\equiv1\bmod5\). The two choices thus contribute at the same residue with opposite signs. The full winding table at \(55\) agrees, although the extra directions have moved. The following entries use (1).
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(r\) & \((r\bmod5,r\bmod11)\)& Diagonal \((n^+,n^-)\)& Replacement & Common index\\
+\midrule
+1  & \((1,1)\) & \((4,2)\) & \((6,4)\) & 2\\
+12 & \((2,1)\) & \((0,0)\) & \((2,2)\) & 0\\
+21 & \((1,10)\)& \((2,4)\) & \((0,2)\)& \(-2\)\\
+34 & \((4,1)\) & \((4,2)\) & \((2,0)\)& 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+At \(34\) the absolute count falls from six to two. The total at \(55\) grows from \(32\) to \(48\). At \(15\) the winding at \(1\) changes from \(6\) to \(10\), so this example fixes the one-prime data and one full pair table, without fixing the entire odd class.
+
+\panel{\topic{Proof of nonexistence}A least array would lie below the diagonal at every residue. Summing and applying (5) forces equality of all totals with the diagonal. Since the inequalities are coordinatewise, every entry would then equal the diagonal entry. At \(34\bmod55\) this contradicts the smaller count just exhibited.\markend}
+
+\newpage
+\heading{08}{Changing the ground projection}{A BOUNDED PERTURBATION THAT PRESERVES THE GEOMETRY}
+We now keep the geometric conditions on page 2 and relax the assignment of ground energy to individual labels. The next construction is on the original Hilbert space, with exactly the same representation. Put
+\[
+       F=\sgn\D,\qquad \gamma=E_2-E_1=2^{-20}(\sqrt2-1)
+                      \simeq 3.95025\cdot10^{-7}.
+\]
+Let \(Q\) be an orthogonal subprojection of the absolute ground projection in the index part. Require \(Q\) to commute with \(F,\JJ,\RR\) and annihilate the specified crossing subspaces. Define
+\[
+                     D_Q=\D+\gamma FQ .                              \tag{6}
+\]
+Here \(Q\) reduces \(\D\) since \(\D=gF\) on the ground space. The added bounded term moves the chosen states to the next magnitude, preserving their signs. In particular
+\[
+ \sgn D_Q=F,\qquad \one_{\{g\}}(|D_Q|)=P-Q,\qquad
+                    \one_{\{g\}}(D_Q)=P_+(1-Q).
+\]
+
+\subh{Analytic checks}
+The domain and self-adjointness persist. The resolvent identity gives local compactness and the bounded term has bounded commutator with every bounded multiplier. The new term commutes with Fourier symmetry and reverses sign under reflection. The designated crossing bands still have energies \(-g,+g\) and the character compression is unchanged. The sign fixes the ordinary odd class and every index. Infinitely many states at both ground signs survive in the crossing bands. Both signs of \(E_2\) already had infinite multiplicity, so the complete spectrum with multiplicities is preserved.
+
+\subh{The point metric}
+The geometric summand is unchanged. It gives the lower bound on commutator norms by the Lipschitz seminorm of the conditional expectation [2, p.~12]. For the cones realizing the other distance inequality, \(\norm{f}_\infty\le1\), so the index summand still costs at most
+\[
+     278920\delta+(1/2-\delta)\sqrt2+2\gamma<0.974<1 .
+\]
+This proves the same ATG distances on expectation states. We make no assertion of equality of all matrix seminorms for (6).
+
+\panel{\topic{How to choose \(Q\)}In the original seed select ground labels and measurable subsets of their real frequency bands. The sign there is a scalar on each frequency and bit label. Transport this projection by the Haar isometry \(V\), set it to zero on the complement and conjugate by \(J^aR^c\) in each of the eight copies as in [2, p.~9]. The shifts of the copy indices give the required two symmetries. The choices below avoid every prescribed crossing.}
+
+\newpage
+\heading{09}{The least profile with the same windings}{LIFTING OPPOSITE CONTRIBUTIONS IN PAIRS}
+Keep all winding tables of \(\D\). Suppose in addition that at every residue the measurements still satisfy
+\[
+               n=n^++n^-,\qquad \mu=n^+-n^- .                       \tag{7}
+\]
+Without any sector hypothesis this implies \(n_{B,r}\ge|\mu_B(r)|\). We can attain every one of these bounds simultaneously in the geometric class of page 2.
+
+\subh{Pair the ground labels}
+For each \(B>2\), take one representative \(r\) in each orbit \(\{r,-r\}\). These are two-element orbits because \(r\) is a unit. A ground label on page 3 whose residue lies in this orbit supplies two equal signs at \(r\) and two opposite signs at \(-r\). Let \(a,b\) count the labels giving positive and negative contributions at \(r\), respectively. Then
+\[
+    n_{B,r}=2(a+b),\qquad \mu_B(r)=2(a-b).
+\]
+Pair off \(\min(a,b)\) labels of each orientation. Include the full ground band \(|\xi|\le16\) of every paired label in \(Q\) on page 8. Each seed label belongs to just one denominator and one orbit. The selection therefore defines a single orthogonal projection, even for infinitely many pairs. At \(B=1,2\) the original operator has no detected labels. At every prime power, all contributions at a given residue have the same sign, so no crossing label is selected.
+
+\subh{The measurements after the change}
+On the four position copies, the compression on each surviving label is exactly the old one by the isometry identities of [1, p.~5]. Each raised band now has zero ground projection. The complementary ground states are still absent in these windows. In the four Fourier copies both ground projections only decrease in projection order. The norms of the two window projections onto their ranges still satisfy the estimates in [1, p.~6]. In particular the signed compression is bounded using both the original and the translated interval. No new threshold eigenvalue appears.
+
+\panel{\topic{Simultaneous attainment}For \(\Dtrim=D_Q\) we have
+\[
+ n^{\rm trim}_{B,r}=|\mu_B(r)|,\qquad
+              N_{\rm trim}(B)=\sum_{r\in U_B}|\mu_B(r)| .             \tag{8}
+\]
+The signed populations at \(r\) are the positive and negative parts of \(\mu_B(r)\). Removing a pair subtracts two from each population at both residues, so (7) persists. The actual index is unchanged by (6).}
+
+The choice of which labels to match need not be unique. Their surviving counts are unique at equality. More generally lifting any \(j\) pairs with \(0\le j\le\min(a,b)\) lowers each of the two raw counts by \(4j\), independently on every orbit.
+\newpage
+\heading{10}{Where eight bands go at fifteen}{A CONCRETE PERTURBATION PRESERVING EVERY INDEX}
+Consider the diagonal model at \(B=15\). In the seed, the marks \(3\) and \(5\) contribute the following signed labels before applying the symmetry copies. Columns specify the flipped bits.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Mark & \(\varnothing\)& \(\{3\}\)& \(\{5\}\)& \(\{3,5\}\)\\
+\midrule
+\(3\) & \(+[1]\)&\(-[11]\)&\(\textcolor{amber}{-[11]}\)& \(+[1]\)\\
+\(5\) & \(+[1]\)&\(-[13]\)&\(\textcolor{amber}{-[4]}\)& \(+[7]\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the highlighted column the rationals are \(1/3\) and \(1/15\). The residues \(11\) and \(4\) are negatives of each other. After the symmetry copies, these two labels give opposite contributions at both residues. Raising them by \(\gamma\) removes four detected bands from each window.
+\begin{center}
+\includegraphics[width=.99\linewidth]{bands.pdf}
+\end{center}
+{\small Each mark in the chart denotes one threshold eigenvalue. At \(4\) the two populations change from \((4,2)\) to \((2,0)\). At \(11\) the changes have the opposite orientation. The index column applies to both operators.}
+
+\subh{Why this is outside the calibrated family}
+The single-prime totals at \(3,5\) remain eight. Dividing the new total at \(15\) by the usual \(4w(15)=16\) and applying formal divisor inversion gives
+\[
+          m_{15}^{\rm formal}=\frac{24}{16}-\frac88-\frac88+0=-\sfrac .
+\]
+A negative fractional multiplicity is impossible in (1). It diagnoses exactly which hypothesis was used to conclude \(N(15)\ge32\). One may make just this change at \(15\), leaving every other denominator unchanged, or make all the choices on page 9 simultaneously.
+
+\newpage
+\heading{11}{Why a ground window can see nothing}{THE ROLE OF THE FREQUENCY BAND WIDTH}
+For \(\Dthin\), apply (6) to every ground label of \(\D\), raising only \(1<|\xi|\le16\) to magnitude \(E_2\). A band of width two survives per label, including the frequencies of the primitive crossing at every prime.
+
+\subh{An upper bound below the detection threshold}
+On each position copy the compression of a surviving band to the interval \(I\) is unitarily equivalent, apart from zero eigenvalues, to
+\[
+           \one_I\F^{-1} M_{\one_{[-1,1]}}\F\one_I .
+\]
+Indeed the exact window intertwining in [1, p.~5] uses the real mesh and finite balls, independently of the frequency cutoff. Writing the compression as an integral of rank-one operators on the plane waves restricted to \(I\) gives
+\[
+        \tr A_{\rm line}=|I|\cdot 2=1/64<1/8 .
+\]
+This also bounds its norm. The norm over different orthogonal labels is the supremum of the bounds. On the positive half band the translated imaginary part has weight of magnitude \(|\sin(2\pi\xi/32)|\le1\) on an interval of width one, giving \(\norm{K_{\rm line}}\le1/128<1/32\).
+
+The complementary ground states have zero position contribution in the test interval. The Fourier-copy estimate remains below \(1/128\) for both compressions by projection inclusion, exactly as on page 9. Hence
+\panel{\[
+        n^{\rm narrow}_{B,r}=n^{+,{\rm narrow}}_{B,r}
+                         =n^{-,{\rm narrow}}_{B,r}=0
+                 \quad\text{for every }B,r.
+\]
+All windings remain the original ones. At \(1\bmod5\), for instance, the index is four and the signed window difference is zero.}
+
+Equation (7) depends on bandwidth. The level spacings survive, but some frequencies are reassigned. Both examples raise an infinite-rank projection by one full spacing. Thus the compact-difference result of [1, p.~15] does not apply.
+
+\subh{A neighborhood where counts cannot change}
+Let \(D'\) have the same spectrum on this representation, with \(\norm{D'-\D}=\eta\) for a bounded difference. Each original ground eigenvector \(v\) of either sign satisfies \(\norm{(1-P')v}\le\eta\norm{v}/\gamma\), by the distance to the next level, where \(P'=\one_{\{g\}}(|D'|)\). Combining the two signs and interchanging the operators gives \(\norm{P-P'}\le\sqrt2\,\eta/\gamma\), using the maximum of the two projection cross norms. The original absolute window spectra avoid \([1/32,7/32]\) by [1, pp.~6--7]. Hence every raw rank is unchanged if \(\eta<3\gamma/(32\sqrt2)\).
+
+\newpage
+\heading{12}{Pooling denominators can hide a surplus}{AN ARITHMETIC AVERAGE OF THE EXACT COUNTS}
+Return to the calibrated family with the prescribed one-prime windings. Equation (5) detects any surplus \(e_d\) at a finite denominator. What if we compare just one large direct sum over denominators? The sums below retain every detected band with unit weight. Use natural logarithms here and below.
+
+\subh{A Dirichlet series for the obstruction}
+Let \(s>1\), with \(\zeta\) the Riemann zeta function, and put
+\[
+  W(s)=\sum_{B\ge1}\frac{w(B)}{B^s}
+        =\prod_p\frac{1+p^{-s}}{1-p^{-s}}=\frac{\zeta(s)^2}{\zeta(2s)},\qquad
+  Z_D(s)=\sum_{B\ge1}\frac{N_D(B)}{4B^s}.
+\]
+The factor at \(p\) has coefficient two at every positive exponent. Under the probability distribution \(w(B)B^{-s}/W(s)\), the probability of \(d\mid B\) is therefore
+\[
+      \rho_s(d)=\prod_{p^a\Vert d}\frac{2p^{-as}}{1+p^{-s}},
+      \qquad \rho(d)=\lim_{s\downarrow1}\rho_s(d)
+                 =\frac1d\prod_{p\mid d}\frac{2p}{p+1}.              \tag{9}
+\]
+Indeed in each local factor restrict the exponent to at least \(a\) and divide by the full factor. The empty product is one.
+
+\panel{\topic{Exact excess}By (5) and nonnegativity,
+\[
+     \frac{Z_D(s)-Z_\Delta(s)}{W(s)}
+         =\sum_d e_d\rho_s(d)
+         \ \xrightarrow[s\downarrow1]{}\ %
+                 \ex(D):=\sum_d e_d\rho(d).
+\]
+The limit holds in \([0,\infty]\) by monotone convergence. Every weight is strictly positive. Thus \(\ex(D)=0\) exactly at the minimum, with no growth assumption on \(m_d\).}
+
+For the diagonal, \(Z_\Delta(s)/W(s)=\sum_p\rho_s(f_p)\). Apart from an \(O(1)\) correction for \(2\) and the summable \(O(p^{-2s})\) terms, this is \(2\sum_p p^{-s}=2\log(1/(s-1))+O(1)\) as \(s\downarrow1\), by the Euler product and the pole at one. Thus every finite surplus has vanishing relative effect at leading order.
+
+This is an arithmetic average of finite ranks. No trace on the full ground eigenspace or on the crossed product has been assumed. Pages 13--14 recover the same number directly from finite ATG comparisons.
+\newpage
+\heading{13}{Counting the actual direct sums}{A SHARP CUTOFF AT DENOMINATOR X}
+Let \(X\ge3\), and define
+\[
+   A_D(X)=\sum_{B\le X}N_D(B),\qquad
+   S_d(X)=\sum_{\substack{B\le X\\d\mid B}}w(B),\qquad S(X)=S_1(X).
+\]
+The identity on the direct sum of all these window spaces has rank \(A_D(X)\). By (5),
+\[
+       \frac{A_D(X)-A_\Delta(X)}{4S(X)}
+                =\sum_d e_d\frac{S_d(X)}{S(X)}.                      \tag{10}
+\]
+
+\subh{The density of a fixed divisor}
+Write \(\mu_{\rm ar}\) for the ordinary M\"obius function. For fixed \(d\), squarefree divisor expansion gives
+\[
+ S_d(X)=w(d)\sum_{\substack{k\le X/d\\(k,d)=1}}\mu_{\rm ar}^2(k)
+                   \left\lfloor\frac{X}{dk}\right\rfloor ,
+\]
+since \(w(dm)/w(d)\) counts the squarefree divisors of \(m\) coprime to \(d\).
+For \(Y\ge2\),
+\[
+ \sum_{\substack{k\le Y\\(k,d)=1}}\frac{\mu_{\rm ar}^2(k)}{k}
+    =\frac{\log Y}{\zeta(2)}\prod_{p\mid d}\frac{p}{p+1}+O_d(1).
+\]
+To verify this, substitute \(\mu_{\rm ar}^2(k)=\sum_{a^2\mid k}\mu_{\rm ar}(a)\). The inner harmonic sum coprime to \(d\) is \(\prod_{p\mid d}(1-1/p)\log(Y/a^2)+O_d(1)\) by inclusion-exclusion. Sum with weights \(\mu_{\rm ar}(a)/a^2\) over \(a\le\sqrt Y\) coprime to \(d\). The logarithmic remainder is absolutely summable, and extending the leading coefficient to infinity costs \(O(\log Y/\sqrt Y)\). The Euler factors give the displayed product.
+
+Thus \(S_d(X)=\rho(d) X\log X/\zeta(2)+O_d(X)\), including \(d=1\). For a bound uniform in \(d\le X\), the squarefree harmonic sum is at most
+\[
+ \prod_{\substack{p\le X\\p\nmid d}}(1+1/p)
+    \ll \log(2X)\prod_{p\mid d}(1+1/p)^{-1}
+\]
+by Mertens' product estimate. Hence \(S_d(X)/S(X)\ll\rho(d)\) with an absolute constant.
+
+\panel{For finite \(\ex(D)\), dominated convergence now applies to (10). For infinite \(\ex(D)\), restrict the sum to any finite set and take a lower limit. In both cases
+\[
+           \lim_{X\to\infty}\frac{A_D(X)-A_\Delta(X)}{4S(X)}
+                              =\ex(D).
+\]}
+\newpage
+\heading{14}{The first correction to tensor cost}{A NECESSARY AND SUFFICIENT RATE FOR MINIMALITY}
+For each fixed \(X\), the two-site logarithmic cost difference of the pooled identities is
+\[
+          L_D(X)=\log\frac{A_D(X)}{A_\Delta(X)}\ge0 .
+\]
+In bits this is \(L_D(X)/\log 2\). Each comparison uses ordinary tensor powers of the two fixed finite matrices. Only after taking this cost do we increase \(X\).
+
+\panel{\topic{Rate theorem}For the calibrated family with the given one-prime data,
+\[
+         \lim_{X\to\infty}(\log\log X)\, L_D(X)
+                   =\frac{\ex(D)}2
+                   =\frac12\sum_d\frac{e_d}{d}\prod_{p\mid d}\frac{2p}{p+1}.
+                                                                    \tag{11}
+\]
+In particular \(L_D(X)=o(1/\log\log X)\) if and only if the entire ground profile is minimal. The weaker condition \(L_D(X)=o(1)\) admits every finite list of excess sectors.}
+
+\subh{Proof}
+First, \(A_\Delta(X)/4=\sum_p S_{f_p}(X)\). Replacing \(f_2\) by \(2\) costs \(O(S(X))\). For a prime \(p\), writing \(B=pm\) gives
+\[
+ S_p(X)=2S(X/p)-S_p(X/p).
+\]
+The last term is at most \(2S(X/p^2)\), so its sum over primes is \(O(X\log X)\). Use \(S(Y)=Y\log Y/\zeta(2)+O(Y)\) for \(Y\ge1\), enlarging the constant on bounded intervals. Thus
+\[
+ \frac{A_\Delta(X)}4
+   =\frac{2X}{\zeta(2)}\left(\log X\sum_{p\le X}\frac1p
+                              -\sum_{p\le X}\frac{\log p}{p}\right)
+       +O(X\log X).
+\]
+The prime harmonic estimates \(\sum_{p\le X}1/p=\log\log X+O(1)\) and \(\sum_{p\le X}(\log p)/p=O(\log X)\) give \(A_\Delta(X)/(4S(X))=2\log\log X+O(1)\).
+
+For finite \(\ex(D)\), page 13 and \(\log(1+t)=t+O(t^2)\) near zero give (11). For infinite excess, each finite sublist gives a lower bound by monotonicity. Their limits are unbounded.\markend
+
+\subh{Two opposite copies}
+At conductor five, \(e_5=2\) and \(\rho(5)=1/3\). Thus \(\ex(\Dopp)=2/3\) and the limit in (11) is \(1/3\). At a fixed \(B=5\) the cost difference is always \(\log3\). Pooling the other denominators dilutes that contribution. It never identifies the two finite spaces at any \(X\ge5\).
+
+\newpage
+\heading{15}{One denominator at a time}{A SECOND TEST THAT COUNTS ALL EXCESS SECTORS}
+There is a simpler way to exhaust the arithmetic information without forming direct sums. Take
+\[
+        M_X=\lcm(1,\ldots,\lfloor X\rfloor),\qquad
+        k_X=\#\{p\le X:p\text{ prime}\},\qquad X\ge4.
+\]
+Now \(4\mid M_X\) and every prime up to \(X\) occurs. The local reference is \(4\cdot2^{k_X}k_X\). All old conductors persist as \(X\) increases. Equation (5) gives
+\[
+ \frac{N_D(M_X)}{4\cdot2^{k_X}}-k_X
+       =\sum_{d\mid M_X}e_d
+       \ \uparrow\ \sum_d e_d .
+\]
+Every fixed \(d\) divides \(M_X\) once \(X\ge d\). Thus even the unweighted number of additional sectors can be read from one nested sequence of denominators.
+
+\panel{\topic{A quantized comparison}At any \(X\ge4\) the first strictly positive logarithmic cost difference at \(M_X\) is \(\log(1+1/k_X)\) if arbitrary extra sectors are allowed, for example one empty mark. In the limit,
+\[
+ \lim_{X\to\infty} k_X\log\frac{N_D(M_X)}{R(M_X)}=\sum_d e_d.
+\]
+For finite excess the sum stabilizes. For infinite excess bound it below by any fixed finite number and use \(k\log(1+t/k)\to t\) for fixed \(t\).}
+
+\subh{Two experiments with the same extra pair}
+The opposite pair at \(5\) gives limit two here and \(1/3\) in (11). For \(X\ge5\) the first test has exact ratio \(1+2/k_X\). For the pooled test the following ranks come from counting each finite window once.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+\(X\)&\(A_\Delta(X)\)&\(A_{\rm opp}(X)\)&\(L_{\rm opp}(X)\)&\((\log\log X)L_{\rm opp}(X)\)\\
+\midrule
+\(10\) & 80 & 128 & 0.4700 & 0.3920\\
+\(10^2\)& 2\,352 & 3\,088 & 0.2723 & 0.4158\\
+\(10^3\)& 43\,232 & 54\,336 & 0.2286 & 0.4418\\
+\(10^4\)& 659\,048 & 807\,576 & 0.2032 & 0.4513\\
+\(10^6\)& 117\,877\,512 & 140\,197\,992 & 0.1734 & 0.4553\\
+\bottomrule
+\end{tabular}
+\end{center}
+The scaled values are still far from \(1/3\) at a million. The proof gives a limit, with no claim of monotonicity. Both tests distinguish every surplus in the calibrated family. Neither test requires a new operator to achieve zero excess.
+
+\newpage
+\heading{16}{What would still have to be proved?}{CONCLUSIONS AND REPRODUCTION}
+\panel{\topic{The missing implication}The prescribed one-prime data give an explicit source size \(R(B)\). In the calibrated construction we can always produce this reference from the observed ground space. To force equality one would need an independent reason why the whole ground space can be produced from that reference at unit asymptotic rate, for every \(B\).
+
+\smallskip
+The extra copies on page 6 rule out such a proof from the stated conditions alone. They obey the same ATG arithmetic inequalities. The reverse comparison fails by a measurable rank gap.}
+
+\subh{What each set of hypotheses forces}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.35\linewidth}@{}}
+\toprule
+Class and data & Attainable least total at \(B\)\\
+\midrule
+Calibrated contrasts with prescribed one-prime windings
+& \(R(B)\), equation (3)\\[3pt]
+Geometric conditions with every diagonal winding fixed and both window identities (7)
+& \(\sum_r|\mu_B(r)|\), equation (8)\\[3pt]
+Geometric conditions with every diagonal winding fixed, allowing the measured bandwidth to change
+& \(0\) for the fixed thresholds, page 11\\
+\bottomrule
+\end{tabularx}
+
+The first row has no least residue array. In the other rows one operator per row attains every coordinatewise lower bound simultaneously.
+
+\subh{Reproduce the examples}
+Run \texttt{python3 profiles.py 15 -{}-details}, \texttt{python3 profiles.py 55 -{}-details} and \texttt{python3 profiles.py -{}-cutoffs 10 100 1000 10000 1000000}. The calculator uses exact integers for ranks, then logarithms for prices. The browser experiment \texttt{profile-lab.html} compares the five models. The checks in \texttt{check\_profiles.py} verify the finite arithmetic and compare with earlier notes. They do not certify an infinite-dimensional argument or an asymptotic limit.
+
+\subh{Sources and scope}
+{\small
+[1] \emph{Can the representation count the states?} Pages 3--15. Haar windows, signs, sector counts and opposite copies.
+
+[2] \emph{Orientation from the rational diagonal.} Pages 7--14. Representation, calibration, metric budget and spectral multiplicities.
+
+[3] \emph{Correlations between primes.} Pages 9--12. General contrast construction and analytic bounds.
+
+[4] Supplied \emph{Arithmetic Tensor Geometry}, \S\S26--31 and 43--46. See also \emph{Can ATG select the arithmetic coupling?}, pp.~2, 12, 14, for comparison conventions and preprint references. The matrix order used here is proved directly on page 4.
+
+[5] \emph{Does the product rule select the index?} Pages 3--8. Saturation and the local product. Pages 13--14 above also use the classical Mertens prime estimates. These new deductions are proposed for review.
+}
+\end{document}

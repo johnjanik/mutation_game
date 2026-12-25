@@ -19,6 +19,8 @@ The ninth note, [Does the product rule select the index?](leibniz/atg-leibniz.pd
 
 The tenth note, [Can the representation count the states?](multiplicity/atg-multiplicity.pdf), recovers local multiplicities from position windows and ground projections. It gives a sharp lower bound for the diagonal model and examples where opposite copies preserve the metric and odd class. Compare the [six interactive models](multiplicity/ground-windows.html) or run the [calculator and checks](multiplicity/).
 
+The eleventh note, [Does ATG force the least ground profile?](profiles/atg-profiles.pdf), proves the sharp arithmetic comparison for calibrated ground spaces and computes a correction to the cost of pooling denominators. A change of energy levels preserves every winding and lowers the measured count at 15 from 32 to 24. The [interactive comparison](profiles/profile-lab.html) and [calculator](profiles/) cover five models.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
