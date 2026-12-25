@@ -1,0 +1,451 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Can ATG select the arithmetic coupling?},pdfsubject={Asymptotic tensor comparison, residue labels and a minimum-height rule}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}ASYMPTOTIC COMPARISON \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Prime correlations over \(\mathbb Q\)}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.08}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\preM}{\preceq_{\rm M}}
+\newcommand{\eqM}{\simeq_{\rm M}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\wire}{\mathsf D}
+\newcommand{\hgt}{\mathsf h}
+\newcommand{\anch}{\mathsf A}
+\newcommand{\anchord}{\mathsf A_{\rm diag}}
+\newcommand{\cost}{\mathfrak c}
+
+\heading{01}{Can ATG select the arithmetic coupling?}{AN OBSTRUCTION AND A CONDITIONAL DERIVATION}
+In the previous note [1], two self-dual Dirac operators gave winding indices \(6\) and \(8\) at \(1\bmod15\). A minimum-height rule selected \(6\). Can arithmetic tensor geometry (ATG) make that selection using its existing asymptotic comparison?
+
+\panel{\topic{Answer}The two \(2\times4\) winding tables are equivalent under ATG's modular comparison. There are even examples with different minimum-height status related by a column permutation. No invariant of the ordinary comparison class of the table can select the height minimum.
+
+There is a positive result when the tensor carries the distinguished diagonal signs. Adjoin one row and one column recording those signs. Among tables with the prescribed one-prime data, the resulting tensor has a unique least-cost completion under the same ATG preorder. That completion is exactly the height minimizer.}
+
+\subh{The quantitative distinction}
+Let \(\mu\) be a two-prime table and \(I\) the minimum-height table. For the matrix \(\anchord(\mu)\) defined on page 7 we prove
+\[
+        \rk\anchord(\mu)=2+\rk(\mu-I).
+\]
+The construction of \(\anchord\) uses only \(\mu\) and the two diagonal unit distributions. It does not use \(I\) or evaluate a height. An extra contribution of rank one raises the asymptotic two-site cost from one bit to \(\log_2 3\) bits per copy at unit distance. The unaugmented tables in our example both cost one bit.
+
+\subh{Where the choice enters}
+The unit of \(\Q\) and reflection already single out an even reference distribution. ATG compares tensors once their placement, legs and entries are specified. It does not require the winding table to be completed with this reference or require a Dirac operator to attain the least available cost. Changing the reference changes the least completion. Pages 8--10 make the dependence explicit, including for more than two primes.
+
+\topic{Scope}The obstruction concerns the comparison of the ordinary tables, including the full family of finite resolutions in the sense of page 6. It places no limit on what one can read using arbitrary external labelled tests. The positive result recovers the minimizer. It does not identify the numerical height penalty with tensor cost. All statements about realizing the tables by self-dual triples use the construction of [1].
+
+\newpage
+\heading{02}{What asymptotic comparison measures}{THE ORDER AND ITS TWO-SITE SPECIALIZATION}
+We use the dyadic modular preorder of [2, Definition 5.1]. For dyadic tensors \(X,Y\) at the same set of at least two points, \(X\preM Y\) means that for each \(\varepsilon>0\) and positive integer \(c\), every sufficiently large \(n\) admits
+\[
+ X^{\otimes n}=P_n+G_n+L_n,\qquad
+ (G_n)_i\in 2^{cn}\Z,\qquad |(L_n)_i|\le 2^{-cn}.
+\]
+Here \(P_n\) is a local restriction of at most \(2^{\varepsilon n}\) direct copies of \(Y^{\otimes n}\). Each map entry is dyadic with denominator and absolute value bounded by \(2^{O(n)}\). The implicit constant may depend on the comparison and accuracy. Write \(X\eqM Y\) for both directions. Rational tensors can be rescaled to integral representatives.
+
+\panel{\topic{Two sites}For nonzero rational matrices \(X,Y\) regarded as tensors at two points,
+\[
+             X\preM Y\quad\Longleftrightarrow\quad
+                            \rk_\Q X\le \rk_\Q Y .                 \tag{1}
+\]
+At unit separation the logarithmic cost in bits is \(\log_2\rk_\Q X\).}
+The forward implication is flattening-rank monotonicity in [2, Lemma 5.2]. For the reverse implication reduce both matrices to identity blocks by rational maps and project to the smaller block. Exact rational restrictions are included in the preorder. Indeed on powers, dimensions and coefficients grow at most exponentially. Rounding the maps to \(C n\) fractional bits with \(C\) large gives the required absolute accuracy with \(G_n=0\). The rank formula for the cost follows by decomposing an identity into scalar direct summands.
+
+\subh{The operational rate}
+For a matrix \(X\) of rank \(r\), preparing \(X^{\otimes n}\) from copies of a binary equality wire needs \(n\log_2 r+o(n)\) bits at optimal rate. One direction uses rational factorization and rounding. For the lower bound, if the achievable rate were strictly smaller, choose a block length \(k\) and integer \(j\) with the putative rate \(<j/k<\log_2 r\). On powers divisible by \(k\) this would give \(X^{\otimes k}\preM\wire(2^j)\), contradicting (1). Here \(\wire(d)\) denotes the \(d\times d\) identity. Rescaling the accuracy parameters and the copy allowance by a fixed block length preserves the definition.
+
+\topic{A crucial distinction}The bound on map height is linear in \(n\). A positive number of height bits per copy is permitted. The vanishing of a height rate would be a stronger requirement. Page 12 gives an exact dyadic example of this distinction.
+
+\newpage
+\heading{03}{The arithmetic feasible set}{WHICH JOINT VALUES MAY VARY?}
+Write \(P=p^k\), \(Q=q^\ell\) for powers of distinct primes. Put \(U_D=(\Z/D\Z)^\times\), \(V_D=\Q[U_D]\) and write \([u]\) for the point mass at \(u\). The Chinese remainder theorem identifies \(V_{PQ}\) with \(V_P\otimes V_Q\). A table entry \(\mu(r,s)\) is the index of a positive real winding over the finite integral ad\`eles with these two residues. Unit tests avoid the fixed ad\`ele. The tables are signed and need not be probabilities.
+
+For the triples considered here, simultaneous negation reverses the index and positive rational dilation preserves it. Multiplication by \([a]\) in the group ring translates a table by \(u\mapsto au\). Write
+\[
+ s_D=[1]-[-1],\qquad \eta_D=\tfrac12([1]+[-1]),\qquad
+       I_P=4s_P,\qquad I_Q=4s_Q .
+\]
+These are the one-prime indices of [1]. The prescribed row and column sums are
+\[
+       \alpha=(1-[q])I_P,\qquad \beta=(1-[p])I_Q.                    \tag{2}
+\]
+Indeed, summing over \(q\)-units removes the \(q\)-divisible part of a row. Dividing that part by \(q\) carries its \(P\)-residue to \(q^{-1}r\), proving the first formula. The second is identical after exchanging the primes. Both sums have total mass zero.
+
+\subh{Recall the minimum-height rule}
+Let \(\sigma_P\) negate only the first coordinate and put \(\mu^{-+}=(1-\sigma_P)\mu/2\), \(\mu^{+-}=(1+\sigma_P)\mu/2\). The second parity follows from simultaneous oddness. The least logarithmic height of a representative is
+\[
+ \hgt_D(u)=\min\left\{\log\max(|a|,b):
+ \begin{array}{l}
+   a\in\Z\setminus\{0\},\ b>0,\ \gcd(a,b)=\gcd(b,D)=1,\\
+   a\equiv bu\bmod D
+ \end{array}\right\}.
+\]
+The height penalty from [1, p.~6] is
+\[
+ \cost(\mu)=\sum_{r,s}\bigl(|\mu^{-+}(r,s)|\hgt_Q(s)
+                      +|\mu^{+-}(r,s)|\hgt_P(r)\bigr).
+\]
+\panel{The unique zero-cost table is
+\[
+             I=\alpha\otimes\eta_Q+\eta_P\otimes\beta .               \tag{3}
+\]
+Indeed height zero allows only the signs of the diagonal unit. Evenness then fixes their relative weights, and (2) fixes each total. This also works at modulus two, where the signs coincide.}
+
+\newpage
+\heading{04}{An exact obstruction at fifteen}{A PERMUTATION PRESERVES THE TENSOR COST}
+Order unit residues as \(1,2\) at \(3\) and \(1,2,3,4\) at \(5\). The row sums are \((8,-8)\), the column sums \((4,4,-4,-4)\). The difference of two admissible tables has opposite rows and zero row sums. Simultaneous oddness makes the first row even under negation at \(5\). Thus every integer solution is
+\[
+ X_a=\begin{pmatrix}6&2&-2&2\\-2&2&-2&-6\end{pmatrix}
+       +a\begin{pmatrix}1&-1&-1&1\\-1&1&1&-1\end{pmatrix}
+      =I+aW,\qquad a\in\Z .
+\]
+The heights at \(5\) are \(0,\log2,\log2,0\). The varying part lies in the \((-,+)\) component. Consequently
+\[
+          X_a(1,1)=6+a,\qquad \cost(X_a)=4|a|\log2 .
+\]
+Every even \(a\) is realized by the signed extra copies of [1, pp.~7, 10--12]. The examples below have the same ATG point metric, stabilized Fourier symmetry, spectral multiplicities and one-prime indices.
+
+\subh{The two operators that motivated the question}
+The earlier pair gives \(X_0\) and \(X_2\). Their ranks are both two. In fact the row difference is a nonzero even vector and the row sum a nonzero odd vector for every \(a\). They are independent. Thus all \(X_a\) are mutually comparable in both directions by (1).
+
+\panel{\topic{A stronger witness}Take \(a=-4\). Then
+\[
+ \begin{pmatrix}6&2&-2&2\\-2&2&-2&-6\end{pmatrix}
+ \xrightarrow{\ \ (12)(34)\ \ }
+ \begin{pmatrix}2&6&2&-2\\2&-2&-6&-2\end{pmatrix}.
+\]
+This column permutation is an integral isometry with integral inverse. Its tensor powers have entries zero or one. Both comparisons use one copy and zero errors, at every power. The two costs are \(0\) and \(16\log2\).}
+
+The permutation preserves the displayed column sums and commutes with negation. It moves the named residues \(1,-1\) at \(5\). The operators for \(X_0\) and \(X_{-4}\) have the same separate one-prime data. Page 5 tests more restrictive changes of basis that also fix those data. The example rules out any function of the unmarked comparison class that detects whether the height penalty vanishes. Even the Euclidean size can favor another table. Direct expansion gives \(\|X_a\|_{\mathrm F}^2=64+8(a+2)^2\), minimized at \(a=-2\).
+
+\newpage
+\heading{05}{How much marking suffices?}{EXACT DYADIC MAPS FOR SIX AND EIGHT}
+Let \(w=(1,-1,-1,1)^{\mathsf T}\) and \(s=(1,-1)^{\mathsf T}\), so \(W=sw^{\mathsf T}\). Let \(\Pi=ww^{\mathsf T}/4\) be the projection onto the quadratic character of \(U_5\). Then \(X_0\Pi=2W\). For \(a\ne-2\) set
+\[
+          A_a=1+\frac a2\Pi,\qquad
+          A_a^{-1}=1-\frac{a}{2+a}\Pi,\qquad X_0 A_a=X_a .
+\]
+Every unit multiplication at \(5\) takes \(w\) to \(w\) or \(-w\), so \(A_a\) commutes with those actions. It fixes the constant vector and all odd vectors, including \(I_5\) and \(\beta\). The other prime is untouched.
+
+\panel{\topic{The original pair}For \(a=2\), the maps are \(1+\Pi\) and \(1-\Pi/2\). Their \(n\)-fold tensor powers have denominators dividing \(4^n\) and \(8^n\), respectively. Entry magnitudes are at most \(2^n\). This is an exact comparison in both directions with the allowed linear height, one copy and \(G_n=L_n=0\).}
+
+At \(a=-4\), \(1-2\Pi\) is an orthogonal dyadic map, still fixing all odd data. Its effect on this table is also achieved by the integral permutation on page 4. The two tables have identical Smith factors \(2,8\), hence identical finite prices at every scale [3]. The original \(X_2\) has factors \(4,4\), so the modular equivalence with \(X_0\) does not imply equality of those finite prices. These maps may move the even diagonal distribution \(\eta_5\). Fixing the unit action and the odd index vector does not fix where the positive real winding is to be combined with an even reference.
+
+\subh{What if every residue is recorded?}
+One possible encoding adds a third site containing the ordered pair of residues,
+\[
+          T(X)=\sum_{r,s}X(r,s)\,e_r\otimes e_s\otimes e_{r,s}.
+\]
+An invertible diagonal map on this last site converts \(T(X_0)\) to \(T(X_{-4})\) by scaling each coordinate by \(X_{-4}(r,s)/X_0(r,s)\). All entries of these two tables are nonzero. The inverse is rational as well. The maps commute with each coordinate projection. Rounding their tensor powers as on page 2 preserves diagonal form. Thus this encoding also gives mutual modular comparison.
+
+A map required to fix each basis vector exactly would forbid even these rescalings. Such a constraint changes the allowed restrictions. Merely appending any common tensor as a separate tensor factor leaves mutual comparison intact by multiplicativity of the preorder. The way the reference interacts with the winding table matters.
+
+\newpage
+\heading{06}{An obstruction at all resolutions}{A COMPATIBLE FAMILY OF CHANGES OF BASIS}
+One may ask whether agreement at every prime power together with consistency between moduli excludes the preceding phenomenon. Here is an example with a single formula at every modulus. Write \(S(M)\) for the primes dividing \(M\). In \(V_M\) let \(g_q\) equal \(1\) in the \(q\)-block and \(q\) in all other blocks. Let \(\sigma_q\) be the local sign, \(\tau=[-1]\) the simultaneous sign. Recall the seed and full index of [1, p.~5],
+\[
+ h_M=\sum_{p\in S(M)} (1-\sigma_p)\prod_{q\in S(M)\setminus\{p\}}(1-[g_q]),
+ \qquad I_M=2(1-\tau)h_M.
+\]
+Both satisfy the distribution relation of [1, p.~3]. Under pushforward from \(Mq\) to \(M\), a table reduces directly if \(q\mid M\), and to \(1-[q]\) times the lower table otherwise.
+
+\subh{A change confined to the leg at five}
+When \(5\mid M\) let \(R\) multiply just that unit coordinate by \(2\), and define
+\[
+                  B_M=(R-1)(1+\sigma_5),\qquad A_M=1+B_M.
+\]
+Put \(B_M=0\) if \(5\nmid M\). The maps commute with every unit translation and with reduction, since forgetting the \(5\)-block annihilates \(R-1\). On the odd subspace at \(5\), \(A_M=1\). On the even subspace it is \(2R-1\), which is invertible since \(R\) has finite order. Its inverse is rational, for example by a finite geometric series.
+
+\panel{The family \(J_M=A_MI_M\) has the same single-prime values as \(I_M\). At every fixed modulus the two tables are mutually rational restrictions on the prime legs. Yet
+\[
+          J_{15}=X_{-8},\qquad J_{15}(1)=-2,\qquad
+                       \cost(J_{15})=32\log2.
+\]
+Indeed \(A_{15}\) acts by \(-3\) on \(w\) and by one on its complement.}
+
+\topic{Realization}The family \(H_M=B_Mh_M\) is integral and satisfies the distribution relation by commutation. Equation (9) of [1] realizes \(I_M+2(1-\tau)H_M=J_M\) by an additional Dirac summand while preserving the metric, self-duality, gap and spectral multiplicities. In particular the example has a nonzero off-zero index.
+
+This is a coherent family of exact rational changes, with modular comparison for each fixed finite tensor. We claim neither a uniform map-height bound as the modulus grows nor equivalence under integral maps at every place. The two tables differ on named residues.
+
+\newpage
+\heading{07}{A comparison that selects the minimum}{KEEPING THE DIAGONAL IN THE SAME MATRIX}
+The diagonal signs give \(\eta_D\) at each site. For \(D>2\) we can even read it from the one-prime winding as \(|I_D|/\|I_D\|_1\). For \(D=2\) there is only one unit. Add an unused symbol \(\ast\) at each site. Where only one site is active, insert its even distribution. This gives
+\[
+          \anchord(\mu)=
+             \begin{pmatrix}0&\eta_Q^{\mathsf T}\\
+                             \eta_P&\mu\end{pmatrix}.
+\]
+Let \(B=\anchord(0)\) denote the two single-site terms alone. It has rank two.
+
+\panel{\topic{Completion theorem}Fix the one-prime data on page 3. Among all admissible \(\mu\), the following conditions are equivalent.
+\[
+ \begin{aligned}
+ &\anchord(\mu)\preM B\eqM\wire(2),\\
+ &\rk\anchord(\mu)=2,\\
+ &\mu=\alpha\eta_Q^{\mathsf T}+\eta_P\beta^{\mathsf T},\\
+ &\cost(\mu)=0 .
+ \end{aligned}
+\]
+Thus the minimum-height solution is the unique least completion for this tensor under the ordinary ATG comparison.}
+
+\subh{Proof}
+Subtract \(\alpha(r)\) times the first row from each joint row \(r\), then \(\beta(s)\) times the first column from each joint column \(s\). These invertible operations give
+\[
+             \begin{pmatrix}0&\eta_Q^{\mathsf T}\\
+                             \eta_P&\mu-I\end{pmatrix}.
+\]
+By (2), \(\mu-I\) has zero row and column sums. Each unit space splits into its reference line and the kernel of summation, because \(\eta_D\) has total one. In these bases the tensor is the direct sum of a two-by-two exchange matrix and the residual in the two kernels. Hence
+\[
+              \rk\anchord(\mu)=2+\rk(\mu-I).
+\]
+Equation (1) and page 3 finish the proof.\markend
+
+\subh{An exact preparation}
+For \(L_v=\left(\begin{smallmatrix}1&0\\v&\mathrm{Id}\end{smallmatrix}\right)\), reversing the two operations gives
+\[
+             \anchord(I)=L_\alpha B L_\beta^{\mathsf T}.
+\]
+These are integral local maps with integral inverses. One copy suffices. Even asymptotically, no other admissible completion can be produced at this rate from \(B\). The remaining assumption is that the two single-site terms supply the entire resource for this task.
+
+\newpage
+\heading{08}{Is the reference forced?}{TWO DIFFERENT MINIMA WITH THE SAME PREORDER}
+Replace \(\eta_P,\eta_Q\) in the border by even rational vectors \(\lambda_P,\lambda_Q\) of total one. The same elimination gives
+\[
+ \rk\anch_{\lambda}(\mu)
+    =2+\rk\!\left(\mu-\alpha\lambda_Q^{\mathsf T}
+                          -\lambda_P\beta^{\mathsf T}\right).          \tag{4}
+\]
+The least rational completion always has rank two. When its joint entries are integral and realized as indices, it also minimizes among such operators.
+
+\subh{An alternative that respects unit multiplication}
+Consider \(P=3,\ Q=5\). Put \(\lambda_3=(1,1)^{\mathsf T}/2\) and \(\lambda_5=(1,1,1,1)^{\mathsf T}/4\). These are the uniform probability vectors. Their extensions to all prime powers are compatible under reduction. Substituting (2) gives
+\[
+        \alpha\lambda_5^{\mathsf T}+\lambda_3\beta^{\mathsf T}
+        =\begin{pmatrix}4&4&0&0\\0&0&-4&-4\end{pmatrix}=X_{-2}.
+\]
+Its positive unit index is \(4\) and its diagonal height cost is \(8\log2\). It is realized by reversing the extra neutral contribution of [1]. The diagonal completion selects \(6\).
+
+\begin{center}
+\begin{tabular}{@{}crcccc@{}}
+\toprule
+\(a\)&\(X_a(1,1)\)&\(\cost(X_a)/\log2\)&Raw rank&Diagonal rank&Uniform rank\\
+\midrule
+\(-4\)&2&16&2&3&3\\
+\(-2\)&4&8&2&3&2\\
+\(0\)&6&0&2&2&3\\
+\(2\)&8&8&2&3&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\panel{\topic{What has been derived?}Once the known diagonal signs are used as the single-site boundary, the ATG order recovers the entire zero-height criterion. Even boundary vectors of mass one and reflection symmetry alone do not identify that boundary. Requiring support on the specified diagonal signs does identify it uniquely.}
+
+The modular price of a nonminimal diagonal completion here is always \(\log_2 3\) bits, whatever the nonzero integer \(a\). The numerical height cost is \(4|a|\log2\). Even in the successful encoding these two functions agree on their minimizers and have different values elsewhere.
+
+\newpage
+\heading{09}{Several primes and a single sign}{WHAT MUST BE SUPPLIED FOR HIGHER CORRELATIONS}
+Let \(M=\prod_{p\in S}P_p\) and \(G=U_M\). Use the sign \(\sigma_p\) and unit \(g_p\) of page 6. Define the local operations
+\[
+        B_p=1-[g_p],\qquad S_p=1-\sigma_p
+           \quad\text{in }\Q[G].
+\]
+The first operation is the signed contribution of the two entries of \(\diag(1,p)\) after dividing out their local prime powers. In the term \([g_p]\), the \(p\)-coordinate is unchanged and the others are multiplied by \(p\). The second operation replaces that factor by the sign difference at \(p\).
+
+\subh{What zero height means in the earlier construction}
+On a set of unused blocks \(A\), the only height-zero residues of a \emph{single} rational label are the common signs \([1]_A,[-1]_A\). Thus the only even probability vector of zero cost is their average. The earlier cost [1, p.~14] also charges the absolute entries of every new joint term by their least rational height. A new term has zero sums upon deleting any one of its blocks. If it is odd and supported on the two common signs, it must be a multiple of their difference. For at least two blocks one can retain a block of modulus greater than two. Its projection detects that multiple, so the term must vanish.
+
+It follows that at zero cost each prime contributes its \(4(1-\sigma_p)\) on the active block, the common even sign on the remaining blocks, and the dilation factors \(B_q\) for \(q\ne p\). If \(\tau=\prod_p\sigma_p\), then
+\[
+  2(1-\tau)(1-\sigma_p)=2(1-\sigma_p)\Big(1+\prod_{q\ne p}\sigma_q\Big).
+\]
+Consequently the zero-height family is
+\panel{\[
+              I_M=2(1-\tau)\,[z]\prod_{p\in S}(B_p+zS_p),            \tag{5}
+\]
+where \([z]\) takes the linear coefficient. This is the all-prime seed of [1]. The formula also gives (3) on two blocks.}
+
+\subh{How far multiplicativity goes}
+The Leibniz rule forces (5) once the local deformation and the use of precisely one sign change have been specified. The coefficient of \(z^3\) instead records three simultaneous changes. Both coefficients come from the same product. The ATG comparison of ungraded tensors does not prescribe which coefficient an index should use. Page 10 gives a comparison test for the first coefficient that makes the input data explicit.
+
+\newpage
+\heading{10}{A comparison test at any modulus}{LINEARIZING THE SPECIFIED LOCAL PRODUCT}
+Write \(V=\Q[G]\), \(d=|G|\), \(k=|S|\), and \(K_b:V\to V\) for convolution by \(b\). The next encoding uses two sites, grouping the input and output indices of a matrix at those sites. The dimension of the matrix grows with the number of unit residues. In the two registers \(V\oplus V\), keep the constant and linear coefficients of the partial product. At one prime apply
+\[
+           L_p=\begin{pmatrix}K_{B_p}&0\\ K_{S_p}&K_{B_p}\end{pmatrix}.
+\]
+This is multiplication by \(B_p+zS_p\) modulo \(z^2\). The \(L_p\) commute. Inject \(v\) by \(Jv=(v,0)\) and read the final state by \(O(x,y)=2K_{1-\tau}y\).
+
+\subh{A matrix built from local data}
+Choose any ordering \(p_1,\ldots,p_k\). On \(k+1\) copies of the state space define the invertible integral map
+\[
+ \mathcal L(x_0,\ldots,x_k)
+       =(x_0,x_1-L_{p_1}x_0,\ldots,x_k-L_{p_k}x_{k-1}).
+\]
+Write \(\mathcal Jv=(Jv,0,\ldots,0)\), \(\mathcal O x=Ox_k\), and \(b=2(k+1)d\). Given a proposed unit table \(\mu\), form
+\[
+        \mathcal T_M(\mu)=\begin{pmatrix}
+                    \mathcal L&\mathcal J\\ \mathcal O&K_\mu
+                    \end{pmatrix}.
+\]
+Only the last block contains the candidate. No height or precomputed joint index is needed in the matrix entries.
+
+\panel{\topic{Exact comparison}Block elimination gives
+\[
+ \begin{aligned}
+ \rk\mathcal T_M(\mu)&=b+\rk K_{\mu-I_M},\\
+ \mathcal T_M(\mu)\preM \wire(b)&\quad\Longleftrightarrow\quad \mu=I_M.
+ \end{aligned}                                                       \tag{6}
+\]}
+Indeed, solving \(\mathcal L x=\mathcal J v\) propagates the first two coefficients. Hence \(\mathcal O\mathcal L^{-1}\mathcal J=K_{I_M}\) by (5). The residual is the Schur complement. Convolution is faithful by evaluation on the group identity. Apply (1). For integral candidates the elimination even uses unimodular block operations, because \(\mathcal L\) is unit lower triangular.
+
+This test compares the resources for realizing a specified product with its proposed output. It is a way to enforce the retained linear coefficient. It cannot justify the original decision to retain that coefficient. Any fixed linear transfer law admits an analogous consistency test.
+
+\newpage
+\heading{11}{How much of the product is missing?}{COUNTING CHARACTER COMPONENTS}
+The regular representation of a finite abelian group is diagonal in the character basis. For \(b\in\Q[G]\) write \(\widehat b(\chi)=\sum_u b(u)\chi(u)\). Extending the field from \(\Q\) to \(\C\) preserves matrix rank, so
+\[
+     \rk K_b=\#\{\chi\in\widehat G:\widehat b(\chi)\ne0\}.
+\]
+Thus the excess rank in (6) counts exactly the characters where the proposed index differs from (5). If the candidate agrees on all proper divisors, these must be primitive characters of conductor \(M\). Indeed a character that factors through a proper reduction sees only the corresponding projection. For an odd difference they must also be odd.
+
+\subh{Two examples from the Dirac operators}
+At \(15\) the correction \(aW\) on page 4 is a scalar multiple of a single quadratic character. Any nonzero \(a\) increases the rank of the transfer matrix from \(48\) to \(49\), since \(|U_{15}|=8\). The smaller two-prime completion of page 7 detects the same discrepancy with ranks \(2\) and \(3\).
+
+At \(105=3\cdot5\cdot7\), consider the triple correction from [1, p.~13],
+\[
+                  C=4s_3\otimes s_5\otimes s_7.
+\]
+Each \(s_p\) has zero total. Forgetting any coordinate therefore kills \(C\). The correction is nonzero exactly on the eight common or mixed sign tuples, including \(C(1)=4\). It changes the winding index there from \(6\) to \(10\).
+
+\panel{For odd \(p\) precisely half the characters of \(U_p\) are odd. On them \(1-\chi_p(-1)=2\), and it vanishes on all others. Hence
+\[
+             \rk K_C=\frac{2}{2}\,\frac{4}{2}\,\frac{6}{2}=6 .
+\]
+With \(d=48\), \(k=3\), the transfer matrix has rank \(384\) for the original table and \(390\) for the perturbed table.}
+
+Six character components change here. The dimension of the whole space of odd corrections invisible at proper divisors is eight [1, p.~8]. A single correction need not involve every available character.
+
+\subh{A limit of this numerical cost}
+The extra cost at unit separation is \(\log_2(390/384)\) bits per copy. Doubling \(C\) leaves that cost unchanged and doubles the height of the joint term when calculated with the common sign reference [1, p.~13]. This illustrates why the comparison test can certify a zero penalty without reproducing its size.
+
+\newpage
+\heading{12}{A second route using local prices}{WHY THE CHOICE OF ALLOWED MAPS MATTERS}
+The modular preorder and the simultaneous adelic comparison theorem [3] have different hypotheses. The latter gives tensor functionals monotone under integral local maps. Its matrix specialization measures the loss of rank directions at finite primes. It does not require every tensor to have zero local loss.
+
+\subh{An arithmetic record of the labels}
+Choose a reduced representative \(a/b\) for each unit residue that occurs on the even side of a nonzero parity coefficient on page 3. Use \(b>0\) and least height. For each such slot put one two-site factor \(\diag(a,b)\) in a tensor product \(R\). Repeated entries can be included with any positive integer multiplicities. Write \(m\) for the number of factors and \(d=2^m\), allowing an empty product of size one. This is a new, explicitly labelled encoding.
+
+In the natural-log convention of [3], at separation one the global and finite prices are
+\[
+ H(R)=m\log2,\qquad
+ P_{p,\lambda}(R)=\sum_{i=1}^m
+       \log\big(|a_i|_p^\lambda+|b_i|_p^\lambda\big),\qquad \lambda>0.
+\]
+All summand deficits are nonnegative and a deficit is positive exactly when \(p\mid a_i b_i\). By coprimality, the rank modulo \(p\) is \(2^{m-t_p}\), where \(t_p\) counts those affected factors.
+
+\panel{\topic{Equivalence for this record}The following conditions are equivalent.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item The height cost on page 3 is zero.
+\item Every finite deficit vanishes at one fixed positive scale.
+\item Integral restrictions of \(2^{o(n)}\) copies of \(R^{\otimes n}\) can produce \(\wire(d)^{\otimes n}\) exactly for all large \(n\).
+\end{itemize}}
+If \(t_p>0\), reduction modulo \(p\) would require \(2^{mn}\le 2^{o(n)}2^{n(m-t_p)}\), impossible. Otherwise every \(a_i=\pm1,\ b_i=1\). Changing signs is integral, and all three statements follow.
+
+\subh{Why modular comparison cannot make this inference}
+Already \(\diag(1,2)\) has positive loss \(\log(2/(1+2^{-\lambda}))\) at \(2\). Yet its \(n\)-fold power converts exactly to the identity by a diagonal inverse with denominators at most \(2^n\). The reverse map has magnitudes at most \(2^n\). Both satisfy [2]. The simultaneous theorem bounds the sum of deficits by a height budget. It does not assert the saturation condition used in the box.
+
+\newpage
+\heading{13}{What survives tensor powers?}{LIFTS AND FINITE RESIDUES}
+\subh{Recovering the numerical height from labelled data}
+In the record on page 12, repeat each slot \(2|\mu^{-+}(r,s)|\) or \(2|\mu^{+-}(r,s)|\) times according to its parity. These counts are integers. Each factor has Euclidean operator norm \(\max(|a|,b)\). Multiplicativity of this norm gives
+\[
+           \frac{1}{2n}\log\|R^{\otimes n}\|_{\rm op}=\cost(\mu).
+\]
+This identity uses the prescribed lifts, multiplicities and norms. The maps on page 12 can change the norm exponentially.
+
+\subh{Keeping a lift or keeping its residue}
+Fix \(u\in U_D\) and a least-height lift \(x=a/b\) in lowest terms. Then
+\[
+       h(x^n)=n h(x)=n\hgt_D(u),\qquad
+                        h(a/b)=\log\max(|a|,b).
+\]
+If we retain only \(u^n\bmod D\), we can choose a new lift. The finite set \(U_D\) has bounded height, so
+\panel{\[
+       \lim_{n\to\infty}\frac{\hgt_D(u^n)}n=0
+                    \quad\text{for every }u\in U_D .
+\]
+In fact \(u^n=1\) infinitely often. Any additive real price on the finite group itself must vanish, since each element has finite order.}
+
+\begin{center}\includegraphics[width=\linewidth]{powers.pdf}\end{center}
+At \(2\bmod5\) the product is \(\pm 2\) for odd powers and \(\pm 1\) for even powers. Its least height alternates between \(\log 2\) and zero. The fixed lift \(2^n\) costs \(n\log2\).
+
+\subh{What the two-error theorem protects}
+The two-error bound [2, Theorem 1.1 and Corollary 1.2] protects a specified product of independent shared indices. Reducing the labels to one product residue discards information. Pages 4--5 give exact comparisons for genuine tensor powers of the winding table.
+
+\newpage
+\heading{14}{What follows without a height axiom?}{CONCLUSIONS, REPRODUCIBILITY AND SOURCES}
+\topic{For the original table}The desired property is not constant on comparison classes. In particular the index \(6\) cannot be selected over \(8\) by evaluating more modular spectral points on those tables. A permutation example also preserves the unlabelled finite-place prices and the real Frobenius norm.
+
+\topic{With the diagonal in the tensor}The least two-site completion from page 7 requires no separate height objective. The given unit and reflection define its border, and the ATG order selects exactly the earlier zero-height coupling. One still has to justify why the geometry should compare these completions and demand a least one. For more primes the test on page 10 additionally records the specified local product and its first derivative.
+
+\topic{For the Dirac operator}Transverse distances, stabilized self-duality, the spectrum and the nonzero one-prime indices survive the perturbations of page 6. Those properties alone do not impose the missing comparison with a prescribed reference. A possible further question is whether a geometric restriction on the representation forces the two-site completion to be achievable from a binary wire.
+
+\subh{Reproducing the examples}
+Run \texttt{python3 comparison.py} for the table on page 8. These arguments give individual tests.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Arguments & Expected calculation\\
+\midrule
+\texttt{pair 2} & Index 8, raw rank 2 and diagonal rank 3\\
+\texttt{transfer 15 2} & Rank 49 in dimension 56\\
+\texttt{transfer 105 1} & Rank 390 in dimension 432\\
+\texttt{height 5 2 8} & Separate cost \(8\log2\), product cost zero\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The companion checks use exact rational elimination and compare against the earlier calculator. Finite checks do not certify a general asymptotic or operator theorem. The new deductions are proposed for review.
+
+\subh{Sources}
+{\small
+[1] \emph{Correlations between primes}, companion note, pp.~3--14. The examples use its unit distributions, height criteria and realization argument. The construction of the analytic lift is in the earlier notes \emph{An explicit self-dual spectrum} and \emph{Orientation from the rational diagonal}.
+
+[2] OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L925-L1064}{\emph{Arithmetic tensor geometry}}, December 11, 2026 edition, Theorem 1.1, Corollary 1.2, Definition 5.1 and Lemmas 5.2--5.3. In particular the height bound and the inclusion of rational restrictions are stated in the linked source.
+
+[3] OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L174-L265}{\emph{Simultaneous adelic comparison and arithmetic tensor geometry}}, December 14, 2026 edition, Definition 1.2, Theorem 1.3 and the matrix discussion following it. See also the supplied \emph{Arithmetic Tensor Geometry} exposition, \S\S26, 31 and 46. The preprint results are used as stated.
+\par}
+\end{document}

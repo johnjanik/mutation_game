@@ -13,6 +13,8 @@ The sixth note, [Orientation from the rational diagonal](diagonal/atg-diagonal.p
 
 The seventh note, [Correlations between primes](correlations/atg-correlations.pdf), separates the effects of rational dilation from genuinely joint winding data. It derives a tensor product formula and proposes a least-height normalization. The [interactive table](correlations/prime-correlations.html) and [calculator](correlations/) show why the same pair data can give different indices at three primes.
 
+The eighth note, [Can ATG select the arithmetic coupling?](comparison/atg-comparison.pdf), tests the least-height rule against asymptotic tensor comparison. It gives mutually convertible tables with different heights, then proves that recording the diagonal signs in a matrix completion recovers the unique minimum. The [calculator and checks](comparison/) include exact comparisons at 15 and 105.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
