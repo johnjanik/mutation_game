@@ -35,6 +35,8 @@ The seventeenth note, [The full Connes–Thom comparison](thom/atg-thom.pdf), id
 
 The eighteenth note, [An unbounded product for ATG](unbounded/atg-unbounded.pdf), recovers the self-dual adelic operator using a change of the marked energies and a split extension by grading-preserving compacts. It proves a sharp connection estimate and identifies the extra geometric data. The [calculator and checks](unbounded/) compare the two products and exhibit the energy obstruction within each band.
 
+The nineteenth note, [Modular time and the adelic factor](modular/atg-modular.pdf), constructs a finite corner using the ATG precision and derives its Tomita–Takesaki flow from a faithful state. It uses the trace for the winding index, recovers prime powers from shell measurements and identifies the smallest split extension for the given Haar insertion. The [interactive clock](modular/clock.html) and [calculator and checks](modular/) compare the modular phases, state probabilities and measured indices.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
