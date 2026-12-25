@@ -31,6 +31,8 @@ The fifteenth note, [ATG and the Bekenstein bound](bekenstein/atg-bekenstein.pdf
 
 The sixteenth note, [A Bost–Connes triple for ATG](thermal/atg-thermal.pdf), realizes the finite prime flips by boson and fermion exchange. It constructs a compact even triple whose signed heat traces recover the adelic winding indices, proves a metric obstruction and compares thermal information with the one-flip maximum. The [calculator and checks](thermal/) compute exchange amplitudes, Gibbs averages and signed traces for individual residue classes.
 
+The seventeenth note, [The full Connes–Thom comparison](thom/atg-thom.pdf), identifies the full odd class of the self-dual operator from the marked Bost–Connes triple. It proves that real reflection removes the ambiguity at the omitted boundary and that the resulting class is exactly twice a primitive class. The [calculator and checks](thom/) reduce winding tests to integral coordinates and distinguish classes with equal index.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
