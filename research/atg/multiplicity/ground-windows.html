@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What does the winding miss? · Arithmetic Tensor Geometry</title>
+<style>
+:root{--paper:#f5f7f4;--ink:#152e42;--text:#314d60;--muted:#506776;--rule:#cbdad9;--teal:#056e63;--red:#a34420;--warm:#fae9de;--soft:#e6f3f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--text);background:var(--paper);font-variant-numeric:tabular-nums}
+main{max-width:990px;padding:28px 26px 44px;margin:auto}
+h1,h2{font-weight:normal;font-family:Georgia,serif;color:var(--ink);line-height:1.12}
+h1{font-size:clamp(32px,5.5vw,48px);margin:22px 0 8px;letter-spacing:-.03em}
+h2{font-size:25px;margin:0 0 6px}
+header,.controls b,.metric b{font-size:11px;text-transform:uppercase;letter-spacing:.095em;color:var(--teal);font-weight:750}
+header{display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:13px;flex-wrap:wrap;gap:6px}
+header span:last-child{color:var(--muted)}
+p{margin:0 0 16px}
+.intro{max-width:770px}
+.controls{display:grid;grid-template-columns:126px 1fr;align-items:center;gap:9px;margin:21px 0 13px}
+.buttons{display:flex;gap:6px;flex-wrap:wrap}
+button{font:600 14px/1.25 system-ui,sans-serif;color:var(--ink);background:white;border:1px solid var(--rule);border-radius:6px;padding:8px 12px;min-height:39px;cursor:pointer}
+#moduli button{min-width:42px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid #d98350;outline-offset:2px}
+#story{font-size:15px;border-left:3px solid var(--teal);padding:2px 12px;margin:18px 0}
+.result{border-radius:10px;background:white;border:1px solid var(--rule);overflow:hidden}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink);color:white;padding:20px 0}
+.metric{padding:0 23px;border-right:1px solid #42596b}
+.metric:last-child{border:0}
+.metric b{display:block;color:#a8dfd3}
+.metric strong{display:block;font:normal 39px/1.26 Georgia,serif;margin:3px 0}
+.metric span{color:#e1ebee;font-size:14px;display:block}
+#formula{background:var(--soft);padding:12px 23px;color:#114c4b;font-size:15px}
+.chart{padding:21px 23px 10px}
+.chart p{font-size:15px}
+table{border-collapse:collapse;width:100%;text-align:center;table-layout:fixed}
+th,td{padding:7px 1px;border-bottom:1px solid #dfe8ea}
+th{font-size:13px;color:var(--muted);font-weight:650}
+td{font-size:15px}
+tbody tr:last-child td{border:0}
+tr:hover{background:var(--paper)}
+#rows tr:first-child{background:#f2f6fa}
+.neg{color:var(--red)}
+.pos{color:var(--teal)}
+td:last-child{font-weight:700;color:var(--ink)}
+.col{width:12%}
+.bars{padding:0 6px}
+.diverge{display:flex;position:relative;align-items:center;justify-content:center;height:100%;min-height:34px;gap:2px}
+.diverge:before{content:"";width:1px;position:absolute;background:#a2b6bb;top:0;bottom:0;left:50%}
+.side{width:calc(50% - 1px);display:flex;align-items:center;height:12px}
+.side:first-child{justify-content:flex-end}
+.side i{height:100%;display:block;border-radius:2px 0 0 2px;background:var(--red)}
+.side:last-child i{background:var(--teal);border-radius:0 2px 2px 0}
+details{margin-top:17px;font-size:15px}
+summary{font-weight:650;cursor:pointer;color:var(--teal)}
+details p{margin:9px 0 0}
+footer{font-size:13px;color:var(--muted);margin-top:18px;border-top:1px solid var(--rule);padding:12px 0}
+@media(max-width:740px){
+ main{padding:20px 16px 35px}
+ .controls{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+ .controls b:nth-of-type(2){margin-top:7px}
+ .buttons{display:grid;grid-template-columns:repeat(3,1fr)}
+ #moduli{grid-template-columns:repeat(6,1fr)}
+ button,#moduli button{min-width:0;padding:6px 4px;font-size:13px;min-height:40px}
+ .metric{padding:0 12px}
+ .chart{padding:18px 11px 7px}
+ #formula{padding:12px}
+ .metric span{font-size:12px}
+ .metric b{font-size:10px;letter-spacing:.04em}
+ th{font-size:12px}
+ .col{width:14%}
+ .bars{padding:0 3px}
+}
+@media(max-width:480px){
+ .metrics{padding:14px 0}
+ .metric{padding:0 7px}
+ .metric strong{font-size:30px}
+ .metric b{min-height:31px}
+ .chart p,#story,#formula{font-size:14px}
+ .col{width:15%}
+ .chart{padding:15px 7px 6px}
+ th{font-size:11px}
+ td{font-size:14px}
+}
+</style>
+<main>
+<header><span>Arithmetic Tensor Geometry</span><span>Adèle classes &nbsp; / &nbsp; Note 10</span></header>
+<h1>What does the winding miss?</h1>
+<p class="intro">Each window detects positive and negative contributions to the winding. Their sum counts the bands. Their difference gives the index. Change the marked pairs to see what survives cancellation.</p>
+<div class="controls">
+<b id="modelsLabel">Operator</b><div id="models" class="buttons" role="group" aria-labelledby="modelsLabel"></div>
+<b id="moduliLabel">Denominator B</b><div id="moduli" class="buttons" role="group" aria-labelledby="moduliLabel"></div>
+</div>
+<p id="story"></p>
+<div class="result">
+<div aria-live="polite" aria-atomic="true">
+<div class="metrics">
+<div class="metric"><b>All bands · N(B)</b><strong id="total"></strong><span id="compare"></span></div>
+<div class="metric"><b>New sectors · <i style="text-transform:none">m(B)</i></b><strong id="new"></strong><span id="active"></span></div>
+<div class="metric"><b>Index at unit</b><strong id="index"></strong><span id="difference"></span></div>
+</div>
+<div id="formula"></div>
+</div>
+<div class="chart">
+<h2 id="heading"></h2>
+<p id="explain"></p>
+<table aria-labelledby="heading">
+<colgroup><col class="col"><col class="col"><col><col class="col"><col class="col"><col class="col"></colgroup>
+<thead><tr><th>Unit</th><th class="neg">n−</th><th>← − &nbsp; | &nbsp; + →</th><th class="pos">n+</th><th>Sum</th><th>Index</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+</div>
+<details>
+<summary>How are the counts computed?</summary>
+<p>For each sector whose conductor divides B, take all subsets of its denominator primes. Flip the corresponding local bits. Each subset contributes two bands at the resulting residue and two with opposite sign at its negative. This is the exact arithmetic form of the spectral count proved on pages 3–9.</p>
+<p>Divide N(B) by four times the number of subsets to get C(B), the number of active sectors. Möbius inversion subtracts all sectors inherited from smaller denominators. The number left is m(B). When B is 1 there is a single residue, 0.</p>
+<p>In the table the negative bands extend left and the positive bands extend right. Each half of the scale spans the largest population in the current table. Opposite bands cancel in pairs within a residue.</p>
+</details>
+<footer>Calibrated contrast family over ℚ. The table uses the arithmetic formulas for threshold counts and finite winding indices. All computations run locally.</footer>
+</main>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const models=[
+  ["diagonal","Diagonal","One pair with labels 1 and −1 at each prime. At 2 the signs first separate modulo 4. Try 15 to see cancellation even with minimal multiplicity."],
+  ["cancel","Opposite","Add two copies of the diagonal sector at 5 with opposite orientations. The index stays fixed at every unit. At 5 the number of bands triples."],
+  ["balanced","Balanced","Add the contrasts (2, 1) and (−2, −1) at 5, then add both again with opposite orientation. Compare with Aligned at 15."],
+  ["aligned","Aligned","Use the same four extra contrasts as Balanced, all with positive orientation. Every absolute count agrees with Balanced. The winding at 1 modulo 15 changes from 6 to −2."],
+  ["triple","Triple","Add one sector marked at 3, 5 and 7 together. Its conductor is 105. It is invisible at every proper divisor of 105."],
+  ["neutral","Neutral","Add one sector with no marks, first visible at denominator 1. The single-prime windings agree with Diagonal. At 15 the unit index rises from 6 to 8."]
+];
+const choices=[1,2,3,4,5,6,8,9,12,15,25,105];
+let mode="cancel",B=5;
+function buttons(id,values,value,onChange){
+  for(const [key,title] of values){
+    const b=document.createElement("button");
+    b.textContent=title;
+    b.setAttribute("aria-pressed",String(value===key));
+    b.onclick=()=>{
+      for(const other of get(id).children) other.setAttribute("aria-pressed",String(other===b));
+      onChange(key);
+      render();
+    };
+    get(id).appendChild(b);
+  }
+}
+buttons("models",models,mode,x=>{mode=x});
+buttons("moduli",choices.map(x=>[x,x]),B,x=>{B=x});
+function factors(n){
+  const blocks=[];
+  for(let p=2;n>1;p++){
+    if(n%p) continue;
+    let P=1;
+    while(n%p===0){n/=p;P*=p}
+    blocks.push([p,P]);
+  }
+  return blocks;
+}
+function sectors(key,blocks){
+  const result=[];
+  function add(pairs,sign=1){
+    for(const [p,u,v] of pairs){
+      const block=blocks.find(([q])=>p===q);
+      if(!block || (u-v)%block[1]===0)return;
+    }
+    result.push({marks:new Map(pairs.map(([p,u,v])=>[p,[u,v]])),sign});
+  }
+  for(const [p] of blocks)add([[p,1,-1]]);
+  if(key==="cancel") for(const s of [1,-1])add([[5,1,-1]],s);
+  if(key==="balanced"||key==="aligned"){
+    for(const s of [1,key==="balanced"?-1:1]){
+      add([[5,2,1]],s);add([[5,-2,-1]],s);
+    }
+  }
+  if(key==="triple")add([[3,1,-1],[5,1,-1],[7,1,-1]]);
+  if(key==="neutral")add([]);
+  return result;
+}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function measure(n,key){
+  const blocks=factors(n),subsets=2**blocks.length;
+  const rows=Array.from({length:n},(_,r)=>({r,plus:0,minus:0})).filter(x=>gcd(n,x.r)===1);
+  const byUnit=new Map(rows.map(x=>[x.r,x]));
+  for(const {marks,sign} of sectors(key,blocks)){
+    for(let mask=0;mask<subsets;mask++){
+      const flipped=i=>(mask>>i)&1;
+      let e=1,s=sign;
+      blocks.forEach(([p],i)=>{
+        if(flipped(i)){s*=-1;if(!marks.has(p))e*=p}
+      });
+      const row=rows.find(({r})=>blocks.every(([p,P],i)=>{
+        const digit=marks.has(p)?e*marks.get(p)[flipped(i)]:e/(flipped(i)?p:1);
+        return (r-digit)%P===0;
+      }));
+      row[s>0?"plus":"minus"]+=2;
+      byUnit.get((n-row.r)%n)[s>0?"minus":"plus"]+=2;
+    }
+  }
+  const N=rows.reduce((total,x)=>total+x.plus+x.minus,0);
+  return {rows,N,scale:4*subsets,C:N/(4*subsets)};
+}
+function inversion(n,key){
+  const primes=factors(n).map(([p])=>p);
+  let result=0;
+  const text=[];
+  for(let mask=0;mask<2**primes.length;mask++){
+    let d=n,s=1;
+    primes.forEach((p,i)=>{if(mask&(1<<i)){d/=p;s*=-1}});
+    result+=s*measure(d,key).C;
+    text.push((mask?s<0?" − ":" + ":"")+"C("+d+")");
+  }
+  return {result,expression:text.join("")};
+}
+const fmt=x=>String(x).replace("-","−");
+function render(){
+  const {rows,N,scale,C}=measure(B,mode),{result,expression}=inversion(B,mode);
+  const unit=rows[0],base=measure(B,"diagonal");
+  const pairs=rows.reduce((sum,x)=>sum+Math.min(x.minus,x.plus),0);
+  get("story").textContent=models.find(x=>x[0]===mode)[2];
+  get("total").textContent=N;
+  get("compare").textContent="Diagonal gives "+base.N;
+  get("new").textContent=result;
+  get("active").textContent=C+" active in total";
+  get("index").textContent=fmt(unit.plus-unit.minus);
+  get("difference").textContent=unit.plus+" positive − "+unit.minus+" negative";
+  get("formula").textContent="C("+B+") = "+N+" / "+scale+" = "+C+"      ·      m("+B+") = "+expression+" = "+result;
+  get("heading").textContent="Residues modulo "+B;
+  get("explain").textContent=pairs? "Opposite contributions cancel in "+pairs+(pairs===1?" pair.":" pairs.")+" The absolute indices sum to "+(N-2*pairs)+" across "+N+" bands." : N?"No opposite contributions share a residue. Every band contributes to the absolute index.":"No sector is active at this denominator.";
+  const max=Math.max(1,...rows.map(x=>Math.max(x.minus,x.plus)));
+  get("rows").innerHTML=rows.map(({r,plus,minus})=>
+    '<tr><td>'+r+'</td><td class="neg">'+minus+'</td><td class="bars"><div class="diverge" aria-hidden="true">'+
+    [minus,plus].map(count=>'<div class="side"><i style="width:'+100*count/max+'%"></i></div>').join("")+
+    '</div></td><td class="pos">'+plus+'</td><td>'+(plus+minus)+'</td><td>'+fmt(plus-minus)+'</td></tr>'
+  ).join("");
+}
+render();
+</script>
+</html>

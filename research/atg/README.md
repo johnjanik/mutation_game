@@ -17,6 +17,8 @@ The eighth note, [Can ATG select the arithmetic coupling?](comparison/atg-compar
 
 The ninth note, [Does the product rule select the index?](leibniz/atg-leibniz.pdf), derives the minimum for the specified two-state marked bit. It classifies the freedom in a more general first derivative, reconstructs local changes from pair tests and gives a hidden triple at 663. The [interactive experiment](leibniz/winding-lab.html) and [calculator](leibniz/) compare changes to marked and ordinary factors.
 
+The tenth note, [Can the representation count the states?](multiplicity/atg-multiplicity.pdf), recovers local multiplicities from position windows and ground projections. It gives a sharp lower bound for the diagonal model and examples where opposite copies preserve the metric and odd class. Compare the [six interactive models](multiplicity/ground-windows.html) or run the [calculator and checks](multiplicity/).
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
