@@ -5,6 +5,8 @@ The sequel, [Transverse distance on adèle classes](transverse/atg-transverse.pd
 
 The third note, [Fourier duality and an odd index](fourier-index/atg-fourier.pdf), constructs an odd spectral triple with the same transverse metric. It gives an index of −1 at each prime and explains why real-place reflection symmetry limits what an integer pairing can detect. See the [source and finite checks](fourier-index/).
 
+The fourth note, [An index away from zero](reflection/atg-reflection.pdf), reverses orientation under real reflection and uses a winding supported over the units at 3. It combines a nonzero pairing with additive Fourier self-duality and exact ATG point distances. The [source and checks](reflection/) compare three versions and explain two obstructions.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
