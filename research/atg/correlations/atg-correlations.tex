@@ -1,0 +1,578 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Correlations between primes},pdfsubject={Arithmetic tensor products, unit cylinders and the odd index}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}PRIME CORRELATIONS \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Arithmetic tensor products over \(\mathbb Q\)}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.08}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathrm F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\Qx}{\mathbb Q^\times}
+\newcommand{\Kx}{K^\times}
+\newcommand{\B}{\mathcal B}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Zhat}{\widehat{\Z}}
+\newcommand{\Gr}{\Gamma}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Aunit}{\mathbb A^\times}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\La}{\Lambda}
+\newcommand{\Aoff}{\A_f\setminus\{0_f\}}
+\newcommand{\g}{\mathrm g}
+\newcommand{\Bp}{B_+}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\ch}{\chi}
+\newcommand{\uC}{u_C}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ess}{\operatorname{ess}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Dop}{D_{\rm pos}}
+\newcommand{\Dp}{D_{\rm a}}
+\newcommand{\FT}{\mathcal F}
+\newcommand{\idp}{\mathbf{1}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Kf}{\widehat{\mathbb Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Hs}{\mathcal H_0}
+\newcommand{\HH}{\mathcal H_{\rm H}}
+\newcommand{\Dhaar}{D_{\rm H}}
+\newcommand{\Dg}{D_{\rm g}}
+\newcommand{\Di}{D_{\rm i}}
+\newcommand{\nr}{\mathsf n}
+\newcommand{\htq}{\operatorname{ht}}
+\newcommand{\lev}{\operatorname{lev}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\UH}{U^{\rm H}}
+\newcommand{\sH}{\mathcal S}
+\newcommand{\BM}{\mathfrak B}
+\newcommand{\half}{\tfrac12}
+\newcommand{\evn}{\mathrm{ev}}
+\newcommand{\Del}{\Delta\Q}
+\newcommand{\Ical}{\mathcal I}
+\newcommand{\Cal}{D_{\Delta}}
+\newcommand{\gf}{\widehat{\Z}^{\times}}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\HHt}{B_{\rm aux}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\Cc}{C_{\rm lift}}
+\newcommand{\slp}{\delta}
+\newcommand{\Tside}{\mathsf T}
+\newcommand{\Unit}{\widehat{\mathbf Z}}
+\newcommand{\Us}{U}
+\newcommand{\SSp}{\mathcal S}
+\newcommand{\Mi}{\mathcal M}
+\newcommand{\bt}{\boxtimes}
+\newcommand{\me}{\mu}
+\newcommand{\Res}{\operatorname{res}}
+\newcommand{\ph}{\varphi}
+\newcommand{\newrk}{\operatorname{rank}_{-}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Fc}{\mathcal F}
+\newcommand{\crho}{\mathfrak c}
+\newcommand{\atom}{\mathcal E}
+\newcommand{\fix}{\operatorname{fix}}
+\newcommand{\UU}{\widehat{\Z}}
+\newcommand{\evheight}{\mathsf h}
+\heading{01}{Correlations between primes}{ARITHMETIC TENSOR PRODUCTS AND THE ODD INDEX}
+How much of a joint winding index is fixed by its values at each prime? The two operators in [1] agree at every prime power, yet give \(6\) and \(8\) on \(1\bmod15\). The difference is a signed table whose row and column sums are zero. In this note we determine all the freedom of this kind and explain how to realize it spectrally.
+
+\panel{\topic{Main results}The positive diagonal rational \(q\) moves the residue at every other prime. This forces a specific sum over the \(q\)-unit coordinate. In the all-prime operator, the graded tensor product records that motion by a factor \(1-[g_q]\), where \(g_q\) is the unit part of \(q\) in the other coordinates.
+
+With all proper divisor data fixed, the remaining freedom at \(M\) is the reflection-odd part of a tensor product of kernels of local reduction maps. It has rank one at \(15\) and rank eight at \(105\). A choice of least arithmetic height on the unused coordinates selects \(6\) at \(15\). This selection requires an extra rule.}
+
+\subh{The difference is visible to the index}
+We construct operators that agree on every cylinder involving at most two primes and give respectively \(6\) and \(10\) on \(1\bmod105\). They have identical full spectral multiplicities, exact transverse point distances, stabilized Fourier self-duality, a unit spectral gap and opposite orientation under real reflection. All these winding tests avoid the fixed ad\`ele.
+
+More generally, any coherent integer family of reflection-odd corrections with zero single-prime data can be added with a factor of four. The factor is sufficient for this construction. We make no assertion of optimality. This is a realization theorem for index values on cylinders and does not classify all odd \(K\)-homology classes.
+
+\subh{A guide to the argument}
+Pages 2--5 separate local comparison prices, rational dilation and the tensor formula. Pages 6--8 solve the two-prime selection problem and compute the rank at every modulus. Pages 9--12 construct the additional Dirac summands. Pages 13--14 treat higher correlations and a shared-label normalization. Page 15 distinguishes quadratic growth of distinct levels from a spectral dimension. The final page gives the code and references.
+
+\topic{Conventions}A correlation here is a signed joint winding contribution. The tables need not be positive and are never divided by their total mass. All logarithms are natural.
+
+\newpage
+\heading{02}{What the tensor retains}{LOCAL SMITH PRICES AND A SHARED LABEL}
+In Arithmetic Tensor Geometry (ATG), independent tensor composition adds logarithmic prices. For an integral full-rank diagonal matrix with entries \(a_j>0\), \(j=1,\ldots,r\), the finite-place loss at scale \(\lambda>0\) in [2, \S46] is
+\[
+    L_p=\log r-\log\sum_j p^{-\lambda\ord_p(a_j)} .
+\]
+The multiset of valuations gives the local Smith exponents. For a Kronecker product the valuations add on pairs of labels, so the sums multiply and \(L_p\) adds. This calculation needs only the matrix formula.
+
+\subh{Three ways to match the same local data}
+For distinct primes \(p,q\) compare the following four-label diagonal matrices. In the last column choose the same diagonal entry uniformly at both primes and take the covariance of its two valuations.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Matrix & Entries & Covariance\\
+\midrule
+\(\diag(1,p)\otimes\diag(1,q)\)&\(1,q,p,pq\)&\(0\)\\
+Two copies of \(\diag(1,pq)\)&\(1,1,pq,pq\)&\(1/4\)\\
+Two copies of \(\diag(p,q)\)&\(p,p,q,q\)&\(-1/4\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every row has two valuations zero and two valuations one at each of \(p,q\). At all other finite places every valuation vanishes. The local losses agree at every scale and on all tensor powers. The shared label distinguishes the three cases. Their real Frobenius norms need not agree. The example isolates the information in finite-place losses.
+
+\panel{\topic{The arithmetic tensor in the index}For a finite set \(S\) of primes take
+\[
+       T_S=\bigotimes_{q\in S}\diag(1,q).
+\]
+Its basis labels are subsets \(A\subset S\), with diagonal value \(a_A=\prod_{q\in A}q\). We keep both this integer and the sign \((-1)^{|A|}\). The sign comes from the graded Hardy index in [1]. Ordinary ATG comparison prices alone do not supply it.}
+
+At a prime \(p\), divide \(a_A\) by its local power of \(p\). What remains is the product of all the chosen primes other than \(p\). Thus the choices of independent tensor factors affect the residue coordinates jointly. The same \(a_A\) is read everywhere. Page 5 makes this observation an exact formula for the winding index.
+
+The local-global height bounds in [2, \S\S43--46] motivate using a price for a shared rational label. They do not assert that signed windings minimize the cost introduced on page 6.
+
+\newpage
+\heading{03}{What rational dilation forces}{THE DISTRIBUTION RELATION ON UNIT RESIDUES}
+Write \(\A=\R\times\A_f\), \(\UU=\prod_p\Z_p\), \(\B=C_0(\A)\rtimes_r\Q^\times\). Rational multiplication acts by \(U_a f U_a^*(x)=f(a^{-1}x)\). For a compact open \(F\subset\A_f\), let \(u_F(t,y)\) equal a single increasing real winding over \(F\) and one elsewhere. We may use \(e^{2\pi i\theta(t)}\) with \(\theta(t)=\max(0,\min(1,(t+1)/2))\). Use the Fredholm index of its positive-energy compression.
+
+For \(F_{M,r}=\{y\in\UU:y\equiv r\bmod M\}\), let \(\mu_M(r)\) be that index when \(r\in U_M=(\Z/M\Z)^\times\). Use the trivial group \(U_1\). All \(M>1\) unit tests have support of \(u_F-1\) away from zero. Regard a table as \(\sum_r\mu_M(r)[r]\in\Z[U_M]\), where \([a][b]=[ab]\). Multiplication by \([a]\) pushes a table forward under \(r\mapsto ar\).
+
+\subh{Reduction to units}
+Indices are additive on disjoint compact opens by multiplication of windings. Conjugating by \(U_a\) for \(a>0\) preserves the index, since the real rescaling is homotopic to the identity. Conjugating by \(U_{-1}\) reverses the real winding. Thus \([-1]\mu_M=-\mu_M\) and \(\mu_1=0\). If \(d=\gcd(r,M)\), then \(F_{M,r}=dF_{M/d,r/d}\), so the index of any residue is \(\mu_{M/d}(r/d)\).
+
+\panel{\topic{Distribution relation}For a prime \(q\) let \(\pi_*\) sum over the fibers of \(U_{Mq}\to U_M\). Every such pairing satisfies
+\[
+  \pi_*\mu_{Mq}=
+      \begin{cases}
+         \mu_M & q\mid M,\\
+         (1-[q])\mu_M & q\nmid M .
+      \end{cases}                                                     \tag{1}
+\]}
+If \(q\mid M\), all lifts of a unit remain units. Otherwise the missing lifts are those divisible by \(q\). Inside \(F_{M,r}\) they form \(qF_{M,q^{-1}r}\), of index \(\mu_M(q^{-1}r)\). Subtracting proves (1). This step uses no choice of Dirac matrix.
+
+Conversely, (1) makes the gcd formula consistent under every refinement. Factor out \(d\) first and apply the unit computation to the remaining residue, including the one omitted lift. Iterating gives finite additivity. Scaling a coset and its modulus by the same positive integer preserves the reduced data, including the modulus-one case. Clearing denominators then extends the values to compact opens of \(\A_f\), independently of the positive rational scale. This is a finitely additive rule. Spectral realization is a separate issue.
+
+\newpage
+\heading{04}{Which correlations are new?}{A CHARACTER TEST FOR FORCED AND FREE VALUES}
+A multiplicative character \(\chi:U_M\to\C^\times\) tests a joint table by
+\[
+             \widehat\mu_M(\chi)=\sum_{r\in U_M}\mu_M(r)\chi(r).
+\]
+We use no conjugation in this evaluation, so multiplication in the group ring becomes ordinary multiplication. The test is a finite linear combination of integer index values. For a general character it need not itself be an integer index.
+
+\subh{The role of the conductor}
+The conductor \(f\mid M\) is the smallest modulus through which \(\chi\) factors. Write \(\chi^*\) for the character there. Let \(S(M)\) denote the prime divisors of \(M\). Then
+\panel{\[
+ \widehat\mu_M(\chi)=
+ \widehat\mu_f(\chi^*)\prod_{q\in S(M)\setminus S(f)}
+                    (1-\chi^*(q)).
+                                                                    \tag{2}
+\]
+Only odd characters, those with \(\chi(-1)=-1\), can have a nonzero value.}
+Indeed, a character lifted from a smaller modulus evaluates a table by first pushing it to that modulus. Equation (1) contributes a factor exactly when a prime disappears entirely. Oddness follows from the simultaneous sign action. An Euler factor with \(\chi^*(q)=1\) forces vanishing irrespective of the triple.
+
+Consequently, when all proper divisor tables are fixed, the remaining complex coordinates are precisely the odd characters of conductor exactly \(M\). To see the converse, a vector supported in those Fourier coordinates pushes to zero on every proper divisor by finite Fourier inversion. Page 8 gives the corresponding integer rank without a choice of characters.
+
+\subh{Why a product of two odd tables fails}
+Suppose \(P=p^k,\ Q=q^l\) with distinct primes. A tensor of two odd distributions on \(U_P,U_Q\) is even under their simultaneous sign. It cannot by itself give a nonzero odd winding. Over the rationals the joint index splits as
+\[
+   \mu^{-+}=\tfrac12(1-\sigma_p)\mu_{PQ},\qquad
+   \mu^{+-}=\tfrac12(1+\sigma_p)\mu_{PQ},
+\]
+where \(\sigma_p\) multiplies only the \(P\)-coordinate by \(-1\). The second signs follow from simultaneous oddness. The row sums of the first piece are \((1-[q])\mu_P\). The column sums of the second are \((1-[p])\mu_Q\). The opposite sums vanish by oddness.
+
+For example, when \(M=15\) an odd character at \(3\) times the nontrivial even character at \(5\) has conductor \(15\). Its value cannot be read from either prime separately. Page 7 computes the value of this test in the two models.
+
+\newpage
+\heading{05}{An exact product over primes}{THE GRADED TENSOR FORMULA FOR THE ALL-PRIME OPERATOR}
+Write \(P_p=p^{k_p}\Vert M\). By the Chinese remainder theorem \(U_M=\prod_{p\mid M}U_{P_p}\). Let \(\sigma_p\) now also denote the group ring element for the local sign, and put \(\tau=[-1]=\prod_p\sigma_p\), with products over \(S(M)\). Define \(g_q\in U_M\) by
+\[
+        (g_q)_p=\begin{cases}1&p=q,\\q\bmod P_p&p\ne q.\end{cases}
+\]
+It is the unit part of the diagonal integer \(q\) at all the tested places. The ATG cost of that positive rational is \(\log q\). The residue retained at the other primes contains information beyond this cost.
+
+\subh{Keeping the grading}
+In \(T_S\) on page 2 assign the label \(1\) even parity and \(q\) odd parity in the \(q\)-factor. Read the diagonal entries as unit parts in \(U_M\), taking even labels with a plus and odd labels with a minus. This signed sum multiplies on tensor products, since the unit part of \(ab\) is the product of the two unit parts. The \(q\)-factor contributes \(1-[g_q]\). Replacing this local choice by the sign bit of [1] contributes \(1-\sigma_q\).
+
+\panel{\topic{Formula}With \(z\) a formal parameter put
+\[
+ Z_M(z)=\prod_{q\in S(M)}\big(1-[g_q]+z(1-\sigma_q)\big).
+\]
+On unit cylinders the all-prime index \(I_M\) of [1] and the additional neutral index \(N_M\) are
+\[
+  I_M=2(1-\tau)Z'_M(0),\qquad N_M=2(1-\tau)Z_M(0).                 \tag{3}
+\]}
+To verify (3) from the divisor calculation in [1, pp.~10, 16], fix the sign prime \(p\). Its valuation in the divisor \(a\) must be zero, since changing its sign cannot remove a factor \(p\). At every other \(q\), the exponent must be zero or one. In the latter case the ordinary bit must divide the \(q\)-coordinate by \(q\) to leave a unit, contributing a minus. The common integer \(a\) therefore gives the unit tuple \(\prod_{q\mid a}[g_q]\). Summing over \(a\) and over the two signs gives \((1-\sigma_p)\prod_{q\ne p}(1-[g_q])\). Summing over \(p\) differentiates the product. Omitting the sign prime gives its constant term. The symmetry copies in [1] give \(2(1-\tau)\).
+
+For \(\chi=\prod_p\chi_p\), applying a character to (3) gives the explicit cross-prime factors
+\[
+ \widehat I_M(\chi)=2(1-\chi(-1))\sum_{p\in S(M)}(1-\chi_p(-1))
+                \prod_{q\ne p}\left(1-\prod_{\ell\ne q}\chi_\ell(q)\right).
+\]
+The derivative records the choice of one sign prime in the seed. Multiplicativity of ordinary prices alone does not require this choice.
+
+\newpage
+\heading{06}{The least-height coupling of two primes}{A SELECTION RULE THAT CAN BE TESTED}
+Let \(P=p^k,\ Q=q^l\) as on page 4. Put \(s_D=[1]-[-1]\), \(\eta_D=([1]+[-1])/2\) in \(\Q[U_D]\). These conventions also cover \(D=2\). For the one-prime indices \(I_D=4s_D\), put
+\[
+         \alpha=(1-[q])I_P,\qquad\beta=(1-[p])I_Q .
+\]
+Using \(g_q=(q,1)\), \(g_p=(1,p)\) and \((1-\tau)(1-\sigma_p)=(1-\sigma_p)(1+\sigma_q)\), formula (3) simplifies to
+\panel{\[
+             I_{PQ}=\alpha\otimes\eta_Q+\eta_P\otimes\beta .          \tag{4}
+\]
+The first term carries the forced row sums, the second the forced column sums. Each keeps the even coordinate on the two diagonal units.}
+
+\subh{A cost defined independently of the product}
+For \(u\in U_D\) define the least logarithmic height of a rational representative by
+\[
+ \evheight_D(u)=\min_{\substack{a\ne0,\ b>0,\ \gcd(a,b)=1\\
+                  (b,D)=1,\ a\equiv bu\bmod D}}
+                          \log\max(|a|,b).
+\]
+This is the reversible ATG cost of a diagonal rational [1, p.~4], minimized over representatives. A positive integer representative exists. Bounded height admits finitely many candidates. The zero set consists exactly of the residues of \(\pm1\).
+
+For any odd joint table \(\mu\) with these one-prime data, take the two parity pieces on page 4. Charge the height of the even coordinate with the absolute weight in that piece,
+\[
+ \crho_{P,Q}(\mu)=\sum_{r,s}\left(
+    |\mu^{-+}(r,s)|\,\evheight_Q(s)
+      +|\mu^{+-}(r,s)|\,\evheight_P(r)\right).                       \tag{5}
+\]
+The absolute values keep cancellation from concealing a positive cost. We impose (5) as a normalization principle on the signed index.
+
+\subh{Uniqueness}
+Equation (4) has cost zero. Conversely, at zero cost the first piece is supported in \(s=\pm1\) and is even in \(s\). Its fixed row sum \(\alpha(r)\) therefore forces the entire row to be \(\alpha(r)\eta_Q\). The second piece is forced in the same way by its column sum. This proves that (4) uniquely minimizes (5), even among real tables. The result is integral for the given \(I_P,I_Q\). If the two signs coincide, the corresponding \(\eta\) is one point mass and the argument is unchanged.\markend
+
+\newpage
+\heading{07}{Why six and eight both appeared}{A COMPLETE CALCULATION MODULO FIFTEEN}
+Use the ordered residues \(1,2\) at \(3\) and \(1,2,3,4\) at \(5\). The one-prime indices are \(4(1,-1)\) and \(4(1,0,0,-1)\). The forced row and column sums on the unit rectangle are
+\[
+ \alpha=(8,-8),\qquad \beta=(4,4,-4,-4).
+\]
+For example \(5\equiv-1\bmod3\), so \(1-[5]\) doubles the odd index at \(3\). Formula (4) gives \(I_{15}(1)=8/2+4/2=6\).
+
+\begin{center}\includegraphics[width=\linewidth]{tables.pdf}\end{center}
+
+\subh{One undetermined integer}
+The difference between two admissible tables has opposite rows and zero row sums. Simultaneous oddness then makes the first row even under \(s\mapsto-s\bmod5\). Thus every integer solution at this level is
+\[
+       I_{15}+aW,\qquad
+       W=(1,-1)\otimes(1,-1,-1,1),\qquad a\in\Z.
+\]
+Conversely every such table satisfies the required sums and sign. This is an integer table calculation. The construction on page 11 realizes every even \(a\) as a correction. The neutral summand of [1] gives \(N_{15}=2W\) by (3), hence \(a=2\).
+
+\panel{\topic{Price of the difference}The only positive heights involved are \(\evheight_5(2)=\evheight_5(3)=\log2\). The correction is entirely in the \((-,+)\) piece, whose original columns \(2,3\) vanish. Therefore
+\[
+       \crho_{3,5}(I_{15}+aW)=4|a|\log2 .
+\]
+The index \(8\) at residue \(1\) costs \(8\log2\), while \(6\) has cost zero.}
+
+The entries of \(W\) themselves form a character, the product of the nontrivial character modulo \(3\) and the quadratic character modulo \(5\). Pairing entry by entry with \(W\) gives \(16+8a\). In particular the two tables give \(16\) and \(32\). This is a joint observable whose change disappears under either projection.
+
+\newpage
+\heading{08}{Counting the missing coordinates}{FIXING EVERY PROPER DIVISOR}
+For each \(P=p^k\Vert M\), let
+\[
+ K_P=\ker\big(\Z[U_P]\longrightarrow\Z[U_{P/p}]\big)
+\]
+for the map summing over the fibers of reduction. At \(k=1\) this is the ordinary augmentation kernel. Define \(K(M)\) as the common kernel of the maps from modulus \(M\) to all \(M/p\) for \(p\mid M\).
+
+\panel{\topic{Exact rank}The Chinese remainder identification gives \(K(M)=\bigotimes_{P\Vert M} K_P\) and
+\[
+  \rank K(M)^-=\frac12\left[
+      \prod_{P\Vert M}\big(\ph(P)-\ph(P/p)\big)
+       -\prod_{P\Vert M}\big(f(P)-f(P/p)\big)\right].                \tag{6}
+\]
+Here and below \(P\Vert M\) ranges over the full prime powers \(P=p^k\), \(\ph(1)=1\), \(f(d)=\one_{d\in\{1,2\}}\), and the minus denotes the odd part for simultaneous negation.}
+
+\subh{Proof over the integers}
+Choose one representative in each local fiber. The differences of every other point mass from that representative are a basis of \(K_P\). The representatives split the quotient as a free abelian group. Expanding the tensor product of these direct sums, the kernel of forgetting one digit at \(p\) consists exactly of summands with a \(K_P\) at \(p\). Intersecting leaves their tensor product.
+
+The trace of negation on \(\Q[U_d]\) counts units equal to their own negatives, so it is \(f(d)\). Trace is additive in the local exact sequence and multiplicative in the tensor product. Over \(\Q\), the dimension of the negative eigenspace is half the dimension minus half the trace. Clearing denominators gives the integer rank. We do not claim an integral splitting by the two parity projections.\markend
+
+For two solutions of (1) agreeing on all proper divisors, their difference lies in \(K(M)^-\), and conversely such a difference is invisible below \(M\). For example,
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\(M\)&12&15&21&35&45&105\\
+\midrule
+\(\rank K(M)\)&1&3&5&15&12&15\\
+\(\rank K(M)^-\)&0&1&2&7&6&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+At \(45=9\cdot5\) the local ranks are \(6-2=4\) and \(4-1=3\). The trace at \(9\) is zero. The freedom is six-dimensional, including changes first detectable at a second digit of the \(3\)-adic coordinate.
+
+\newpage
+\heading{09}{Extending one local difference}{AN INTEGER BASIS ACROSS RESOLUTIONS}
+We first work with signed integer tables \(H_M\) satisfying (1), without any parity condition. These will be the indices before the eight symmetry copies. A local contrast is a pair of integers \(u_p,v_p\) prime to \(p\), \(u_p\ne v_p\). The first modulus where they separate is \(p^{1+\ord_p(u_p-v_p)}\).
+
+Choose a finite set \(T\) of such primes and one contrast at each. Denote all this data by \(C\). Set
+\[
+       d(C)=\prod_{p\in T}p^{1+\ord_p(u_p-v_p)} .
+\]
+For \(p\in S(M)\), write \([u]_p\) for the unit that equals \(u\) in its \(p\)-block and \(1\) elsewhere, viewed in the group ring. Define the table
+\panel{\[
+ \atom_C(M)=
+ \begin{cases}
+  \displaystyle\prod_{p\in T}([u_p]_p-[v_p]_p)
+   \prod_{q\in S(M)\setminus T}(1-[g_q]) & d(C)\mid M,\\[4pt]
+  0 & d(C)\nmid M .
+ \end{cases}                                                     \tag{7}
+\]
+The empty contrast has \(d=1\) and gives \(Z_M(0)\). A single contrast \(1,-1\) gives the term for its sign prime in \(Z'_M(0)\).}
+
+\subh{Compatibility at all moduli}
+Reducing an existing prime power lowers each local digit and preserves the unit parts of the other primes. If a contrast falls below its first separating depth, its two labels coincide and the difference vanishes. Forgetting a prime of \(T\) has the same effect. Forgetting an unmarked prime \(q\) takes its \(1-[g_q]\) to \(1-[q]\) in the remaining coordinates. These are precisely the two cases of (1), including the cases when the smaller table is zero.
+
+\subh{Choose a basis once}
+For the transition \(p^k\to p^{k-1}\), take the least positive lift in each unit fiber. At \(k=1\) use \(1\). For every other lift \(u_p\) with \(1\le u_p<p^k\), take \(v_p\) to be the chosen lift of its parent. These contrasts have exact depth \(k\). Tensor one contrast per prime dividing \(d\). At \(M=d\) the resulting \(\atom_C(d)\) form the integral basis of \(K(d)\) on page 8. Use the empty contrast at \(d=1\).
+
+This choice is only for an integer expansion. Arbitrary distinct unit representatives, including \(1,-1\), can be used in the operator. Changes of these chosen lifts can redistribute coefficients among finer moduli.
+
+\newpage
+\heading{10}{Reconstructing every coherent table}{TRIANGULAR EXPANSION AND A REALIZATION THEOREM}
+\topic{Expansion}For the fixed basis on page 9 every integer family \(H\) satisfying (1) has a unique expression
+\[
+          H_M=\sum_{C:\ d(C)\mid M} n_C\,\atom_C(M),\qquad n_C\in\Z.
+                                                                  \tag{8}
+\]
+There are only finitely many summands at each \(M\), even when the full family needs infinitely many coefficients.
+
+Start at \(1\) with the single mass \(H_1\). At \(d>1\), subtract the extensions already determined at all proper divisors of \(d\). Every projection of the residual to \(d/p\) vanishes by (1) and the compatibility of (7). The residual therefore lies in \(K(d)\), and the basis on page 9 determines unique integer coefficients. Induction proves (8). One can read each coefficient at the tuple of its nonrepresentative digits, since at that tuple exactly one basis element has value one and the others vanish.
+
+\subh{From a signed tensor to an actual pairing}
+Let \(I_M\) be the all-prime index of (3). The following construction keeps the same real orientation, transverse metric and calibrated spectrum as in [1]. It changes the index on the indicated cylinders.
+\panel{\topic{Realization theorem}For every coherent integer family \(H\) satisfying (1), there is a stabilized Fourier self-dual odd triple with unit-cylinder indices
+\[
+                     I_M+2(1-\tau)H_M .                            \tag{9}
+\]
+It is odd under real reflection and has the full spectral levels and multiplicities of [1]. In particular, if \(H=\nu\) is odd and zero on every prime power, the correction is \(4\nu\), with all single-prime indices unchanged.}
+
+Pages 11--12 prove the theorem by putting the contrasts into a common seed and using the estimates of [1, 3]. Taking a direct sum of completed triples without controlling the low energies would not suffice for local compactness. The arithmetic conductor \(d(C)\) provides the needed control.
+
+\subh{Why this answers the freedom question}
+At fixed \(M\), any \(x\in K(M)^-\) is a sum of the contrasts of exact depth \(M\). Extending them by (7) gives a coherent family \(H\) vanishing at all proper divisors. Equation (9) adds \(4x\) at \(M\). Thus the rank on page 8 is already achieved by actual operators, up to finite index in the lattice at each modulus. The assertion concerns values of winding pairings. It does not classify unitary equivalence or prove that four is the smallest possible common multiplier.
+
+\newpage
+\heading{11}{Putting contrasts into the Dirac seed}{THE ARITHMETIC CONTROL OF LOW ENERGY}
+For each \(C\) in (8) include \(|n_C|\) copies carrying the sign of \(n_C\). Denote their individual labels by \(c\), their signs by \(\epsilon_c\), and write \(d=d(C)\). There are finitely many copies with \(d\) below any bound. The marked primes of \(C\) form \(T\). Take one real line \(L^2(\R)\) for each \(c\), positive reduced rational \(n=a/b\) and finite bit set \(E\) of primes. With \(E_p=\one_{p\in E}\), the attached finite ad\`ele is
+\[
+ y_p(n,E)=
+ \begin{cases}
+    n u_p &p\in T,\ E_p=0,\\
+    n v_p &p\in T,\ E_p=1,\\
+    n p^{-E_p} &p\notin T .
+ \end{cases}
+\]
+Use multiplication by \(f(t,y(n,E))\) and positive dilation \(q^{-1/2}v_{c,n/q,E}(t/q)\). The integer representatives \(u_p,v_p\) are local units, regardless of their sizes elsewhere.
+
+\subh{The same precision identity}
+The ATG precision of a finite difference at \(p\) is \([1+\ord_p(z_p)]_+\log p\). Flipping the \(p\)-bit has difference \(n(u_p-v_p)\) up to sign on \(T\), and \(n(1-p^{-1})\) up to sign elsewhere. Its precision and total weight are
+\[
+     w_p=[\ord_p(dn)]_+\log p,\qquad W=\log A,\qquad
+                   A=\num(dn)=da/\gcd(d,b).
+\]
+Use \(L_j=2^{4^j}\), \(j(x)=\min\{j\ge1:|x|\le L_j\}\), \(\kappa(A)=j(A)\) for \(A>1\), and \(\kappa(1)=0\). Let \(\gamma e_E=-(-1)^{|E|}e_E\) and \(c_p e_E=(-1)^{\#\{\ell\in E:\ell<p\}}e_{E\triangle\{p\}}\). In real frequency \(\xi\) the multiplier is
+\panel{\[
+ D_0(c,n,\xi)=\epsilon_c\left(\gamma\sgn(\xi)\sqrt{j(\xi)}
+                   +\sqrt{\kappa(A)}
+                       \sum_{p:w_p>0}\sqrt{w_p/W}\,c_p\right).
+\]
+The empty sum vanishes. Anticommutation gives \(D_0^2=(j(\xi)+\kappa(A))I\) almost everywhere, so the maximal multiplier domain gives a self-adjoint operator.}
+
+When \(y\in h^{-1}\UU\) with \(h\) a positive integer, \(b\mid h\), \(a\le A\), \(d\le Ab\), and all bits outside \(T\) divide \(ha\). A bounded spectral cutoff bounds \(A\) and \(|\xi|\). Only finitely many copies and labels can therefore meet a fixed compact window. On each real line, localized frequency cutoffs are Hilbert--Schmidt. This proves local compactness even for an infinite list of corrections.
+
+\newpage
+\heading{12}{Why the lift preserves the spectrum}{PROOF OF THE REALIZATION THEOREM}
+\topic{The index of a contrast}An integral finite point requires \(n=a\in\Z_{>0}\). Its allowed bits are in \(T\cup S(a)\) and give a reducing finite bit space at fixed \(c,a\). Removing the bounded Clifford sum on this block leaves the Hardy index \(\epsilon_c(-1)^{|E|}\) for each bit string, by [1, p.~10]. If any marked prime is untested or below its first separating depth, its two terms cancel. A numerator with an excess exponent over \(M\) cancels by flipping a bit at that prime. The full compression is Fredholm, so only finitely many block kernels or cokernels contribute.
+
+For a unit residue on \(M\) the surviving \(a\) are squarefree products of unmarked primes dividing \(M\). Every such factor must be divided out at its own coordinate. The other coordinates see its unit part, exactly \(g_q\). Summing the two choices at each marked prime and all allowed products at the others gives \(\epsilon_c\atom_C(M)\).
+
+\subh{Uniformity of the analytic estimates}
+Use the common embedding and Haar operator of [1, pp.~7--9], proved in [3, pp.~8--13]. Replace the single-prime label by \(c\) and its cutoff \(s_p\) by \(d(C)\). We check the estimates that could depend on this change.
+
+\topic{Seed}At fixed \(c,n\), if \(W>0\) and \(\kappa>1\), bits of weight at most \(t=\tfrac12\log W\) have total active weight at most \(te^t\). Simultaneously flipping higher bits costs at most \(1/(1+t)\) in the ATG metric. Thus the finite bound of [1, p.~6] is uniform. For a fixed dilation \(q=r/s\), the numerator ratio is in \([1/s,r]\) and \(\sum_p|\sqrt{w_p(qn)}-\sqrt{w_p(n)}|^2\le\log(rs)\). The real multiplier is unchanged.
+
+\topic{Haar embedding}At level \(j\) impose \(\max(a,b,A,d)\le L_j\) and \(\ell\le L_j\) on bits \(\ell\in E\). The projections are still finite rank. With \(M_k=\lcm(1,\ldots,L_k)\), the inserted balls centered at \(y\) of subgroup \(nM_k^2\UU\), \(j\le k<2j\), have the same radii, volumes and Fourier bounds as before. The new centers introduce no denominators at marked primes. The label cutoff is stable to the next level under each fixed dilation for large \(j\). The squared finite weight is still at most \(j\) on the cutoff.
+
+\topic{Symmetries}The lift to normalized balls transports the seed onto a reducing subspace of the auxiliary resolution operator. Its orthogonal complement keeps a positive operator with compact resolvent. Position compression on the transported subspace agrees with the seed modulo compacts, and a compactly supported Fourier multiplier compresses to a compact. Hence the position index is \(H_M\) and the Fourier index vanishes [1, pp.~8--9]. The eight copies use the four powers of the additive Fourier transform with \(n\mapsto n^{-1}\), and the two powers of real reflection with operator sign reversal. Both permutations keep \(c\) fixed.
+
+\topic{Assembly}Consequently the eight-copy lift \(D_{\rm i}\) still has local commutator bound \(278920\) on the normalized window tests of [1]. Its index is \(2(1-\tau)H_M\). Append \(\delta D_{\rm i}+(1/2-\delta)\sgn D_{\rm i}\), \(\delta=2^{-20}\), to the previous triple, omitting it if empty. Its cost is at most \(278920\delta+(1/2-\delta)\sqrt2<1\). Thus the same cones and geometric lower bound give identical point distances. The sign and symmetries persist. All added eigenvalues already have infinite multiplicity, since \(n=1/d\) realizes every seed level. This proves (9).\markend
+
+\newpage
+\heading{13}{A signal that no pair detects}{THREE PRIMES AND HIGHER ORDERS}
+Take a single new seed with contrasts \(1,-1\) at \(3,5,7\). Its arithmetic depth is \(105\). If any of these coordinates is omitted, one of its signed differences cancels completely. This holds on every prime-power and two-prime test, to arbitrary precision and also on nonunit residues by page 3.
+
+At \(M=105\), write \(s_p=[1]-[-1]\) on \(U_p\). There are no unmarked primes left. Thus
+\[
+       \atom_C(105)=s_3\otimes s_5\otimes s_7,\qquad
+       2(1-\tau)\atom_C(105)=4s_3\otimes s_5\otimes s_7.
+\]
+The triple tensor is odd under simultaneous negation. Each entry with all three coordinates equal to \(\pm1\) receives four times the product of the three signs. All other entries are unchanged.
+
+\panel{\topic{At the positive unit}The original value from (3) is \(6\). The additional index at \(1\bmod105\) is \(4\). Hence two operators agreeing on all single-prime and two-prime cylinders give \(6\) and \(10\) on this winding. Their spectra, primitive crossing, Fourier symmetry and transverse metric agree.}
+
+\subh{Checking the six by hand}
+For a selected sign prime \(p\), expand the two remaining factors as \(1-[g_q]-[g_r]+[g_qg_r]\). To contribute at \(1\) or at \(-1\), the two unmarked coordinates must both be that sign. The empty selection always contributes one at \(1\). A single selected prime would have to equal one modulo the other unmarked prime and be \(\pm1\) at the sign prime. Selecting both requires \(q\equiv r\equiv\pm1\) at one another's respective moduli with a common sign. In the triple \(3,5,7\) none of these nonempty selections contributes. Thus \(Z'_{105}(0)\) has values \(3,0\) at \(1,-1\).
+
+\subh{A height that detects mixed signs}
+With the common sign choice of page 14 held fixed, the extra table here is a new joint term. The four pairs of opposite signs correspond to residues \(\pm1,\pm29,\pm41,\pm34\bmod105\). Their least height bases \(\exp\evheight_{105}\) are \(1,11,13,19\), respectively. Witnesses for the last three are \(11/4,\ 13/8,\ 19/16\). To check minimality, for each smaller positive denominator coprime to \(105\) take the least absolute numerator congruent to the residue times that denominator. Thus a single extra copy adds \(8\log(11\cdot13\cdot19)\) to the joint term of that cost.
+
+\subh{Arbitrary order}
+For any odd number \(k\ge3\) of distinct odd primes, take \(k\) such sign contrasts. At their product the correction is the tensor of signs multiplied by four and all proper coordinate projections vanish. For even \(k\), simultaneous negation fixes a tensor of \(k\) signs, so its index there vanishes. Replacing one sign contrast by \([1]-[u]\) at a prime \(p\ge5\), \(u\ne\pm1\), gives a nonzero even component on that leg. The remaining \(k-1\) sign legs make the resulting odd projection nonzero. This explains why a two-prime correction cannot use two pure signs alone.
+
+\newpage
+\heading{14}{A single rational label for several primes}{EXTENDING THE HEIGHT PRINCIPLE}
+For a fixed modulus \(M\), set \(S=S(M)\), \(M_T=\prod_{p\in T}P_p\) for \(T\subseteq S\). We now compare whole prime blocks, keeping their depths fixed. For a nonempty set \(A\) of unused blocks, allow an even probability table \(\lambda_A\) on \(U_{M_A}\), consistent under forgetting blocks. Set \(\lambda_\varnothing=1\). This table represents a choice of rational unit label before the forced dilation factors act.
+
+\subh{Separate a new joint contribution from an inherited one}
+For an odd signed table \(b_T\) on \(U_{M_T}\) with zero projection on deleting any block in \(T\), define its extension to \(S\) by
+\[
+ L_{T,S}b_T=
+   \left(\prod_{q\in S\setminus T}(1-[g_q])\right)
+                     (b_T\otimes\lambda_{S\setminus T}).
+\]
+Take \(b_{\{p\}}=\mu_{P_p}\) and recursively set
+\[
+ b_S=\mu_M-\sum_{\varnothing\ne T\subsetneq S}L_{T,S}b_T .
+\]
+Deleting a block of \(T\) kills its tensor before or after translation. Deleting \(q\notin T\) contributes \(1-[q]\) times the smaller extension. By (1) and induction \(b_S\) therefore has zero projection on every deletion. This is a decomposition for any such \(\lambda\). It is distinct from the digit basis on page 9.
+
+\panel{\topic{An additional ATG normalization}On the entire finite family of subproducts, minimize the nonnegative cost
+\[
+ \sum_{\varnothing\ne A\subseteq S}\ \sum_{u\in U_{M_A}}
+    \evheight_{M_A}(u)\lambda_A(u)
+ \ +\sum_{\substack{T\subseteq S\\ |T|\ge2}}\ \sum_{u\in U_{M_T}}
+    \evheight_{M_T}(u)|b_T(u)|.
+\]
+For the one-prime data of [1], the zero-cost solution uses a single shared sign on all unused blocks and no new joint terms.}
+
+Indeed the first sum forces \(\lambda_A=([1]+[-1])/2\) on the whole product. The two signs are global. A tuple of mixed signs has positive height whenever it is distinct from both common signs. The second forces each \(b_T\) onto the same two points. An odd table there is a multiple of \([1]-[-1]\). If \(|T|\ge2\), retaining a block of modulus greater than two detects that multiple, so the zero projections force it to vanish. Such a block always exists.
+
+For \(b_{\{p\}}=4s_{P_p}\), the resulting sum of singleton extensions is exactly (3), since \(2(1-\tau)(1-\sigma_p)\) supplies the common sign average times \(4s_{P_p}\). It attains zero consistently at all depths. This general rule and (5) select the same pair table, though their costs away from the minimum can differ.
+
+\newpage
+\heading{15}{What the spectrum says about dimension}{COUNTING LEVELS AND COUNTING STATES}
+The positive index energies of [1] are
+\[
+         E_m=g+\delta(\sqrt m-1),\qquad
+        g=\tfrac12,\qquad \delta=2^{-20},\qquad m=1,2,\ldots .
+\]
+The negative energies are their opposites. The unchanged metric summand has absolute energies greater than one. Thus the distance from zero to the spectrum is \(1/2\), and the interval between the nearest negative and positive levels has width one.
+
+\panel{\topic{Counting distinct positive index levels}For a cutoff \(B\),
+\[
+ N_{\rm distinct}^{+}(B)=
+ \begin{cases}
+  0 & B<g,\\
+  \big\lfloor\big(1+(B-g)/\delta\big)^2\big\rfloor & B\ge g .
+ \end{cases}
+\]
+In particular \(N_{\rm distinct}^{+}(B)\sim 2^{40}B^2\) as \(B\to\infty\). This is the precise quadratic growth behind the two-dimensional analogy.}
+
+\subh{What changes with the trace}
+Each index level has countably infinite Hilbert multiplicity. The usual positive-state counting function is infinite from \(B=g\) onward, and \(\operatorname{Tr} e^{-tD^2}\) is infinite for every \(t>0\). A count of distinct energies in this one family cannot provide a Weyl law for the full operator with multiplicity. A local or semifinite dimension would require a specified trace or localization and a separate asymptotic analysis.
+
+If one assigns artificially one state to each distinct positive index level, then
+\[
+    \sum_{m\ge1}e^{-t E_m^2}\sim\frac{1}{\delta^2t}\qquad(t\downarrow0).
+\]
+Indeed \(E_m^2/m\to\delta^2\). Bound the tail above and below by geometric series with slopes \(\delta^2\mp\varepsilon\) and then let \(\varepsilon\downarrow0\). This is an auxiliary scalar series. It discards the eigenspaces where the winding projections act.
+
+\subh{What changes with the dispersion relation}
+The shift by \(g-\delta\) acts on each sign separately. For example \(E_2-E_1=\delta(\sqrt2-1)\). The formula is affine in \(\sqrt m\), whereas a relativistic massive dispersion would square to a constant plus a term proportional to momentum squared. Here the square also has a nonzero term proportional to \(\sqrt m\). The parameter \(\delta\) sets the scale of the index levels. No momentum observable or physical mass is inferred.
+
+The three-prime test on page 13 changes the placement of positive and negative subspaces relative to winding multiplication while preserving every spectral multiplicity. A scalar level statistic cannot distinguish those two operators.
+
+\newpage
+\heading{16}{Reproducing the calculations}{SCOPE, SOFTWARE AND SOURCES}
+\topic{Conclusion}Rational dilation supplies the factors in (1). Recording the same diagonal tensor label at every prime and using one signed derivative gives (3). The height principle fixes the remaining coupling under the stated assumptions. Higher joint data are genuine operator choices when the extra principle is dropped.
+
+\subh{Exact calculations}
+Open \texttt{prime-correlations.html} locally to vary the extra multiplicity. At \(105\), sum the six unit slices at \(7\) to see the third-order correction vanish.
+
+The standalone file \texttt{correlations.py} requires Python 3.10 or later. It uses integer group-ring arithmetic and exact rational coefficients for the two-prime cost. Run it without arguments for a short comparison.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+\toprule
+Arguments after \texttt{python3 correlations.py}&Index at \(1\)\\
+\midrule
+\texttt{15 -{}-table} & \(6\)\\
+\texttt{15 -{}-neutral -{}-table} & \(8\)\\
+\texttt{15 -{}-contrast 3 1 2 -{}-contrast 5 1 3} & \(8\)\\
+\texttt{105} & \(6\)\\
+\texttt{105 -{}-contrast 3 1 -1 -{}-contrast 5 1 -1 -{}-contrast 7 1 -1}& \(10\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The two ways to obtain \(8\) at \(15\) differ elsewhere. The neutral term can change other pairs. The contrasts in the third row make no contribution if either \(3\) or \(5\) is missing. Use a second positional argument for a different residue, including a nonunit.
+
+The companion \texttt{check\_correlations.py} compares the new formulas with the earlier divisor sums. It also tests the projection identities, exact ranks, integer reconstruction, height minimization, and local conductor correction. These finite checks complement the operator proof on pages 11--12. The construction relies on the analytic estimates in [1, 3] and is proposed for review.
+
+\subh{Sources and dependencies}
+{\small
+[1] \emph{Orientation from the rational diagonal}, companion note, pp.~3--13, 16--17. This supplies the comparison metric, normalized lift, winding conventions, spectrum and the original pair of indices at \(15\).
+
+[2] \emph{Arithmetic Tensor Geometry}, supplied TeX exposition, \S\S13, 43--48 and the independent composition rule. The finite-place matrix specialization motivates page 2. The signed tensor formula and the proposed height minimizations are developed here.
+
+[3] \emph{An explicit self-dual spectrum}, companion note, pp.~4--16. This gives the real multiplier estimates, Haar-space embedding, commutator bounds and metric summand used on pages 11--12.
+
+[4] \emph{Transverse distance on ad\`ele classes}, companion note, pp.~2--3. The reversible cost of a reduced diagonal rational \(a/b\) with \(b>0\) is \(\log\max(|a|,b)\).
+\par}
+\end{document}

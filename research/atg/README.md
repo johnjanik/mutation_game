@@ -11,6 +11,8 @@ The fifth note, [An explicit self-dual spectrum](spectrum/atg-spectrum.pdf), rep
 
 The sixth note, [Orientation from the rational diagonal](diagonal/atg-diagonal.pdf), derives the least-cost sign prime from the two diagonal units. It also gives an operator with a nonzero index at every prime and calibrates the spectral gap using a primitive additive character. The [calculator and checks](diagonal/) include two models with the same spectrum and different indices modulo 15.
 
+The seventh note, [Correlations between primes](correlations/atg-correlations.pdf), separates the effects of rational dilation from genuinely joint winding data. It derives a tensor product formula and proposes a least-height normalization. The [interactive table](correlations/prime-correlations.html) and [calculator](correlations/) show why the same pair data can give different indices at three primes.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

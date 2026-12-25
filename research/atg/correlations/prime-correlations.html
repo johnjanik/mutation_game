@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correlations between primes · Arithmetic Tensor Geometry</title>
+<style>
+:root{--ink:#142d42;--muted:#496273;--teal:#086d66;--rule:#cbd8db;--paper:#faf9f5;--rust:#953e1b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif;font-size:15px}
+main{width:min(1100px,94%);margin:30px auto 50px}
+header{border-top:3px solid var(--teal);padding:14px 0 20px}
+.eyebrow,.caption{font-size:.73rem;font-weight:750;text-transform:uppercase;letter-spacing:.105em;color:var(--teal)}
+.eyebrow{display:flex;justify-content:space-between;gap:12px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(2.05rem,4.6vw,3.55rem)/1.14 Georgia,serif;margin:18px 0 8px;letter-spacing:-.035em}
+h2{font:normal 1.52rem/1.2 Georgia,serif}
+p{line-height:1.55;color:var(--muted)}
+header p{max-width:780px;font-size:1rem}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 20px}
+button,select{cursor:pointer;border:1px solid var(--rule);background:#fff;color:var(--ink);font:inherit;font-weight:580;border-radius:6px;padding:9px 16px;min-height:40px}
+button:hover,select:hover{border-color:var(--teal)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b16327;outline-offset:2px}
+nav button[aria-pressed=true],#copies button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 315px;border:1px solid var(--rule);border-radius:9px;background:white}
+.plot{padding:24px 26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.toggle{font-size:13px;color:var(--muted);display:flex;gap:5px;align-items:center;cursor:pointer}
+input{accent-color:var(--teal)}
+input[type=checkbox]{width:17px;height:17px}
+#sliceBox{margin:0 0 14px;font-size:14px}
+select{padding:5px 10px;margin-left:8px}
+table{width:100%;table-layout:fixed;text-align:center;border-spacing:5px;font-variant-numeric:tabular-nums}
+th{font-weight:580;color:var(--muted);font-size:14px;height:27px}
+td{padding:0}
+th:first-child{width:10%}
+th:last-child{width:12%}
+td button{border:1px solid transparent;font:600 1.16rem/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:4px 0;width:100%;height:52px}
+td button.active{outline:2px solid var(--ink);outline-offset:0;box-shadow:inset 0 0 0 2px #fff}
+td button:hover{border-color:var(--ink)}
+.positive{color:#02574f;background:#d5eee9}
+.negative{color:var(--rust);background:#fae4d7}
+.zero{color:#61798b;background:#f2f5f6}
+tr:last-child th{border-top:1px solid var(--rule);height:36px}
+tr th:last-child{border-left:1px solid var(--rule)}
+tr:first-child th:last-child,tr:last-child th:last-child{color:var(--teal)}
+#axes{font-size:.85rem;text-align:center}
+.explain{margin-top:18px;font-size:.9rem;line-height:1.55}
+aside{border-left:1px solid var(--rule);padding:25px 21px;background:#f6faf9;border-radius:0 9px 9px 0}
+aside p{font-size:.88rem}
+#mode{margin:7px 0 12px}
+#copies{display:flex;gap:4px;margin:12px 0}
+#copies button{padding:5px 0;flex:1;min-width:34px;font-size:.94rem}
+hr{border:0;border-top:1px solid var(--rule);margin:20px 0}
+#res{font:1.26rem Georgia,serif;margin:7px 0}
+#eq{display:block;font:normal 1.92rem Georgia,serif;letter-spacing:-.02em;margin:7px 0 10px;color:var(--teal)}
+#measure{font-weight:650;color:var(--ink)}
+#help{font-size:.85rem;margin-top:6px}
+footer{margin:20px 1px;display:grid;grid-template-columns:1fr 1fr;gap:36px;font-size:.88rem}
+footer p{margin-top:6px}
+@media(max-width:835px){.work{grid-template-columns:1fr}.plot{padding:18px 12px}aside{border-top:1px solid var(--rule);border-left:none;display:grid;grid-template-columns:1fr 1fr;gap:24px;border-radius:0 0 9px 9px}aside hr{display:none}td button{height:43px}}
+@media(max-width:550px){main{margin:15px auto}.eyebrow{font-size:.62rem}.eyebrow span:last-child{display:none}header p{font-size:.93rem}nav{gap:4px;padding-bottom:12px}nav button{font-size:13px;flex:auto;padding:7px 5px}aside,footer{grid-template-columns:1fr;gap:15px}table{border-spacing:4px}td button{font-size:.98rem;min-height:36px;height:38px}th{font-size:.83rem}.plot{padding:15px 8px}.top{margin:0 6px 12px}.explain{margin:14px 6px 0}h2{font-size:1.3rem}aside{padding:18px}aside hr{display:block;margin:0}#measure{margin-top:10px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow"><span>Arithmetic Tensor Geometry</span><span>Adèle classes &nbsp; / &nbsp; 07</span></div>
+<h1>Correlations between primes</h1>
+<p>Change the joint winding index while keeping every row and column total fixed. Select a cell to see which residue it represents.</p>
+</header>
+<nav id="choices" aria-label="Prime power blocks"></nav>
+<div class="work">
+<section class="plot">
+<div class="top">
+<h2 id="title">Unit residues</h2>
+<label class="toggle"><input type="checkbox" id="diff"> Show change only</label>
+</div>
+<div id="sliceBox" hidden><label>Residue modulo 7<select id="slice"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option value="0">Sum all six</option></select></label></div>
+<p id="axes"></p>
+<table id="grid" aria-describedby="axes"></table>
+<p class="explain" id="explain"></p>
+</section>
+<aside>
+<div>
+<div class="caption">Signed copies</div>
+<h2 id="mode"></h2>
+<div id="copies" role="group" aria-label="Signed multiplicity of extra seed"></div>
+<p>Zero gives the height minimum. Negative copies reverse the additional orientation.</p>
+</div>
+<hr>
+<div aria-live="polite">
+<div class="caption">Selected winding</div>
+<div id="res"></div>
+<output id="eq"></output>
+<p>Base index + signed change = joint index</p>
+<hr>
+<p id="measure"></p>
+<p id="help"></p>
+</div>
+</aside>
+</div>
+<footer>
+<div><div class="caption">Reading the table</div><p>Green and orange show positive and negative indices. Each unit residue specifies a real winding supported away from the fixed adèle. The outside totals sum over units in the displayed coordinates.</p></div>
+<div><div class="caption">Where the change lives</div><p id="note"></p></div>
+</footer>
+</main>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const cases=[[3,5],[5,7],[9,5],[3,5,7]];
+const primes={3:3,5:5,7:7,9:3};
+const units=m=>Array.from({length:m-1},(_,i)=>i+1).filter(x=>x%primes[m]);
+const fmt=x=>x<0?"−"+(-x):x>0?"+"+x:"0";
+const num=x=>x<0?"−"+(-x):String(x);
+let mode=0, copies=1, selected=[1,1];
+function groupTable(ms) {
+ const m=ms.reduce((a,b)=>a*b,1);
+ const key=xs=>xs.join(",");
+ const data=new Map();
+ for(let x=1;x<m;x++){
+   const row=ms.map(n=>x%n);
+   if(row.every((y,i)=>y%primes[ms[i]])) data.set(key(row),{x,base:0,delta:0});
+ }
+ function expand(signs,field){
+   for(let mask=0;mask<2**ms.length;mask++){
+     let direction=1,values=ms.map(()=>1);
+     ms.forEach((n,i)=>{
+       if(!(mask&(1<<i)))return;
+       direction*=-1;
+       if(signs.includes(i)) values[i]*=-1;
+       else ms.forEach((v,j)=>{if(i!==j)values[j]*=primes[n]});
+     });
+     for(const sign of [1,-1]){
+       const access=values.map((v,i)=>(sign*v%ms[i]+ms[i])%ms[i]);
+       data.get(key(access))[field]+=2*direction*sign;
+     }
+   }
+ }
+ ms.forEach((n,i)=>expand([i],"base"));
+ expand(ms.length===3?[0,1,2]:[],"delta");
+ return data;
+}
+const tables=cases.map(groupTable);
+function setup(id,items,display,action){
+ items.forEach((v,i)=>{
+   const btn=document.createElement("button");
+   btn.textContent=display(v);
+   btn.onclick=()=>{ action(v,i); paint() };
+   get(id).append(btn);
+ });
+}
+setup("choices",cases,x=>x.join(" × "),(_,i)=>{mode=i;selected=[1,1];get("slice").value="1"});
+setup("copies",[-2,-1,0,1,2],fmt,x=>{copies=x});
+get("slice").onchange=paint;
+get("diff").onchange=paint;
+function paint(){
+ const ms=cases[mode],triple=ms.length===3,sl=Number(get("slice").value);
+ const [P,Q]=ms,M=ms.reduce((a,b)=>a*b,1),xs=units(P),ys=units(Q);
+ const diff=get("diff").checked, sum=triple&&sl===0;
+ const data=tables[mode];
+ function cell(i,j){
+    if(!triple)return data.get([i,j].join(","));
+    if(sl)return data.get([i,j,sl].join(","));
+    return units(7).map(k=>data.get([i,j,k].join(","))).reduce((s,c)=>({x:0,base:s.base+c.base,delta:s.delta+c.delta}),{base:0,delta:0});
+ }
+ for(const [i,b] of [...get("choices").children].entries())b.setAttribute("aria-pressed",String(i===mode));
+ for(const [i,b] of [...get("copies").children].entries())b.setAttribute("aria-pressed",String((i-2)===copies));
+ get("sliceBox").hidden=!triple;
+ get("title").textContent=(diff?"Change":"Winding index")+" modulo "+M;
+ get("axes").textContent="Rows modulo "+P+"  ·  Columns modulo "+Q;
+ get("mode").textContent=triple?"Three sign changes":"Extra neutral seed";
+ const grid=get("grid");
+ grid.replaceChildren();
+ const add=(row,t)=>{const th=document.createElement("th");th.textContent=t;row.append(th)};
+ let line=grid.insertRow();add(line,"");ys.forEach(j=>add(line,j));add(line,"Σ");
+ const totals=ys.map(()=>0);
+ for(const i of xs){
+   line=grid.insertRow();add(line,i);
+   let total=0;
+   ys.forEach((j,k)=>{
+      const entry=cell(i,j),value=(diff?0:entry.base)+copies*entry.delta;
+      total+=value;totals[k]+=value;
+      const button=document.createElement("button");
+      button.className=(value>0?"positive":value<0?"negative":"zero");
+      button.textContent=fmt(value);
+      button.dataset.i=i;button.dataset.j=j;
+      button.setAttribute("aria-label","Row "+i+", column "+j+", "+(diff?"change ":"index ")+fmt(value));
+      button.onclick=()=>{selected=[i,j];inspect()};
+      line.insertCell().append(button);
+   });
+   add(line,fmt(total));
+ }
+ line=grid.insertRow();add(line,"Σ");totals.forEach(t=>add(line,fmt(t)));add(line,fmt(totals.reduce((a,b)=>a+b,0)));
+ function inspect(){
+   const [i,j]=selected,c=cell(i,j),change=copies*c.delta;
+   for(const btn of grid.querySelectorAll("button")){
+     const chosen=+btn.dataset.i===i&&+btn.dataset.j===j;
+     btn.classList.toggle("active",chosen);
+     btn.setAttribute("aria-pressed",String(chosen));
+   }
+   get("res").textContent=sum?"("+i+", "+j+") summed over 7":c.x+" modulo "+M;
+   get("eq").textContent=num(c.base)+(change<0?" − ":" + ")+Math.abs(change)+" = "+num(c.base+change);
+ }
+ inspect();
+ get("explain").textContent=triple?(sum?"The entire correction vanishes when the six slices are summed. The remaining base totals include the dilation factor at 7.":"The extra term is supported on the eight sign tuples. Compare residues 1 and 6 modulo 7, then sum all six slices."):"Each extra copy changes the interior by a signed table with zero row and column sums. Switch to “Show change only” to see those cancellations.";
+ if(triple){
+   get("measure").textContent="Joint height cost   "+(copies?8*Math.abs(copies)+" log 2717":"0");
+   get("help").textContent="The common sign is held fixed. The three mixed sign pairs have least height bases 11, 13 and 19.";
+   get("note").textContent="The signed correction adds four times a product of three differences per copy. It vanishes when any coordinate is forgotten. At 105 there are eight independent odd directions invisible on proper divisors.";
+ } else {
+   const factor=Math.abs(copies)*[8,16,16][mode];
+   get("measure").textContent="Pair height cost   "+(factor?factor+" log 2":"0");
+   get("help").textContent="The cost charges the even coordinate in each parity component. Its zero set uses only the diagonal signs.";
+   get("note").textContent=mode===0?"At 15 there is one free odd direction. Each extra neutral copy adds twice the product of the quadratic characters at 3 and 5.":mode===1?"At 35 there are seven independent odd directions after the one-prime values are fixed. The neutral seed varies one of them.":"At 45 there are six new odd directions once every proper divisor is fixed. The neutral seed also changes the coarser table at 15, while keeping the single-prime data fixed.";
+ }
+}
+paint();
+</script>
+</body>
+</html>
