@@ -21,6 +21,8 @@ The tenth note, [Can the representation count the states?](multiplicity/atg-mult
 
 The eleventh note, [Does ATG force the least ground profile?](profiles/atg-profiles.pdf), proves the sharp arithmetic comparison for calibrated ground spaces and computes a correction to the cost of pooling denominators. A change of energy levels preserves every winding and lowers the measured count at 15 from 32 to 24. The [interactive comparison](profiles/profile-lab.html) and [calculator](profiles/) cover five models.
 
+The twelfth note, [Can local windings rebuild ground space?](reconstruction/atg-reconstruction.pdf), proves that one local phase commutator at 3 determines both signed ground projections within the calibrated family. It constructs a reverse map for the diagonal model and tests for surplus sectors invisible to winding indices. The [calculator and checks](reconstruction/) trace each prime contribution and test the inverse in hidden multiplicity bases.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
