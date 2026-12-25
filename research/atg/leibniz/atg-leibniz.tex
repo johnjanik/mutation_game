@@ -1,0 +1,457 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Does the winding product rule select the correlations?},pdfsubject={Graded tensor products, local sign symmetry and off-zero indices}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}GRADED PRODUCTS \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Prime correlations over \(\mathbb Q\)}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.08}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\UU}{\widehat{\Z}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\hgt}{\mathsf h}
+\newcommand{\cost}{\mathfrak c}
+\newcommand{\ind}{\operatorname{Index}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\heading{01}{Does the product rule select the index?}{GRADED TENSORS AND CORRELATIONS BETWEEN PRIMES}
+For the self-dual Dirac operator of [1], the winding over \(1\bmod 15\) has index \(6\). The least-height prescription of [2] selects that value. Here we ask how much follows from the graded tensor product and the Leibniz rule, without assigning a height to any candidate.
+
+\panel{\topic{For the specified operator}The ordinary prime factors are fixed by the division bits in its seed. Each marked prime contributes one even and one odd basis state. Its normalized one-prime index attains the largest possible value for those two states. This forces both residue labels. The first derivative then gives the minimum-height table at every pair, and the common-sign formula at every higher order.
+
+\smallskip
+\topic{For a general self-dual operator}Even an exact first derivative with the same ordinary factors permits extra local terms that vanish on every one-prime test. An integral example changes \(6\) to \(2\) at \(15\) while preserving the metric, spectrum, reflection law and stabilized Fourier symmetry of the earlier construction.}
+
+\subh{Where the extra information enters}
+Two kinds of parity enter the calculation. Parity of the finite bit string determines the sign in a tensor product. Negation of a unit residue determines the reflection symmetry of the index. The marked bit of [1] exchanges \(u\) and \(-u\). Anticommutation of the Clifford matrices alone does not specify which residues the bit exchanges.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+Hypotheses, with the same one-prime indices throughout & Possible index at \(1\bmod15\)\\
+\midrule
+Winding additivity and graded copies as in [2] & \(6,8\), among others\\
+Integral local first derivatives with fixed ordinary factors & Exactly \(6+4\Z\)\\
+Also one even and one odd state per marked factor & Only \(6\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\topic{Further consequence}In the local first-derivative model, a sufficiently large collection of pair tests reconstructs every higher correlation. A finite set of primes may conceal a correction. On pages 9--11 we find two different outcomes at \(3\cdot13\cdot17\) and \(3\cdot5\cdot7\).
+
+The statements about operators use the analytic lift of [1, 2]. The algebraic results and counterexamples below can be checked independently with finite signed tables.
+
+\newpage
+\heading{02}{What the winding index actually obeys}{THREE PRODUCT LAWS WITH DIFFERENT INPUTS}
+Work with the ad\`ele class algebra \(\mathcal B=C_0(\A_{\Q})\rtimes_r\Q^\times\) and the odd self-adjoint operator \(D\) of [1]. Write \(P_+=\one_{[0,\infty)}(D)\). For a compact open set \(F\subset\UU\) at the finite places, let
+\[
+ u_F(t,y)=1+(w(t)-1)\one_F(y)
+\]
+where \(w\) winds once positively on the real line and equals one outside a compact interval. Use the compression index \(\mu(F)=\ind(P_+u_FP_+)\) on the positive subspace. All nontrivial unit cylinders tested below avoid the fixed ad\`ele \(0\).
+
+\subh{Operator differentiation}
+On the algebra of bounded commutators, \([D,ab]=[D,a]b+a[D,b]\). For homogeneous operators and an odd differential in a graded algebra, the second term in the graded rule has the factor \((-1)^{|a|}\). These identities hold for products of operators. The integer pairing has its own law.
+
+\subh{Multiplication of winding unitaries}
+For unitaries with compact commutators with \(P_+\), put \(T_u=P_+uP_+\). The identity
+\[
+ T_uT_v-T_{uv}=-P_+u(1-P_+)vP_+
+\]
+has compact right-hand side. Each compression is Fredholm by taking the inverse unitary modulo compacts. Stability under compact perturbation and additivity of the Fredholm index give
+\[
+                  \ind T_{uv}=\ind T_u+\ind T_v .
+\]
+For disjoint sets \(u_Fu_G=u_{F\cup G}\). In general \(u_Fu_G=u_{F\cup G}u_{F\cap G}\), giving inclusion-exclusion. A pair of simultaneous residue conditions uses the intersection, where the product winding would make \emph{two} turns.
+
+\panel{\topic{An algebraic check}On the commutative algebra of finite cylinder functions, a derivation into a unital symmetric module kills every idempotent \(e\). Indeed \(d(e)=2e\,d(e)\) and \((1-2e)^2=1\). Cylinder indicators span that algebra. A nonzero index of the associated windings cannot be such a derivation on the indicators.}
+
+\subh{Differentiating a product of prime factors}
+The Leibniz rule used below acts on formal prime factors before evaluating the winding. It comes from the structure of a particular seed. It has strictly more input than the compression identity above.
+
+\newpage
+\heading{03}{How a marked prime enters the product}{FROM THE CLIFFORD BITS TO A FIRST DERIVATIVE}
+Write \(M=\prod_{p\in S}P_p\), with \(P_p=p^{k_p}\) and \(k_p\ge1\). Let \(U_D=(\Z/D\Z)^\times\) and \(R_D=\Z[U_D]\). Point masses multiply by \([u][v]=[uv]\), so \(1=[1]\). By the Chinese remainder theorem \(R_M=\bigotimes_{p\in S}R_{P_p}\). The embedding \(\iota_p\) fills other coordinates with \(1\). Let \(\sigma_p=\iota_p([-1])\), \(\tau=\prod_p\sigma_p=[-1]\) in \(R_M\). Put \(s_P=[1]-[-1]\) in \(R_P\).
+
+For \(u\in U_M\), the entry at \(u\) is the winding index of \(\{y\in\UU:y\equiv u\bmod M\}\). We collect these signed entries in \(R_M\). Multiplication in \(R_M\) convolves labels. It is distinct from pointwise multiplication of the winding unitaries on page 2.
+
+\subh{Graded counting}
+In the seed of [1] a bit string \(E\) has Hardy winding sign \((-1)^{|E|}\). A graded space with unit labels contributes a signed sum of point masses, taking each even state positively and each odd state negatively. Graded tensor products multiply these sums since parities add and labels multiply. A bit flip at \(p\) has the usual Clifford sign \((-1)^{\#\{\ell\in E:\ell<p\}}\).
+
+For a unit cylinder, a marked prime \(p\) changes the sign of the diagonal rational at \(p\). Its factor is \(\iota_p(s_{P_p})\). At an unmarked \(q\), the numerator can contain \(q\) at most once, and if present it must be divided out by the bit at \(q\). Thus the two choices at \(q\) give
+\[
+ B_{q,M}=1-[g_q],\qquad
+ (g_q)_\ell=\begin{cases}1&\ell=q,\\q\bmod P_\ell&\ell\ne q.\end{cases}
+\]
+Untested primes cancel in the divisor calculation of [1, pp.~10, 16]. The appearance of \(q\) in every other coordinate is essential.
+
+\panel{\topic{The original operator}The Hilbert sum has exactly one marked prime in each of its index sectors. Summing those sectors and applying the symmetry copies gives
+\[
+ I_M=2(1-\tau)[z]\prod_{p\in S}\big(B_{p,M}+z\,\iota_p(s_{P_p})\big).
+ \tag{1}
+\]
+Here \([z]\) takes the linear coefficient, equivalently the derivative at zero. The prefactor comes from the Fourier and reflection copies in [1].}
+
+\subh{What is being counted}
+The parameter \(z\) is an ordinary commuting variable that counts marked factors. The sign of a bit string is a separate datum. A sector with three marked primes still has a perfectly good bit grading. Selecting one mark uses the direct-sum decomposition of this operator. Grading alone would leave other coefficients available.
+
+\newpage
+\heading{04}{All local changes allowed by Leibniz}{FIXING THE ORDINARY FACTORS AND THE SINGLE-PRIME INDICES}
+At each prime power \(P=p^k\) allow a signed integral coefficient \(t_P\in R_P\) of total zero. Require compatibility under reduction \(p^{k+1}\to p^k\), which sums coefficients over each fiber. Retain the same \(B_{p,M}\) as on page 3. Set
+\[
+ h_M(t)=[z]\prod_{p\in S}\big(B_{p,M}+z\,\iota_p(t_{P_p})\big),
+ \qquad J_M(t)=2(1-\tau)h_M(t).                              \tag{2}
+\]
+Locality here means that \(t_P\) depends only on its own prime power and is inserted by \(\iota_p\). The ordinary factors still depend on the full modulus.
+
+\subh{A precise Leibniz statement}
+On the polynomial algebra \(\Z[X_p:p\in S]\) let \(\rho(X_p)=B_{p,M}\). Substitute \(B_{p,M}+z\iota_p(t_{P_p})\) for each generator modulo \(z^2\), writing the result on \(f\) as \(\rho(f)+z\,d(f)\). Multiplication gives
+\[
+        d(fg)=d(f)\rho(g)+\rho(f)d(g).
+\]
+Conversely the values on the generators determine the derivation by expanding monomials. Multiplying \(d\) by \(2(1-\tau)\) preserves this rule, since \(R_M\) is commutative. The final index on \(\prod X_p\) therefore obeys this formal product rule as well. The derivation is defined before the relations among the evaluated \(B_{p,M}\) are imposed.
+
+\panel{\topic{Classification}The one-prime conditions \(J_P=4s_P\) at every depth are equivalent to
+\[
+        t_P=s_P+e_P,\qquad [-1]e_P=e_P,\qquad
+                   \sum_{u\in U_P}e_P(u)=0.                         \tag{3}
+\]
+The \(e_P\) must be compatible in depth. There are no further conditions in (2).}
+
+At one prime \(h_P=t_P\) and \(2(1-[-1])s_P=4s_P\). Subtraction proves (3). At \(P=2\) both \(s_P\) and \(e_P\) vanish. At higher powers of two the signs separate.
+
+\subh{Why these choices are coherent}
+Reduce from \(Mq\) to \(M\). If \(q\mid M\), all factors reduce directly. Otherwise the \(q\)-term in \(z\) has total zero and the constant factor reduces to \(1-[q]\). All retained factors reduce to the smaller ones. Thus the pushforward of \(J_{Mq}\) is \(J_M\) or \((1-[q])J_M\), respectively. The same proof works before reflection and at every coefficient. This is the winding distribution law of [2, p.~3].
+
+\newpage
+\heading{05}{What two primes can see}{A FORMULA FOR THE ENTIRE PAIR CORRECTION}
+Let \(P=p^k\), \(Q=q^\ell\) with \(p\ne q\). Write \(\eta_P=([1]+[-1])/2\) and similarly at \(Q\). The prescribed row and column sums are \(\alpha=4(1-[q])s_P\) and \(\beta=4(1-[p])s_Q\) by the distribution law. In the two-block ring,
+\[
+ B_{q,PQ}=(1-[q])\otimes 1,\qquad
+ B_{p,PQ}=1\otimes (1-[p]).
+\]
+In particular \(q\) acts on the marked \(P\)-coefficient. Define \(d_{P,q}=(1-[q])e_P\) and \(d_{Q,p}=(1-[p])e_Q\). They are even and have total zero.
+
+\panel{\topic{Pair formula}The original solution \(I\) and the full correction \(\Delta=J-I\) satisfy
+\[
+\begin{aligned}
+ I_{PQ}&=\alpha\otimes\eta_Q+\eta_P\otimes\beta,\\
+ \Delta_{PQ}&=2d_{P,q}\otimes s_Q+2s_P\otimes d_{Q,p}.
+\end{aligned}                                                        \tag{4}
+\]}
+Indeed, the first marked term before reflection is \((1-[q])t_P\otimes 1\). Its odd component at \(P\) picks up \(2([1]+[-1])\) on the other leg under \(2(1-\tau)\). Its even component picks up \(2s_Q\). Interchange \(P,Q\) for the second term. The two corrections have different local parities, so they cannot cancel one another.
+
+\subh{Consequences for the height principle}
+Let \(\hgt_D(u)\) be the least \(\log\max(|a|,b)\) for a reduced lift \(a/b\equiv u\bmod D\), with \(b>0\) prime to \(D\). It vanishes precisely on the two signs. For a simultaneously odd table \(\mu\), let \(\mu^{+-},\mu^{-+}\) denote its even-odd and odd-even parts at \(P,Q\). The cost of [2, p.~6] is
+\[
+ \cost(\mu)=\sum_{r,s}|\mu^{+-}(r,s)|\hgt_P(r)
+                       +\sum_{r,s}|\mu^{-+}(r,s)|\hgt_Q(s).
+\]
+The original even coordinates are supported on the signs. Thus (4) gives exactly
+\[
+ \cost(J)=2\norm{s_Q}_1\sum_r |d_{P,q}(r)|\hgt_P(r)
+                +2\norm{s_P}_1\sum_s |d_{Q,p}(s)|\hgt_Q(s).
+\]
+An even vector of total zero supported on the signs must vanish. For \(P,Q>2\), zero cost is therefore equivalent to \([q]e_P=e_P\) and \([p]e_Q=e_Q\). If a modulus equals two, its sign difference and its correction vanish, so (4) still applies.
+
+In the full feasible set, zero cost forces the even coordinates onto the signs. Evenness then splits their masses equally, and the fixed sums give exactly \(I_{PQ}\).
+
+\newpage
+\heading{06}{A sharper test at fifteen}{THE PRODUCT RULE RESTRICTS THE INDEX MODULO FOUR}
+At \(3\) there is no nonzero even vector of total zero. At \(5\) every such integral vector is a multiple of
+\[
+ e=[2]+[-2]-[1]-[-1]=(-1,1,1,-1).
+\]
+Take \(e_5=t e\), \(t\in\Z\), in the order \(1,2,3,4\). Multiplication by \(3\) interchanges the pairs \(\{\pm1\}\) and \(\{\pm2\}\), so \([3]e=-e\). Formula (4) gives
+\[
+ J_{15}=I_{15}+4t\,s_3\otimes e,\qquad
+ I_{15}=\begin{pmatrix}6&2&-2&2\\-2&2&-2&-6\end{pmatrix}.
+\]
+Every \(t\) extends coherently by taking the same four integer representatives at every \(5^k\), with all other \(e_P=0\). In particular the restriction below is sharp.
+
+\panel{\[
+    J_{15}(1)=6-4t,\qquad \cost(J_{15})=16|t|\log2 .
+\]
+Within (2) the possible indices are exactly \(6+4\Z\). The height vanishes only at \(t=0\). The earlier index \(8\) is excluded by these hypotheses.}
+
+\begin{center}\includegraphics[width=\linewidth]{local.pdf}\end{center}
+
+\topic{Read the two stages}At \(t=1\), the marked vector at \(5\) changes from \([1]-[-1]\) to \([2]+[-2]-2[-1]\). In the one-prime calculation \(2(1-[-1])\) kills the difference. For the pair, translation by \(3\) first doubles the even correction in \(1-[3]\). Simultaneous reflection then puts an odd sign on the other coordinate.
+
+The resulting table is also obtained from \(I_{15}\) by swapping columns \(1,2\) and \(3,4\). This realizes the permutation obstruction of [3, p.~4] inside the first-derivative family itself. Both tables have the same row and column sums. Their joint values at the positive unit are \(6\) and \(2\).
+
+\newpage
+\heading{07}{Realizing the change by an operator}{A COUNTEREXAMPLE WITH THE SAME TRANSVERSE DISTANCE}
+The example at \(5\) can be made with the same kind of graded Clifford bits. The two new contrasts before reflection are
+\[
+        [2]-[1]\qquad\text{and}\qquad [-2]-[-1].
+\]
+Each is an even state minus an odd state. They add to \(e\). The word \emph{even} for \(e\) on page 6 refers instead to invariance under negation of the residue.
+
+\subh{Actual summands}
+In the construction of [2, pp.~9--12], a single contrast \((p,u,v)\) attaches \(nu,nv\) to the two states at \(p\), where \(n>0\) is the diagonal rational. At other primes \(\ell\) the states attach \(n,n/\ell\). On integral unit tests the contribution before reflection is zero if \(p\nmid M\), and otherwise
+\[
+        \iota_p([u]-[v])\prod_{q\in S\setminus\{p\}}B_{q,M}.
+\]
+The arithmetic cutoff for the marked flip uses \(p^{1+\operatorname{ord}_p(u-v)}\). For the two new contrasts this is \(5\), the same value as for \(1,-1\). All added labels at \(5\) are units. The differences in the projected tables are exactly those of (2) by linearity. Signed multiplicity \(t\) uses \(|t|\) copies with orientation set by its sign.
+
+\panel{\topic{Operator conclusion}With the realization theorem of [2, equation (9)], these changes give self-dual odd triples with the same point distances, real-reflection law, spectral levels and multiplicities as [1]. They keep the gap from zero \(1/2\) and the scale \(2^{-20}\). The \(t=1\) pairing at \(1\bmod15\) is \(2\). The two operators have different \(K\)-homology pairings away from zero.}
+
+\subh{What the analytic input supplies}
+The earlier lift places the seed in normalized ad\`elic balls and adds the Fourier and reflection copies. Its local commutator estimate after calibration is at most
+\[
+          278920\cdot 2^{-20}+(1/2-2^{-20})\sqrt{2}<1 .
+\]
+The metric summand stays in place. The additional levels already have infinite multiplicity. The analytic conclusion relies on that lift and its estimates. A finite table calculation alone could not establish local compactness.
+
+For general (3), the difference \(h_M(t)-h_M(s)\) is a coherent integer family by page 4. The same theorem realizes its \(2(1-\tau)\) correction. This assertion concerns winding data. It does not require an arbitrary realization to have a unique tensor decomposition.
+
+\newpage
+\heading{08}{When one marked bit suffices}{LOCAL RIGIDITY FROM THE ONE-PRIME INDEX}
+The operator of [1] uses a single marked bit per prime before the symmetry copies. Its two one-dimensional parity spaces give a signed local coefficient \(t_P=[u]-[v]\). We can temporarily forget which two units were used.
+
+\panel{\topic{Saturation theorem}In (2), assume the prescribed indices \(J_P=4s_P\) and at most one even and one odd basis state for each marked coefficient. Then \(t_P=s_P\) for all prime powers. Consequently \(J_M=I_M\) at every modulus.}
+
+For \(P>2\), the coefficient at \(1\) is
+\[
+              4=2\big(t_P(1)-t_P(-1)\big).
+\]
+A single positive state contributes at most one to the difference, and a single negative state contributes at most one. Equality forces \(u=1\), \(v=-1\). Modulo two both labels coincide. Equivalently, any signed integral coefficient of total zero attaining this index has \(\norm{t_P}_1\ge2\), with equality exactly for \(s_P\) when \(P>2\). A different coefficient needs at least two states of each parity after cancellation. The vector \([2]+[-2]-2[-1]\) attains this next bound at \(5\).\markend
+
+\subh{A second sufficient condition}
+Let \(H^+_u,H^-_u\) be the graded local multiplicity spaces of the label \(u\), so \(t_P(u)=\dim H^+_u-\dim H^-_u\). If an odd unitary flip \(c\) exchanges labels \(u\) and \(-u\), then
+\[
+ c\,\pi(f)c^*=\pi(f\circ(-1)),\qquad c\Gamma=-\Gamma c,
+ \qquad t_P(-u)=-t_P(u).
+\]
+Here \(\Gamma\) is the parity operator and \(f\circ(-1)\) denotes \(u\mapsto f(-u)\). The last equality follows by exchanging the two dimensions. Equation (3) now gives \(e_P=0\) without any bound on multiplicity.
+
+\subh{What the graded product contributes}
+The original marked flip has this covariance on its seed labels. The added contrast \(2,1\) has the same bit anticommutation rule and exchanges \(2\) with \(1\). Global real reflection still holds after the symmetry copies. It imposes simultaneous oddness, which is weaker than this covariance at each marked prime.
+
+Both arguments start with the single-mark product and fixed ordinary factors. Neither uses a height bound or a rank minimization. They explain exactly why the minimum follows for the operator already constructed.
+
+\newpage
+\heading{09}{Reconstructing a local change from pairs}{A FINITE TEST AT EACH PRIME POWER}
+Fix \(P=p^k\). Pair it with \(Q=q^\ell>2\), where \(q\ne p\). The even part at \(P\) of the observed difference in (4), evaluated at \(1\) on the other leg, gives
+\[
+   d_{P,q}(r)=\frac{\Delta_{PQ}(r,1)+\Delta_{PQ}(-r,1)}4 .
+\]
+For \(q=2\) use \(Q=4\). A modulus-two partner has no sign difference to read. This formula uses the measured table and the known table (1).
+
+\subh{Reconstruction without a choice of primitive root}
+Write \(d(g)=(1-[g])e_P\) for \(g\in U_P\). The group-ring identities
+\[
+       d(gh)=d(g)+[g]d(h),\qquad d(1)=0
+\]
+extend the observed \(d(q)\) to all units. Indeed choose the representatives \(1\le g<P\) and factor them into ordinary primes \(q<P\), all different from \(p\). Also \(d(-1)=0\) by evenness. As \(\sum_u e_P(u)=0\), the group average of \([g]e_P\) vanishes. Therefore
+\panel{\[
+           e_P=\frac{1}{|U_P|}\sum_{g\in U_P}d(g).                  \tag{5}
+\]
+Within (2), all pair tables determine every marked coefficient and hence every higher correlation. If all pairs have zero height, every \(e_P=0\).}
+No unproved distribution of primes is needed. For compatible data the rational average in (5) is integral. Applied to arbitrary data the formula gives a candidate, whose integrality, evenness, compatibility and original equations must still be checked.
+
+\subh{Exactly which partners suffice?}
+For a finite set \(L\) of partner primes with corresponding moduli greater than two, let
+\[
+                     H=\langle-1,\ q\bmod P\ (q\in L)\rangle
+                          \ \subset U_P .
+\]
+Two possible \(e_P\) give the same observed differences exactly when their difference is constant on the cosets of \(H\). This follows from invariance under each generator and its inverse. Each coset has the same size, so zero total imposes one independent relation. The rank of the undetected lattice is
+\[
+                              [U_P:H]-1.                              \tag{6}
+\]
+Thus a single partner can suffice, and several poorly chosen partners can still miss a direction. This is a test for the local coefficient at the specified depth.
+
+\newpage
+\heading{10}{A triple invisible to its three pairs}{A FIRST DERIVATIVE AT 663}
+Consider a correction at only one block \(P\), and put \(R=M/P\). Suppose \([q]e_P=e_P\) at every other prime \(q\mid R\). Then the \(P\)-coordinate of each translation \([g_q]\) acts trivially on \(e_P\). The remaining coordinates give exactly the ordinary factors at \(R\). Since \(e_P\) is even, (2) gives the useful factorization
+\[
+       \Delta_M=e_P\otimes N_R,\qquad
+       N_R=2(1-[-1]_R)\prod_{q\mid R,\ q\ {\rm prime}}B_{q,R}.        \tag{7}
+\]
+Here \(N_R\) is the reflected constant term of [2]. It vanishes for a single prime power but can be nonzero for two.
+
+\subh{The undetected coefficient at thirteen}
+Take \(M=663=3\cdot13\cdot17\). At \(13\), the partners \(3\) and \(17\) reduce to \(3\) and \(4\). Together with \(-1\) they generate the first of two cosets
+\[
+ H=\{\pm1,\pm3,\pm4\},\qquad 2H=\{\pm2,\pm5,\pm6\}.
+\]
+Indeed \(3^3=1\bmod13\) and \(4\equiv-3^2\). Use \(e_{13}=\one_H-\one_{2H}\) as a vector of coefficients. The displayed signed representatives define a compatible family at every \(13^k\). All other marked coefficients remain unchanged.
+
+\panel{\topic{The joint index changes}All tables on proper divisors of \(663\) agree with the original operator. At the full modulus,
+\[
+              J_{663}(1)=I_{663}(1)+e_{13}(1)N_{51}(1)=6+2=8.
+\]
+The difference has \(96\) nonzero unit entries. It occurs inside the first-derivative model (2).}
+
+For a direct check at \(51\), the constant product is \([1]-[37]-[35]+[20]\). Its support and the negative support are disjoint, so \(N_{51}\) has eight nonzero entries. At \(663\), expanding the two ordinary factors for each mark \(3,13,17\) gives coefficients \((1,0)\) at \((1,-1)\) for each of the three terms before reflection. This gives \(I_{663}(1)=2\cdot3\).
+
+\subh{How another prime detects it}
+Multiplying the first coset by \(5\) gives the second. Hence \(d_{13,5}=2e_{13}\). At \(65=5\cdot13\) the positive unit changes from \(4\) to \(8\). Page 9 concerns data from all needed partners. The three original pairs did not provide them.
+
+\newpage
+\heading{11}{A component no local change can alter}{THE ALL-ODD PROJECTION AND THE EXAMPLE AT 105}
+There is also a test which can exclude a proposed first-derivative explanation from one modulus alone. Over \(\Q\) project onto the subspace odd at every separate prime by
+\[
+                       A_M=\prod_{p\in S}\frac{1-\sigma_p}{2}.
+\]
+A simultaneous sign changes vectors in this subspace by \((-1)^{|S|}\). It is therefore of interest for an odd number of primes.
+
+\panel{\topic{Invariant component}For every family (2) satisfying (3),
+\[
+                        A_M J_M=A_M I_M.                            \tag{8}
+\]
+Each summand of \(J_M-I_M\) has a marked coefficient \(\iota_p(e_{P_p})\) killed by \(1-\sigma_p\). The group ring is commutative, so all translations and the final reflection preserve this annihilation.}
+
+In character language, if every local character \(\chi_p\) is odd, its joint evaluation is fixed. More generally for \(\chi=\prod_p\chi_p\), with \(\widehat f(\chi)=\sum_u f(u)\chi(u)\), (2) gives
+\[
+ \widehat\Delta_M(\chi)
+  =2(1-\chi(-1))\!
+       \sum_{\substack{p\in S\\ \chi_p(-1)=1}}
+       \widehat e_{P_p}(\chi_p)
+        \prod_{q\ne p}\left(1-\prod_{\ell\ne q}\chi_\ell(q)\right).
+\]
+This expression locates the even marked coordinate in any possible change.
+
+\subh{Why the previous triple at 105 is different}
+The construction in [2, p.~13] adds
+\[
+            C=4s_3\otimes s_5\otimes s_7
+\]
+at \(105\), changing \(6\) to \(10\) at the positive unit. This correction vanishes when any prime is forgotten. Yet \(A_{105}C=C\ne0\), which contradicts (8) if one tries to realize it by changing only the local \(t_P\) in (2). Its actual construction uses three simultaneous sign contrasts.
+
+There is an independent check using the three pairs. The groups generated in (6) are all full. At \(3\), \(-1\) suffices. At \(5\) and \(7\), \(3\) generates all units. Thus matching the three minimum tables already gives \(e_3=e_5=e_7=0\) at these resolutions. In contrast the correction at \(663\) is even at \(13\), as (8) requires.
+
+\newpage
+\heading{12}{How eight can return at fifteen}{CHANGING THE ORDINARY FACTOR}
+The arithmetic factor \(B_{q,M}\) encodes the original rule for dividing out \(q\) in a shared numerator. The formal product law by itself allows a different constant term. This matters if one hopes to infer the factorization from an abstract grading alone.
+
+\subh{Keep all marked sign bits}
+For \(5\mid M\) put \(b=[1]-[2]\) in \(R_{5^k}\) at the full depth of \(5\). Make a single change, with integer parameter \(c\),
+\[
+              B'_{5,M}=B_{5,M}+c\,\iota_5(b).
+\]
+Leave the other ordinary factors unchanged and use \(t_P=s_P\) everywhere. The new integral product again has a genuine first derivative. The added term has total zero, so it disappears upon forgetting \(5\) and respects the distribution rule. At a single prime the derivative uses only the marked coefficient, leaving every one-prime index fixed.
+
+In the difference of the two derivatives, only terms marked at \(p\ne5\) survive. Before reflection each such term is
+\[
+ c\,\iota_p(s_{P_p})\iota_5(b)
+          \prod_{q\in S\setminus\{5,p\}}B_{q,M}.
+\]
+It is a two-contrast term of [2, equation (7)]. Thus the corrected tables also have operator realizations by the same theorem as on page 7.
+
+\panel{\topic{At fifteen}The contribution at \(3,5\) after reflection is
+\[
+      2c\,s_3\otimes(1+[-1])b
+           =2c\,s_3\otimes(1,-1,-1,1).
+\]
+The value at \(1\) is \(6+2c\). For \(c=1\) it is \(8\), and the cost is \(8\log2\). For \(c=-1\) it is \(4\).}
+
+For \(c=-1\) even the modified ordinary factor has the form of a single even state minus a single odd state,
+\[
+                     B'_{5,M}=\iota_5([2])-[g_5].
+\]
+The ordinary even label has moved away from the prescribed unit. Merely counting local states cannot identify the ordinary arithmetic action.
+
+The \(c=1\) table agrees at \(15\) with the neutral summand of [1, p.~17]. That older summand is a constant term and can change pairs excluding \(5\). This construction changes only moduli divisible by \(5\). Equality at one test does not identify the two global families.
+
+\newpage
+\heading{13}{The exact missing condition}{RETURN TO THE DIAGONAL COMPLETION IN ATG}
+For the two-prime table write
+\[
+       \mathcal A(\mu)=
+       \begin{pmatrix}0&\eta_Q^{\mathsf T}\\ \eta_P&\mu\end{pmatrix}.
+\]
+This is the tensor from [3]. It adds the known common sign on the single-site boundary. Subtracting the prescribed row and column sums times the boundary row and column leaves \(J-I=\Delta\) in the joint block. That residual has zero sums. Splitting off each reference line from the kernel of summation gives \(\rk\mathcal A(J)=2+\rk\Delta\).
+
+The two terms in (4) lie in opposite parity blocks and each nonzero term has rank one. For \(P,Q>2\) the exact formula becomes
+\[
+       \rk\mathcal A(J)=2+\one_{d_{P,q}\ne0}+\one_{d_{Q,p}\ne0}.
+\]
+The two-site ATG cost at unit separation is the base-two logarithm of this rank [3, p.~2]. The marked change on page 6 therefore raises the rate from one bit to \(\log_2 3\).
+
+\panel{\topic{Equivalence for the fixed ordinary factors}For a family (2) with the prescribed single-prime indices, the following four conditions are equivalent.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Every pair achieves the rank-two diagonal completion.
+\item Every pair has minimum height.
+\item Each marked coefficient is odd under its own residue negation.
+\item The entire family is given by (1).
+\end{enumerate}}
+The rank identity and the zero set on page 5 give the first equivalence. Reconstruction (5) forces every \(e_P=0\) if all pairs agree. Conversely oddness forces \(e_P=0\) by (3), and (1) yields the required completions. For any set of unused blocks the identity
+\[
+  2(1-\tau)(1-\sigma_p)
+        =2(1-\sigma_p)\left(1+\prod_{q\ne p}\sigma_q\right)
+\]
+inserts the two common signs there, as in the higher-order minimum of [2, p.~14].
+
+\subh{A representation-theoretic interpretation}
+At a finite depth, local oddness is equivalent to admitting the label exchange of page 8 after adding cancelling pairs of states. If \(t_P\) is odd, on each orbit \(\{u,-u\}\) the differences \(\dim H^+_u-\dim H^-_{-u}\) and \(\dim H^+_{-u}-\dim H^-_u\) are opposite. Add equal even and odd dimensions at the deficient label to balance both. The matched spaces can now be exchanged unitarily. A fixed label already has equal dimensions. This is a statement about finite multiplicities, without a claim of a simultaneous global lift of the exchanges.
+
+\newpage
+\heading{14}{What the construction explains}{CONCLUSIONS, REPRODUCIBILITY AND SOURCES}
+\topic{For the operator of [1]}The signed Euler product is obtained from a shared numerator and one marked prime in each sector. Its marked bit is minimal and exchanges the diagonal signs. These facts force the least-height correlations. There is no need to minimize a separate height functional in order to compute them.
+
+\topic{For canonicity}The abstract grading and the actual winding law do not force those features. Even a first derivative with the same ordinary factors has the ambiguity (3). Its size at a fixed pair is measured by (4). The remaining geometric problem is whether a condition on the full representation, independent of a chosen decomposition into seed sectors, singles out the ordinary action and the local sign exchange. The finite equivalence on page 13 identifies what such a condition would need to imply in this class.
+
+\subh{Reproducing the examples}
+Open \texttt{winding-lab.html} locally to vary the marked and ordinary factors. Run \texttt{python3 leibniz.py} for a summary, or append arguments as below.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Arguments & Expected result\\
+\midrule
+\texttt{index 15 five -{}-table} & \(6\) to \(2\), cost \(16\log2\)\\
+\texttt{index 15 ordinary} & \(6\) to \(8\), cost \(8\log2\)\\
+\texttt{index 663 thirteen} & \(6\) to \(8\), 96 changed entries\\
+\texttt{orbits 13 3 17} & Two orbits, one undetected direction\\
+\texttt{orbits 13 3 17 5} & One orbit, no undetected direction\\
+\texttt{recover 13 thirteen} & The signed coset vector on page 10\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The companion tests use integer and rational arithmetic and compare with the earlier calculators. They check finite formulas, including reduction, reconstruction and parity. They do not verify analytic assertions about an infinite-dimensional operator.
+
+\subh{Sources and scope}
+{\small
+[1] \emph{Orientation from the rational diagonal}, companion note, pp.~4--13 and 16--17. Definition of the self-dual operator, Clifford bits, real symmetry, calibrated spectrum and divisor formula.
+
+[2] \emph{Correlations between primes}, companion note, pp.~3--7 and 9--14. Distribution relation, height functionals, coherent integral realization and three-prime correction. The analytic construction in turn uses \emph{An explicit self-dual spectrum}, pp.~4--16.
+
+[3] \emph{Can ATG select the arithmetic coupling?}, companion note, pp.~2 and 4--10. Modular comparison, the diagonal completion and its rank. See also \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L925-L974}{\emph{Arithmetic tensor geometry}, Definition 5.1 and Lemma 5.2}.
+
+The supplied \emph{Arithmetic Tensor Geometry} exposition gives the independent composition and height comparison background. The local derivative model and the deductions on pages 4--13 are proposed here for review.
+\par}
+\end{document}

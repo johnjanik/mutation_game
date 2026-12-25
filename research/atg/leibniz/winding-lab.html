@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which prime detects the change? · ATG</title>
+<style>
+:root{--ink:#142d42;--text:#294659;--muted:#4c6573;--teal:#006a61;--orange:#9b431f;--rule:#cbdad9;--light:#e8f3ef;--paper:#fff;--base:#f5f7f4;--hot:#fae8de}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);font:16px/1.48 system-ui,sans-serif;color:var(--text);font-variant-numeric:tabular-nums}
+main{max-width:1010px;margin:0 auto;padding:30px 28px 45px}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--rule);padding-bottom:14px}
+header span,.label,.tag{font-size:11px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+header .ref{color:var(--muted);letter-spacing:.08em}
+h1,h2{font-family:Georgia,serif;color:var(--ink);line-height:1.07;font-weight:normal}
+h1{font-size:clamp(31px,5vw,46px);letter-spacing:-.035em;margin:24px 0 9px}
+h2{font-size:24px;margin:0 0 8px}
+p{margin:0 0 12px}
+.lede{max-width:775px}
+.controls{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 24px;margin:22px 0}
+.group{max-width:100%}
+.group .label{display:block;margin-bottom:6px}
+.buttons{display:flex;gap:5px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;color:var(--ink);background:var(--paper);border:1px solid var(--rule);font-size:14px;font-weight:600;line-height:1.25;min-height:40px;border-radius:6px;padding:7px 13px}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible{outline:3px solid #d37437;outline-offset:3px}
+#copies button{min-width:44px}
+#partners{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 18px}
+#partners button{padding:14px;display:flex;flex-direction:column;align-items:start;text-align:left;gap:5px}
+#partners button[aria-pressed=true]{background:var(--light);color:var(--ink);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+#partners .caption{font-size:12px;color:var(--muted);font-weight:500}
+#partners strong{font:normal 25px/1.2 Georgia,serif;letter-spacing:-.3px}
+#partners .count{font-size:12px;font-weight:650}
+.changed{color:var(--orange)}
+.quiet{color:var(--teal)}
+.result{background:var(--paper);border:1px solid var(--rule);border-radius:9px;overflow:hidden}
+.banner{display:grid;grid-template-columns: 27% 73%;align-items:center;padding:21px 25px;background:var(--ink);color:white}
+.banner .label{color:#a5dcd2}
+.numbers{font:normal 39px/1.25 Georgia,serif;margin-top:4px}
+#why{margin:0;font-size:15px;line-height:1.48}
+.inside{padding:22px 25px}
+.description{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:7px 5px;text-align:center;border-bottom:1px solid var(--rule)}
+thead th{font-weight:650;font-size:13px;color:var(--muted);line-height:1.27}
+td{font:15px/1.25 ui-monospace,monospace}
+tbody th{color:var(--ink);font-size:14px}
+tbody tr:first-child{background:var(--light)}
+tbody tr:hover{outline:1px solid var(--muted);outline-offset:-1px}
+td span{display:inline-block;min-width:3.2em;padding:3px 5px;border-radius:4px}
+.pos{color:#005d57;background:#ccece6}
+.neg{color:#8c3a1d;background:var(--hot)}
+.zero{color:var(--muted)}
+#measure{font-weight:600;font-size:14px;margin:14px 0 0}
+aside{margin:20px 5px;color:var(--text);font-size:15px}
+aside strong{color:var(--teal)}
+details{border-top:1px solid var(--rule);padding:13px 4px;color:var(--muted);font-size:14px}
+summary{cursor:pointer;font-weight:650;color:var(--ink)}
+details p{margin:12px 0 6px}
+footer{color:var(--muted);border-top:1px solid var(--rule);padding-top:12px;font-size:12px}
+@media(max-width:740px){
+  main{padding:20px 15px}.banner{display:block;padding:17px 16px}.inside{padding:17px 12px}
+  #partners{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #partners button{padding:10px 11px;gap:3px}
+  .numbers{font-size:31px;margin-bottom:8px}#why{font-size:14px}
+  button{font-size:13px;padding:7px 9px}.lede{font-size:15px}
+  #cases button{flex:1 1 0;padding:6px 7px}#cases{width:100%}
+  td span{min-width:0;padding:4px 5px}th,td{padding:5px 1px}
+  thead th{font-size:11px}td,tbody th{font-size:13px}h2{font-size:22px}
+  .description{font-size:13px}#partners .count{font-size:11px}
+}
+@media(max-width:380px){
+  main{padding-inline:10px}.inside{padding-inline:6px}thead th{font-size:10.5px}
+  #partners .caption{font-size:11px}#cases button{font-size:12px}
+}
+</style>
+<main>
+<header><span>Arithmetic tensor geometry</span><span class="ref">09 &nbsp; / &nbsp; Winding indices</span></header>
+<h1>Which prime detects the change?</h1>
+<p class="lede">Each term of the product rule has one marked prime. All other factors are ordinary. Change a factor and compare the joint indices while every one-prime index stays fixed.</p>
+<div class="controls">
+  <div class="group"><span class="label" id="model-label">1 &nbsp; Local change</span>
+    <div class="buttons" id="cases" role="group" aria-labelledby="model-label">
+      <button data-mode="five">Marked at 5</button>
+      <button data-mode="thirteen">Marked at 13</button>
+      <button data-mode="ordinary">Ordinary at 5</button>
+    </div>
+  </div>
+  <div class="group"><span class="label" id="t-label">2 &nbsp; Signed copies</span>
+    <div class="buttons" id="copies" role="group" aria-labelledby="t-label">
+      <button>−2</button><button>−1</button><button>0</button><button>+1</button><button>+2</button>
+    </div>
+  </div>
+</div>
+<div class="label" id="partner-label">3 &nbsp; Compare partners</div>
+<div id="partners" role="group" aria-labelledby="partner-label"></div>
+<section class="result" aria-label="Selected joint index">
+  <div class="banner" aria-live="polite" aria-atomic="true">
+    <div><div class="label" id="selected"></div><div class="numbers" id="index"></div></div>
+    <p id="why"></p>
+  </div>
+  <div class="inside">
+    <h2 id="heading"></h2><p class="description" id="slice"></p>
+    <table aria-labelledby="heading">
+      <thead><tr><th scope="col" id="local"></th><th scope="col">Factor<br>change</th><th scope="col">One-prime<br>index</th><th scope="col">Original<br>joint</th><th scope="col">New<br>joint</th><th scope="col">Joint<br>change</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="measure"></p>
+  </div>
+</section>
+<aside id="next"></aside>
+<details>
+<summary>How the calculation works</summary>
+<p>Each prime contributes an ordinary factor B and a marked coefficient T. The calculator takes the coefficient of z in the product of B + zT. It then subtracts the table at the simultaneous negative residues and doubles the difference. This is the symmetry convention of the self-dual operator.</p>
+<p>At 5 the marked change is +1 at ±2 and −1 at ±1. At 13 it is +1 at ±1, ±3, ±4 and −1 at ±2, ±5, ±6. These changes are even under sign reversal. In the third experiment the ordinary factor at 5 gains [1] − [2]. The marked coefficients stay fixed.</p>
+<p>For a pair the height penalty weights each parity component by the least rational log height at its even coordinate. The count of changed entries uses every unit tuple. The table fixes all partner residues at 1. Brackets denote point masses, and log denotes the natural logarithm.</p>
+</details>
+<footer><span>Signed winding pairings on unit residues</span><span>All calculations run locally</span></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const state={mode:"five", k:1, selected:0};
+const range=p=>Array.from({length:p-1},(_,i)=>i+1);
+const product=ps=>ps.reduce((a,b)=>a*b,1);
+const signed=x=>x<0?"−"+(-x):x>0?"+"+x:"0";
+const num=x=>String(x).replace("-","−");
+const localChange=(p,x)=>p===13?([1,3,4,9,10,12].includes(x)?1:-1):
+  state.mode==="ordinary"?Number(x===1)-Number(x===2):([2,3].includes(x)?1:-1);
+function tuples(ps){
+  return ps.reduce((rows,p)=>rows.flatMap(xs=>range(p).map(x=>[...xs,x])),[[]]);
+}
+function wind(ps,k,pts){
+  // A label has a coefficient and one unit coordinate per prime.
+  const id=ps.map(()=>1);
+  const factors=ps.map((p,i)=>{
+    const at=x=>ps.map((q,j)=>j===i?x:1);
+    const B=[[1,id],[-1,ps.map(q=>p===q?1:p%q)]];
+    const T=[[1,id],[-1,at(p-1)]];
+    if (k && i===0) for (const r of range(p)){
+      const a=k*localChange(p,r);
+      if (a) (state.mode==="ordinary"?B:T).push([a,at(r)]);
+    }
+    return {B,T};
+  });
+  const raw=new Map();
+  // Expand by one marked position. This differs from the Python recurrence.
+  for (let mark=0;mark<ps.length;mark++){
+    let terms=[[1,id]];
+    factors.forEach(({B,T},j)=>{
+      terms=terms.flatMap(([x,g])=>(j===mark?T:B).map(([y,h])=>
+        [x*y,g.map((v,i)=>v*h[i]%ps[i])]));
+    });
+    for (const [a,g] of terms) raw.set(String(g),(raw.get(String(g))||0)+a);
+  }
+  const get=g=>raw.get(String(g))||0;
+  return pts.map(g=>2*(get(g)-get(g.map((u,i)=>ps[i]-u))));
+}
+function penalty(ps,pts,values){
+  const h=(p,r)=>{
+    let H=p;
+    for (let b=1;b<p;b++) H=Math.min(H,Math.max(b,Math.min(b*r%p,p-(b*r%p))));
+    return H;
+  };
+  const terms=new Map();
+  const cost=(x,b)=>{if(x && b>1)terms.set(b,(terms.get(b)||0)+Math.abs(x));};
+  const [p,q]=ps;
+  pts.forEach(([r,s],i)=>{
+    const a=values[i],b=values[(p-r-1)*(q-1)+s-1];
+    cost((a+b)/2,h(p,r));cost((a-b)/2,h(q,s));
+  });
+  return [...terms.keys()].sort((a,b)=>a-b).map(b=>terms.get(b)+" log "+b).join(" + ")||"0";
+}
+function experiment(ps) {
+  const pts=tuples(ps);
+  const base=wind(ps,0,pts), updated=wind(ps,state.k,pts);
+  const delta=updated.map((x,i)=>x-base[i]);
+  return {ps,pts,base,updated,delta,n:delta.filter(Boolean).length};
+}
+function pressed(container,idx){
+  [...$(container).children].forEach((b,i)=>b.setAttribute("aria-pressed",i===idx?"true":"false"));
+}
+function draw() {
+  const {mode,k,selected}=state, wide=mode==="thirteen";
+  const p=wide?13:5;
+  const partners=wide?[[3],[17],[3,17],[5]]:[[3],[7],[11],[3,7]];
+  const models=partners.map(qs=>experiment([p,...qs]));
+  pressed("cases",["five","thirteen","ordinary"].indexOf(mode));
+  pressed("copies",k+2);
+  models.forEach(({ps,n,base,updated,pts},i)=>{
+    const b=$("partners").children[i];
+    b.innerHTML='<span class="caption">With '+partners[i].join(' and ')+' · mod '+product(ps)+'</span>'+
+      '<strong>'+num(base[0])+' → '+num(updated[0])+'</strong><span class="count '+(n?'changed':'quiet')+'">'+
+      (n?n+' of '+pts.length+' cells change':'All '+pts.length+' cells agree')+'</span>';
+  });
+  pressed("partners",selected);
+  const {ps,n,base,updated,pts,delta}=models[selected];
+  const m=product(ps),others=partners[selected],q=others[0],triple=others.length===2;
+  $("selected").textContent="Index at 1 mod "+m;
+  $("index").textContent=num(base[0])+" → "+num(updated[0]);
+  let why;
+  if(!k) why="With zero copies the original product is unchanged. Choose a nonzero number of copies to test the local change.";
+  else if(mode==="ordinary") why="The marked sign bits stay the same. The ordinary factor at 5 changes, so sectors marked at another prime can see the difference.";
+  else if(triple && wide) why="Both 3 and 17 preserve the two cosets at 13. Each pair hides the change. Together their ordinary factors have a nonzero reflected product at 51.";
+  else if(triple) why="The marked change at 5 combines with the ordinary factors of both 3 and 7. The joint index uses exactly one marked factor in each term.";
+  else if(!n) why="Multiplication by "+q+" preserves the marked correction at "+p+". Subtracting its translate gives zero, so the entire pair table stays the same.";
+  else why="Multiplication by "+q+" interchanges the two sets of labels at "+p+". Subtracting its translate doubles the marked correction. Reflection supplies an odd sign at "+q+".";
+  $("why").textContent=why;
+  $("heading").textContent="Varying the residue at "+p;
+  $("slice").textContent="Set the "+(triple?"residues":"residue")+" at "+others.join(" and ")+" equal to 1. The one-prime index stays fixed throughout.";
+  $("local").innerHTML='Unit<br>mod '+p;
+  const badge=x=>'<td><span class="'+(x>0?'pos':x<0?'neg':'zero')+'">'+signed(x)+'</span></td>';
+  const single=wind([p],k,tuples([p]));
+  $("rows").innerHTML=range(p).map((u,r)=>{
+    const i=r*pts.length/(p-1);
+    return '<tr><th scope="row">'+u+'</th>'+badge(k*localChange(p,u))+
+      '<td>'+num(single[r])+'</td><td>'+num(base[i])+'</td><td>'+num(updated[i])+'</td>'+badge(delta[i])+'</tr>';
+  }).join("");
+  $("measure").textContent=triple?
+    "The full triple changes in "+n+" of "+pts.length+" cells. The pair height formula applies only to two primes.":
+    "Height penalty over the full pair table = "+penalty(ps,pts,updated);
+  $("next").innerHTML="<strong>Try this.</strong> "+(wide?
+    "Compare 3 and 17 separately, then select both. The pair 5 and 13 detects the change directly.":
+    mode==="ordinary"?"Choose +1 copy and partner 3. The index reaches 8. Compare the marked change at 5 with the same partner to see why the arithmetic factor matters.":
+    "Choose +1 copy. Compare 3 with 11, then select the marked change at 13 to see two partners that detect a change only when combined.");
+}
+for (const [i,b] of [...$("cases").children].entries()) b.onclick=()=>{
+  state.mode=b.dataset.mode;state.selected=i===1?2:0;draw();
+};
+[...$("copies").children].forEach((b,i)=>b.onclick=()=>{state.k=i-2;draw();});
+for(let i=0;i<4;i++){
+  const b=document.createElement("button");
+  b.onclick=()=>{state.selected=i;draw();};
+  $("partners").appendChild(b);
+}
+draw();
+</script>
+</html>

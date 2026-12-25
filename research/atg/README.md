@@ -15,6 +15,8 @@ The seventh note, [Correlations between primes](correlations/atg-correlations.pd
 
 The eighth note, [Can ATG select the arithmetic coupling?](comparison/atg-comparison.pdf), tests the least-height rule against asymptotic tensor comparison. It gives mutually convertible tables with different heights, then proves that recording the diagonal signs in a matrix completion recovers the unique minimum. The [calculator and checks](comparison/) include exact comparisons at 15 and 105.
 
+The ninth note, [Does the product rule select the index?](leibniz/atg-leibniz.pdf), derives the minimum for the specified two-state marked bit. It classifies the freedom in a more general first derivative, reconstructs local changes from pair tests and gives a hidden triple at 663. The [interactive experiment](leibniz/winding-lab.html) and [calculator](leibniz/) compare changes to marked and ordinary factors.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
