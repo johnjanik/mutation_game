@@ -29,6 +29,8 @@ The fourteenth note, [Does ATG force maximal spectral growth?](growth/atg-growth
 
 The fifteenth note, [ATG and the Bekenstein bound](bekenstein/atg-bekenstein.pdf), converts the one-flip information rate to physical units and compares it with Schwarzschild entropy. It derives the conditional lower bound on spectral growth and checks the two-bit limit against finite area increments. The [calculator and checks](bekenstein/) vary the physical energy unit, radius and slope.
 
+The sixteenth note, [A Bost–Connes triple for ATG](thermal/atg-thermal.pdf), realizes the finite prime flips by boson and fermion exchange. It constructs a compact even triple whose signed heat traces recover the adelic winding indices, proves a metric obstruction and compares thermal information with the one-flip maximum. The [calculator and checks](thermal/) compute exchange amplitudes, Gibbs averages and signed traces for individual residue classes.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
