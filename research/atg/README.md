@@ -33,6 +33,8 @@ The sixteenth note, [A Bost–Connes triple for ATG](thermal/atg-thermal.pdf), r
 
 The seventeenth note, [The full Connes–Thom comparison](thom/atg-thom.pdf), identifies the full odd class of the self-dual operator from the marked Bost–Connes triple. It proves that real reflection removes the ambiguity at the omitted boundary and that the resulting class is exactly twice a primitive class. The [calculator and checks](thom/) reduce winding tests to integral coordinates and distinguish classes with equal index.
 
+The eighteenth note, [An unbounded product for ATG](unbounded/atg-unbounded.pdf), recovers the self-dual adelic operator using a change of the marked energies and a split extension by grading-preserving compacts. It proves a sharp connection estimate and identifies the extra geometric data. The [calculator and checks](unbounded/) compare the two products and exhibit the energy obstruction within each band.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
