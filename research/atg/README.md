@@ -39,6 +39,8 @@ The nineteenth note, [Modular time and the adelic factor](modular/atg-modular.pd
 
 The twentieth note, [The trace, the state and ATG distance](measured/atg-measured.pdf), recovers local valuations from modular eigenoperators. Its semifinite Dirac operator measures rational height while preserving the base metric, gap and winding index. The [interactive examples](measured/measured.html) and [calculator and checks](measured/) compare the two state distances, compute optimal transport between residue classes and recover the height of rational tensors.
 
+The twenty-first note, [Relative entropy and ATG comparison](entropy/atg-entropy.pdf), measures copy overhead and both arithmetic errors with relative entropy. It recovers the full order for parallel wires, computes shared label extraction on three sites and shows why crossing cuts can fail on four. The [interactive examples](entropy/entropy.html) and [calculator and checks](entropy/) distinguish information supplied by the modular state from the choice of local operations.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

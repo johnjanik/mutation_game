@@ -1,0 +1,783 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Relative entropy and ATG comparison},pdfsubject={The modular clock, dyadic errors and exact rates for arithmetic tensors}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}RELATIVE ENTROPY \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Entropy and asymptotic tensor comparison}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Af}{\A_f}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\La}{\Lambda}
+\newcommand{\pr}{\preceq_{\rm M}}
+\newcommand{\co}{\mathcal C}
+\newcommand{\Rate}{\mathcal R}
+\newcommand{\Gap}{\mathcal G}
+\newcommand{\Spec}{\Delta_{\rm M}}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Ent}{\operatorname{D}}
+\newcommand{\err}{\mathcal E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cost}{\mathcal L}
+\newcommand{\w}{\mathrm W}
+\newcommand{\wt}{\widetilde}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\ba}{\mathbf a}
+\newcommand{\bd}{\mathbf d}
+\newcommand{\fl}{\mathcal U}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\spr}{\operatorname{spr}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\dem}{\operatorname{dem}}
+\newcommand{\cnt}{\operatorname{cnt}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\heading{01}{Relative entropy and ATG comparison}{NOTE 21 \quad / \quad ARITHMETIC TENSOR GEOMETRY}
+Can the arithmetic state of notes 19--20 decide which tensor powers can supply which others? There are two questions. Can relative entropy express the entire comparison test once the local maps are specified? Can it select those maps and the comparison order on its own?
+
+\panel{\topic{A positive answer to the first question}From the doubling arrow of the finite adelic factor we construct faithful normal states \(\rho_u\), periodic in \(u\), with
+\[
+    \Ent(\rho_u\Vert\rho_v)=C\sin^2\!\big(\pi(u-v)\big),\qquad C>0 .
+\]
+Test every tensor entry at consecutive dyadic scales. Vanishing relative entropy of the resulting product states detects both ATG errors at once. Counting copies by a second relative entropy gives the following rate for nonzero rational tensors on the same sites,
+\[
+ \boxed{\quad\Rate(X\mid Y)=
+     \sup_{\varphi\in\Spec}\left[\log\frac{\varphi(X)}{\varphi(Y)}\right]_+ .\quad}
+\]
+Here \(X\) is the demand, \(Y\) the supply, and \(\Spec\) the modular ATG spectrum. In particular \(X\pr Y\) exactly when the entropy rate on page 6 vanishes. Its definition does not use spectral points. The proof of the displayed dual formula uses the ATG spectral comparison theorem.}
+
+\subh{How much can a state determine?}
+The first dilation above one that works on its full real domain in this window is doubling (page 24). This gives an intrinsic frequency \(\log2\) for the experiment. The trace and the arithmetic state measure the size of labels, the arithmetic size of local maps and the two errors. They do not specify which legs may communicate. Even an integral permutation can change the answer if the sites are grouped differently. No finite list of real scores compared coordinatewise can recover the order, even on a family of three-site tensors.
+
+There is a stronger positive result for direct sums of parallel wires. A continuum of optimized relative entropies gives a complete test directly on the tensor, including an exact comparison between two examples with identical entry magnitudes and identical one-site density matrices. A four-site example shows where a natural extension fails.
+
+{\small\color{teal}Pages 2--9 prove the general rate formula. Pages 10--17 treat the information retained by entropy profiles. Pages 18--22 cover shared labels and crossing cuts. The final pages give applications, checks and sources.}
+
+\newpage
+\heading{02}{The comparison we are trying to recover}{TWO USES OF THE WORD MODULAR}
+Use a fixed finite set of \(k\ge2\) labeled sites and finite-dimensional rational spaces. Group all factors at one site. Tensor powers are taken site by site, and \(m\) direct copies use \(m\) disjoint blocks at every site. A restriction is a separate linear map at each site. We use integral representatives, obtained by clearing denominators. Logarithms are natural throughout unless the base is shown.
+
+\subh{Arithmetic tensor comparison}
+In [A, Definition 5.1], \(X\pr Y\) means that for every integer \(c\ge1\) and \(\eta>0\), all sufficiently large \(n\) allow a restriction \(P_n\) of at most \(2^{\eta n}\) direct copies of \(Y^{\otimes n}\) such that, entry by entry,
+\[
+    X^{\otimes n}=P_n+G_n+L_n,\qquad
+     (G_n)_i\in 2^{cn}\Z,\qquad |(L_n)_i|\le2^{-cn}.                 \tag{1}
+\]
+The local maps have dyadic entries. Their reduced denominators and absolute values are at most \(2^{O(n)}\), with constants allowed to depend on the fixed accuracy and overhead. Rational restrictions are included, and flattening rank at every bipartition is monotone [A, Lemma 5.2]. This includes independence of rational rescaling.
+
+\panel{\topic{The spectral theorem we use}A modular spectral point \(\varphi\) is normalized on the unit tensor, zero at zero, nonnegative, additive on direct sums, multiplicative on products and monotone for (1). For rational tensors [A, Lemma 5.3],
+\[
+     X\pr Y\quad\Longleftrightarrow\quad
+         \varphi(X)\le\varphi(Y)\quad\text{for all }\varphi\in\Spec .
+\]
+Nonzero tensors have values at least one and bounded above by their ordinary rational rank. Write \(D_m\) for the shared diagonal of size \(m\) on all sites, so \(\varphi(D_m)=m\).}
+
+\subh{Tomita--Takesaki modular theory}
+For a faithful normal state \(\psi\) on a finite factor with trace \(\tau\), the density \(h=d\psi/d\tau\) gives \(\sigma_t^\psi=\operatorname{Ad} h^{it}\). The state is stationary, \(\psi\circ\sigma_t^\psi=\psi\). Relative entropy between two time translates of \(\psi\) is therefore always zero. We will use the orbit of a specified inner perturbation. The relationship with (1) will follow from that experiment.
+
+\newpage
+\heading{03}{Arithmetic labels have an entropy price}{WORK INSIDE THE FINITE FACTOR OF NOTES 19 AND 20}
+In the Haar factor \(\mathcal M=L^\infty(\A_\Q)\rtimes\Q^\times\) use the type \(\II_1\) corner \(R=e\mathcal M e\) with \(e=\one_W\) for
+\[
+ W=\{(\lambda,y):0<\lambda\le1,\ y\in\Zh,\quad
+         s=-\log\lambda\le\inf_p(1+v_p(y_p))\log p\}.
+\]
+Haar measure \(dy\) on \(\Zh\) has mass one. The trace \(\tau\) and state \(\psi\) integrate the identity coefficient against \(e^{-s}ds\,dy/V\) and \(ds\,dy/Z\) on \(W\), respectively. The constants normalize the measures. Thus \(h=(V/Z)e^s\). Write \(E_j\) for the shell \(\log j\le s<\log(j+1)\). With \(w_q=eU_qe\), \(\sigma_t^\psi(w_q)=q^{-it}w_q\) for \(q>0\) rational.
+
+\subh{Conditional states}
+Use Araki relative entropy in nats. For trace densities \(a,b\) the formula in our applications is \(\Ent(a\Vert b)=\tau(a(\log a-\log b))\), with the support convention [R]. For a nonzero diagonal projection \(P\) put \(\psi_P(x)=\psi(PxP)/\psi(P)\). Its density is \(Ph/\psi(P)\), since \(P\) commutes with \(h\). Thus for \(0<P\le Q\) diagonal,
+\[
+      \Ent(\psi_P\Vert\psi_Q)=\log\frac{\psi(Q)}{\psi(P)}.
+\]
+These states are faithful on their support corners. Equivalently take the limit on \(R\) after mixing each with \(\psi\) with weight \(\delta\downarrow0\). This reduces to three probabilities on \(P,Q-P,1-Q\).
+
+\panel{\topic{Integer price}Put \(A_m=E_1\one_{m\Zh}(y)\). The first shell has uniform finite marginal under either functional. Consequently
+\[
+ \cost(m):=\Ent(\psi_{A_m}\Vert\psi_{E_1})
+        =\Ent(\tau_{A_m}\Vert\tau_{E_1})=\log m .                    \tag{2}
+\]
+These are intrinsic arithmetic projections in the marked model. Indeed divisibility by \(p^j\) is the join of the sources of the eigenspaces of labels \(q\) with \(v_p(q)\le-j\) [20, p.~4].}
+
+The same number is the logarithm of the ratio of the two measured winding indices for \(E_1,A_m\) [20, p.~7]. Independent labels add their prices, and \(m\) direct copies correspond to one shared label of size \(m\).
+
+\newpage
+\heading{04}{A periodic family of faithful states}{TURN THE DOUBLING ARROW INTO A MEASUREMENT}
+Take \(P=E_2\), \(v=w_2P\) and \(Q=vv^*\). Doubling takes \(1/3<\lambda\le1/2\) to the first shell and preserves finite integrality while increasing the valuation at two. Thus \(v^*v=P\), \(Q\le E_1\) and \(PQ=0\). Haar trace gives equal dimensions. The arithmetic state satisfies
+\[
+        hv=\tfrac12 vh,\qquad \psi(Q)=\tfrac12\psi(P),\qquad
+        \psi(P)=\frac{\log(3/2)}{2Z}.
+\]
+The last formula uses the condition \(y\in2\Zh\) on the second shell, up to null endpoints.
+
+\subh{One cycle of modular time}
+The operator \(B=1-P-Q+(P-Q+v+v^*)/\sqrt2\) is a self-adjoint unitary. Define
+\[
+ B_u=\sigma^\psi_{2\pi u/\log2}(B),\qquad
+ \rho_u(x)=\psi(B_u x B_u) .
+\]
+All \(\rho_u\) are faithful normal states on the very same factor. Here \(u\) counts turns of the frequency \(-\log2\). The number two is the radix in (1). No external Hamiltonian enters this definition.
+
+\panel{\topic{Exact response}For any real \(u,v_0\),
+\[
+   \boxed{\ \Ent(\rho_u\Vert\rho_{v_0})=
+      C\sin^2\!\big(\pi(u-v_0)\big),\qquad
+         C=\tfrac12\psi(P)\log2 .\ }                              \tag{3}
+\]
+The symmetry in this particular family comes from the two-dimensional rotation. General relative entropy need not be symmetric.}
+
+\subh{Proof}
+Identify \(P+Q\) with two copies of \(P\) via the partial isometry. The density there has matrix \(\diag(H,H/2)\) with \(H=PhP\) on the first copy. The matrix of \(B_u\) is
+\(\left(\begin{smallmatrix}1&e^{2\pi i u}\\e^{-2\pi i u}&-1\end{smallmatrix}\right)/\sqrt2\).
+The off-diagonal transition probabilities of \(B_u B_{v_0}\) are both \(\sin^2(\pi(u-v_0))\). In the trace formula for the relative entropy, conjugate both densities by \(B_u\). The common \(\log H\) cancels. Exchanging masses \(H\) and \(H/2\) with this probability costs \(\tau(H-H/2)\log2\) times that probability. The complement contributes zero. \markend
+
+\subh{The additive normalization}
+Given the integral lattice, the continuous characters of \(\R\) with kernel exactly \(\Z\) are \(e^{\pm2\pi i u}\). Either sign gives (3). For a dyadic \(u\) the same phase can be read at the finite place two. The standard adelic character is trivial on diagonal rationals, and every odd local character is trivial on a dyadic input. Thus the real and two-adic phases are inverse. The full adelic character on the diagonal itself would give no signal.
+
+\newpage
+\heading{05}{Why consecutive scales matter}{ONE ENTRY, ONE INTEGER CORRECTION}
+For real \(z\) let \(\|z\|_{\Z}\) be its distance to the nearest integer. The normalized response \(F(z)=\sin^2(\pi z)\) obeys
+\[
+       4\|z\|_{\Z}^2\le F(z)\le\pi^2\|z\|_{\Z}^2 .
+\]
+Fix an integer \(N\ge1\) and test a discrepancy \(d\) at scales \(2^j\), \(-N\le j\le N\).
+
+\panel{\topic{Decoding lemma}For \(0\le\delta<1/3\),
+\[
+ \max_{-N\le j\le N}\|2^j d\|_{\Z}\le\delta
+ \ \Longleftrightarrow\
+ d=2^N a+\ell,\quad a\in\Z,\quad |\ell|\le\delta\,2^{-N}.        \tag{4}
+\]
+Here \(a\) is unique. In particular if \(\max_j F(2^j d)\le1/4\), the two errors in (1) follow with \(cn=N\).}
+
+\subh{The integer cannot change halfway}
+Let \(k_j\) be the nearest integer at step \(j\). Then
+\[
+             |k_{j+1}-2k_j|\le3\delta<1.
+\]
+The left side is an integer, hence zero. So \(k_N=2^{2N}k_{-N}\) and \(|2^N d-k_N|\le\delta\). Divide by \(2^N\) and put \(a=k_{-N}\). Conversely \(2^{N+j}a\) is integral at every tested step and \(2^j|\ell|\le\delta\). This proves (4). The response bound follows from the lower estimate for \(F\). \markend
+
+\subh{The endpoints alone can be misleading}
+For \(d=1\), \(F(2^{-N})\to0\) and \(F(2^N)=0\), yet the distance to \(2^N\Z\) is one. At the intermediate step \(j=-1\) the response is exactly one. There is also a sharp boundary in the nearest-integer version. At \(d=2^N/3\) all the distances equal \(1/3\), although the error at the original scale is \(2^N/3\).
+
+For \(d=2^N a+2^{-2N}\) the entire normalized response sum is bounded by \((4\pi^2/3)2^{-2N}\). The same test accommodates arbitrarily large multiples of \(2^N\) while resolving a tiny real residual.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Discrepancy at \(N=10\) & \(F(2^{-10}d)\) & \(F(2^{10}d)\) & Maximum over all steps\\
+\midrule
+\(1\)& \(9.41\cdot10^{-6}\)&\(0\)& \(1\)\\
+\(2^{10}+2^{-20}\)& \(8.56\cdot10^{-18}\)&\(9.41\cdot10^{-6}\)& \(9.41\cdot10^{-6}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Nonzero decimal entries are rounded. At a single accuracy the vanishing-entropy test can be stricter than (1). Page 7 uses the freedom to increase the accuracy.}
+
+\newpage
+\heading{06}{An operational relative entropy rate}{THE DEFINITION USES NO ATG SPECTRAL POINTS}
+Let \(T=(t_i)\) have a specified finite coordinate set. Use a product state on as many copies of the arithmetic corner as there are entry and scale pairs,
+\[
+  \Omega_N(T)=\bigotimes_i\bigotimes_{j=-N}^{N}\rho_{2^j t_i},\qquad
+  \err_N(T,P)=\frac1C\Ent\big(\Omega_N(T)\Vert\Omega_N(P)\big).
+\]
+By (3) and additivity this is \(\sum_{i,j}F(2^j(t_i-p_i))\). The states are on the same finite tensor power when comparing a proposed output \(P\) to the demand \(T\). Normalization by \(C\) is optional for vanishing tests. There is no division by the number of entries.
+
+\subh{Admissible local maps}
+For a rational entry \(x=a/b\ne0\) reduced with \(b>0\) let
+\[
+            J(x)=\max\{\cost(|a|),\cost(b)\},\qquad J(0)=0.
+\]
+For dyadic maps a uniform \(J(x)=O(n)\) is equivalent to the height bound of (1), since \(|a|=|x|b\). For positive \(x\) this is also the commutator measurement of [20, p.~13] on a normalized eigenoperator.
+
+\panel{\topic{Entropy rate}Fix nonzero integral \(X,Y\). At accuracy \(c\ge1\), consider sequences of outputs \(P_n\) obtained by separate rational maps at the sites from \(m_n\ge1\) direct copies of \(Y^{\otimes n}\), with the following bounds,
+\[
+ \max_{\rm map\ entries}J(x)=O(n),\qquad
+             \err_{cn}(X^{\otimes n},P_n)\longrightarrow0 .
+\]
+For positive integer \(c\) set
+\[
+   \Rate_c(X\mid Y)=\inf_{\rm sequences}\limsup_{n\to\infty}
+                         \frac{\cost(m_n)}n,\qquad
+   \Rate(X\mid Y)=\sup_{c\ge1}\Rate_c(X\mid Y).                       \tag{5}
+\]
+Maps, sequences and linear price bounds may depend on \(c\). The infimum of an empty set is infinite.}
+
+The unrestricted rational maps here need only have controlled price. Page 7 proves that this gives the dyadic order. Expanding \(X\) into simple tensors and extracting a nonzero coordinate of \(Y\) makes all these rates finite. Each copy of a large power can supply one simple term with map prices linear in the power.
+
+\newpage
+\heading{07}{The entropy test is exact}{RELATIVE ENTROPY AND THE TWO APPROXIMATION ERRORS}
+Write \(B(X\mid Y)\) for the infimum of all \(r\ge0\) for which (1) holds with the same dyadic height condition and with at most \(e^{(r+\eta)n}\) copies, for every positive integer \(c\), every \(\eta>0\) and all sufficiently large \(n\). This infimum is finite by rounding the simple-term construction of page 6 as below.
+
+\panel{\topic{Operational theorem}For all nonzero integral tensors on the same sites,
+\[
+        \Rate(X\mid Y)= B(X\mid Y),\qquad
+        X\pr Y\quad\Longleftrightarrow\quad \Rate(X\mid Y)=0 .
+\]
+This part of the result uses only Definition 5.1 of [A]. It requires neither spectral comparison nor any entropy monotonicity axiom.}
+
+\subh{From ATG to vanishing entropy}
+Let \(M\) be the product of the site dimensions of \(X\). Fix \(c\) and any rate strictly above \(B\). Take dyadic approximants at an integer accuracy \(b>c+\tfrac12\log_2 M\) within that rate. At every tested scale \(j\) the high error is an integer after multiplication by \(2^j\). The low error contributes at most \(\pi^2 2^{2j-2bn}\) per entry. Thus
+\[
+ \err_{cn}(X^{\otimes n},P_n)
+       \le \frac{4\pi^2}{3} M^n 2^{-2(b-c)n}\longrightarrow0 .
+\]
+The ability to request any fixed accuracy absorbs even the exponentially many entries. The prices satisfy (5). Arbitrary choices at finitely many early powers are harmless. Taking the infimum then supremum proves \(\Rate\le B\).
+
+\subh{From vanishing entropy to ATG}
+Fix \(c\) and a sequence in (5) with finite upper rate. Eventually every summand is at most \(1/4\), so (4) supplies one correction in \(2^{cn}\Z\) per entry with residual at most \(2^{-cn}/4\). Round each map entry to \(Kn\) binary fractional places. Each output entry has at most \(m_n(\prod_i\dim Y_i)^n\) terms, where \(Y_i\) denotes the site space. Each term multiplies a supply entry by \(k\) map entries. All factors have magnitude at most \(2^{O(n)}\), even after rounding. Telescoping gives a total change at most \(2^{O(n)-Kn}\), with the implicit constant independent of \(K\).
+
+Choose \(K\) large enough to make this at most \(2^{-cn}/2\). Keep the same high correction. The dyadic maps now satisfy (1) with linear height. For each \(c,\eta\), take a sequence within \(\eta/2\) of \(\Rate_c\) and use its eventual upper bound. This proves \(B\le\Rate\). Arbitrarily small positive slack converts between nats and bits at rate zero. \markend
+
+\newpage
+\heading{08}{The dual formula for copy overhead}{AN EXTENSION OF THE ZERO-RATE CRITERION}
+The ATG spectrum gives an exact value for the optimization in (5). It also shows that integral representatives, choices of bases and rationally reversible changes of coordinates give the same rate.
+
+\panel{\topic{Block formula}For nonzero \(X,Y\),
+\[
+ \begin{aligned}
+ \Rate(X\mid Y)
+ &=\inf\left\{\frac{\log b}{a}:a,b\in\Z_{\ge1},\
+       X^{\otimes a}\pr D_b\otimes Y^{\otimes a}\right\}\\
+ &=\sup_{\varphi\in\Spec}\big[\log\varphi(X)-\log\varphi(Y)\big]_+ .
+ \end{aligned}                                                     \tag{6}
+\]
+Here \([z]_+=\max(z,0)\). All sites participate in the direct-copy label \(D_b\).}
+
+\subh{Proof of the first equality}
+If \((\log b)/a>B\), apply (1) with an intermediate rate at powers \(n=aN\). The number of copies fits inside \(b^N\). Unused blocks get zero maps. Accuracy \(c\) at \(n\) supplies at least accuracy \(c\) at \(N\), and the height is \(O(N)\) for fixed \(a\). Thus the block comparison holds.
+
+Conversely suppose the block comparison holds. Write \(n=aN+s\), \(0\le s<a\). At power \(N\) take accuracy \(ac+1\) and arbitrarily small extra copy exponent. Supply the leftover \(X^{\otimes s}\) exactly from a bounded number of copies of \(Y^{\otimes s}\) by fixed rational maps. Indeed one nonzero entry of the supply suffices to produce each simple term. Tensor the approximant with this exact output.
+
+Since the leftover \emph{output} is integral, every high error stays divisible by \(2^{cn}\) for large \(N\). The bounded amplification of low errors leaves room to round the maps as on page 7. Their prices remain linear. The total copy count is at most \(K b^N e^{\eta N}\) for fixed \(K\) and arbitrarily small \(\eta>0\). Thus \(B\le(\log b)/a\). Rates \((\log b)/a\) are dense in the nonnegative reals by rounding \(e^{ar}\) up. Page 7 proves the first equality.
+
+\subh{Where the spectral theorem enters}
+By [A, Lemma 5.3] the block condition is precisely \(\varphi(X)^a\le b\varphi(Y)^a\) for every modular point. Taking logarithms and the infimum gives (6). \markend
+
+In particular \(\Rate(X\mid Z)\le\Rate(X\mid Y)+\Rate(Y\mid Z)\). On two sites both directions cost zero exactly when the two ranks agree, by rational reduction to diagonals.
+
+\newpage
+\heading{09}{Which choices affect the answer?}{THE GEOMETRY SUPPLIES A CLOCK AND A PRICE}
+The dynamics, the experiment and the tensor operations play different roles. The arithmetic state supplies the frequency and normalization in (3). A stationary experiment on \(\psi\) alone contains no phase information. The trace has trivial dynamics and would give a zero response to every inner conjugation.
+
+\subh{How much freedom is there in the experiment?}
+Replace \(P\) on page 4 by any nonzero diagonal subprojection of \(E_2\), restrict \(v\) accordingly and replace the two-by-two part of \(B\) by
+\[
+           \cos\alpha\,(P-Q)+\sin\alpha\,(v+v^*).
+\]
+Then the probability of a transition between the two densities is
+\(\sin^2(2\alpha)\sin^2(\pi(u-v_0))\), by multiplying the two matrices. Whenever \(\sin(2\alpha)\ne0\), normalization by the new maximum restores exactly the same test. Simultaneous reversal of time also leaves it unchanged.
+
+More generally a nonnegative periodic cost bounded above and below by fixed positive multiples of \(\|u-v_0\|_\Z^2\) gives the same rate by comparison term by term. Accuracy sequences can be restricted to any unbounded set of positive integers since the tests are nested. The operational result is insensitive to these choices.
+
+\subh{What is an arithmetic modular state here?}
+The states \(\rho_u\) are arithmetic inner conjugates. Their modular groups are conjugate to that of \(\psi\). If one insists on \emph{exactly the same} modular automorphisms on the same factor at every time, there is only one faithful normal state with that property. Indeed, for trace densities \(a,b\), equality of the automorphisms makes \(b^{-it}a^{it}\) scalar. The scalar is a continuous character, so \(a\) is a positive multiple of \(b\) by uniqueness of the generator. Normalization forces equality.
+
+\panel{\topic{What has been recovered}The two ATG error tests can be replaced by a single vanishing divergence between faithful states. The conditional divergence (2) measures both copy count and local arithmetic size. The proof neither postulates an order on states nor assumes a data-processing theorem for the maps.}
+
+The labeled sites, the tensor operations, the separate local maps of linearly bounded price and the encoding of entries at dyadic scales still enter (5). These are substantive inputs. In particular the product state for a tensor power is built from the entries of the power. It need not be an independent repetition of the state of one tensor.
+
+\newpage
+\heading{10}{The missing local information}{WHY THE STATE ALONE CANNOT SPECIFY THE OPERATIONS}
+Suppose we are given only the factor, the trace and the arithmetic state, even with the projections and arrows of page 3. A tensor problem also has a list of parties. Which changes of coordinates may they make together?
+
+\subh{Same states, different comparisons}
+Write \(\w_{ij}(r)\) for a diagonal of size \(r\) between sites \(i,j\), with each other site fixed at a single vector. Consider, padding with zeros if necessary,
+\[
+ X=\sum_{i=0}^1 e_i\otimes e_i\otimes e_0,\qquad
+ Y=\sum_{i=0}^1 e_i\otimes e_0\otimes e_i .
+\]
+The ranks at \(B\mid AC\) are \(2,1\), and at \(C\mid AB\) they are \(1,2\). Thus neither comparison holds. In fact each directional rate is \(\log 2\) by (6), using the cut witness and the upper bound of two simple terms.
+
+If \(B,C\) cooperate as one site, swapping the two coordinates is a height-zero permutation in both directions, even on every power. Both rates become zero. The input arrays, the corner, the state and every value of (2)--(4) are unchanged. The difference lies in the set of admissible outputs.
+
+\panel{\topic{Scope of the obstruction}Data that forget the partition cannot give the correct answer for both partitions. This does not exclude a functorial construction that remembers the labeled local algebras and derives the morphisms from further structure.}
+
+\subh{Two more tests that lose information}
+The matrices \(I_2\) and \(\diag(1,2)\) are mutually convertible by dyadic maps, but the entropies of their normalized squared singular values are \(\log2\) and \(H(1/5,4/5)\). Here \(H(p)=-\sum p_i\log p_i\), with \(0\log0=0\). A raw entropy of a chosen representative need not be monotone. An arbitrary invertible local filter followed by normalization need not be a trace-preserving quantum channel, so data processing cannot supply the missing proof.
+
+Nor does a fixed assignment \(T\mapsto\omega_T\) followed by the test
+\(n^{-1}\Ent(\omega_X^{\otimes n}\Vert\omega_Y^{\otimes n})\to0\)
+work. Additivity and strictness make this just equality of the two states, whereas \(D_1\pr D_2\) holds strictly. Directionality in (5) comes from optimizing over the supply.
+
+\newpage
+\heading{11}{Entropy profiles without copy searches}{A SECOND APPROACH ON STRUCTURED TENSORS}
+The rate formula is exact, but its optimization searches over arbitrarily large powers. We now seek arithmetic relative entropy tests on a single tensor. A preparatory identity realizes ordinary finite entropy entirely inside the arithmetic corner.
+
+\subh{From residues to probability vectors}
+Partition \(E_1\) into the \(d\) residues of \(y\bmod d\). Let \(\psi_i\) be the conditional states on those projections and \(\psi_p=\sum_i p_i\psi_i\) for a probability vector \(p\). These states have disjoint component supports and the uniform mixture is \(\psi_{E_1}\). By cancellation of the common density on each block,
+\[
+   H(p)=\sum_{i:p_i>0}p_i\Ent(\psi_i\Vert\psi_p)
+        =\cost(d)-\Ent(\psi_p\Vert\psi_{E_1}).                        \tag{7}
+\]
+Zeros can be omitted. The first expression has no dependence on a choice of uniform ambient dimension. The same identities hold with the trace. These states belong to the arithmetic model by conditioning and mixing. They need not implement the original modular dynamics.
+
+\subh{The same filter must be used at every cut}
+For a real tensor \(T\ne0\) and a bipartition \(S\mid S^c\), flatten the tensor into a matrix \(M_S\) and set
+\[
+   \gamma_S(T)=M_SM_S^*/\|T\|_F^2,\qquad
+   H_S(T)=H\big(\text{eigenvalues of }\gamma_S(T)\big).
+\]
+Write \(gT=(\bigotimes_i g_i)T\) for invertible rational maps on the labeled sites. For weights \(\theta_i\ge0,\ \sum_i\theta_i=1\), define the one-site profile
+\[
+                  \co_\theta(T)=\sup_g\sum_i\theta_i H_{\{i\}}(gT).  \tag{8}
+\]
+Real filters give the same supremum by density and continuity. The probability vectors in (7) can therefore be obtained by finite-dimensional linear algebra. We use the familiar weighted marginal optimization of [Q] as motivation. We prove the claims about arithmetic comparison separately.
+
+\panel{\topic{One active cut}If the weight is concentrated at one site, the answer is the log of its flattening rank. Entropy is bounded by log rank. A change of basis on that site equalizes all nonzero singular values, then rational filters approach it. For matrices this recovers (6). Different cuts need not admit such a change simultaneously.}
+
+\newpage
+\heading{12}{An exact three-site comparison}{A COMMON BLOCK LABEL AND PARALLEL WIRES}
+Let \(\bd=(d_1,\ldots,d_m)\) consist of positive integers. On three sites \(A,B,C\) define
+\[
+   \calF(\bd)=\bigoplus_{j=1}^{m}\w_{AB}(d_j)
+        =\sum_{j=1}^m\sum_{i=1}^{d_j}
+             e_{ji}\otimes e_{ji}\otimes e_j .
+\]
+The shared label \(j\) is available on every site. The additional label \(i\) is available only on \(A,B\). Labels in different blocks need not have the same range.
+
+\subh{What the ATG spectrum sees}
+For a modular point write \(t=\log_2\varphi(\w_{AB}(2))\). Restriction from \(D_2\) and to \(D_1\) gives \(0\le t\le1\). Tensoring wires multiplies their dimensions and increasing the dimension can only increase their value. Sandwiching \(d^n\) between consecutive powers of two and taking \(n\)-th roots gives
+\[
+             \varphi(\w_{AB}(d))=d^t,\qquad
+             \varphi(\calF(\bd))=\sum_j d_j^t .
+\]
+Every value in \([0,1]\) occurs. By [A, Euclidean flats for modular comparison] we can place a triangle of side lengths \(t,1-t/2,1-t/2\) in a modular plane with \(AB=t\). Its binary diagonal has scale one by the flat diagonal law. Indeed normalized mean width in the plane is half the perimeter, by the planar projection formula. On three sites of scale one the wire lengths are exactly the base-two log values above. The endpoints also follow from the two cuts \(C\mid AB\) and \(A\mid BC\).
+
+\panel{\topic{Complete comparison}Put \(L_{\bd}(t)=\log\sum_j d_j^t\). Then
+\[
+ \Rate(\calF(\ba)\mid\calF(\bb))
+     =\max_{0\le t\le1}\big[L_{\ba}(t)-L_{\bb}(t)\big]_+ .           \tag{9}
+\]
+In particular the demand is achievable at zero rate if and only if the first curve stays below or on the second. The two endpoints test the number of blocks and the total wire dimension.}
+
+\subh{A numerical bound for (9)}
+For a uniform grid of \(h\) intervals let \(v\) be the largest sampled difference before taking positive parts. The true maximum of the difference lies between \(v\) and \(v+(\log(\max b_j/\min b_j))^2/(32h^2)\). Indeed \(L''_{\bd}\) is the variance of \(\log d_j\) with weights proportional to \(d_j^t\), bounded by one quarter of its squared range. The demand is convex. The supply falls below its chord by at most its curvature bound times \(1/(8h^2)\) by linear interpolation. Roundoff is separate.
+
+The next page recovers each ordinate through the local filters of (8), with no evaluation of a spectral point. This identifies the whole comparison on this family, even when all the cut ranks agree.
+
+\newpage
+\heading{13}{A formula for simultaneous filters}{BLOCKS WITH FLAT LOCAL REDUCTIONS}
+Let \(T=\bigoplus_j T_j\) be a direct sum on all sites. Assume every nonzero block \(T_j\) has uniform nonzero eigenvalues in each one-site reduction, of ranks \(r_{ij}\) at sites \(i\). Discard zero blocks. Set \(z_j=\prod_i r_{ij}^{\theta_i}\), \(Z_\theta=\sum_j z_j\).
+
+\panel{\topic{Common-filter formula}For the profile (8),
+\[
+       \co_\theta(T)
+        =\max_p\left(H(p)+\sum_j p_j\log z_j\right)
+        =\log Z_\theta .                                           \tag{10}
+\]
+The maximizing probability vector is \(p_j^*=z_j/Z_\theta\). For \(\calF(\bd)\), the local ranks in block \(j\) are \((d_j,d_j,1)\), so
+\[
+       \co_{(t,0,1-t)}(\calF(\bd))=L_{\bd}(t).
+\]
+Thus (7)--(9) decide comparison using only relative entropies and one common choice of filter for each weighted sum.}
+
+\subh{Attainment in the closure}
+Scale the \(j\)-th block at one site by \(\sqrt{p_j}/\|T_j\|_F\) for any strictly positive probability vector. Because another site also carries the block label, cross terms vanish upon tracing. The local eigenvalues are \(p_j/r_{ij}\), each repeated \(r_{ij}\) times. This gives the expression in parentheses. Its difference from \(\log Z_\theta\) is minus the classical divergence to \(p^*\). Rational filters approximate the maximizing rescaling.
+
+\subh{Upper bound even when the filters mix blocks}
+At site \(i\) order the filtered block support spaces by increasing
+\(\ell_{ij}=-\log(p_j^*/r_{ij})\).
+Their sum is direct because \(g_i\) is invertible. Apply Gram--Schmidt in this order and give the \(r_{ij}\) new directions of block \(j\) the cost \(\ell_{ij}\). The diagonal reference with entries \(e^{-\ell_{ij}}\) in this basis has trace one on the combined support.
+
+By positivity of relative entropy against that reference, the marginal entropy is at most the expected local cost. Use the squared coordinates of the normalized filtered vector as joint probabilities. Every nonzero coefficient receives a contribution from some block \(j\). Its directions at all sites come from that block or earlier ones, so its weighted cost is at most \(\sum_i\theta_i\ell_{ij}=\log Z_\theta\). Averaging proves (10). \markend
+
+The same proof on powers gives \(n\log Z_\theta\) even for joint filters within each site across the \(n\) copies, since block ranks multiply.
+
+\newpage
+\heading{14}{Two intrinsic distributions on blocks}{A FORMULA USING ONLY ARITHMETIC STATE MIXTURES}
+For parallel wires the block dimensions can be recovered from the tensor itself. This gives an alternative to optimizing over local filters.
+
+\subh{Recovering the block algebra}
+Remove unused local directions by taking the intrinsic flattening supports. Contract the \(C\) leg against all covectors to obtain a matrix space \(\mathcal S\) of maps \(B^*\to A\). For any invertible \(S_0\in\mathcal S\), form
+\[
+                \mathcal B=\{SS_0^{-1}:S\in\mathcal S\}\subseteq\operatorname{End}(A).
+\]
+In the displayed basis of page 12, \(S=\bigoplus_j u_j I_{d_j}\) with arbitrary scalars \(u_j\). Hence \(\mathcal B\) is the same algebra for every such \(S_0\). It is isomorphic to \(\Q^m\). The primitive idempotents have ranks \(d_j\). A basis change on \(C\) leaves the matrix space unchanged, and the other two changes only conjugate the resulting algebra on \(A\). Thus the unordered multiset of ranks is intrinsic to this presentation as a labeled tensor.
+
+\subh{Counting blocks and counting labels}
+Put \(s=\sum_j d_j\), \(u_j=1/m\) and \(q_j=d_j/s\). Use the mixtures of (7) on \(m\) residues for these distributions. For \(0\le t\le1\) we obtain
+\[
+ \begin{aligned}
+ L_{\bd}(t)={}&(1-t)\cost(m)+t\cost(s)\\
+   &-\min_p\left[(1-t)\Ent(\psi_p\Vert\psi_u)
+                     +t\Ent(\psi_p\Vert\psi_q)\right].
+ \end{aligned}\tag{11}
+\]
+Indeed the divergences reduce to classical ones, so expanding the right hand side gives (10). The minimizing distribution is proportional to \(u_j^{1-t}q_j^t\). Relabeling residues has no effect. One could minimize over all states of the shell as well. Measuring the block projections can only reduce both divergences, and the common conditional states attain the reduced values.
+
+\panel{\topic{An intrinsic answer in this family}The block-counting law and the dimension-weighted law come from two traces on the recovered finite algebra. Their relative entropy optimization over all weights is complete by (9). No preferred weight, independent distribution of primes or minimal multiplicity rule is assumed.}
+
+This argument needs the particular slice algebra. A general tensor need not have an invertible slice, and a normalized space of slices need not form an algebra.
+
+\newpage
+\heading{15}{A comparison invisible to all cuts}{TWO TENSORS WITH THE SAME UNFILTERED DATA}
+Write \(X=\calF(4,4,4,4,4)\) and \(Y=\calF(1,1,1,1,16)\). They have equal one-site ranks \(20,20,5\). Much more can be made equal by reversible changes of presentation.
+
+\subh{Align the marginal operators}
+In both cases take
+\[
+       T=\sum_{j=1}^{20} a_j e_j\otimes e_j\otimes e_{\ell(j)},
+       \qquad a_1=\cdots=a_{16}=1,\qquad a_{17}=\cdots=a_{20}=2 .
+\]
+The label functions are as follows. Each entry in the table lists the four labels in that group.
+\begin{center}
+\begin{tabular}{@{}c c c c c c@{}}
+\toprule
+ & \(1\)--\(4\)&\(5\)--\(8\)&\(9\)--\(12\)&\(13\)--\(16\)&\(17\)--\(20\)\\
+\midrule
+\(X\)&1111&2222&3333&4444&5555\\
+\(Y\)&5555&5555&5555&5555&1234\\
+\bottomrule
+\end{tabular}
+\end{center}
+The weights can be removed by a dyadic rescaling on \(A\). The first two normalized one-site matrices are \(\diag(a_j^2)/32\). The last is \(\diag(4,4,4,4,16)/32\) for both tensors. Thus the reduced operators agree, even before computing their eigenvalues.
+
+\subh{Also hide the labels from entry magnitudes}
+Apply the same \(8\times5\) matrix \(U\) on the last site, using the first five columns of the order-eight Walsh matrix, \(U_{b j}=(-1)^{b\cdot(j-1)}\) with the inner product of three-bit strings and \(0\le b<8\). Since \(U^*U=8I\), the left inverse \(U^*/8\) is dyadic. This preserves the comparison class. Now
+\[
+            |T_{i j b}|=\one_{\{i=j\}}a_i
+\]
+for both tensors. The first two density matrices are unchanged, and the third is conjugated by the same isometry \(U/\sqrt8\).
+
+\panel{\topic{What remains identical}All entry magnitudes, all one-site density matrices and the spectra across every bipartition agree in these presentations. The assertions persist on all powers by taking products. An entropy test that only reads this information cannot distinguish the two directions of comparison.}
+
+The comparison does change direction when the ordered pair is reversed. The next page computes precisely how much the missing information costs.
+
+\newpage
+\heading{16}{Where the comparison separates}{THE COST OF THE MISSING CORRELATION}
+For the examples on page 15 set \(x=4^t\) with \(1\le x\le4\). By (9)--(11),
+\[
+     e^{L_X(t)}=5x,\qquad e^{L_Y(t)}=4+x^2,\qquad
+     5x-4-x^2=(x-1)(4-x).
+\]
+The curves agree at the endpoints and \(X\) has strictly larger value at every interior weight. The ratio \(5x/(4+x^2)\) reaches its maximum at \(x=2\) by \(4+x^2\ge4x\).
+
+\begin{center}
+\includegraphics[width=\linewidth]{wire-gap.pdf}
+\end{center}
+
+\panel{\topic{Exact rates}The supply \(X\) can meet the demand \(Y\) at zero rate. The reverse costs
+\[
+        \Rate(X\mid Y)=\log(5/4)=0.22314355\ldots\quad
+               \text{nats per power}.
+\]
+Equivalently the infimal exponential copy factor is \(5/4\). This is an asymptotic threshold with arbitrarily small slack. It does not assert attainment at each finite power.}
+
+\subh{The entropy calculation at the separating weight}
+At \(t=1/2\), the optimizing law is uniform on the five blocks of \(X\). For \(Y\) it is \((1,1,1,1,4)/8\). Formula (11) gives \(\log10\) and \(\log8\). The latter loses \(\log(5/4)\) to the weighted relative entropies. In \(X\), counting a block uniformly and counting a label uniformly induce the same law, so this loss is zero.
+
+It is the arrangement of labels into blocks that distinguishes the examples. Separate examinations of the marginals could not reveal the different block dimensions.
+
+\newpage
+\heading{17}{No finite list of scalar prices suffices}{AN ORDER OBSTRUCTION ALREADY ON PARALLEL WIRES}
+Suppose that \(h_1,\ldots,h_k\) were arbitrary real functions of one tensor with the property
+\[
+       X\pr Y\quad\Longleftrightarrow\quad
+                h_\ell(X)\le h_\ell(Y)\quad (1\le\ell\le k).
+\]
+There is no such finite \(k\), even on the family of page 12. No continuity, entropy or additivity assumption is needed.
+
+\subh{Encode polynomials by block multiplicities}
+Set \(x=2^t\in[1,2]\). Every nonzero polynomial \(\sum_{j=0}^d c_j x^j\) with nonnegative integer coefficients is a spectral value function on this family. Use \(c_j\) blocks of dimension \(2^j\). By (9), pointwise order on this interval is precisely the ATG comparison of these tensors.
+
+For arbitrary \(n\ge2\) take
+\[
+    x_i=1+\frac{i}{n+1},\qquad
+    a_i(x)=1-4(n+1)^2(x-x_i)^2,\qquad 1\le i\le n .
+\]
+All coefficients are integers. Choose a quadratic \(B\) whose coefficients strictly dominate the absolute values of all corresponding coefficients of the \(a_i\). Use the tensors \(P_i,Q_i\) with polynomials \(B+a_i,B-a_i\), respectively, taking \(B\) integral.
+
+\subh{Each rejected comparison needs its own coordinate}
+For \(i\ne j\) the sum of the two squared distances to \(x_i,x_j\) is at least \((x_i-x_j)^2/2\). Hence \(a_i+a_j\le0\), and \(P_i\pr Q_j\). But \(a_i(x_i)=1\) gives \(P_i\not\pr Q_i\). If one coordinate witnessed failure at two different indices, its values would obey
+\[
+ h(P_i)\le h(Q_j)<h(P_j)\le h(Q_i)<h(P_i).
+\]
+Thus at least \(n\) coordinates are needed. Take \(n>k\). \markend
+
+\panel{\topic{How strong is this?}This rules out any fixed finite collection of independently compared real scores, including a single thermodynamic potential. It does not rule out a two-input divergence after optimization, a finite algorithm using both inputs, or a countable dense set of weights in (9).}
+
+In fact the obstruction uses just three block sizes \(1,2,4\), with variable multiplicities. Tensor dimension is allowed to grow, as it is in the asymptotic problem.
+
+\newpage
+\heading{18}{Extracting a common label}{THREE WIRE DIRECTIONS AND A SHARED DIAGONAL}
+Allow several wire directions within each block. Take positive integers \(g_j,a_j,b_j,c_j\) and define
+\[
+ T=\bigoplus_j D_{g_j}\otimes\w_{AB}(a_j)\otimes
+                   \w_{BC}(b_j)\otimes\w_{CA}(c_j) .
+\]
+Each local reduction in a block is uniform on its support, with ranks
+\[
+       r_{Aj}=g_ja_jc_j,\qquad
+       r_{Bj}=g_ja_jb_j,\qquad
+       r_{Cj}=g_jb_jc_j .
+\]
+Indeed a site sees the common label and both incident edge labels, and every one of these labels is also present at another site.
+
+\panel{\topic{Diagonal extraction theorem}With \(\theta\) ranging over the three-site probability simplex, let \(s(T)=\inf_{\varphi\in\Spec}\log\varphi(T)\). Then
+\[
+ \begin{aligned}
+  s(T)&=\min_\theta\co_\theta(T)\\
+      &=\max_p\left[H(p)+\min_{i=A,B,C}\sum_j p_j\log r_{ij}\right],\\
+  \Rate(D_d\mid T)&=[\log d-s(T)]_+ .
+ \end{aligned}                                                    \tag{12}
+\]
+In particular \(D_d\pr T\) exactly when \(\log d\le s(T)\). This computes one direction of comparison, with diagonal demand. All entropies and log ranks on the right are arithmetic relative entropies by (2) and (7).}
+
+\subh{The three distances in a spectral point}
+Write \(\alpha_{ij}=\log_2\varphi(\w_{ij}(2))\). Multiplicativity and additivity give
+\[
+             \varphi(T)=\sum_j g_j a_j^{\alpha_{AB}}
+                                  b_j^{\alpha_{BC}}c_j^{\alpha_{CA}} .
+\]
+Each exponent belongs to \([0,1]\). The key extra inequality is
+\[
+                    \alpha_{AB}+\alpha_{BC}+\alpha_{CA}\ge2 .      \tag{13}
+\]
+We give a direct finite restriction proof on page 19. It never has to assume monotonicity of a marginal entropy under the arithmetic comparison.
+
+Page 19 also explains why the entire face of equality in (13) is realized. This matters because a lower bound on the exponents alone would give just one direction of (12).
+
+\newpage
+\heading{19}{The optimal triangle of distances}{PROOF OF THE DIAGONAL EXTRACTION THEOREM}
+Take a triangle of wires each of size \(N\), with labels \(x,y,z\in\{1,\ldots,N\}\). The three local coordinates are the pairs \((x,y),(y,z),(x,z)\). Choose a subset \(S\subseteq\{1,\ldots,\lfloor N/4\rfloor\}\) of size \(N^{1-o(1)}\) without a nonconstant three-term arithmetic progression.
+
+\subh{An elementary progression-free construction}
+Put \(m=\lfloor\exp\sqrt{\log N}\rfloor\). Use the largest \(k\) with \((2m)^k\le N/4\). Form the integers with \(k\) digits from \(0,\ldots,m-1\) in base \(2m\), then add one. Keep a largest class of digit vectors of fixed squared norm. There are at most \(km^2+1\) classes, so the size is at least \(m^k/(km^2+1)=N^{1-o(1)}\). In a midpoint equation the shifts cancel and there are no carries. A sphere contains no nonconstant midpoint triple by strict convexity of the squared norm. This is the classical sphere construction [B].
+
+\subh{A large exact diagonal}
+Project onto the local pairs satisfying, respectively,
+\[
+             y-x\in S,\qquad z-y\in S,\qquad (z-x)/2\in S .
+\]
+The third number is the mean of the other two. Thus the surviving triples are \(x,x+d,x+2d\) with \(d\in S\). Each local pair determines the entire triple. After relabeling this is a diagonal of size \(\sum_{d\in S}(N-2d)\ge N|S|/2\). Applying \(\varphi\) bounds this size by \(N^{\alpha_{AB}+\alpha_{BC}+\alpha_{CA}}\). Letting \(N\) grow proves (13).
+
+\subh{Minimizing the spectral value}
+Every permitted exponent triple dominates coordinatewise a triple in \([0,1]^3\) of sum two. Such triples satisfy the triangle inequalities. They are realized by triangles of perimeter two in a modular plane by [A], as on page 12. Degenerate triangles follow by a limit, sufficient for the infimum. Since the dimensions are at least one, minimizing on this face is exact.
+
+Parametrize the face by \(\alpha_{ij}=\theta_i+\theta_j\), so \(\theta_i=1-\alpha_{jk}\) at the opposite edge. Then the spectral sum is \(\sum_j\prod_i r_{ij}^{\theta_i}\). Equation (10) proves the first equality of (12). The objective there before maximization is continuous, concave in \(p\) and affine in \(\theta\) on compact simplices. Minimax interchanges the two extrema, and the minimum over \(\theta\) picks the smallest site average. Finally apply (6) to \(D_d\). \markend
+
+\newpage
+\heading{20}{An explicit three-direction example}{ONE COMMON PROBABILITY LAW FOR ALL SITES}
+Consider the direct sum of three equal wires, one on each side of the triangle,
+\[
+         T_k=\w_{AB}(k)\oplus\w_{BC}(k)\oplus\w_{CA}(k).
+\]
+Each site sees two active wires of dimension \(k\) and one inactive block. Every nontrivial cut rank equals \(2k+1\). Formula (10) gives
+\[
+            \co_\theta(T_k)=\log\!\left(
+              k^{1-\theta_A}+k^{1-\theta_B}+k^{1-\theta_C}\right).
+\]
+By the arithmetic--geometric mean inequality the minimum is \(\log(3k^{2/3})\) at equal weights. The same common law \(p=(1/3,1/3,1/3)\) realizes the maximum in (12). Its entropy is \(\log3\), and each site receives \(\tfrac23\log k\) of mean log rank.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Wire size \(k\)& Each cut rank & \(e^{s(T_k)}\) & Largest integer \(d\) with \(D_d\pr T_k\)\\
+\midrule
+\(1\)&3&3&3\\
+\(2\)&5&\(4.7622\ldots\)&4\\
+\(8\)&17&12&12\\
+\(27\)&55&27&27\\
+\(64\)&129&48&48\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\panel{\topic{A sharp threshold}At \(k=8\) the demand \(D_{13}\) passes all separate cut tests, even strictly. Yet it costs
+\[
+                    \Rate(D_{13}\mid T_8)=\log(13/12).
+\]
+Also \(D_{12}\pr T_8\) including equality at the limiting weight. The overhead to reach the largest label allowed by the cut ranks is \(\log(17/12)\).}
+
+\subh{What the common law enforces}
+Choosing a block favorable to one cut can make that same block unhelpful at a different cut. The variable \(p\) records one distribution shared by all three sites. This example is closely related to the three-wire calculation in the introduction of [A]. Formula (12) extends the diagonal test to nonuniform sums of products with a shared label.
+
+The extraction result does not determine the cost of supplying the wire network from a diagonal or comparing two arbitrary networks. Those questions also require control of the spectral values away from the minimizing face.
+
+\newpage
+\heading{21}{Crossing cuts give a false test}{A FOUR-SITE COMPARISON FORCED BY CURVATURE}
+On four sites in cyclic order \(A,B,C,D\), try optimizing the mean entropy of two balanced cuts under a common product of four invertible rational local maps,
+\[
+     J_\times(T)=\sup_g\frac{H_{AB}(gT)+H_{AD}(gT)}{2}.
+\]
+Each entropy considered separately is bounded by log cut rank. The cuts cross, so the supports used for one do not form a nested family with those for the other.
+
+\panel{\topic{Counterexample}For an integer \(r\ge2\) let
+\[
+ X=\w_{AC}(r)\otimes\w_{BD}(r),\qquad
+ Y=\bigoplus_{e\in\{AB,BC,CD,DA\}}\w_e(r^3).
+\]
+Then \(X\pr Y\) for every such \(r\). But at \(r=25\),
+\[
+         J_\times(X)=\log625>\log520\ \ge\ J_\times(Y).
+\]
+Thus this natural test can reject a conversion that ATG permits even after optimizing over all separate invertible filters on one copy.}
+
+\subh{Why ATG permits it}
+Put \(d_{ij}=\log_2\varphi(\w_{ij}(2))\). By [A, extension of a modular spectral space and squared midpoint inequality], after identifying points at zero distance these distances embed in a geodesic \(\operatorname{CAT}(0)\) space. Consequently
+\[
+           d_{AC}^2+d_{BD}^2
+                      \le d_{AB}^2+d_{BC}^2+d_{CD}^2+d_{DA}^2 .
+\]
+Indeed take the midpoint \(m\) of \(A,C\). Bound \(d_{BD}^2\) by \(2d_{Bm}^2+2d_{Dm}^2\) and apply the squared midpoint inequality twice.
+
+If \(s\) is the maximum of the four side lengths, then \(d_{AC}+d_{BD}\le2\sqrt2\,s\le3s\). The wire formula on page 12 now gives
+\[
+       \varphi(X)=r^{d_{AC}+d_{BD}}\le r^{3s}
+                \le\sum_{e\ {\rm side}} r^{3d_e}=\varphi(Y).
+\]
+This proves \(X\pr Y\) by spectral comparison in [A]. It is a genuinely arithmetic input to the example.
+
+Both cuts of \(X\) cross both independent diagonal wires. The unfiltered marginal is uniform on \(r^2\) levels in either case. This achieves the rank bound \(J_\times(X)=2\log r\).
+
+\newpage
+\heading{22}{Bounding every common filter}{A LOCAL PROJECTION ARGUMENT FOR THE CROSSING EXAMPLE}
+Fix an invertible local filter at each site of \(Y\) on page 21. At site \(i\), let \(L_i\) be the span of the filtered inactive vectors from the two blocks whose edge misses \(i\). This space has dimension at most two. Let \(U_i=L_i^\perp\). Use the orthogonal projections onto these two spaces at each site to split the normalized filtered vector into branches with patterns \(f\in\{L,U\}^4\). Write \(p_f\) for the squared norm of each branch.
+
+\subh{Which patterns can occur?}
+Each block has a fixed inactive vector at the two sites off its edge. Thus only nine patterns can occur. The average of the two cut entropies on each nonzero normalized branch is bounded as follows.
+
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Sites projected to \(U\)& Count & Bound on mean entropy\\
+\midrule
+None or just one & 5 & \(\log4\)\\
+Two neighboring sites & 4 & \(\tfrac32\log r\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row each balanced cut has at least one side with both sites in \(L\), hence rank at most four. In the second row only the block on that particular edge survives. It has rank one at the cut keeping the edge together and rank at most \(r^3\) at the other cut. Projections cannot increase that rank.
+
+\subh{Controlling interference}
+For either cut first pinch the row reduced density matrix by the row patterns. Pinching is an average of unitary conjugations, so entropy can only increase. Off-diagonal terms from distinct column patterns already disappear in the partial trace. The pinched matrix is therefore the mixture of the branch reductions with weights \(p_f\).
+
+The entropy of such a mixture is at most \(H(p)+\sum_f p_f H_f\). For example, for the mixture \(\gamma=\sum_f p_f\gamma_f\) use \(\gamma\ge p_f\gamma_f\) and operator monotonicity of the logarithm to bound \(\Ent(\gamma_f\Vert\gamma)\le-\log p_f\) on the supports. The average of these divergences is the entropy increase over the mean. Apply the bound to both cuts with the same \(p\). The finite Gibbs maximum as in (10) yields
+\[
+           J_\times(Y)\le\log(5\cdot4+4r^{3/2}).
+\]
+At \(r=25\) this proves the claimed strict inequality. \markend
+
+\panel{\topic{Limit of the argument}This rules out the displayed one-copy test. The proof does not give the same bound for filters mixing all copies within a site. We draw no conclusion here about regularizing this crossing functional.}
+
+\newpage
+\heading{23}{What changes for the winding data?}{RETURN TO THE ARITHMETIC EXAMPLE AT FIFTEEN}
+In [8, pp.~4--7] the two prime legs at \(3,5\) allow winding tables
+\[
+ X_a=\begin{pmatrix}6&2&-2&2\\-2&2&-2&-6\end{pmatrix}
+       + a\begin{pmatrix}1&-1&-1&1\\-1&1&1&-1\end{pmatrix}.
+\]
+Every table has rank two. By (6), \(\Rate(X_a\mid X_0)=\Rate(X_0\mid X_a)=0\). In particular the entropy rate cannot distinguish the bare tables of two admissible Dirac operators at \(a=0,2\) with different minimum-height penalties.
+
+\subh{Remember the one-prime references}
+The even reference vectors are \(\eta_3=(1,1)^\mathsf{T}/2\) and \(\eta_5=(1,0,0,1)^\mathsf{T}/2\). Retain the single-prime distributions within the matrix as in [8],
+\[
+          Z_a=\begin{pmatrix}0&\eta_5^\mathsf{T}\\
+                         \eta_3& X_a\end{pmatrix}.
+\]
+The row and column sums of \(X_a\) are \(\alpha=(8,-8)^\mathsf{T}\) and \(\beta=(4,4,-4,-4)^\mathsf{T}\). Since \(X_0=\alpha\eta_5^\mathsf{T}+\eta_3\beta^\mathsf{T}\), subtracting multiples of the new row and column leaves \(X_a-X_0\) in the lower block. Its row and column sums vanish. Splitting each space into the reference line and the kernel of summation gives \(\rk Z_a=2+\rk(X_a-X_0)\).
+
+\panel{\topic{Exact cost of the extra direction}For \(a\ne0\),
+\[
+        \Rate(Z_a\mid Z_0)=\log(3/2),\qquad
+        \Rate(Z_0\mid Z_a)=0 .
+\]
+The relative entropy rate detects the extra independent correlation once the reference data are retained. It does not measure the earlier height penalty \(4|a|\log2\), which also depends on the magnitude of the change.}
+
+\subh{Implication for the geometry}
+The arithmetic state and trace have provided a clock, a label price and a way to test candidate outputs. No change to the Dirac operator, its transverse metric or its index is used. Which tensor encodes a comparison of operators still matters. Omitting the reference lines erases the distinction even with the full optimization over modular experiments.
+
+\newpage
+\heading{24}{What is intrinsic, and what is open?}{RECOGNIZING THE RADIX FROM THE MARKED FACTOR}
+The dyadic experiment has an intrinsic starting frequency in this particular adelic window. For the modular character \(q^{-it}\) write \(P_q\) for the join of the initial supports of its eigenoperators, using zero if there is none. Define
+\[
+      K=\log(h/\inf\operatorname{spec} h),\qquad
+      B_q=\one_{[\log q,\infty)}(K)\quad(q>1).
+\]
+By [20, pp.~3--4], \(K=s\), and \(P_q\) for a positive rational \(q\) is the source of the partial transformation \(x\mapsto qx\). Only positive rational labels occur. The real coordinate forces \(P_q\le B_q\).
+
+\panel{\topic{First full source}In the window of page 3,
+\[
+          2=\min\{q>1:B_q\ne0,\ P_q=B_q\}.
+\]
+Both sides of the projection test are determined by the trace and the arithmetic state. It does not require a choice of coordinates on the prime factors.}
+
+\subh{Proof}
+At \(q=2\), every point of \(B_2\) remains in the window after doubling. Indeed the real depth decreases by \(\log2\), and finite valuations can only increase. This strip has positive measure. For rational \(1<q<2\) the reduced denominator has a prime divisor \(p\). The strip meets \(E_1\) in a set of positive measure since \(\log q<\log2\). A positive fraction there has \(p\)-component a unit, and so fails finite integrality after multiplication by \(q\). Thus \(P_q<B_q\). Irrational \(q\) have no such eigenoperators. \markend
+
+\subh{How far this takes us}
+Consequently the first full source selects the frequency \(\log2\). Any phase choice on its restricted partial isometry gives the same normalized response on page 4. In this sense the arithmetic factor already carries a dyadic experiment. The characterization is specific to the state, trace and chosen window. It does not establish uniqueness among all possible clocks or testing schemes.
+
+The next open step is to explain why a tensor should be represented by these entrywise probes and why the permitted transformations should be precisely the local, linearly priced ones. An intrinsic construction would have to retain the partition in the example on page 10 and pass the correlation and crossing tests on pages 15 and 21. The entropy reformulation proves equivalence once those operations are specified.
+
+\newpage
+\heading{25}{Verification and sources}{WHAT THE PROOFS USE}
+The operational equivalence on page 7 and the first equality on page 8 use the comparison definition. The spectral expression uses the comparison theorem of [A]. The three-site identifications also use existence of a modular plane and its diagonal law. The four-site rejection uses the curvature theorem. These are inputs from a research preprint. The calculations here do not independently verify those theorems.
+
+\subh{Reproduce the finite calculations}
+In the \texttt{entropy} directory, open \texttt{entropy.html} locally or use Python 3.10 or later. The following commands require only the standard library.
+{\small\begin{verbatim}
+python3 entropy.py probe 1 10
+python3 entropy.py probe 1073741825/1048576 10
+python3 entropy.py profile 4,4,4,4,4 1,1,1,1,16 --theta 0.5
+python3 entropy.py triangle 8 13
+python3 entropy.py extract 2,3,4,6 3,2,9,2
+python3 entropy.py crossing 25
+python3 check_entropy.py
+\end{verbatim}}
+The phase distances are computed as exact fractions. The trigonometric responses and logarithms are numerical. The profile command evaluates a given weight and the mesh bounds of page 12. A plot alone cannot certify all the inequalities in (9). For the featured pair page 16 gives an exact maximum.
+
+\subh{References}
+{\small
+\textbf{[A]} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}}, December 2026 preprint cited in the supplied ATG survey. Relevant passages cover \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L925-L1097}{Definition 5.1 and Lemmas 5.2--5.3}, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L638-L726}{wire distances and the midpoint inequality}, the \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L819-L828}{flat diagonal law} and \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L1232-L1303}{modular extension and Euclidean flats}.
+
+\textbf{[R]} H. Araki, \emph{Relative entropy of states of von Neumann algebras}, Publ. RIMS 11 (1976), 809--833. M. Takesaki, \emph{Theory of Operator Algebras II}, Springer, 2003. We use the trace-density specialization and the modular group in a finite factor.
+
+\textbf{[Q]} M. Christandl, P. Vrana and J. Zuiddam, \href{https://arxiv.org/abs/1709.07851}{\emph{Universal points in the asymptotic spectrum of tensors}}. The ordinary spectrum motivates (8). Its monotonicity statements are not assumed for the dyadic order.
+
+\textbf{[B]} F. A. Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression}, Proc. Natl. Acad. Sci. USA 32 (1946), 331--332.
+
+\textbf{[8], [19], [20]} In this series see \texttt{comparison/atg-comparison.pdf} pp.~2--7 for the two-prime tables, \texttt{modular/atg-modular.pdf} pp.~4--9 for the Haar factor and \texttt{measured/atg-measured.pdf} pp.~2--7, 13--14 for the window, winding and price identities.
+}
+\end{document}
