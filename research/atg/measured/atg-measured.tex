@@ -1,0 +1,664 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={The trace, the state and ATG distance},pdfsubject={Reconstructing the arithmetic precision and measuring rational height with a semifinite Dirac operator}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}TRACE AND STATE \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Distance, height and modular time}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.08}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Af}{\A_f}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\La}{\Lambda}
+\newcommand{\DA}{D_{\rm ATG}}
+\newcommand{\CJ}{\mathcal J}
+\newcommand{\CR}{\mathcal R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\N}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\KK}{\mathbb K}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ht}{\operatorname{ht}}
+\newcommand{\Alg}{\mathcal B}
+\newcommand{\Co}{\mathcal C}
+\newcommand{\Dx}{\mathcal D}
+\newcommand{\Cart}{\mathcal L}
+\newcommand{\Tx}{\mathfrak T}
+\newcommand{\allp}{\mathcal V}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\vis}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+
+\heading{01}{The trace, the state and ATG distance}{NOTE 20 \quad / \quad ARITHMETIC TENSOR GEOMETRY}
+In the finite adelic factor of note 19, the trace measures dimension and the arithmetic state supplies modular time. Together they also determine a radial coordinate. The main step here is to recover the finite places from the domains of the modular eigenoperators. This turns the coefficient algebra into an active part of the Dirac geometry.
+
+\panel{\topic{Three results}Let \(R\) be the arithmetic corner, \(\tau\) its normalized trace, \(\psi\) its faithful normal state, and \(h=d\psi/d\tau\). In its diagonal algebra the observable
+\[
+    K=\log h-\inf\operatorname{spec}(\log h)
+           \quad\text{satisfies}\quad d_{\rm ATG}(x,0)=\frac1{1+K(x)} .
+\]
+The pair of measures and the modular action recover all the finite valuations. Within the family of adelic windows on page 5 the state determines the measured coordinates up to one simultaneous multiplication by a finite unit. That ambiguity preserves distance.
+
+Let \(q=a/b\ne1\) be a positive rational in lowest terms. For each nonzero coefficient \(x_q\) of modular frequency \(-\log q\), a new semifinite operator gives
+\[
+       \boxed{\ \frac{\|[\Dx,1\otimes x_q]\|}{\|x_q\|}
+               =\log\max(a,b).\ }
+\]
+The original point metric, the gap \(1/2\) and the winding index \(2\) survive. An extension \(\Dx_\eps\) keeps this formula and measures the distance between the two functionals directly on the coefficients. At its sharp scale, \(d_\eps(\tau,\psi)\simeq0.396049\).}
+
+\subh{Why the distinction matters}
+The shift \(101/100\) has modular speed about \(0.00995\) and arithmetic cost about \(4.61512\). Divisibility explains the difference. We can read the cost from the operator or from two trace indices. The signed local commutators also reproduce the adelic height of an arbitrary rational tensor.
+
+The construction uses a specified arithmetic state and the previous self-dual operator. It does not derive a unique spectral triple from an abstract finite factor. The new auxiliary operators and their masses are explicit choices. Page 22 proves that the exact height bound on all nonzero frequencies forces the two distance measurements to differ on some cylinders. Page 16 gives an optional extension reversing both time actions by Fourier duality and exchange of the two coefficient factors.
+
+{\small\color{teal}Pages 2--7 reconstruct the arithmetic data. Pages 8--11 compute distances between states. Pages 12--18 construct the operator and its tensor version. Pages 19--23 separate the coefficient states and explain the limits and checks.}
+
+\newpage
+\heading{02}{What data enter the geometry?}{CONTINUOUS OBSERVABLES AND MEASURABLE COEFFICIENTS}
+Put \(\A=\R\times\Af\), \(\Zh=\prod_p\Z_p\) and \(G=\Q^\times\). Use the action \(U_qfU_q^*(x)=f(q^{-1}x)\), additive Haar measure \(d\lambda\,dy\) with \(\mu_f(\Zh)=1\), and the identity-coefficient expectation \(E\). All logarithms are natural except where bits are specified. The mathematical results below are relative to this adelic model.
+
+\subh{The continuous part}
+Use \(B=C_0(\A)\rtimes G\) with \(\Alg=\Lip_c(\A,d)\rtimes_{\rm alg}G\). The precision of a difference and the resulting distance [2, 6] are
+\[
+\begin{split}
+ k_f(y)&=\inf_p[1+v_p(y_p)]_+\log p,\qquad
+ k(t,y)=\min\{[-\log|t|]_+,k_f(y)\},\\
+ d(x,x')&=(1+k(x-x'))^{-1}.
+\end{split}
+\]
+Use infinite precision at a zero coordinate. The faithful representation on \(\HH\) and \(D=\DA\) are those of [6]. We use its local compactness, its commutator bounds, \(|D|\ge1/2\), and the index calculation of [17]. The point states are \(\delta_x E\). Rational dilations act on the representation, and points on one orbit remain distinguishable.
+
+\subh{The finite part}
+The Haar weak closure \(\M=L^\infty(\A)\rtimes G\) is a hyperfinite \(\II_\infty\) factor [C]. Its trace integrates \(E\), by the product formula. Let \(s=-\log\lambda\) for \(\lambda>0\) and use
+\[
+ W=\{(e^{-s},y): y\in\Zh,\ 0\le s\le k_f(y)\},
+ \qquad e=\one_W,\qquad R=e\M e.
+\]
+Write \(V=\int_W e^{-s}\,ds\,dy\) and \(Z=\int_W ds\,dy\). The two normal functionals are
+\panel{\[
+ \tau(x)=V^{-1}\int_W E(x)e^{-s}ds\,dy,\qquad
+ \psi(x)=Z^{-1}\int_W E(x)ds\,dy .
+\]
+Both are faithful states. Only \(\tau\) is tracial. The finite factor \(R\) has unit \(e\), also denoted by \(1\). The two coordinate measures are equivalent.}
+
+We retain these two algebras. Compression \(b\mapsto ebe\) gives states on \(B\) by composition, but generally fails to preserve products. The finite factor has \(K_1(R)=0\), so a direct substitution would discard the original winding witness [19, pp.~8--9].
+
+\newpage
+\heading{03}{Depth from the relative density}{THE COCYCLE RELATIVE TO THE TRACE}
+Let \(h\) be the positive, injective trace density of \(\psi\), affiliated with \(R\). The semifinite density formula for the Connes cocycle and modular group [T] gives
+\[
+ (D\psi:D\tau)_t=h^{it},\qquad \sigma_t^\psi=\Ad h^{it},\qquad
+ h=\frac VZ e^s .
+\]
+The trace has trivial modular flow. The additive scalar in \(\log h\) drops out of conjugation. Since arbitrarily thin strips at \(s=0\) have positive measure, \(c=\inf\operatorname{spec} h=V/Z\). Thus the operator \(K=\log(h/c)\) is exactly multiplication by \(s\).
+
+\panel{\topic{Radial identity}Inside \(W\) the defining minimum for \(k\) is attained by the real coordinate, so \(k(x)=K(x)\). In particular the bounded operator \((1+K)^{-1}\) is the restriction of the ATG distance to the fixed ad\`ele \(0\). This is a statement about a diagonal function. The fixed ad\`ele itself has Haar measure zero.}
+
+\subh{An exact law for the observable}
+Let \(L_n=\lcm(1,\ldots,n)\) and \(E_n=\one_{[\log n,\log(n+1))}(K)\). Away from endpoints, \(k_f(y)\ge s\) in this interval means \(p^{1+v_p(y_p)}>n\) for every prime, equivalently \(y\in L_n\Zh\). Hence
+\[
+ \tau(E_n)=\frac{1}{Vn(n+1)L_n},\qquad
+ \psi(E_n)=\frac{\log(1+1/n)}{ZL_n}.                             \tag{1}
+\]
+The normalization sums give \(V\simeq0.6024088881\), \(Z\simeq0.9685743910\). Both are finite since \(L_n\ge2^n/(n+1)\) [19, p.~4]. The law of \(K\) has all exponential moments under either state. Conversely \(V=1/(2\tau(E_1))\) and \(Z=\log2/\psi(E_1)\).
+
+\subh{The modular operator measures differences}
+In standard form on \(L^2(R,\tau)\), \(\log\Delta_\psi\) acts by left \(K\) minus right \(K\). On the graph carrying \(x\) to \(qx\), its value is \(K(qx)-K(x)=-\log q\). Thus the cocycle relative to the trace supplies absolute depth after normalization. The Tomita--Takesaki group on the algebra measures its change along an arrow.
+
+\newpage
+\heading{04}{How to recover a prime valuation}{THE DOMAINS OF THE MODULAR EIGENOPERATORS}
+For \(q\in\La=\Q^\times_{>0}\) use objects defined by the state alone,
+\[
+ R_q=\{a\in R:\sigma_t^\psi(a)=q^{-it}a\ \text{for every }t\},\qquad
+ P_q=\bigvee_{a\in R_q}\supp(a^*a).
+\]
+Fourier coefficients in the crossed product show that \(R_1=\Cart=L^\infty(W)\) and \(R_q=\Cart w_q\), \(w_q=eU_qe\). Indeed the time characters are distinct and negative labels have no arrows inside \(W\). It follows that \(P_q=w_q^*w_q\) is the indicator of \(W\cap q^{-1}W\). The partial transformation \(x\mapsto qx\) itself is intrinsic. A partial isometry in \(R_q\) with full initial support \(P_q\) differs from \(w_q\) by a diagonal phase and acts identically on \(\Cart\).
+
+\panel{\topic{Reconstruction theorem}For each prime \(p\) and \(j\ge1\),
+\[
+ \boxed{\quad F_{p,j}:=\bigvee_{v_p(q)\le-j}P_q
+                    =\one_{\{v_p(y_p)\ge j\}}.\quad}                  \tag{2}
+\]
+All equalities in the measured algebra are modulo null sets. Consequently \(N_p=\sum_{j\ge1}F_{p,j}\) recovers \(v_p(y_p)\) as an affiliated observable.}
+
+\subh{Proof}
+For any arrow on the left, \(qy\) is integral. This implies \(v_p(y_p)\ge j\) at its source. For the converse, the set of targets with unit \(p\)-component has positive measure already in \(E_1\). Almost every source reaches that set. Indeed the reduction of the rational equivalence relation to \(W\) is ergodic, since a saturated set gives a central projection in the factor. On an arrow to such a target \(v_p(q)=-v_p(y_p)\). Countability permits a common conull set for all primes and thresholds. \markend
+
+\subh{What the recovered observables measure}
+We now have \(K_\infty=K\) and \(K_p=(\log p)N_p\). In particular
+\[
+ k_f(y)=\inf_p(K_p+\log p),\qquad
+ K_v(qx)-K_v(x)=-\log|q|_v .                                     \tag{3}
+\]
+For instance \(\{v_2(y_2)\ge2\}\) is recovered by joining the source projections for reduced denominators divisible by four. The finite increments in (3) are derived coordinate differences. Only the real one is needed for the prescribed modular time. No extra state was chosen at any prime.
+
+\newpage
+\heading{05}{Which windows give the same state?}{RIGIDITY WITHIN A FAMILY OF ADELIC CUTS}
+Allow \(0<F(y)<\infty\) almost everywhere with \(F\in L^1(\Zh,dy)\). Replace \(k_f\) by \(F\) in the cut of page 2, and define \(R_F,\tau_F,\psi_F\) by the same normalization. The trace is the unique normalized normal trace. The density still recovers \(s\), and the proof of (2) still applies since the set above any positive-measure set of finite coordinates has positive measure.
+
+\panel{\topic{Classification within this family}A normal state-preserving isomorphism between the corners for \(F\) and \(G_0\) exists exactly when there is \(u\in\Zh^\times\) such that
+\[
+                    G_0(uy)=F(y)\quad\text{almost everywhere}.
+\]
+In the direction from the first measured space to the second the induced coordinate map has the form \((\lambda,y)\mapsto(\lambda,uy)\). This statement concerns the diagonal action. Extra phases on arrows can remain.}
+
+\subh{Proof}
+An isomorphism preserves the trace density, the centralizer and the subspaces \(R_q\). Dualizing its diagonal restriction gives a measure-class isomorphism of the standard spaces (use the inverse if necessary). By pages 3--4 it takes the form \((\lambda,y)\mapsto(\lambda,y')\), carries each \(q\)-arrow to a \(q\)-arrow and preserves every valuation. Outside a null set all \(y_p\) are nonzero. Thus \(u_p=y'_p/y_p\) is unit valued and invariant along the relation. Ergodicity makes each \(u_p\) constant almost everywhere. A countable intersection gives the single \(u\). The map sends one window onto the other modulo null sets. Fubini gives the claimed equality. Conversely the unit change preserves Haar measure, commutes with rational dilations and preserves \(s\). It induces the required isomorphism. \markend
+
+\subh{A conditional selection principle}
+For any such cut, the radial identity of page 3 holds exactly when \(F\le k_f\) almost everywhere. The original window is the largest one with that property. The excess \(Z-Z_F=\int(k_f-F)\,dy\) is then nonnegative, and vanishes only for equality. This selects the window if one asks to retain every point satisfying that identity.
+
+The measurable reconstruction in this model is up to an isometry. Multiplication by \(u\) preserves the valuations of all differences. Absolute residues such as \(1\bmod 15\) still require a marking. The argument uses the adelic realization and does not classify arbitrary states on a hyperfinite factor.
+
+\newpage
+\heading{06}{Time, height and transverse distance}{RECOVERING THE ARITHMETIC COMPARISON ON ONE ARROW}
+Write \(q=a/b>0\) in lowest terms. For a place \(v\) set
+\(\eta_v(q)=-\log|q|_v\). The product formula makes \(\sum_v\eta_v(q)=0\), with only finitely many nonzero terms. The numeric labels \(q\) can be read as the exponentials of the negative modular frequencies in the chosen time unit.
+
+\subh{The optimal subset of places}
+The log of the height of the pair \((1,q)\) with the maximum norm at every place is
+\panel{\[
+ \begin{split}
+ \Ht(q)&=\sup_{S\text{ finite}}\left|\sum_{v\in S}\eta_v(q)\right|
+     =\tfrac12\sum_v|\eta_v(q)|\\
+     &=\sum_v\log^+|q|_v=\log b+\log^+q=\log\max(a,b).
+ \end{split}                                                        \tag{4}
+\]
+Take all positive terms or all negative terms. The two totals agree in absolute value. This is the scalar dilation cost of [2]. Page 17 treats the Euclidean real norm for tensors separately.}
+
+For \(101/100\), \(\eta_{101}=\log101,\ \eta_2=-2\log2,\ \eta_5=-2\log5\), and \(\eta_\infty=-\log(101/100)\). Summing just the positive terms gives \(\log101\). For \(q=(m+1)/m\) the height diverges as the modular speed tends to zero. The frequency determines the rational number exactly, but height is discontinuous in the real topology.
+
+\subh{Distance along an arrow}
+For \(x=(\lambda,y)\) and \(qx\) in the arithmetic window, \(q\ne1\), one can also measure the actual transverse displacement. All finite components of the difference are integral. Thus
+\[
+ \frac1{d(x,qx)}-1=
+ \min\left\{[K(x)-\log|1-q|]_+,\;
+      \inf_p \big(K_p(x)+(1+v_p(1-q))\log p\big)\right\}.             \tag{5}
+\]
+This is a function of the source observables and the arrow label. At \(q=1\) the distance is zero. The cost in (4) is independent of the source. The distance in (5) can vary on the same graph. For example, on the doubling graph \(d(x,2x)=d(x,0)\).
+
+\newpage
+\heading{07}{The same cost from a winding index}{A REFERENCE MEASURE INSIDE THE FACTOR}
+Let \(E_1\) denote the first shell \(1/2<\lambda\le1\). Every finite integral coordinate occurs here. Conditional on this shell, both states have the same finite marginal \(dy\). For an integer \(m\ge1\) define
+\[
+  F_m=\bigwedge_{p^j\parallel m} F_{p,j},\qquad
+  A_m=E_1F_m,\qquad F_1=1 .
+\]
+Then \(F_m=\one_{m\Zh}(y)\). Be careful to distinguish \(F_m\) from the source \(P_m\) of the dilation by \(m\), which tests \(\lambda\le1/m\). In particular
+\[
+        \frac{\tau(A_m)}{\tau(E_1)}
+        =\frac{\psi(A_m)}{\psi(E_1)}=\frac1m .                        \tag{6}
+\]
+
+\subh{A dimension measurement}
+Use \(u_{15},u_3\) of [19, p.~8], increasing windings on the real interval \((1/2,1)\) over \(1\bmod 15\) and \(1\bmod3\). Let \(u=u_{15}\oplus u_3^*\), with odd pairing \(6-4=2\). For a coefficient projection \(r\), put \(u(r)=1+(u-1)\otimes r\). Its index under extension of scalars is \(2\tau(r)\). Page 14 proves this also for our new operator. Set \(I_m=\Ind(u(A_m))\).
+
+\panel{\topic{Two readings of a rational number}For \(q=a/b\) reduced,
+\[
+ I_m=\frac1{mV},\qquad
+   -\log q=\log\frac{I_a}{I_b},\qquad
+   \Ht(q)=\log\frac{I_1}{\min(I_a,I_b)} .                            \tag{7}
+\]
+The modular frequency and the height use different comparisons of the same dimensions. Their normalization cancels.}
+
+The trace also sees how prime conditions combine. Since \(A_m A_n=A_{\lcm(m,n)}\), the ratio of the joint conditional probability to the product is \(\gcd(m,n)\). Distinct prime powers at different primes are independent on \(E_1\). The common factor measures exactly the redundancy in repeated divisibility tests.
+
+Only the trace is used as an index functional. The state participates in reconstructing the projections. Applied directly to equivalent projections \(w_q^*w_q,w_qw_q^*\), it assigns weights in ratio \(1:q^{-1}\), so it cannot replace dimension.
+
+\newpage
+\heading{08}{From points to probability measures}{A DISTANCE THEOREM FOR THE ORIGINAL SELF-DUAL OPERATOR}
+Write \(X=[0,1]\times\Zh\). Any probability \(\mu\) on \(X\) gives a state \(\omega_\mu(b)=\int_X E(b)\,d\mu\) of \(B\). In particular the restrictions \(\omega_\tau(b)=\tau(ebe)\) and \(\omega_\psi(b)=\psi(ebe)\) use precisely the two measures of page 2 extended by zero. We measure them on the continuous algebra. The expression \(ebe\) is taken in the Haar representation.
+
+\panel{\topic{Transport formula}For all Borel probability measures on \(X\),
+\[
+ \begin{split}
+ d_D(\omega_\mu,\omega_\nu)
+ &:=\sup_{\substack{b=b^*\in\Alg\\\|[D,b]\|\le1}}
+                 |\omega_\mu(b)-\omega_\nu(b)|\\
+ &=\inf_{\pi\in\Pi(\mu,\nu)}\int_{X\times X} d(x,x')\,d\pi(x,x')
+      =W_1^d(\mu,\nu).
+ \end{split}                                                       \tag{8}
+\]
+Here \(\Pi(\mu,\nu)\) consists of couplings with these marginals. This extends the point formula to the whole strip for the calibrated operator.}
+
+\subh{Why the support restriction works}
+The upper bound follows from \(\Lip_d(Eb)\le\|[D,b]\|\) [6, p.~12]. For the converse take any real \(1\)-Lipschitz test on \(X\). The diameter is one, so subtracting a constant puts its values in \([-1/2,1/2]\). Prescribe zero off the open set
+\[
+             O=(-1/2,3/2)\times\Zh .
+\]
+Every point of \(X\) is at least \((1+\log2)^{-1}>1/2\) from \(O^c\), since finite nonintegrality costs one and the real gap is otherwise at least \(1/2\). Thus these joint prescriptions are \(1\)-Lipschitz. Extend by the McShane formula \(\inf_z(f(z)+d(x,z))\) over the prescribed set, then clip to the same range.
+
+The extended test is supported in the closure of \(O\), a translate of the exact window allowed in [6, pp.~8--12]. Hence its commutator norm is at most one. Kantorovich--Rubinstein duality on compact \(X\) now gives (8). \markend
+
+In particular \(d_D\) on these states metrizes weak convergence of the coordinate probabilities. The conclusion uses the uniform window estimate, which is stronger than knowing just the distances between points.
+
+\newpage
+\heading{09}{Distance between two residue classes}{A FINITE FORMULA WITH EXACT RATIONAL WEIGHTS}
+Condition either state on \(E_1\) and the finite cylinder \(r+b\Zh\), \(b\ge1\). Compare it to the same type of state on \(E_1\) and \(s+c\Zh\). The real marginal is common to the pair and independent of each finite marginal. Coupling the real coordinates identically attains the lower bound from forgetting them. Thus both the trace comparison and the modular comparison give the same answer.
+
+\subh{Matching at a finite resolution}
+Use \(L_n\) from page 3, \(B_n=\gcd(b,L_n)\), \(C_n=\gcd(c,L_n)\), and put
+\[
+ M_n=\one_{\gcd(B_n,C_n)\mid (r-s)}
+              \frac{\min(B_n,C_n)}{\lcm(B_n,C_n)},\qquad M_1=1 .
+\]
+The two reduced laws modulo \(L_n\) are uniform on their allowed residues, of masses \(B_n/L_n\) and \(C_n/L_n\). Their overlap is \(M_n\) by the Chinese remainder theorem. This is the greatest possible probability of agreement through this resolution.
+
+\panel{\topic{Exact distance}Write \(w(n)=(1+\log n)^{-1}\). The distance in (8) for either comparison is
+\[
+           \boxed{\ \sum_{n\ge2} w(n)(M_{n-1}-M_n).\ }                \tag{9}
+\]
+Only prime powers dividing \(b\) or \(c\) contribute. The sum ends once \(\lcm(b,c)\mid L_n\). A final overlap \(M_n>0\) can be matched identically.}
+
+\subh{Simultaneous optimality}
+The cost of two finite points is \(w(n)\) at the first \(n\) for which their reductions disagree. Equivalently it is the sum of \(w(j)-w(j+1)\) over all resolutions \(j\ge2\) where they disagree. Thus the overlap bounds give a lower bound, and summation by parts gives (9).
+
+At the final finite resolution, match all common mass in each class with equal coordinates, using the identical Haar tails. Move up the nested partitions. Inside each parent match as much of the remaining mass as possible across its children. Each child has surplus of at most one sign, so this realizes exactly the overlap at the parent without changing any finer match. Iteration ends with all mass matched at the root. This proves attainment at every level. \markend
+
+\newpage
+\heading{10}{An optimal coupling at two primes}{THE FIRST DIFFERING DIGIT SETS THE COST}
+Consider the conditional distributions on the multiples of \(2\) and the multiples of \(3\) in the first shell. Agreement without any digit costs nothing to arrange. At the first step only half of the multiples of \(3\) can match the even side. Modulo \(6\) only the residue \(0\) is common. Its masses are \(1/3\) and \(1/2\).
+
+\begin{center}
+ \includegraphics[width=.98\linewidth]{overlap.pdf}
+\end{center}
+{\small\color{teal}Each bar is one unit of coupled probability. A first failure at \(2\) costs \(w(2)\), a first failure at \(3\) costs \(w(3)\), and the remaining third can be coupled identically.}
+\panel{\[
+ \begin{split}
+ d_D(\omega_{2,0},\omega_{3,0})
+      &=\frac12\,w(2)+\frac16\,w(3)\\
+      &=\frac1{2(1+\log2)}+\frac1{6(1+\log3)}
+                \simeq 0.3747256142 .
+ \end{split}
+\]
+This holds using the trace for both conditionings or the arithmetic state for both.}
+
+\subh{An explicit plan}
+Use masses in sixths on pairs of residues modulo six. Put two at \((0,0)\), one at \((2,0)\), one at \((2,3)\) and two at \((4,3)\). For every pair use a common Haar tail \(6z\) added to both entries. The two marginals are uniform on their respective classes. The first two sixths coincide, one sixth first differs modulo three, and the remaining three sixths already differ modulo two.
+
+\subh{What is visible at one prime}
+Comparing all integral coordinates with the multiples of \(p\) gives \((1-1/p)/(1+\log p)\). Comparing two distinct residues modulo \(p\) gives \(1/(1+\log p)\). Their ratio is the conditional trace of the complement of the divisibility projection. Thus distance and dimension can be read in the same experiment.
+
+\newpage
+\heading{11}{How far apart are the two states?}{THE WHOLE WINDOW, WITHOUT CONDITIONING}
+Write \(\rho=\omega_\tau\), \(\omega=\omega_\psi\) for the two states on \(B\) of page 8. The density ratio on the coordinate measures is \(h=c/\lambda\), with \(c=V/Z\simeq 0.6219541769\). The trace puts more weight on the region with \(\lambda>c\). The state puts more weight near zero.
+
+\subh{Explicit bounds on the spectral distance}
+On \(X\) the coordinate \(\lambda\) is \(1\)-Lipschitz since \(r\le(1-\log r)^{-1}\) for \(0<r\le1\). Its two means are
+\[
+   \rho(\lambda)=\frac1{2V}\sum_{n\ge1}
+                  \frac{n^{-2}-(n+1)^{-2}}{L_n},\qquad
+   \omega(\lambda)=\frac VZ .
+\]
+These denote integration on \(X\), with an extension as in page 8 for the difference. Keeping all common mass fixed and transporting only the excess costs at most total variation, since \(d\le1\). As \(c>1/2\), the positive part of \(\rho-\omega\) lies in the full first shell.
+\panel{\[
+ \boxed{\quad \rho(\lambda)-c\ \le\ d_D(\rho,\omega)\
+             \le\ \frac{1-c}{V}+\frac{\log c}{Z} .\quad}             \tag{10}
+\]
+The lower and upper bounds are approximately \(0.06675149\) and \(0.13726012\). The right side integrates \(1/V-1/(Z\lambda)\) on \((c,1]\). An exact optimum for the entire window is open here.}
+
+\subh{Two directions of relative entropy}
+In the finite factor the trace density is one, so the relative entropies in nats [T] reduce to ordinary integrals. With \(\ell_n=\log n\), write
+\[
+ \begin{split}
+ S(\psi\Vert\tau)&=\log c+\psi(K)
+       =\log c+\frac1{2Z}\sum_n\frac{\ell_{n+1}^2-\ell_n^2}{L_n},\\
+ S(\tau\Vert\psi)&=-\log c-\tau(K)
+       =-\log c-\frac1V\sum_n
+          \frac{(1+\ell_n)/n-(1+\ell_{n+1})/(n+1)}{L_n}.
+ \end{split}
+\]
+The values are \(0.06237921\) and \(0.05631331\), respectively. Their sum is the difference of the mean ATG depths. For independent tensor copies, logarithms of density ratios add and so do both entropies.
+
+\newpage
+\heading{12}{A semifinite Dirac operator}{THE COEFFICIENT FACTOR NOW HAS BOUNDED DIFFERENTIALS}
+Take the algebraic sum \(\Co_0=\bigoplus_{q\in\La}^{\rm alg} R_q\), closed under products and adjoints by the frequency rule. It is unital and weakly dense in \(R\) by page 4. Let \(\Co\) be its norm closure in \(R\). Use
+\[
+      \Alg\odot\Co_0\ \subset\ B\otimes_{\min}\Co
+\]
+represented on copies of \(\HH\otimes L^2(R,\tau)\) by the base representation and left multiplication. The time action is point-norm continuous on \(\Co\). We make no norm-density assertion for \(\Co\) in \(R\).
+
+\subh{One block for each finite set of places}
+Let \(\allp=\{\infty,2,3,5,\ldots\}\), and let \(\vis\) be its countable set of finite subsets, including the empty set. Put
+\[
+   K_S=\sum_{v\in S}K_v,\qquad
+   m_S=1+\one_{\infty\in S}+\sum_{p\in S,\ p<\infty}\log p .
+\]
+The \(K_v\) are the diagonal observables of page 4. The masses are positive and proper on \(\vis\), meaning that only finitely many lie below any fixed bound. The two by two Pauli matrices are
+\(\sigma_1=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\),
+\(\sigma_2=\left(\begin{smallmatrix}0&-i\\i&0\end{smallmatrix}\right)\)
+and \(\sigma_3=\diag(1,-1)\).
+
+\panel{\topic{Construction}Use the same representation on all summands. With trivial tensor identities suppressed, put
+\[
+ \boxed{\quad \Dx=(D\otimes1)\ \oplus\
+        \bigoplus_{S\in\vis} \big(D\sigma_1+(m_S+K_S)\sigma_2\big).\quad}       \tag{11}
+\]
+The first copy retains the topology. Each new pair measures a signed sum of local changes. Including all subsets makes the norm the exact height.}
+
+With \(J_{\rm aux}=\C\oplus\bigoplus_{S\in\vis}\C^2\), the ambient algebra and trace are
+\[
+ \N=\mathbb B(\HH)\,\bar\otimes\, R\,\bar\otimes\,\mathbb B(J_{\rm aux}),
+ \qquad \Tx=\Tr_{\HH}\otimes\tau\otimes\Tr_{J_{\rm aux}} .
+\]
+This is a semifinite spectral triple in the locally compact sense proved next. We use von Neumann affiliation. The unbounded \(K_v\) need not define regular operators on a norm-completed free Hilbert \(R\)-module.
+
+\newpage
+\heading{13}{Bounded commutators and compactness}{WHY THE INFINITE FAMILY DEFINES ONE GEOMETRY}
+On the \(S\)-block of (11), write \(A_S=m_S+K_S\) and \(D_S=D\sigma_1+A_S\sigma_2\). The two scalar operators strongly commute on separate tensor legs. Joint functional calculus and anticommutation of the matrices give
+\[
+              D_S^2=(D^2+A_S^2)1_2,\qquad
+              \Dom D_S=\Dom D\cap\Dom A_S
+\]
+with the tensor and spin multiplicities understood. The fiber matrices are self-adjoint. Their maximal direct sum, with square-summable output norms, is self-adjoint and affiliated with \(\N\). The lower bound \(|D_S|\ge m_S\) leaves the original gap unchanged.
+
+\subh{Uniform control of the derivatives}
+For \(x_q\in R_q\), equation (3) gives
+\[
+ e^{itK_S}x_q e^{-itK_S}=e^{it\eta_S(q)}x_q,\qquad
+              \eta_S(q)=\sum_{v\in S}\eta_v(q).
+\]
+Differentiating on the domain gives its invariance and the bounded commutator \([K_S,x_q]=\eta_S(q)x_q\). For \(b\in\Alg\) we obtain
+\[
+  [D_S,b\otimes x_q]=[D,b]\otimes x_q\,\sigma_1
+                 +\eta_S(q)b\otimes x_q\,\sigma_2 .
+\]
+The bound \((\|[D,b]\|+\Ht(q)\|b\|)\|x_q\|\) is independent of \(S\). It gives full domain preservation by the graph norm, also for finite sums and adjoints.
+
+\panel{\topic{Two exact seminorms}In the represented multiplier algebra,
+\[
+ \|[\Dx,b\otimes1]\|=\|[D,b]\|,\qquad
+ \|[\Dx,1\otimes x_q]\|=\Ht(q)\|x_q\| .                            \tag{12}
+\]
+The first follows since all spin matrices here have norm one. The second follows from (4), with zero contribution on the original copy.}
+
+\subh{Local compactness}
+The \(\Tx\)-compact ideal is generated by finite-trace projections. On each block, factor \((1+D_S^2)^{-1/2}\) as \((1+D^2)^{-1/2}\) times a contraction by joint calculus. Left multiplication by \(b\otimes x\) gives a trace-compact operator since \(b(1+D^2)^{-1/2}\) is compact and \(\tau(1)=1\). The localized tail norm is at most \(\|b\otimes x\|/m_S\). Properness gives norm approximation by finite subsums, and closure gives the result on the whole algebra.
+
+\newpage
+\heading{14}{Why the index and metric survive}{THE TWO FUNCTIONALS HAVE DIFFERENT JOBS}
+Put \(F=\sgn\Dx\), \(P=(1+F)/2\). The gap justifies the sign calculus. For an algebra element \(a\) in the test algebra, \([F,a]\) is trace-compact. Indeed the symmetric strong integral for the sign gives the norm-convergent commutator integral
+\[
+ [F,a]=-\frac1\pi\int_{\R}(\Dx-it)^{-1}
+                        [\Dx,a](\Dx-it)^{-1}\,dt .
+\]
+Its norm integrand is bounded by \(\|[\Dx,a]\|/(1/4+t^2)\). Each resolvent commutator is trace-compact by local compactness and adjunction. Approximation extends the conclusion to the norm closure.
+
+\subh{The measured pairing}
+For a unitary \(U\) in the matrix unitization, \(PUP\) on \(P\) is invertible modulo the trace-compact ideal with inverse \(PU^*P\) there. Use the Breuer index, the trace of the kernel projection minus that of the adjoint kernel. Include the ordinary unnormalized matrix trace.
+
+On the sum of all added blocks, \(1\otimes\sigma_3\) applied in every block commutes with \(U\) and interchanges \(P\) and \(1-P\). The two compression indices are equal. Their sum is zero, since the off-diagonal parts of \(U\) are trace-compact and \(U\) is unitary. This argument treats the entire infinite sum at once.
+
+\panel{\topic{Index formula}For any coefficient projection \(r\in\Co\) and a base unitary \(u\) equal to one modulo a matrix over \(B\),
+\[
+      \Ind_{\Tx}\big(1+(u-1)\otimes r\big)
+              =\langle [u],[D]\rangle\,\tau(r) .                     \tag{13}
+\]
+Only the first copy contributes. On \(r\) it gives the original kernel and cokernel tensored with \(r\), and on the complement the unitary is the identity. In particular the witness of page 7 has index \(2\) at \(r=1\).}
+
+\subh{The base as a metric subgeometry}
+For states \(\rho,\omega\) of \(B\) and a fixed state \(\nu\) of \(\Co\), the distance between \(\rho\otimes\nu\) and \(\omega\otimes\nu\) equals \(d_D(\rho,\omega)\) on the chosen test algebras. The lower bound uses \(b\otimes1\). For the upper bound slice the commutator on the original copy by \(\nu\). The slice map is contractive on the minimal tensor product and gives precisely \([D,(\mathrm{id}\otimes\nu)a]\). Thus (8) survives even with all mixed tests allowed.
+
+\newpage
+\heading{15}{Time, reflection and Fourier symmetry}{THE ORIGINAL GEOMETRY AND THE NEW COEFFICIENT ACTION}
+On \(\HH\) let \(W_t\) be the standard modular implementation of the Haar weight with density \(1/|x_\infty|\), amplified as in [19, p.~7]. On the rational slot \(g\) it multiplies by \(|g|^{-it}\). Write \(\CJ\) for stabilized additive Fourier transformation and \(\CR\) for real reflection. The properties used here are
+\[
+ [W_t,D]=0,\quad \CJ D\CJ^*=D,\quad \CR D\CR^*=-D,\quad
+ \CJ W_t\CJ^*=W_{-t},\quad \CR W_t\CR^*=W_t .
+\]
+
+\subh{The coefficient action}
+On \(L^2(R,\tau)\) let \(V_t=\Delta_\psi^{it}\), with left and right implementation by \(h^{it}\) and \(h^{-it}\). Each \(K_v\) is diagonal and commutes strongly with \(V_t\). So the product action \(W_t\otimes V_t\) preserves \(\Dx\), including its domain. It is the standard spatial implementation, up to the prescribed amplifications, of modular time for the product of the Haar weight and the arithmetic state. The base alone uses a weight, as required in [19, p.~5].
+
+Let \(\widehat{\CJ}\) act by \(\CJ\) on every base copy. Let \(\widehat{\CR}\) act by \(\CR\) on the original copy and by \(\CR\sigma_1\) on every added pair. Since \(\sigma_1\sigma_2\sigma_1=-\sigma_2\),
+\panel{\[
+ \begin{split}
+  \widehat{\CJ}\Dx\widehat{\CJ}^*&=\Dx,\qquad
+  \widehat{\CR}\Dx\widehat{\CR}^*=-\Dx,\\
+  \widehat{\CJ}(W_t\otimes V_t)\widehat{\CJ}^*&=W_{-t}\otimes V_t .
+ \end{split}
+\]
+The original spatial Fourier symmetry therefore survives. It reverses base time and fixes coefficient time. The Tomita conjugation is a different, antiunitary operation.}
+
+\subh{An obstruction on a single copy}
+No normal complex-linear automorphism \(\rho\) of \(R\) can turn \(\sigma_t^\psi\) into \(\sigma_{-t}^\psi\). Otherwise \(\rho(h^{it})h^{it}\) would be a scalar character since \(R\) is a factor. Uniqueness of the generator implies \(\rho(K)=c_01-K\), impossible for an unbounded positive \(K\) with spectrum extending to infinity. This is why a demand for time reversal on the coefficients needs care. It can be met on two factors.
+
+\newpage
+\heading{16}{Reversing both clocks}{A SECOND COPY WITH THE RECIPROCAL DENSITY}
+The inverse density \(h^{-1}\) is bounded because \(h\ge V/Z\). It defines a faithful normal state \(\psi^\vee\) with density \(h^{-1}/\tau(h^{-1})\). Its modular action is \(\sigma^\psi_{-t}\). On the hyperfinite finite factor \(R\,\bar\otimes\, R\) use the trace \(\tau\otimes\tau\) and state \(\psi\otimes\psi^\vee\). The factor exchange reverses this modular action. It need not preserve the state.
+
+\subh{The operator with two coefficient variables}
+Use the same \(\Co\) in both legs, with their minimal tensor product on the algebra side. Keep one original copy \(D\otimes1\otimes1\). For the added pairs replace the label \(S\) by \((S,T)\) and replace \(A_S\) on page 13 by
+\[
+        A_{S,T}=m_S+m_T+K_S\otimes1+1\otimes K_T .
+\]
+Call the result \(\Dx_2\). This choice is symmetric under exchange. Properness of the masses and nonnegativity give exactly the compactness proof on page 13. The grading argument and the first copy give (13) with the product trace. On \(1\otimes x_q\otimes y_r\) the changes are \(\eta_S(q)+\eta_T(r)\). Maximizing independently over the two positive sets shows
+\[
+ \|[\Dx_2,1\otimes x_q\otimes y_r]\|
+             =(\Ht(q)+\Ht(r))\,\|x_q\|\,\|y_r\|.                     \tag{14}
+\]
+Each tensor factor retains its own cost, including when \(qr=1\).
+
+\panel{\topic{Simultaneous time reversal}Use
+\(\mathcal U_t=W_t\otimes V_t\otimes V_{-t}\) on all blocks. Combine \(\CJ\) with the flip of the two coefficient Hilbert spaces and the permutation \((S,T)\leftrightarrow(T,S)\) of the new blocks. The resulting \(\mathcal J_2\) satisfies
+\[
+  [\mathcal U_t,\Dx_2]=0,\qquad
+  \mathcal J_2\Dx_2\mathcal J_2^*=\Dx_2,\qquad
+  \mathcal J_2\mathcal U_t\mathcal J_2^*=\mathcal U_{-t}.
+\]
+Each equality follows on the joint spectral domains. Real reflection still acts as on page 15. The base Fourier operation remains spatial, without requiring a Fourier automorphism of \(B\).}
+
+The reciprocal construction uses the given pair of functionals and one extra tensor copy. The original coefficient algebra embeds by \(x\mapsto x\otimes1\) with the same trace, state and local costs. The extra copy is a choice when full time reversal is desired.
+
+\newpage
+\heading{17}{Arithmetic tensors from local changes}{THE EUCLIDEAN REAL NORM AND THE FINITE MAXIMUM NORMS}
+There is a direct connection to the supplied ATG manuscript [A, \S\S43--46]. Let \(T=(t_j)\) be a nonzero rational tensor in specified bases. Here \(j\) is a multi-index and sums and minima below run over the nonzero entries. For each \(j\) choose any nonzero \(x_j\in R_{|t_j|}\). Such operators exist at every positive rational by [19, p.~5].
+
+\subh{Recovering the local input}
+In the block \(S=\{v\}\) the signed multiple of \(x_j\sigma_2\) in the commutator with \(1\otimes x_j\) is \(\eta_{vj}=-\log|t_j|_v\). One may read it by a matrix coefficient against any vector on which \(x_j\) is nonzero. Retaining just the norm would lose the sign.
+\panel{\topic{Tensor height}The adelic coefficient height in the manuscript is
+\[
+ \boxed{\quad h_{\rm ATG}(T)
+   =\tfrac12\log\!\sum_j e^{-2\eta_{\infty j}}
+                -\sum_{p}\min_j\eta_{pj} .\quad}                    \tag{15}
+\]
+The first term is the logarithm of the real Euclidean norm. Each finite term is the logarithm of the largest local coefficient norm. All but finitely many vanish.}
+
+Scaling all entries by one nonzero rational changes (15) by zero, by the product formula. Clear denominators and the common divisor to obtain a primitive integral tensor \(T_0\). Every finite term then vanishes, so \(h_{\rm ATG}(T)=\log\|T_0\|_2\). Both the real sum of squares and each finite maximum multiply on tensor products. Hence \(h_{\rm ATG}(T\otimes T')=h_{\rm ATG}(T)+h_{\rm ATG}(T')\).
+
+\subh{A check against a local ATG loss}
+For \(T=\diag(1,p^m)\), \(m\ge1\), the height is \(\tfrac12\log(1+p^{2m})\). The valuation block gives \(\eta_p(p^m)=m\log p\). The finite loss in [A] at parameter \(\alpha>0\) is
+\[
+          \log2-\log(1+\exp(-\alpha\eta_p(p^m))).
+\]
+At \(p=2,\ m=1,\ \alpha=1\) this is \(\log_2(4/3)\) bits. Formula (15) concerns coefficient height. The general local tensor functionals and the ATG comparison preorder contain additional information, including tensor shape. We have used the specific two-entry loss formula here.
+
+\newpage
+\heading{18}{A computable spectral law}{WHAT THE NEW SUMMANDS ADD TO THE SPECTRUM}
+Fix a finite set \(S\) of places. Condition on \(E_n\). The coordinate \(s\) ranges over \((\log n,\log(n+1))\) up to null endpoints. The finite coordinate is independent and Haar uniform in \(L_n\Zh\). The conditional real densities are
+\[
+      n(n+1)e^{-s}\quad(\tau),\qquad
+           \frac1{\log(1+1/n)}\quad(\psi).
+\]
+For each finite \(p\in S\) put \(a_p=v_p(L_n)=\lfloor\log_p n\rfloor\). Then \(N_p=a_p+J_p\), where the \(J_p\) are independent and \(\Pr(J_p=j)=(1-1/p)p^{-j}\), \(j\ge0\). This follows by taking successive differences of the measures of \(p^j\Z_p\).
+
+\panel{\topic{One spectral fiber}For an original spectral value \(d_0\) of \(D\), the two branches added by \(S\) have values
+\[
+ \pm\sqrt{d_0^2+
+    \left(m_S+\one_{\infty\in S}s+
+       \sum_{p\in S,\ p<\infty}(a_p+J_p)\log p\right)^2} .           \tag{16}
+\]
+Indeed the two by two matrix on this fiber has trace zero and the indicated scalar square. To integrate against either coefficient law use (1) for the shell and the conditional rules above. Take the closure of the union of the essential ranges and the original spectrum to get the full spectrum.}
+
+For example at \(d_0=1/2\), \(S=\{\infty\}\) gives continuous branches starting at \(\pm\sqrt{17}/2\) and extending in both directions away from zero. For \(S=\{2\}\) the branches are discrete, at \(\pm\sqrt{1/4+(1+(1+j)\log2)^2}\), \(j\ge0\). The original component retains its levels and multiplicities as a summand. Since \(K\) has full support on \([0,\infty)\), the first example already gives every magnitude at or above \(\sqrt{17}/2\).
+
+\subh{Computability and limits}
+For a bounded energy interval only finitely many sets \(S\) can enter, by properness. In a fixed block, truncating the shell at \(N\) costs at most the corresponding tail in (1), and ignoring any \(J_p>J\) costs at most \(\sum_{p\in S,\ p<\infty}p^{-(J+1)}\). These are probability estimates for the coefficient variable. The base Hilbert-space trace can be infinite on a bounded spectral interval. No normalized global density of states or finite heat trace is claimed.
+
+\newpage
+\heading{19}{Detecting the coefficient diagonal}{AN ADDITION THAT LEAVES EVERY NONZERO FREQUENCY SHARP}
+The height operator (11) has zero commutator with the diagonal \(\Cart\). It is possible to separate this diagonal while retaining the exact norm at every nonzero frequency. We now make this addition, keeping the same algebras and trace conventions.
+
+\subh{Add a bounded comparison along each graph}
+Use the canonical partial isometries \(w_q=eU_qe\) of the marked Haar model, \(q\in\La\setminus\{1\}\). Choose \(0<\eps\le(\log2)/2\). For each such \(q\) use a new two-dimensional space in addition to the Pauli spin, and put
+\[
+ C_q=\begin{pmatrix}0&w_q\\w_q^*&0\end{pmatrix},\qquad
+ B_q=(1+\Ht(q))1+\eps C_q .
+\]
+Define the extended operator \(\Dx_\eps\) as (11) plus the direct sum of
+\(D\sigma_1+B_q\sigma_2\) over these labels. Here \(C_q\) acts on the new space and the coefficient leg. It commutes with the spin matrices. It is a self-adjoint contraction with \(C_q^3=C_q\). The additional mass values are \(1+\Ht(q)\) and \(1+\Ht(q)\pm\eps\), on the corresponding spectral subspaces.
+
+The lower bound \(1+\Ht(q)-\eps>1\) is proper on the rational labels. Hence the proofs of local compactness, the original gap, the base metric and the index on pages 13--14 apply unchanged. In particular the entire new sum again contributes zero odd index.
+
+\panel{\topic{A sharp scale within this family}For \(x_r\in R_r\) and \(r\ne1\),
+\[
+ \eps\|[C_q,x_r]\|\le2\eps\|x_r\|
+       \le(\log2)\|x_r\|\le\Ht(r)\|x_r\|.
+\]
+Consequently \(\|[\Dx_\eps,1\otimes x_r]\|=\Ht(r)\|x_r\|\). Every nonidentity partial dilation retains its exact height and \(w_1=1\) still costs zero.}
+
+The bound on \(\eps\) is sharp for this requirement on all \(x_r\) with \(r\ne1\). Let \(f=\exp(i\pi K/\log2)\). The shift by \(2\) changes \(K\) by \(-\log2\), hence \(w_2 f=-f w_2\). The upper off-diagonal entry of \([C_2,fw_2]\) is \(-2fw_2^2\), of norm two since \(w_2^2=w_4\ne0\). A larger scale would overcharge this eigenoperator. We take \(\eps=(\log2)/2\) in the numerical example.
+
+\newpage
+\heading{20}{An exact distance on the finite factor}{THE TWO STATE SPACES GIVE TWO DIFFERENT QUESTIONS}
+Use the multiplier commutator \(L_\eps(x)=\|[\Dx_\eps,1\otimes x]\|\) on \(\Co_0\). This is the coefficient seminorm. Define \(d_\eps\) on states of \(\Co\) by testing self-adjoint \(x\) with \(L_\eps(x)\le1\). It also separates normal states of \(R\) by restriction, as shown next.
+
+\subh{Oscillation on the diagonal}
+For real \(f\in\Cart\), the original and height blocks commute with \(f\). The added pairs give
+\[
+ L_\eps(f)=\eps\sup_{q\ne1}\|[w_q,f]\|
+   =\eps\,(\operatorname*{ess\,sup} f-\operatorname*{ess\,inf} f).
+\]
+Indeed the graph commutator sees \(f(qx)-f(x)\) on its domain. If the oscillation is nonzero, take two small disjoint neighborhoods of its essential extrema. Ergodicity gives arrows from one to the other on a set of positive measure. Since the labels are countable, some single \(q\ne1\) does this. Shrinking the neighborhoods gives the lower bound.
+
+\subh{Why arbitrary tests cannot do better}
+Averaging the action \(\alpha_z(x_q)=z(q)x_q\) of the compact character group \(\widehat\La\) gives the diagonal expectation \(E\). This action is isometric, implemented by multiplying the rational slots in standard form by their characters. It preserves \(L_\eps\). The original height derivatives commute with the action, and the norm of a commutator with \(w_q\) or \(w_q^*\) is unchanged since these acquire just a scalar phase. Thus \(L_\eps(Ex)\le L_\eps(x)\).
+
+\panel{\topic{Exact coefficient distance}For normal diagonal probability laws \(\mu,\nu\) absolutely continuous with respect to the diagonal Haar measure,
+\[
+ d_\eps(\mu E,\nu E)
+       =\frac{1}{\eps}\sup_A|\mu(A)-\nu(A)|.
+\]
+The upper bound follows by subtracting a constant from \(Ex\). An indicator of the positive part of the measure difference, divided by \(\eps\), attains it. In particular
+\[
+    \boxed{d_\eps(\tau,\psi)
+      =\frac1\eps\left(\frac{1-c}{V}+\frac{\log c}{Z}\right)
+      \simeq 0.396048975\quad\text{at }\eps=\tfrac12\log2 .}           \tag{17}
+\]}
+
+Here the test is supported on \(\lambda>c\). Page 11 asks for the distance on continuous adelic observables, whose available derivatives differ. The answer in (17) is specific to the coefficient multiplier tests.
+
+\newpage
+\heading{21}{Finiteness and time covariance}{WHY THE NEW DERIVATIVES ARE COMPATIBLE WITH THE STATE}
+In fact \(d_\eps\) is finite on the entire state space of \(\Co\). Let \(x=x^*\in\Co_0\). Put \(L_0(x)=\sup_S\|[K_S,x]\|\), which is at most \(L_\eps(x)\). We claim
+\[
+                \|x-Ex\|\le\frac{2\pi}{\log2}L_0(x).
+\]
+Only a finite set of primes \(I\) occurs in the labels of \(x\). For a character \(z\), choose \(\theta_p\in[-\pi,\pi]\) with \(z(p)=e^{i\theta_p}\). Then \(\alpha_z(x)\) is conjugation by \(\exp(i\sum_{p\in I}a_p K_p)\), \(a_p=\theta_p/\log p\). The positive part of the coefficient vector is the integral of the indicators of \(\{p:a_p>u\}\) for \(0\le u\le\pi/\log2\). Apply the same formula to the negative part. Thus
+\[
+       \left\|\sum_{p\in I} a_p [K_p,x]\right\|
+                            \le(2\pi/\log2)L_0(x).
+\]
+Integrate the derivative of the conjugation path on \([0,1]\), then average over \(z\). All differentiations are on finite frequency sums. This proves the claim.
+
+\panel{Two states differ on \(x\) by at most \(2\|x-Ex\|\) plus the oscillation of \(Ex\). Thus the diameter is at most \(4\pi/\log2+1/\eps\). The kernel is scalar. Density separates all states of \(\Co\) and weak density separates normal states of \(R\). This metric does not induce the weak-star topology on all states. Conditioning on disjoint shells gives infinitely many states pairwise at distance \(1/\eps\), precluding compactness.}
+
+\subh{Covariance without a new time parameter}
+On the comparison for \(q\), supplement \(W_t\otimes V_t\) by the matrix \(\diag(q^{it},1)\) on the extra two-dimensional space. Its phase cancels the modular phase of \(w_q\), so \(B_q\) is fixed. This unitary implements the very same modular action on the represented observable algebra. Real reflection and base Fourier transformation extend as on page 15.
+
+For full reversal on page 16 add the comparisons separately on the left and right coefficient legs. Use the opposite compensating phase on the right. Exchanging the comparisons together with the coefficient legs reverses the entire action. The bound on page 19 in each leg is at most the sum in (14) whenever one of the two frequencies is nonzero.
+
+\newpage
+\heading{22}{What is intrinsic and what was added?}{A GEOMETRY WITH TWO FUNCTIONALS}
+The data of the construction consist of the continuous adelic triple, its Haar representation, and the measured corner with \(\tau,\psi\). The connection between them is the same adelic position space and dilation action. We use both compression to the corner for state measurements and a separate tensor representation for the operator. The latter makes no identification \(b\otimes1=1\otimes ebe\).
+
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.31\linewidth}X@{}}
+\toprule
+Input & What it determines here\\
+\midrule
+Trace with state & The normalized logarithmic density \(K\), the modular frequencies, their source domains and all \(N_p\).\\
+Adelic realization & The window up to a finite unit within the family of page 5. The ATG distance survives that ambiguity.\\
+A marked diagonal & Specific residues for the winding tests. A finite unit could move those residues.\\
+Continuity and the base operator & The transverse metric, including the transport formula on the integral strip, and the integer winding class.\\
+Trace on coefficients & Projection dimensions and the real-valued indices in (13).\\
+Choice of (11) & The height seminorm on modular eigenoperators. The additional masses set the new spectral branches.\\
+Comparison pairs & A finite metric on coefficient states, with the exact trace--state value in (17).\\
+\bottomrule
+\end{tabularx}
+
+\subh{A choice of masses}
+Changing \(m_S\) to \(m_S+1\) in (11) preserves (12), (13), the original gap and modular covariance. It moves the thresholds in (16). Thus these data still permit different spectra. Even the decision to include every finite subset is a rule for realizing (4) as a norm. The modular flow by itself supplies only one signed derivative.
+
+\subh{Why the distances cannot agree in general}
+Suppose a coefficient commutator seminorm \(L\) obeys \(L(x_q)\le\Ht(q)\|x_q\|\) on every nonzero frequency. Write \(Q_2=w_2w_2^*\). Every diagonal \(f\) supported on \(Q_2\) factors as \(f=(fw_2)w_2^*\). Thus \(L(f)\le2\log2\,\|f\|\) by the product rule. Now \(A_{12}\le Q_2\). Indeed halving sends \(1/2<\lambda\le1\) into \((1/4,1/2]\), and \(y/2\in6\Zh\) has precision at least \(\log4\).
+
+\panel{Put \(b=12\cdot2^j\), \(j\ge0\). In the first shell compare \(0\) and \(b\) modulo \(2b\). Both cylinders lie in \(A_{12}\). The difference of their indicators gives coefficient distance at least \(1/\log2\). Yet (9) gives \(1/(1+\log(2^{j+3}))\to0\), since the first failure is at that power of two. Hence even a uniform upper bound by a constant times the transverse metric is impossible under this height requirement.}
+
+\newpage
+\heading{23}{Reproducing the calculations}{ARITHMETIC TENSOR GEOMETRY \quad / \quad NOTE 20}
+Open \texttt{measured.html} locally to compare a rational shift, its modular phase and its local height contributions. The residue experiment displays the first mismatches in (9). The density view compares the two spectral measures of \(K\) and gives the distance in (17). Try the multiples of two and three, then two different residues modulo the same prime.
+
+\subh{Numerical checks}
+Run the following from the \texttt{measured} directory with Python 3.10 or later.
+\begin{quote}\small\ttfamily
+python3 measured.py arrow 101/100\\
+python3 measured.py distance 2 0 3 0\\
+python3 measured.py tensor 1 1/2 -3/5\\
+python3 measured.py states\\
+python3 check\_measured.py
+\end{quote}
+The calculator uses rational arithmetic for the labels, the finite overlap probabilities and the primitive tensor. It uses floating point for the logarithms, complex phases and integrals. Page 3 bounds the least common multiple from below, giving rapidly decreasing tails. The checks include an independent finite assignment calculation for the transport formula. They test examples and identities. Affiliation, compactness, the index and the reconstruction on the measured algebra require the proofs. The new arguments have not been independently peer reviewed.
+
+\subh{Sources and dependencies}
+{\small
+\textbf{[A]} Supplied \emph{Arithmetic Tensor Geometry}, \S\S43--46 for the scalar product formula, the norm conventions for adelic height and the diagonal-matrix loss. We use the local inputs specified there.\par
+\textbf{[C]} A.~Connes, \href{https://arxiv.org/abs/math/9811068v1}{\emph{Trace formula in noncommutative geometry and the zeros of the Riemann zeta function}}, \S III, (3) for the Haar factor. See [19] for the finite-place Bost--Connes connection and the sign convention.\par
+\textbf{[T]} M.~Takesaki, \emph{Theory of Operator Algebras II}, for modular theory, trace densities and the Connes cocycle. For relative entropy see H.~Araki, \emph{Relative entropy of states of von Neumann algebras}, Publ.\ RIMS \textbf{11} (1976), 809--833. Here one argument is always tracial.\par
+\textbf{Transport.} C.~Villani, \emph{Optimal Transport, Old and New}, Chapter~5, for the Kantorovich--Rubinstein formula. The finite matching argument on page 9 is included in full.\par
+\textbf{Index.} M.~Breuer, \emph{Fredholm theories in von Neumann algebras I}, Math.\ Ann.\ \textbf{178} (1968), 243--254, for index invariance and additivity in a semifinite factor.\par
+\textbf{Earlier ATG notes.} [2] pp.~2--4, 8 for precision and transport. [6] pp.~4, 8--13 for the calibrated operator and local Lipschitz bound. [17] p.~10 for the winding witness. [18] pp.~14--16 for the unbounded product. [19] pp.~2--9, 20 for modular time, the finite window and the two index conventions.}
+\end{document}

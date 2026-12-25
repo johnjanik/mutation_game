@@ -37,6 +37,8 @@ The eighteenth note, [An unbounded product for ATG](unbounded/atg-unbounded.pdf)
 
 The nineteenth note, [Modular time and the adelic factor](modular/atg-modular.pdf), constructs a finite corner using the ATG precision and derives its Tomita–Takesaki flow from a faithful state. It uses the trace for the winding index, recovers prime powers from shell measurements and identifies the smallest split extension for the given Haar insertion. The [interactive clock](modular/clock.html) and [calculator and checks](modular/) compare the modular phases, state probabilities and measured indices.
 
+The twentieth note, [The trace, the state and ATG distance](measured/atg-measured.pdf), recovers local valuations from modular eigenoperators. Its semifinite Dirac operator measures rational height while preserving the base metric, gap and winding index. The [interactive examples](measured/measured.html) and [calculator and checks](measured/) compare the two state distances, compute optimal transport between residue classes and recover the height of rational tensors.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
