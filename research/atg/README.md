@@ -3,7 +3,9 @@
 
 The sequel, [Transverse distance on adèle classes](transverse/atg-transverse.pdf), compares two spectral triples that also detect differences in local units. Its [sources and checks](transverse/) are independent of the first note's build.
 
-The editable note uses pdfLaTeX. Run these commands from the extracted directory.
+The third note, [Fourier duality and an odd index](fourier-index/atg-fourier.pdf), constructs an odd spectral triple with the same transverse metric. It gives an index of −1 at each prime and explains why real-place reflection symmetry limits what an integer pairing can detect. See the [source and finite checks](fourier-index/).
+
+The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
 pdflatex -interaction=nonstopmode -halt-on-error atg-lie.tex
