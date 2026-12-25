@@ -1,0 +1,621 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Arithmetic orientation from the rational diagonal},pdfsubject={A conductor at every prime and an energy calibrated by the primitive character}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}THE RATIONAL DIAGONAL \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Arithmetic orientation over \(\mathbb Q\)}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.08}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathrm F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\Qx}{\mathbb Q^\times}
+\newcommand{\Kx}{K^\times}
+\newcommand{\B}{\mathcal B}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Zhat}{\widehat{\Z}}
+\newcommand{\Gr}{\Gamma}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Aunit}{\mathbb A^\times}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\La}{\Lambda}
+\newcommand{\Aoff}{\A_f\setminus\{0_f\}}
+\newcommand{\g}{\mathrm g}
+\newcommand{\Bp}{B_+}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\ch}{\chi}
+\newcommand{\uC}{u_C}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ess}{\operatorname{ess}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Dop}{D_{\rm pos}}
+\newcommand{\Dp}{D_{\rm a}}
+\newcommand{\FT}{\mathcal F}
+\newcommand{\idp}{\mathbf{1}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Kf}{\widehat{\mathbb Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Hs}{\mathcal H_0}
+\newcommand{\HH}{\mathcal H_{\rm H}}
+\newcommand{\Dhaar}{D_{\rm H}}
+\newcommand{\Dg}{D_{\rm g}}
+\newcommand{\Di}{D_{\rm i}}
+\newcommand{\nr}{\mathsf n}
+\newcommand{\htq}{\operatorname{ht}}
+\newcommand{\lev}{\operatorname{lev}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\UH}{U^{\rm H}}
+\newcommand{\sH}{\mathcal S}
+\newcommand{\BM}{\mathfrak B}
+\newcommand{\half}{\tfrac12}
+\newcommand{\evn}{\mathrm{ev}}
+\newcommand{\Del}{\Delta\Q}
+\newcommand{\Ical}{\mathcal I}
+\newcommand{\Cal}{D_{\Delta}}
+\newcommand{\gf}{\widehat{\Z}^{\times}}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\HHt}{B_{\rm aux}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\Cc}{C_{\rm lift}}
+\newcommand{\slp}{\delta}
+\newcommand{\Tside}{\mathsf T}
+\newcommand{\Unit}{\widehat{\mathbf Z}}
+\heading{01}{Orientation from the rational diagonal}{A PRIMITIVE CHARACTER AND AN INDEX AT EVERY PRIME}
+What changes in Arithmetic Tensor Geometry (ATG) if the diagonal copy of \(\Q\) in the ad\`eles is part of the geometry? Its unit has compatible residues at every depth. Its additive annihilator supplies a primitive character once we use the standard integral lattices and real orientation. These facts let us remove a distinguished prime and give a meaning to one unit of spectral separation.
+
+\panel{\topic{Result}Write \(\A=\R\times\A_f\) and \(\B=C_0(\A)\rtimes_r\Q^\times\). We construct a faithful odd spectral triple with locally compact resolvent, stabilized additive Fourier symmetry \(\cJ\), and real reflection \(\cR\). For the states \(\omega_x=\delta_x\circ E\) of the canonical expectation,
+\[
+  \cJ\Cal\cJ^*=\Cal,\qquad \cR\Cal\cR^*=-\Cal,\qquad
+     d_{\Cal}(\omega_x,\omega_y)=d_{\rm ATG}(x,y).
+\]
+For \(s_p=p^{1+\ord_p(2)}\), let \(C_p^\pm=\{y\in\Zhat:y_p\equiv\pm1\bmod s_p\}\).
+A single positive real winding over \(C_p^\pm\) has index \(\pm4\) for every prime \(p\). The winding differs from one only away from the fixed ad\`ele. The lowest signed levels are \(-1/2,+1/2\).}
+
+\subh{What the diagonal selects}
+The earlier model [1] chose \(3\) for a sign test. Page 15 derives that choice by minimizing the cost of separating the signs and gives a version preserving the entire earlier class. In the main construction every prime contributes once. The finite part of the operator charges the exact ATG precision of each change of coordinate. This gives \(\log p\) for changing \(1\) to \(-1\) at odd \(p\) and \(\log4\) at \(2\). It also keeps infinitely many prime labels from accumulating at low energy in a compact region.
+
+We normalize the gap by asking the primitive character to carry a specified negative ground band to a positive one with energy transfer one, modulo compact errors. A Fourier transform carries the same test to a translation. This is an extra calibration condition. We prove it on the relevant subspaces without assuming global additive translation symmetry.
+
+\subh{How much is canonical?}
+The positive real winding, one signed contribution per prime, and the crossing condition give a precise conditional answer. The diagonal alone does not force these rules. In fact two models below have identical spectra, metrics, primitive crossings and single-prime indices, yet their indices over \(1\bmod15\) are \(6\) and \(8\). Thus even this much spectral and local information leaves room for different \(K\)-homology classes.
+
+\newpage
+\heading{02}{The unit of additive frequency}{WHAT THE DIAGONAL DETERMINES}
+Use the unital map \(\Delta:r\mapsto(r;r,r,\ldots)\), the usual positive real direction and the lattices \(\Z_p\). Write \(\{y_p\}_p\) for the finite negative-power part of the \(p\)-adic expansion. With frequency measured in cycles, put
+\[
+ \chi(t,y)=e^{-2\pi i t}\prod_p e^{2\pi i\{y_p\}_p},\qquad
+ (\FT v)(x)=\int_\A \chi(xz)\,v(z)\,dz .
+\]
+All but finitely many factors equal one. For \(r\in\Q\), \(r-\sum_p\{r\}_p\) is rational and integral at every finite place, so \(\chi(\Delta r)=1\). The self-dual measure is Lebesgue measure times the local measures of mass one on \(\Z_p\). This follows from ordinary real Plancherel and the identity \(\Z_p^\perp=\Z_p\) at each prime.
+
+\subh{The annihilator and the sign}
+Every ad\`ele can be translated by a unique diagonal rational into \([0,1)\times\Zhat\). Subtract the sum of the finite fractional parts, then an integer. Two representatives would differ by a diagonal integer with real absolute value less than one. Thus the covolume is one.
+
+If \(\chi(x\Delta r)=1\) for every \(r\in\Q\), reduce \(x\) to that domain. This preserves the condition since products of diagonal rationals are diagonal. Testing \(r=1\) forces \(x_\infty=0\). Testing \(r=p^{-k}\) for all \(k\ge1\) forces \(x_p\in p^k\Z_p\) for all \(k\), hence \(x_p=0\). This proves \((\Del)^\perp=\Del\).
+
+\panel{Under standard additive self-duality [4] all characters trivial on \(\Del\) are \(\chi_a(x)=\chi(\Delta a\, x)\) for \(a\in\Q\). Requiring local conductor \(\Z_p\) at every prime means \(\ord_p(a)=0\) for every \(p\), hence \(a=\pm1\). The real Fourier convention \(e^{-2\pi i t}\) selects \(a=1\).}
+
+\subh{Where the number one comes from}
+First divide out \(0\times\Zhat\) and the diagonal rationals. The resulting group is \(\R/\Z\), since the residual rational shifts with integral finite components are exactly the integers. Its dual lattice is \(\Z\), with primitive step one. On the larger compact quotient \(\A/\Del\) the dual is \(\Q\), with arbitrarily small positive real frequencies. The integral condition matters.
+
+Equivalently, the operator \((2\pi i)^{-1}\partial_t\) has eigenvalues \(k\in\Z\) on that unit circle. This explains the frequency unit in the calibration below. We do not identify the transverse operator with the circle derivative.
+
+The sign still refers to a convention. The ordered field distinguishes \(+1\), while the sign of a Hardy index also depends on the Fourier kernel and on which spectral projection defines the pairing. We specify both below.
+
+\newpage
+\heading{03}{Which symmetries survive?}{MARKING THE DIAGONAL AND TRANSLATING BY IT}
+Take \(\Gr=\Q^\times\) discrete, \(\La=\Q^\times_{>0}\) and \(U_q f U_q^*(x)=f(q^{-1}x)\). The ideal of interest is \(\Ical=C_0(\A\setminus\{0\})\rtimes_r\Gr\). An integer pairing is a homomorphism on \(K_1(\B)\), evaluated here on classes coming from this ideal.
+
+\subh{The finite-unit obstruction}
+Multiplication by \(u\in\gf\) in the finite coordinates preserves the local absolute values and hence every comparison used on page 4. By [1, pp.~17--18], invariance of an integer pairing, even up to sign, under any open subgroup of these units forces its restriction from \(\Ical\) to vanish. A finite list of residue constraints leaves an open stabilizer.
+
+The obstruction changes when the diagonal is marked. If \((1,u)\Del=\Del\), applying it to \(\Delta1\) and reading the real component gives \((1,u)=\Delta1\). More generally the id\`eles preserving \(\Del\) setwise are exactly \(\Delta\Q^\times\), by the same argument. Those preserving all local norms are \(\pm\Delta1\). The ring unit already provides this marking in a unital ad\`elic model. It carries information lost by retaining absolute values alone.
+
+\subh{An incompatible stronger demand}
+For a compact open \(F\subset\A_f\) let \(u_F\) wind once in the positive real direction over \(F\), as on page 9. Write \(\mu(F)\) for its index. Inner conjugation by \(U_{-1}\) reverses the real winding and sends \(F\) to \(-F\). Thus \(\mu(-F)=-\mu(F)\).
+
+Suppose the base winding pairing were also invariant under every additive translation by \(\Delta r\), \(r\in\Q\). For \(F=y+h\Zhat\), \(h\in\La\), choose \(r\in\Q\) with \(r\in-2y+h\Zhat\) by density in \(\A_f\). Then \(F+r=-F\). The accompanying real translation is homotopic to the identity on windings. Hence \(\mu(F)=\mu(-F)=0\). Every compact open set is a finite disjoint union of such cosets. The reduction of [1, p.~18] then kills all integer pairings from \(\Ical\).
+
+\panel{\topic{Consequence}Even bounded commutators with all these translation unitaries would be too strong in a locally compact cycle. For a translation \(S\) with bounded commutator, \(S^*DS\) differs from \(D\) by a bounded operator. The straight-line perturbation preserves the base pairing and would imply precisely the invariance just ruled out.}
+
+This argument uses translations on the base representation only. In our model all rational dilation commutators are bounded. A bounded commutator with \(M_\chi\) would therefore give bounded commutators with all \(M_{\chi_r}\) by dilation, hence with all diagonal translations by Fourier symmetry. The nonzero index excludes this global condition.
+
+\newpage
+\heading{04}{Reading the cost of a sign}{THE ARITHMETIC COMPARISON RULE}
+At a place \(v\) the ATG gain of the diagonal test \(\diag(1,z)\) is \(g_v(z)=\log^+|z|_v\) [2]. Put \(H(x)=\sum_v g_v(x_v)\), and \(L(u)=\max(H(u),H(u^{-1}))\) on id\`eles. The product formula gives \(L(\Delta(a/b))=\log\max(|a|,b)\) in lowest terms. The cheapest escape of \(z\) from \((-1,1)\times\Zhat\) under multiplication has cost
+\[
+ \begin{aligned}
+   k(z)&=\min\{k_\infty(z_\infty),\ \inf_p k_p(z_p)\},\\
+   k_\infty(t)&=[-\log|t|]_+,\qquad
+   k_p(v)=[1+\ord_p v]_+\log p,\qquad k_v(0)=\infty,\\
+   d(x,y)&=(1+k(x-y))^{-1},\qquad b(z)=1+k(z)\quad(z\ne0).
+ \end{aligned}
+\]
+Here \([t]_+=\max(0,t)\) and \(|p|_p=p^{-1}\). These are the precision and point metric of [2]. Every nonzero diagonal rational is at distance one from zero. It either has a finite denominator obstruction or is an integer of real absolute value at least one. Thus the distances inside the lattice cannot calibrate a spectral gap. The least positive rational height is \(\log2\), a different unit attached to multiplication.
+
+\subh{Start from a positive rational}
+For each prime \(p\), \(n=a/b\in\La\) reduced and finite subset \(\eps\) of the primes, set \(\eps_\ell=\one_{\ell\in\eps}\). Begin at the finite part of \(\Delta n\) and define
+\[
+ y^{(p)}_\ell(n,\eps)=
+   \begin{cases}
+     (-1)^{\eps_p} n &\ell=p,\\
+     n\ell^{-\eps_\ell}&\ell\ne p .
+   \end{cases}
+\]
+The bit at \(p\) changes sign. A bit at another prime divides by that prime once. We include every \(p\) with multiplicity one. The finite ad\`ele scales exactly under \(n\mapsto qn\).
+
+\panel{\topic{Price of a flip}A change of bit \(\ell\) has local difference of absolute value \(|2n|_p\) at \(p=\ell\), and \(|n(1-\ell^{-1})|_\ell\) elsewhere. Its precision is
+\[
+  w_\ell=\begin{cases}
+    [1+\ord_p(2n)]_+\log p &\ell=p,\\
+    [\ord_\ell n]_+\log\ell&\ell\ne p .
+  \end{cases}
+\]
+Equivalently \(w_\ell=g_\ell((s_p n)^{-1})\), where \(s_p=p^{1+\ord_p2}\).
+Thus \(W=\sum_\ell w_\ell=\log A\), with \(A=\num(s_p n)=s_pa/\gcd(s_p,b)\).}
+
+For \(n=1\), \(s_p\) is the smallest \(p\)-power separating the two signs. At \(2\) the signs coincide modulo \(2\) and separate modulo \(4\). This follows from the precision itself.
+
+\newpage
+\heading{05}{A seed with all primes present}{THE CORRECTED NUMERATOR GIVES LOCAL COMPACTNESS}
+Let \(\Hs=\bigoplus_{p,n,\eps}L^2(\R_t)\) with the labels on page 4. Let \(M_f^0\) multiply by \(f(t,y^{(p)}(n,\eps))\) and let \((U_q^0v)_{p,n,\eps}(t)=q^{-1/2}v_{p,n/q,\eps}(t/q)\) for \(q\in\La\). On the bit basis use
+\[
+ c_\ell e_\eps=(-1)^{\#\{h\in\eps:h<\ell\}}e_{\eps\triangle\{\ell\}},
+ \qquad \gamma e_\eps=-(-1)^{|\eps|}e_\eps .
+\]
+These are self-adjoint involutions. Distinct flips anticommute because the smaller bit changes the sign of the larger flip. Each anticommutes with \(\gamma\). The minus sign in \(\gamma\) gives the empty bit string a positive Hardy index for increasing real winding.
+
+\subh{Real and finite energy}
+Retain the explicit resolution convention of [1]. For \(j\ge1\) let
+\[
+  L_j=2^{4^j},\quad M_j=\lcm(1,\ldots,L_j),\quad
+  j_\infty(\xi)=\min\{j\ge1:|\xi|\le L_j\},\quad
+  \kappa(A)=\begin{cases}0&A=1,\\j_\infty(A)&A>1.\end{cases}
+\]
+Use the real Fourier kernel of page 2. Define the seed \(D_0\) by the matrix multiplier
+\panel{\[
+ d_0(p,n,\xi)=\gamma\,\sgn(\xi)\sqrt{j_\infty(\xi)}
+       +\sqrt{\kappa(A)}\sum_{\ell:w_\ell>0}\sqrt{\frac{w_\ell}{W}}\,c_\ell .
+\]
+The empty sum is zero. With \(\sgn(0)=1\), \(d_0^2=(j_\infty+\kappa(A))I\).}
+The squared contributions have been taken proportional to the actual flip precisions. This is a choice of how to convert ATG costs into a Clifford operator. The square identity gives self-adjointness on the maximal weighted \(L^2\) domain and projections \((1\pm d_0/\sqrt m)/2\) where \(m=j_\infty+\kappa(A)\). Taking \(n=1/s_p\) realizes every \(\pm\sqrt m\) on a band of positive measure, with countably infinite multiplicity.
+
+\subh{Why the correction is needed}
+Suppose \(y^{(p)}(n,\eps)\in h^{-1}\Zhat\) for an integer \(h>0\). Then \(b\mid h\), \(a\le A\), \(s_p\le Ab\) and every \(\ell\ne p\) in \(\eps\) divides \(ha\). Bounded energy bounds \(A\) and \(|\xi|\). Thus only finitely many labels meet a compact window, and on each the real cutoff followed by compactly supported multiplication is Hilbert--Schmidt. This gives local compactness.
+
+Using \(\log a\) as in the old single-prime model would leave the same \(n=1,\eps=\varnothing\) vector at every prime at low energy. A fixed nonzero localized band vector would repeat orthogonally without decay. The corrected cost \(\log s_p\) excludes that failure.
+
+\newpage
+\heading{06}{Uniform control across the primes}{SEED COMMUTATORS}
+Use the algebra \(\cA=\Lip_c(\A,d)\rtimes_{\rm alg}\Gr\). Here \(\Lip_c\) means compactly supported complex Lipschitz functions. For \(\|f\|_\infty,\Lip_d(f)\le1\) the seed satisfies
+\[
+                 \|[D_0,M_f^0]\|\le128.
+\]
+This section checks the change from [1, pp.~5--6]. The bound also holds for bounded Lipschitz functions without a support condition on the position side.
+
+\subh{The finite sum}
+Fix \(p,n\). For \(\kappa\le1\) the finite commutator has norm at most two. Otherwise \(A>16\) and \(t=\tfrac12\log W>0\). Each active \(w_\ell\) is at least \(\log\ell\), so the total weight on \(0<w_\ell\le t\) is at most \(te^t\). Squaring the corresponding Clifford sum bounds its scaled norm by \(\sqrt{\kappa te^t/W}\).
+
+Freeze every bit of weight \(>t\) at zero in the multiplier. The new multiplier commutes with all these flips. Changing them simultaneously costs at most \(1/(1+t)\) in the point metric, by the minimum in \(k\). The entire finite commutator is therefore bounded by
+\[
+  2\sqrt\kappa\left(\sqrt t\,e^{-t/2}+\frac1{1+t}\right)<20 .
+\]
+Indeed \(\kappa\le4(1+t)\) by the definition of \(L_j\). The bound is independent of the choice of the sign prime.
+
+\subh{The real multiplier}
+Let \(S\) be the real frequency sign and \(h_R(\xi)=[1-|\xi|/R]_+\). The convolution kernel \(R\,\sinc^2(\pi Rt)\), with \(\sinc u=\sin(u)/u\), has integral against \(d((t,0),0)\) at most \(6/\log L_j\) for \(R=L_j,L_j/2\), by splitting at \(|t|=R^{-1/2}\). This bounds both the smoothing error on \(f\) and the commutator with the smoother.
+
+For \(\phi_j=2h_{L_j}-h_{L_j/2}\), smoothing \(f\) at \(L_j/2\) makes the sign commutator vanish on the range of \(1-\phi_j\), by Fourier support. Hence \(\|[S(1-\phi_j),M_f^0]\|\le30/\log L_j\). In the expansion of \(S\sqrt{j_\infty}\) by successive jumps \(\sqrt{j+1}-\sqrt j\), replacing each sharp tail by \(1-\phi_j\) changes the symbol by at most one. The transition bands are disjoint and \(\sum_j1/\log L_j=1/(3\log2)\). This proves the stated bound by summation and passage to the limit as forms on the multiplier domain.
+
+\topic{Dilations}For \(q=c/d>0\) reduced, \(A(qn)/A(n)\in[1/d,c]\) and
+\(\sum_\ell|\sqrt{w_\ell(qn)}-\sqrt{w_\ell(n)}|^2\le\log(cd)\).
+The change of the unit coefficient vector is at most \(2\sqrt{\log(cd)/W(n)}\) when both vectors are nonzero. Since \(\kappa(A)/\log A\) is bounded for \(A>1\) and each band number changes by a bounded amount, \([D_0,U_q^0]\) is bounded. A vanishing vector forces the other weight to be bounded.
+
+\newpage
+\heading{07}{From the seed to Haar measure}{AN EXPLICIT EMBEDDING}
+The finite labels of the seed are atomic. Additive Fourier duality requires Haar measure. We give the complete embedding and specify how the estimates of [1, pp.~8--12] apply with the extra prime label.
+
+For nested projections \(P_j\uparrow1\), \(P_0=0\), set \(\Delta_j=P_j-P_{j-1}\) and \(T(P)=\sum_{j\ge1}\sqrt j\,\Delta_j\) with the weighted square-sum domain. Use \(R_j\) for real step functions on \([-L_j,L_j)\) of mesh \(L_j^{-1}\), aligned at zero and extended by zero. In the finite variables let \(Q_j\) project onto functions supported on \(M_{2j}^{-3}\Zhat\) and constant on cosets of \(M_{2j}^3\Zhat\). These groups are mutual annihilators. Set \(A_j=R_j\otimes Q_j\), \(T_\A=T((A_j)_j)\).
+
+\subh{Two cutoffs}
+For the seed use \(R_j\) with the additional label conditions
+\[
+               \max(a,b,s_p,A)\le L_j,\qquad \ell\le L_j\quad(\ell\in\eps).
+\]
+Call the projections \(P_j\), write \(T=T(P)\), and keep \(\Delta_j\) for their differences. In the Haar space \(\HH=\bigoplus_{k\ge1,p,n,\eps}L^2(\A_x)\) use \(A_j\) with these same conditions and \(k\le2j\). Call the projections \(P_j^{\rm H}\) and the resulting operator \(\HHt=T(P^{\rm H})\). All the cutoffs are nested, finite rank and exhaustive.
+
+Use ordinary \(M_f\) on \(x\). For \(q>0\) rational, \((\UH_q v)_{k,p,n,\eps}(x)=v_{k,p,n/q,\eps}(q^{-1}x)\) is unitary by the product formula. Write \(x=(t,y)\). For each label set
+\[
+  g_{k,p,n,\eps}(y)=\left(\frac{aM_k^2}{b}\right)^{1/2}
+       \one_{\,y^{(p)}(n,\eps)+n M_k^2\Zhat}(y).
+\]
+Its norm is one. These normalized balls scale equivariantly with \(n\).
+
+\panel{\topic{Isometry}On the \(k,p,n,\eps\) component use
+\[
+   (Vv)_{k,p,n,\eps}(t,y)=g_{k,p,n,\eps}(y)
+         \sum_{j\le k<2j}j^{-1/2}(\Delta_j v)_{p,n,\eps}(t).
+\]
+Then \(V^*V=1\), \(\HHt V=VT\), and \(V\Hs\) reduces \(\HHt\).}
+
+For each \(j\) there are exactly \(j\) copy labels in the sum. Orthogonality gives the isometry. When \(j\le k<2j\), \(a,b\mid M_j\) and \(M_{2j}^3\Zhat\subset nM_k^2\Zhat\subset M_k\Zhat\). The center lies in \(M_{2j}^{-3}\Zhat\), since each extra denominator divides \(M_j\). Thus \(V\Delta_j\) lands at level \(j\). Orthogonality to level \(j-1\) survives because the real variable and all old labels are unchanged. The spectral subspace assertion follows.
+
+\newpage
+\heading{08}{Quantitative control of the lift}{THE CONSTANT USED IN THE NORMALIZATION}
+Write \(\widehat M_f=\FT M_f\FT^*\). For \(X=M_f,\widehat M_f,\UH_q\) on \(\HH\), let \(X_0=M_f^0,0,U_q^0\), respectively, on the seed. Put \(Z_X=XV-VX_0\). For \(\|f\|_\infty,\Lip_d(f)\le1\), with support in a translate of \(K_0=[-1,1]\times\Zhat\) required only for \(\widehat M_f\), one has
+\[
+  \|[\HHt,X]\|,\ \|[T,X_0]\|\le4096,\quad
+  \|Z_X T\|\le4100,\quad \|D_0T^{-1}\|\le32 .
+\]
+The same estimates hold for adjoints. Every fixed dilation and every compactly supported Lipschitz test on either side has finite, possibly test-dependent, bounds.
+
+\subh{Checking the hypotheses of the lift}
+The block estimate of [1, p.~9] uses leakage \(\|(1-P_{j+3})XP_j\|\le100\,2^{-j}\) and the adjoint estimate, with the appropriate projections. Position and Fourier tests leave the labels fixed, so the cell and real Fourier tail bounds there apply unchanged. In particular a level-\(j\) real unit step vector has Fourier tail norm at most \(4\sqrt{L_j/R}\) beyond \(R\ge2L_j\). The finite Fourier transform preserves \(Q_j\). For a fixed dilation the new cutoff \(s_p\) stays fixed and \(A\) changes by a bounded ratio. Hence the label restrictions pass to level \(j+1\) for all large \(j\).
+
+For the weighted error, the overlap of the copy intervals in \(V\) gives the bound \(4096\) of [1, p.~11]. The additional position error costs at most \(\sum_j\sqrt j/(1+\log L_j)<2\) by the radii of the balls. Their Fourier transforms have sup norm \(\sqrt{b/a}/M_k\le L_j^{-1/2}\), so the Fourier error costs at most \(\sum_j\sqrt{j/L_j}<2\) on a window of finite projection volume one. In particular \(Z_X\) is compact, since \(T^{-1}\) is compact. For position this includes bounded Lipschitz characters.
+
+The squared finite term on level \(j\) is bounded by \(j\) because of the cutoff on \(A\). The preceding real tail estimate applied to \(P_{j-1}v\), and \(\sum_j\|(1-P_{j-1})v\|^2=\|Tv\|^2\), give the relative bound \(32\) as in [1, p.~10]. Finite labels with real Schwartz vectors give a core of \(D_0\) in \(\Dom T\).
+
+\panel{Define \(\Dhaar=VD_0V^*|_{V\Hs}\oplus\HHt|_{(V\Hs)^\perp}\) on the direct sum domain. On the core \(\Dom\HHt\) it is \(\HHt+V(D_0-T)V^*\). Expanding the commutator using \(XV=VX_0+Z_X\) gives
+\[
+   \|[\Dhaar,X]\|\le4096+(128+4096)+2\cdot4100\cdot33
+                      =\Cc=278920 .
+\]}
+Here \(\|(D_0-T)T^{-1}\|\le33\) controls both errors by adjunction. Core approximation extends the bound. For compactly supported tests the same intertwining formula gives local compactness on \(V\Hs\) by page 5. The complementary operator has compact resolvent.
+
+\newpage
+\heading{09}{Symmetry and the odd index}{THE EIGHT COPIES AND THEIR SIGNS}
+On \(\HH\), take \(J\) to be the Fourier transform of page 2 in \(x\) together with \(n\mapsto n^{-1}\). Let \(R\) reflect only the real ad\`ele coordinate. Both preserve \(k,p,\eps\). Then \(J^4=R^2=1\), \(JR=RJ\), \(J\UH_qJ^*=\UH_{1/q}\), and \(R\) commutes with positive dilations. Write \(g_{ac}=J^aR^c\) for \(a\in\Z/4,\ c\in\Z/2\).
+
+\panel{Use eight copies of the position and positive dilation actions. With \(\lambda\) denoting translation of copy labels, set
+\[
+  \Di=\bigoplus_{a,c}(-1)^c g_{ac}\Dhaar g_{ac}^*,\quad
+  \cJ=J\otimes\lambda_{(1,0)},\quad \cR=R\otimes\lambda_{(0,1)},\quad
+  U_{-1}=\cJ^2 .
+\]
+Thus \(\cJ\Di\cJ^*=\Di\) and \(\cR\Di\cR^*=-\Di\), including domains.}
+
+The rational sign acts by simultaneous ad\`ele reversal with a copy permutation. This gives a representation of \(\B\) since \(\Gr\) is amenable. Self-duality here includes the auxiliary permutations. The local bound \(\Cc\) applies to \(\Di\) on the position tests of page 8 supported in translates of \(K_0\), because each conjugation gives a position or Fourier test up to isometries preserving the window family.
+
+\subh{A winding and its compression}
+For a compact open \(F\subset\A_f\) put
+\[
+ u_F(t,y)=1+\one_F(y)\big(e^{2\pi i\theta(t)}-1\big),\qquad
+ \theta(t)=\max(0,\min(1,(t+1)/2)).
+\]
+Use the Fredholm index of compression to positive energy. Local compactness and bounded commutators give Fredholmness for this unitary in the unitization. Write \(h(F)\) for its seed index.
+
+On \(V\Hs\), compactness of \(Z_X\) applied to \(u_F-1\) gives the seed unitary modulo compacts in position, and the identity modulo compacts in frequency. Both off-diagonal blocks are compact by the adjoint estimates. The complementary block therefore has ordinary index zero, since the full multiplier is unitary and the seed block has ordinary index zero. Its positive compression retains that entire block. Thus \(\Dhaar\) has position pairing \(h(F)\) and Fourier pairing zero.
+
+Odd \(a\) contributes zero. For \(a=0\), reversing the real winding and the operator sign together gives \(h(F)\) in both copies. For \(a=2\), simultaneous reversal introduces a further winding reversal and sends \(F\) to \(-F\), giving \(-h(-F)\) twice. Consequently
+\[
+               \langle[u_F],[\Di]\rangle=2\big(h(F)-h(-F)\big).
+\]
+This accounts for the multiplicity in the answer. No primitivity of the final integer class is assumed.
+
+\newpage
+\heading{10}{A finite index calculation}{WHY THE POSITIVE UNIT HAS INDEX FOUR}
+Suppose \(F\subset\Zhat\) is a union of residues modulo \(M\ge1\). Put \(P(a)=\{\ell:\ell\mid a,\ \ell\text{ prime}\}\). The entire seed index can be computed by a finite sum.
+\panel{\[
+ h(F)=\sum_{p\in P(M)}\ \sum_{a\mid M}\
+    \sum_{\eps\subseteq\{p\}\cup P(a)}
+       (-1)^{|\eps|}\one_F(y^{(p)}(a,\eps)).
+\]}
+
+\subh{Cancellation of unused signs}
+Integrality of \(y^{(p)}\) requires \(n=a\in\Z_{>0}\) and the bit restriction in the formula. At fixed \(p,a\) these finitely many bit strings form a reducing subspace with the real line, since every active flip preserves the restriction. The other strings see the identity. On this block remove the bounded Clifford term along a straight line. The real sign term has squared magnitude at least one and anticommutes with the finite term throughout.
+
+In the convention of page 2, compression of a winding of degree one to positive frequencies has index \(-1\), and to negative frequencies \(+1\) [3]. For example \((t-i)/(t+i)\) is a degree-one representative whose positive Hardy multiplication misses one dimension. Thus \(\gamma\) gives the weight \((-1)^{|\eps|}\).
+
+If \(p\nmid M\), the sign bit does not change membership in \(F\), so its two contributions cancel. If \(a\nmid M\), choose \(\ell\) with \(\ord_\ell a>\ord_\ell M\). Flipping that bit leaves every tested residue unchanged, also when \(\ell=p\). The full compression is Fredholm and block diagonal, so only finitely many blocks have a kernel or cokernel. This justifies summation before cancellation.
+
+\subh{A single-prime cylinder}
+For \(F_{p^k,r}=\{y\in\Zhat:y_p\equiv r\bmod p^k\}\), \(k\ge1\), the only sign prime left is \(p\). When \(r\) is a unit the only possible divisor is \(a=1\). Thus
+\[
+  \langle[u_{F_{p^k,r}}],[\Di]\rangle=
+   4\left(\one_{r\equiv1\bmod p^k}-\one_{r\equiv-1\bmod p^k}\right)
+                  \qquad(p\nmid r).
+\]
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Residue & \(1\bmod2\)&\(1\bmod4\)&\(3\bmod4\)&\(1\bmod3\)&\(1\bmod5\)&\(4\bmod9\)\\
+\midrule
+Index & \(0\)&\(4\)&\(-4\)&\(4\)&\(4\)&\(0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The support of \(u_{C_p^\pm}-1\) lies in \([-1,1]\times C_p^\pm\) and avoids zero. The old index \(4\) at \(3\) survives. The old model has zero over \(1\bmod5\), since the sole sign bit at \(3\) cancels there. We have changed the class while retaining its original witness.
+
+\newpage
+\heading{11}{A primitive spectral crossing}{CALIBRATION INSIDE THE OPERATOR}
+Let \(G=\sgn\Di\). For \(t_0,g>0\) define the odd spectral change
+\[
+       D_{\rm i}(g,t_0)=gG+t_0(\Di-G).
+\]
+The lowest signed levels are \(\pm g\). All spacings on one side are multiplied by \(t_0\). We now relate \(g\) to the character \(\chi\) of page 2 by a test in the Hilbert space.
+
+\subh{The two bands}
+Take the unrotated copy \(a=c=0\) and, for any \(p\), the seed label \(n=1/s_p\), \(\eps=\varnothing\). Then \(A=1\), \(\gamma=-1\), and \(d_0=-\sgn(\xi)\) on \(|\xi|\le1\). The finite character at this label is \(e^{2\pi i n}\) by diagonal triviality. Thus \(M_\chi^0\) is a constant phase times a frequency shift by \(-1\), mapping \(L^2(0,1)\) unitarily onto \(L^2(-1,0)\) in frequency coordinates.
+
+\begin{center}\includegraphics[width=\linewidth]{crossing.pdf}\end{center}
+
+Let \(P_{\rm in},P_{\rm out}\) project onto the two images under \(V\) in this copy. The character is bounded and \(d\)-Lipschitz. Indeed for a difference \(z\) with \(k(z)>0\) the finite part is integral, and \(|\chi(z)-1|\le2\pi e^{-k(z)}\). For \(k=0\) the bound two suffices. Page 8 therefore gives \(V^*M_\chi V-M_\chi^0\) compact.
+
+\panel{The compression \(W_\chi=P_{\rm out}M_\chi P_{\rm in}\) between these spaces is unitary modulo compact errors and has essential norm one. With \(D'=D_{\rm i}(g,t_0)\),
+\[
+ D'|_{\rm out}\,W_\chi-W_\chi\,D'|_{\rm in}=2g\,W_\chi .
+\]
+Demanding a positive energy transfer equal to one primitive frequency step fixes \(g=1/2\).}
+
+This uses bounded restrictions to two eigenspaces. It asserts no bounded global commutator with \(M_\chi\). Conjugation by \(\cJ\) takes the compression to the identical energy transfer for a translation on the transformed subspaces. With our kernel, \(\FT M_\chi\FT^*v(x)=v(x+\Delta1)\). This is compatible with the obstruction on page 3.
+
+\newpage
+\heading{12}{Preserving the transverse metric}{THE OPERATOR AND ITS COMMUTATOR BUDGET}
+Use the geometric operator \(\Dg\) of [1, pp.~14--15], recalled below. With the calibrated value \(g=1/2\), choose \(t_0=\slp=2^{-20}\), retaining the old same-sign spacings. The answer is
+\panel{\[
+                 \Cal=\Dg\ \oplus\big(\slp\Di+(\tfrac12-\slp)G\big).
+\]}
+The sign of the index summand is unchanged. Its scale is positive and the added term bounded, so the domain and local compactness persist. The symmetries survive by odd functional calculus. They also hold on \(\Dg\).
+
+\subh{Room for the shift}
+For complex \(f\) of Lipschitz constant at most one on a space of diameter one, subtract the midpoint of the rectangle spanning its real and imaginary ranges. The remaining sup norm is at most \(1/\sqrt2\), so \(\|[G,M_f]\|\le\sqrt2\). For the unit Lipschitz tests supported in translates of \(K_0\), \(\|f\|_\infty\le1\) by comparison with a point outside the support. Thus the index summand costs at most
+\[
+         \slp\,\Cc+(\tfrac12-\slp)\sqrt2 < 0.974 <1 .
+\]
+This estimate applies in particular to the cones \(f_{x,s}(w)=[s-d(x,w)]_+\), \(0<s<1\). They are compactly supported in \(x+K_0\) [2].
+
+\subh{The matching lower bound}
+Use labels \(i\ge1,\ r\in\La,\ w=(\alpha;\beta,\beta,\ldots)\) for \((\alpha,\beta)\in\Q^2\setminus\{0\}\). Define \(\ell(a/b)=\lceil\log_2\max(|a|,b)\rceil\) in lowest terms and \(\ell(0)=0\). Set \(N=i+\ell(r)+\ell(\alpha)+\ell(\beta)\), \(z=rw\), \(S_zv(x)=v(x-z)\), \(Y_z=\diag(1,S_z^*)\). On \(L^2(\A)\otimes\C^2\) take
+\[
+    K_{i,r,w}=Y_z\left[N+\frac{T_\A}{4096\,i}
+       +(1-1/i)b(z)\begin{pmatrix}1&1\\1&1\end{pmatrix}\right]Y_z^* .
+\]
+Use \(M_f\) and positive dilations on \(x,r\) together. Apply page 9 to the sum of these blocks with \(J\) inverting \(r\) in place of \(n\). This gives \(\Dg\). The sign is scalar per copy and commutes with the representation, giving zero pairing.
+
+Each block is bounded below by \(N\) and has compact resolvent. Properness of \(N\) gives compact resolvent for the sum. For positive dilations the shifts in \(\ell(r)\) and \(b(rw)\) are bounded by \(\ell(q)\) and \(L(\Delta q)\), respectively. The resolution estimate of page 8 handles the remaining term [1].
+
+As in [1], the resolution term costs at most \(\Lip_d(f)/i\) in either picture. The other term commutes with convolution and costs \((1-1/i)b(z)\|f(\cdot-z)-f\|_\infty\) in position. Dense \(w\), \(r=1\) and \(i\to\infty\) recover \(\Lip_d(f)\). Compressing a crossed-product sum to fixed \(r\) and copy kills every nonidentity shift. This gives faithfulness by the faithful expectation and \(\Lip_d(Ea)\le\|[\Cal,\Pi(a)]\|\). The cones give the reverse distance inequality as \(s\uparrow1\).
+
+\newpage
+\heading{13}{Computing the calibrated spectrum}{TWO FAMILIES OF SIGNED LEVELS}
+In the geometric block the constant two-by-two matrix has eigenvalues zero and two. The rank of \(A_j\) on page 7 is \(a_j=2L_j^2M_{2j}^6\). Put \(a_0=0\) and \(d_j=a_j-a_{j-1}\). The complementary positive levels of \(\Dhaar\) are already present in the seed with infinite multiplicity.
+
+\panel{\topic{Full spectrum}For \(m,j\ge1\), for the geometric labels of page 12 and \(e=0,1\), take
+\[
+\begin{array}{ll}
+ \displaystyle\pm\left(\tfrac12+\frac{\sqrt m-1}{2^{20}}\right)
+       &\text{countably infinite multiplicity},\\[5pt]
+ \displaystyle\pm\left(N+\frac{\sqrt j}{4096\,i}
+             +2e(1-1/i)b(rw)\right)&\text{multiplicity }4d_j .
+\end{array}
+\]
+Add contributions at coincidences. The geometric levels have magnitude greater than one. The full gap around zero has width one.}
+
+The operator is self-adjoint on the direct sum domain, with pure point spectrum. For absolute energy at most \(B_*\ge1/2\), inspect only
+\[
+ m\le\big(1+2^{20}(B_*-1/2)\big)^2,\qquad
+ N\le B_*,\qquad j\le(4096\,i B_*)^2 .
+\]
+Hence only finitely many distinct levels lie in a bounded interval. Multiplicities are most conveniently kept symbolic. The ordinary heat trace diverges, as required by the infinite degeneracy of the first family. The resolvent is locally compact. For \(fU_q\) this follows from local compactness for functions using \(fU_q=U_q(U_q^*fU_q)\), then density handles \(\B\).
+
+\subh{An exact coincidence test}
+A positive geometric energy can be written \(c+\sqrt u+t\log Q\) with rational data \(c\ge1,\ u,t\ge0,\ Q\ge1\), since \(Q=\exp k(rw)\) is rational [1, p.~16]. If \(t\log Q\ne0\) the energy is transcendental by Hermite--Lindemann, and cannot coincide with an index energy. Fold any rational root into \(c\). An irrational square root of a rational cannot differ from another such root by a nonzero rational, by squaring. Here \(c>1/2-2^{-20}\), so a coincidence requires a rational level. For rational energy \(c\) it occurs exactly when
+\[
+            1+2^{20}(c-1/2)\in\Z_{>0},\qquad
+            m=\big(1+2^{20}(c-1/2)\big)^2 .
+\]
+For example \(4097/4096\) occurs in both families at \(m=275147457025\). The geometric counting algorithm of [1, p.~16] is otherwise unchanged. In fact for rational geometric levels the integrality condition is unchanged, since \(2^{19}-1\) is integral.
+
+\newpage
+\heading{14}{A conditional uniqueness theorem}{WHAT FIXES THE ENERGY SCALE?}
+The primitive character fixes a frequency. The equation of page 11 is a postulate relating that frequency to energy. This distinction can be tested by varying the operator.
+
+\subh{Keeping the previous spacings}
+Consider odd sign-preserving functions \(F\) on the spectrum of \(\Di\), and require that
+\[
+ F(\sqrt m)-F(\sqrt n)=2^{-20}(\sqrt m-\sqrt n)
+                  \qquad(m,n\ge1).
+\]
+Taking \(n=1\) leaves only the value \(F(1)\). The primitive crossing imposes \(2F(1)=1\). Thus page 12 is the unique choice in this class. The orientation also has a precise normalization within the single-sign construction. With \(m_p\) signed copies at each prime, the page 10 calculation gives \(4m_p\) on \(C_p^+\). Requiring one positive contribution before the symmetry multiplicity at each prime fixes every \(m_p=1\).
+
+Without the spacing rule, every \(0<t_0\le2^{-20}\) in \(D_{\rm i}(1/2,t_0)\) has the same calibrated crossing, metric, symmetries and indices. Their second positive levels differ. Without the crossing rule even the gap can vary, for instance by reducing the whole index summand by a factor of two.
+
+\subh{An alternative that uses the metric}
+One can avoid choosing a numerical slope by imposing maximality relative to the fixed seed, lift and local test family. Let \(\cL\) consist of the complex functions of Lipschitz constant at most one supported in a translate of \(K_0\). Put \(A'=\Di-G\) and define
+\[
+ \rho(t)=\sup_{f\in\cL}\|[G/2+tA',M_f]\|,\qquad
+ t_*=\max\{t\ge0:\rho(t)\le1\}.
+\]
+The bound of page 8 makes \(\rho\) finite, convex and Lipschitz, with \(\rho(0)\le1/\sqrt2\) and \(\rho(2^{-20})<1\).
+
+\panel{\topic{Existence}Some \(f\in\cL\) has \([A',M_f]\ne0\). Otherwise the resolvent of \(A'\) would commute with all position functions, since the cones generate \(C_0(\A)\) by Stone--Weierstrass. Multiplying that resolvent by a nonzero position function gives a nonzero compact in the same commutant by local compactness. This is impossible. Its absolute value would have a nonzero finite-dimensional eigenspace invariant under \(C_0(\A)\), hence a common eigenvector. Multiplication on copies of diffuse Haar measure has none.}
+
+For this \(f\), the reverse triangle inequality implies \(\rho(t)\to\infty\). Thus the allowed set is a closed interval with \(2^{-20}<t_*<\infty\) and \(\rho(t_*)=1\). This selects a unique largest slope for the stated budget. It need not be the largest slope preserving just the point distances. We have no exact evaluation of \(t_*\). The computable model on page 12 uses the explicit spacing rule.
+
+\newpage
+\heading{15}{Why three appeared first}{A MINIMUM-COST VERSION THAT KEEPS THE OLD CLASS}
+There is another way to use the same arithmetic data. Suppose the goal is to keep the previous single-prime operator and its \(K\)-homology class. Among changes of the diagonal unit \(1\) to \(-1\) at just one finite place, ask for the least precision needed to distinguish the two units. This is a local reading cost. The full ad\`elic distance between \(\Delta1\) and \(-\Delta1\) is already one because of the real coordinate.
+
+\panel{Let \(e^{(p)}\) equal \(1\) everywhere except at \(p\), where it equals \(-1\). Then
+\[
+ k(\Delta1-e^{(p)})=(1+\ord_p2)\log p=\log s_p .
+\]
+Since \(s_2=4,\ s_3=3\) and \(s_p\ge5\) for \(p>3\), the unique minimizer is \(3\). Equivalently this is the most widely separated pair for the metric \(d\) among the single finite sign changes.}
+
+\subh{Direct recalibration of the old operator}
+Let \(D_{\rm i}^{[3]}\) be exactly the unscaled eight-copy index operator of [1]. It has only the \(3\)-sign label, the earlier weights \([\ord_\ell(n)]_+\log\ell\), numerator \(a\) and the earlier cutoffs. Use
+\[
+ D_{\min}=\Dg\ \oplus\left(\slp D_{\rm i}^{[3]}
+               +(\tfrac12-\slp)\sgn D_{\rm i}^{[3]}\right).
+\]
+At \(n=1/3,\ \eps=\varnothing\) the numerator is one, so the primitive crossing of page 11 holds. The same commutator bound \(\Cc\) was obtained in [1, p.~12]. Therefore page 12 proves the metric assertion for \(D_{\min}\). The symmetries and spectrum on page 13 also hold.
+
+The change from the previous full operator is a bounded self-adjoint perturbation on the index summand. Its sign is unchanged, so the positive projections and all the index compressions are identical. The path multiplying the added term by \(s\in[0,1]\) gives the same \(K\)-homology class. In particular the windings over \(1\bmod3\) and \(1\bmod5\) still have indices \(4\) and \(0\).
+
+\subh{Two precise answers to the orientation question}
+The minimum-cost requirement chooses a unique prime and preserves the whole earlier class. The one-contribution-per-prime requirement gives a positive diagonal orientation at every place and changes the class. The latter needs the growing cost from page 4 to ensure local compactness. Both rules refer only to the diagonal signs and finite places. Neither rule follows from marking the diagonal alone.
+
+\newpage
+\heading{16}{A rule for combining primes}{THE INDEX AS A FIRST DERIVATIVE}
+The calculation on page 10 has an equivalent formulation that explains which choice is made at composite moduli. Use the Chinese remainder decomposition of \(\Z/M\Z\). For \(a\mid M\), at the factor \(\ell^k\Vert M\) define signed measures on \(\Z/\ell^k\Z\) by
+\[
+ B_{\ell,a}=\begin{cases}
+  \delta_a &\ell\nmid a,\\
+  \delta_a-\delta_{a/\ell} &\ell\mid a,
+ \end{cases}
+ \qquad S_{\ell,a}=\delta_a-\delta_{-a}.
+\]
+Here \(\delta_r\) means a point mass at a residue. The first measure records the ordinary division bit when that bit is integral. The second records the change of sign at the diagonal value \(a\). Both use the same global integer \(a\).
+
+\panel{\topic{A polynomial of signed measures}Take the tensor product over the prime powers dividing \(M\) exactly, with empty product of mass one. Put
+\[
+  P_M(z)=\sum_{a\mid M}
+     \bigotimes_{\ell^k\Vert M}\big(B_{\ell,a}+zS_{\ell,a}\big).
+\]
+For every union \(F\) of residues modulo \(M\),
+\[
+       h(F)=P'_M(0)(F),\qquad
+       \langle[u_F],[\Cal]\rangle=2P'_M(0)(\one_F-\one_{-F}).
+\]}
+The product rule chooses exactly one sign prime and ordinary divisions at the others. Expanding the signed point masses gives the bit sum of page 10, including all cancellations. There is no ordering of the primes in this formula.
+
+\subh{Independence of the modulus}
+For \(M\mid M'\), push \(P_{M'}\) down to \(\Z/M\Z\). A divisor \(a\mid M'\) with \(a\nmid M\) has an excess valuation at some \(\ell\). At that factor both \(B_{\ell,a}\) and \(S_{\ell,a}\) push to zero, since \(a\), \(a/\ell\) and \(-a\) have the same residue at the lower precision. This includes forgetting the factor entirely. For \(a\mid M\), each forgotten factor has total mass one and each retained factor reduces to the displayed formula. Thus the pushforward equals \(P_M\), coefficient by coefficient.
+
+\subh{Conditional uniqueness on cylinders}
+If the local change is prescribed to be \(B_{\ell,a}\mapsto B_{\ell,a}+zS_{\ell,a}\), the divisor sum and tensor product rule force the first derivative. This gives a way to specify the mixed-prime pairing in addition to the local signs. It is an extra choice of how to assemble the local data. The constant term of the same polynomial supplies a useful test of its necessity.
+
+\newpage
+\heading{17}{A mixed-prime counterexample}{WHY THE LOCAL ORIENTATION IS INCOMPLETE}
+Do the primitive crossing, the full spectrum, and all single-prime windings determine the integer pairing? We can answer this using a second seed built from the same diagonal rationals.
+
+\subh{An extra summand with no sign prime}
+Omit the label \(p\), use \(y_\ell(n,\eps)=n\ell^{-\eps_\ell}\) at every prime and put \(A=a\). Now the only flips are ordinary divisions. Pages 5--9 apply with the sign-prime cutoff omitted. The integrality bounds still give finitely many labels at bounded energy in a compact window. At \(n=1\) all the signed levels appear and the same primitive crossing holds. Use the same calibration and add only this index summand to \(\Cal\).
+
+Write \(h_0=P_M(0)\) for the extra seed pairing. The calculation on page 10 now gives
+\[
+ h_0(F)=\sum_{a\mid M}\ \sum_{\eps\subseteq P(a)}
+           (-1)^{|\eps|}\one_F\big((a\ell^{-\eps_\ell})_\ell\big).
+\]
+When \(M=p^k\), write \(\delta_r\) for a unit mass at residue \(r\). The signed distribution is
+\[
+          \delta_1+\sum_{j=1}^k (\delta_{p^j}-\delta_{p^{j-1}})=\delta_0 .
+\]
+Thus \(2(h_0(F)-h_0(-F))=0\) on every single-prime cylinder, including nonunits. The extra summand preserves all those tests. It changes no spectral multiplicity because its levels already occur infinitely often. Its commutators obey the same local budget and it shares both symmetries.
+
+\subh{The modulus fifteen test}
+At \(M=15\), apply the Chinese remainder theorem after dividing only the indicated local coordinate. This gives the following contributions to \(h_0\).
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+\(a\)&Signed contributions modulo \(15\)\\
+\midrule
+1 & \(\delta_1\)\\
+3 & \(\delta_3-\delta_{13}\)\\
+5 & \(\delta_5-\delta_{11}\)\\
+15 & \(\delta_0-\delta_5-\delta_3+\delta_8\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(F=\{y\in\Zhat:y\equiv1\bmod15\}\) we obtain \(h_0(F)=1,\ h_0(-F)=0\). The sign primes \(3,5\) contribute \(2,1\) respectively to \(h(F)\) and zero to \(h(-F)\) by page 10.
+
+\panel{The two indices on this off-zero winding are \(2(3-0)=6\) and \(6+2(1-0)=8\). This separates their \(K\)-homology classes despite identical single-prime indices and full spectral multiplicities.}
+
+\newpage
+\heading{18}{What has been determined?}{CONCLUSIONS, CHECKS AND SOURCES}
+\topic{Orientation}The unital diagonal supplies the compatible residues of \(+1\) and \(-1\). ATG gives the precision needed to separate them. Choosing the least expensive place recovers \(3\) and allows the original class to be kept. Taking the first derivative on page 16 uses every place and determines all cylinder values once the local signed measures are specified. Increasing winding on the positive branch gives the positive index.
+
+\topic{Normalization}The integral local conductors and the real Fourier convention fix a primitive character. The additional spectral crossing condition fixes the gap. To recover the explicit higher levels we also used the previous spacings. A metric extremum gives another well-defined slope on page 14, whose numerical value remains open.
+
+\topic{Scope}The metric is on the expectation states of the crossed product. The Fourier symmetry exchanges multiplication with convolution on an enlarged representation. The operator has locally compact resolvent and infinite ordinary heat trace. These results are proposed for review.
+
+\subh{Reproducing the examples}
+The calculator \texttt{diagonal.py} requires only Python 3.10 or later.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Command after \texttt{python3 diagonal.py} & Result\\
+\midrule
+\texttt{seed 2 1/4 1/2}&\(A=1\), signed energies \(\pm1/2\)\\
+\texttt{cylinder 5 1}&Index \(4\)\\
+\texttt{cylinder 5 1 -{}-minimum}&Index \(0\)\\
+\texttt{cylinder 15 1}&Index \(6\)\\
+\texttt{cylinder 15 1 -{}-neutral}&Additional index \(2\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+With NumPy installed, \texttt{check\_diagonal.py} compares the bit sums and polynomial coefficients through modulus \(150\), checks refinement, and tests flip costs, Clifford squares and the frequency shift. The infinite-dimensional index uses the Hardy argument on page 10.
+
+\subh{Sources}
+{\small
+[1] \emph{An explicit self-dual spectrum}, companion note, pp.~5--18. The estimates for the common Haar lift, geometric blocks and crossed-product reduction are used here.
+
+[2] \emph{Transverse distance on ad\`ele classes}, companion note, pp.~2--3, deriving the precision metric from the supplied \emph{Arithmetic Tensor Geometry} exposition.
+
+[3] R.~G.~Douglas, \emph{Banach Algebra Techniques in Operator Theory}, 2nd ed., Springer, 1998. N.~Higson and J.~Roe, \emph{Analytic K-Homology}, Oxford, 2000.
+
+[4] J.~T.~Tate, \emph{Fourier analysis in number fields and Hecke's zeta-functions}, in \emph{Algebraic Number Theory}, eds.~J.~W.~S.~Cassels and A.~Fr\"ohlich, 1967, pp.~305--347. See page 2 for the rational normalization used here.
+\par}
+\end{document}

@@ -9,6 +9,8 @@ The fourth note, [An index away from zero](reflection/atg-reflection.pdf), rever
 
 The fifth note, [An explicit self-dual spectrum](spectrum/atg-spectrum.pdf), replaces the abstract Fredholm lift with Clifford matrices and normalized adelic balls. It computes both spectral families and proves a finite-unit obstruction to canonicity. The [calculator and checks](spectrum/) evaluate prime coefficients, cylinder indices and exact level multiplicities.
 
+The sixth note, [Orientation from the rational diagonal](diagonal/atg-diagonal.pdf), derives the least-cost sign prime from the two diagonal units. It also gives an operator with a nonzero index at every prime and calibrates the spectral gap using a primitive additive character. The [calculator and checks](diagonal/) include two models with the same spectrum and different indices modulo 15.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
