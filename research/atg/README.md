@@ -23,6 +23,8 @@ The eleventh note, [Does ATG force the least ground profile?](profiles/atg-profi
 
 The twelfth note, [Can local windings rebuild ground space?](reconstruction/atg-reconstruction.pdf), proves that one local phase commutator at 3 determines both signed ground projections within the calibrated family. It constructs a reverse map for the diagonal model and tests for surplus sectors invisible to winding indices. The [calculator and checks](reconstruction/) trace each prime contribution and test the inverse in hidden multiplicity bases.
 
+The thirteenth note, [Can arithmetic fix the energy scale?](calibration/atg-calibration.pdf), recovers every signed seed level from the phase and characterizes which increasing energy laws give bounded commutators. The ATG metric and winding data permit different growth exponents even after any finite set of low energies has been fixed. One local Dirac commutator gives the missing spacings. The [calculator and checks](calibration/) compare counts and invert two measured arithmetic loss tables.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

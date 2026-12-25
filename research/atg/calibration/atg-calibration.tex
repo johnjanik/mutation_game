@@ -1,0 +1,798 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Can arithmetic comparison fix the energy scale?},pdfsubject={Adelic Fourier duality, dimensionless levels and energy calibration}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}ENERGY CALIBRATION \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Spectral levels over \(\mathbb Q\)}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.08}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\UU}{\widehat{\Z}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\D}{D_\Delta}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Af}{\A_f}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\im}{\mathrm i}
+
+\newcommand{\idx}{D_{\rm i}}
+\newcommand{\geom}{D_{\rm geom}}
+\newcommand{\ph}{\mathfrak F}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathsf I}
+\newcommand{\preM}{\preceq_{\rm M}}
+\newcommand{\ket}[1]{|#1\rangle}
+
+\heading{01}{Can arithmetic fix the energy scale?}{A PARTIAL INVERSE AND AN OBSTRUCTION TO UNIQUENESS}
+The rational diagonal gives a unit of additive frequency. Can Arithmetic Tensor Geometry (ATG) and Fourier self-duality turn that frequency into a unique sequence of energies? Our current spectrum on the index part is
+\[
+     \pm e_m,\qquad e_m=\tfrac12+2^{-20}(\sqrt m-1),\qquad m\ge1.
+\]
+There are three questions here. What fixes the labels \(m\)? What fixes the ground magnitude? What fixes the separation of subsequent levels?
+
+\panel{\topic{Answer}The represented actions and one local phase commutator recover the entire signed level decomposition of the inserted seed in the specified Haar model. The numerical energy law is still free. Even after fixing the primitive crossing, infinitely many strictly increasing assignments preserve the same phase, every level subspace, the winding class and the transverse point metric.
+
+\smallskip
+The distinction is experimentally meaningful. One additional commutator with the unbounded Dirac operator determines the ground magnitude and every subsequent spacing. Its adjacent-band matrix elements have a uniform lower bound before multiplication by the energy difference.}
+
+\subh{What each kind of information gives}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}X@{}}
+\toprule
+Input or condition & Consequence\\
+\midrule
+Arithmetic flip costs & Relative Clifford weights, once the seed rule is chosen\\
+Fourier symmetry and phase data & Dimensionless seed levels and their signs, pp.~11--16\\
+Unit primitive transfer & \(e_1=1/2\), conditional on this transfer rule\\
+ATG comparison of label spaces & No choice of numerical spacing, pp.~4--8\\
+One local energy commutator & Actual scalar calibration, pp.~17--18\\
+Bounded commutators & \(E_m=O(\sqrt m)\) and bounded steps, pp.~19--22\\
+\bottomrule
+\end{tabularx}
+
+\subh{How strong is the obstruction?}
+In a larger class with repeated sectors, two inequivalent operators can even have the same spectrum with multiplicities, the same two ground projections and equal commutator norms at every matrix size. Their excited energies still differ on the represented space. Pages 9--10 construct the pair.
+
+The inverse result extends [1]. It uses the fixed insertion and Clifford form of [2]. It does not derive those choices from abstract ATG. The examples and tests concern spectral triples on the same rational ad\`ele class algebra.
+
+\newpage
+\heading{02}{Frequency, level and energy}{THE DATA AND THE SCOPE OF THE QUESTION}
+Put \(\A=\R\times\Af\), \(\UU=\prod_p\Z_p\) of volume one, and
+\(\mathcal B=C_0(\A)\rtimes_r\Q^\times\). Keep the represented position multipliers \(M_f\), rational dilations, stabilized additive Fourier transform \(\JJ\) and stabilized real reflection \(\RR\) of [2]. The signs obey
+\[
+        \JJ D\JJ^*=D,\qquad \RR D\RR^*=-D .
+\]
+The expectation states are \(\omega_x=\delta_x\circ\mathbb E\), where \(\mathbb E\) takes the identity coefficient in the crossed product. Their ATG metric is \(d(x,y)=1/(1+k(x-y))\), with
+\[
+ k(z)=\min\big\{[-\log|z_\infty|]_+,\ \inf_p[1+\ord_p z_p]_+\log p\big\}
+\]
+and zero local arguments contributing \(+\infty\). This is the transverse metric held fixed below.
+
+\subh{What has already been normalized}
+Write \(\idx\) for the unscaled index operator of [2], \(G=\sgn\idx\), \(M=|\idx|^2\), and \(\geom\) for the separate geometric summand. The spectrum of \(M\) is the positive integers. For a positive sequence \(E=(E_m)\) use
+\[
+         D[E]=\geom\ \oplus\ G E(M),\qquad
+                \ph=\sgn D[E]=\sgn\geom\ \oplus\ G.               \tag{1}
+\]
+This calls \(m\) a level, independent of its price \(E_m\) in energy units. The sequence \(e_m\) on page 1 gives the diagonal model \(\D\). The geometric summand has absolute energies greater than one. Pages 3--10 preserve the domain. Pages 19--22 also treat changes of domain.
+
+\subh{The primitive crossing revisited}
+The integral finite lattices and the oriented rational diagonal select the character
+\(\chi(t,y)=e^{-2\pi\im t}\prod_p e^{2\pi\im\{y_p\}_p}\).
+On the seed label marked at \(p\) with \(n=1/f_p\) and empty bits, where \(f_2=4,\ f_p=p\) for odd \(p\), the two bands \((0,1)\) and \((-1,0)\) have energies \(-E_1,+E_1\). The compression \(W_\chi\) of the character between their inserted images is unitary modulo compacts [2, p.~11]. Thus
+\[
+         D_{\rm out}W_\chi-W_\chi D_{\rm in}=2E_1 W_\chi .           \tag{2}
+\]
+\panel{Fourier conjugation gives exactly the same identity for the corresponding translation. It supplies no second scalar equation. Setting the coefficient in (2) equal to one fixes \(E_1=1/2\). The frequency shift is already one before making that energy choice.}
+
+We use this bounded compression only. A global translation commutator condition would conflict with the index away from zero [2, p.~3].
+
+\newpage
+\heading{03}{A family with identical level spaces}{THE CALIBRATION IS FREE EVEN ON A SINGLE COPY OF THE MODEL}
+Set \(g=1/2,\ \delta=2^{-20},\ C=278920\). Consider
+\[
+        E_m=g+t(\sqrt m-1)+h_m,\quad
+        0<t\le\delta,\qquad h_1=0,\qquad
+               0\le h_m\le\frac{t}{10\sqrt m}\quad(m\ge2).         \tag{3}
+\]
+Every coordinate \(h_m\) for \(m\ge2\) may be chosen independently. Indeed
+\(\sqrt{m+1}-\sqrt m=1/(\sqrt{m+1}+\sqrt m)>1/(3\sqrt m)\).
+Thus the sequence increases strictly and tends to infinity. One can even change a single level and keep the rest fixed. With \(h=0\), the choices \(t=\delta,\delta/2\) give \(E_4=1/2+\delta,1/2+\delta/2\) on the very same space.
+
+\subh{Analytic verification}
+In (1) the index operator becomes
+\[
+       t\idx+G(g-t+h(M)).
+\]
+The second term is bounded, so self-adjointness on the original domain, bounded commutators on the original algebra and local compactness follow by bounded perturbation and the resolvent identity. Odd functional calculus preserves Fourier symmetry and the sign reversal under \(\RR\). The phase, its compact commutators with every local winding, the ordinary odd class on the ideal away from zero, and both ground projections are identical. Equation (2) still has coefficient one.
+
+\topic{Point distances}The fixed geometric summand bounds \(\operatorname{Lip}_d(\mathbb E a)\) above by the full commutator norm. For the cones \(f_{x,s}=[s-d(x,\cdot)]_+\), \(0<s<1\), the geometric cost is at most one. On the index summand [2, pp.~8, 12] gives the upper bound
+\[
+       Ct+\sqrt2(g-t)+2\norm h_\infty
+               \le C\delta+\sqrt2(g-\delta)+\delta/5<0.974 .
+\]
+The factor \(\sqrt2\) follows by subtracting the center of the rectangle of real and imaginary values of a complex unit Lipschitz function. The cones give the other distance inequality as \(s\uparrow1\). Hence all expectation-state distances are unchanged.
+
+\panel{\topic{A limit on any inverse}For all choices in (3), the index projections onto signed labels \(m\) are the same operators, and so are all their localized tensors formed without inserting numerical energies. This includes the ground comparisons and the reverse map of [1]. A function of these data has one value throughout the family. It cannot equal \(E_m\) for every member when \(m>1\).}
+
+If (2) is left uncalibrated, multiplying the whole index summand by any \(0<c<1\) also preserves the preceding upper bounds, signs and level projections. This changes the gap width from \(1\) to \(c\).
+
+\newpage
+\heading{04}{What the arithmetic costs measure}{RAW PRECISION DOES NOT DESCEND TO AN ADDITIVE BAND LAW}
+For a seed label marked at \(p\), take \(n>0\) rational and put
+\[
+       A=\num(f_p n),\qquad
+       w_q=[\ord_q(f_p n)]_+\log q,\qquad \sum_q w_q=\log A .
+\]
+The numerator is taken in lowest terms. At the place \(q\), \(w_q\) is the gain \(\log^+|(f_p n)^{-1}|_q\) of the diagonal test used in [2, p.~4]. The normalized finite Clifford vector has coordinates \(\sqrt{w_q/\log A}\) when \(A>1\). This uses real arithmetic information about the relative primes.
+
+The current level rule groups these costs. With \(L_j=2^{4^j}\) write
+\[
+ j(x)=\min\{j\ge1:|x|\le L_j\},\quad
+ \kappa(1)=0,\quad\kappa(A)=j(A)\ (A>1),\qquad m=j(\xi)+\kappa(A).
+\]
+Here \(\xi\) is a real frequency. The grouping is part of the construction.
+
+\subh{A test using just one ordinary prime}
+Mark \(3\), keep \(0<|\xi|\le1\), and take \(n=2^a/3\). The scalar \(2^{-a}\) has finite gain \(a\log 2\) at \(2\), additive in tensor powers. The product formula balances it at infinity [5, \S\S23, 43]. In these labels \(A=2^a\).
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(a\)&0&1&2&4&5\\
+\midrule
+\(A\)&1&2&4&16&32\\
+Cost in bits&0&1&2&4&5\\
+\(m\)&1&2&2&2&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\panel{\topic{Failure of descent}There is no binary operation on these level numbers that always gives the level of the product of two raw numerators. Both \(2\) and \(16\) have level \(2\). Multiplication by \(2\) gives \(4\) and \(32\), at different levels.}
+
+More strongly, if a real function of the level is additive on these products, write \(c\) for its value at the level of \(2\). At \(4\) it has both values \(c\) and \(2c\), so \(c=0\). Every positive band is reached by some power of \(2\), and the identity has price zero. The only such function is identically zero.
+
+Even asymptotically \(\kappa(2^a)=\max(1,\lceil\log_4 a\rceil)\) for \(a\ge1\). The reference excitation per copy tends to zero, while the raw arithmetic cost per copy stays \(\log 2\). An exact identification between these prices would change the model.
+
+\newpage
+\heading{05}{What a graded product could force}{THE EXACT CONSEQUENCE OF AN ADDITIVE EXCITATION RULE}
+Consider a different question from multiplying raw numerators. Regard the level excess \(m-1\) as a count of independent binary labels. The two-site identity tensor \(T_m=\id_{2^{m-1}}\) then satisfies
+\[
+             T_m\otimes T_n\simeq T_{m+n-1},\qquad
+             \log\rk T_m=(m-1)\log 2 .
+\]
+This is a possible encoding of the levels. Page 4 shows why the encoding does not itself describe all products of the original numerators.
+
+\subh{The Clifford calculation}
+For anticommuting factors the square of the sum is the sum of the squares. In the usual graded construction this follows from
+\((D_1\otimes1+\Gamma_1\otimes D_2)^2=D_1^2\otimes1+1\otimes D_2^2\)
+when \(\Gamma_1^2=1\) and \(\Gamma_1D_1=-D_1\Gamma_1\). Our triple is odd. This identity motivates a numerical test after grading. It does not identify the product triple with the original one.
+
+To compare excitations above the ground of each product, set \(q(m)=E_m^2-g^2\). Require \(q(m+n-1)=q(m)+q(n)\) for all \(m,n\). Induction with \(n=2\) gives
+\[
+     \boxed{\quad E_m=\sqrt{g^2+s^2(m-1)},\qquad s^2=q(2).\quad}       \tag{4}
+\]
+Every \(s>0\) is strictly increasing and gives the same order. A nonnegative additive price on binary words has a free price for one bit.
+
+\panel{\topic{The alternatives are genuine operators}Take any \(0<s\le\delta\). In (1) use \(s\idx+G b_s(M)\), where
+\[
+ b_s(m)=\sqrt{g^2+s^2(m-1)}-s\sqrt m
+      =\frac{g^2-s^2}{\sqrt{g^2+s^2(m-1)}+s\sqrt m}.
+\]
+Then \(0\le b_s(m)\le g-s\). The centered multiplier estimate of page 3 bounds the index cost by \(Cs+\sqrt2(g-s)<1\). All domain, phase, crossing and metric conclusions hold again.}
+
+\subh{Comparison with the existing formula}
+For \(E_m=g+t(\sqrt m-1)\) we obtain
+\(q(m)=t^2(m-1)+2t(g-t)(\sqrt m-1)\).
+For \(0<t<g\), \(2q(2)>q(3)\). Thus the proposed rule would change our law while leaving its own scale undetermined. Adding absolute squares with levels \(m+n\) instead would give \(E_m=g\sqrt m\). That assumes a different composition of levels and grounds, with no such identification supplied by ATG.
+
+\newpage
+\heading{06}{What modular comparison forgets}{THE TWO ERRORS AND FINITE ENERGY TABLES}
+The modular relation \(X\preM Y\) asks for restrictions of subexponentially many copies of \(Y^{\otimes n}\) to \(X^{\otimes n}\), with dyadic maps of bit height \(O(n)\) for each prescribed accuracy rate. The permitted error is a sum of an entrywise multiple of \(2^{cn}\) and a real error of size at most \(2^{-cn}\) per entry [5, \S31].
+
+\subh{Unweighted labels}
+The rank bound of [3, p.~4] gives \(\id_r\preM\id_s\) exactly when \(r\le s\). Equation (3) preserves every underlying level projection on the index summand. It therefore preserves their dimensions in any fixed finite tests, including the ground windows, and all arithmetic comparisons made from those same label spaces. Taking a cutoff at a specified numerical energy would already use calibration information.
+
+\subh{Even rational changes of weights can be reversible}
+Let \(X,Y\) be fixed rational matrices related by invertible rational basis changes \(X=AYB\). At power \(n\), round the entries of \(A^{\otimes n},B^{\otimes n}\) to the nearest multiples of \(2^{-kn}\). All dimensions and entry magnitudes grow at most exponentially. More explicitly, let \(d\ge2\) bound all side lengths and \(H\ge2\) bound all entry magnitudes. The entrywise error in multiplying the three matrices is at most
+\[
+                  3d^{2n}H^{2n}2^{-kn}.
+\]
+Indeed each expanded summand with one rounded error costs at most \(H^{2n}2^{-kn}\), and there are at most \(d^{2n}\) summands. The term with two errors obeys the same bound. Choose \(k>c+2\log_2(dH)+2\). The dyadic heights are linear, the divisible error can be zero, and the reverse follows with inverse matrices.
+
+\panel{For every rational \(t/g>0\) the matrix
+\[
+      T(t)=\operatorname{diag}(1,1+t/g,1+2t/g)
+\]
+records the ratios at levels \(1,4,9\) of the affine law. Every two such matrices are mutually convertible by the modular comparison. This still holds for all finite lists of square levels and for their tensor powers.}
+
+The argument does not say that numerical local prices coincide. Invertible changes can have nontrivial arithmetic cost in a fixed presentation. The next two pages show exactly how much can be recovered if we supply those prices separately.
+
+\newpage
+\heading{07}{Recovering the slope-to-gap ratio}{AN INVERSE USING THE SIMULTANEOUS MATRIX LOSS}
+Suppose the law is affine in \(\sqrt m\) and \(t/g=a/b>0\) in lowest terms. The ratio \(E_{(k+1)^2}/E_1\) is \(1+ka/b\). Form its primitive diagonal matrix
+\[
+       T_k=\operatorname{diag}\left(\frac b{d_k},\frac{b+ka}{d_k}\right),
+                      \qquad d_k=\gcd(b,k).
+\]
+The nonzero Smith factors are \(1,D_k\) with \(D_k=b(b+ka)/d_k^2\). For \(\lambda>0\) the simultaneous ATG matrix loss at \(p\) is [5, \S46]
+\[
+   L_{p,k}(\lambda)=\log\frac{2}{1+p^{-\lambda\ord_p D_k}},
+   \qquad \sum_p L_{p,k}(\lambda)\le\lambda\log\norm{T_k}_F.         \tag{5}
+\]
+
+\subh{One total per matrix}
+If the individual losses are supplied at one fixed scale they give all \(\ord_p D_k\) by inversion. Alternatively take the first derivative of the total at zero. The sum has finite support and
+\[
+           2\left.\frac{d}{d\lambda}\right|_{0+}
+                   \sum_p L_{p,k}(\lambda)=\sum_{p\mid D_k}\ord_p D_k\log p
+                         =\log D_k.
+\]
+This also follows by applying the product formula to the determinant. The derivative is an exact real measurement.
+
+\panel{\topic{Two measurements suffice}For \(k=1,2\) put \(c=1\) if \(D_2>D_1\), and \(c=4\) if \(D_2<D_1\). Then
+\[
+                   b=\sqrt{2D_1-cD_2},\qquad a=D_1/b-b .            \tag{6}
+\]
+Indeed \(D_1=b(b+a)\). If \(b\) is odd, \(D_2=b(b+2a)>D_1\). For even \(b\), \(D_2=b(b+2a)/4<D_1\). Eliminating \(a\) gives (6).}
+
+For the reference law \(D_1=274878431232,\ D_2=68719738880\). The lower second determinant gives \(b=524288,\ a=1\), hence \(t/g=2^{-19}\). Imposing (2) with coefficient one now gives \(t=2^{-20}\).
+
+\subh{What is new input here?}
+The inequality in (5) is true for every candidate. Its measured left side on these energy-weighted matrices carries extra data. Common scaling cancels from both ratios. The two measurements cannot determine \(g\), and the use of primitive integer entries assumes a rational ratio. Page 18 removes the rationality and affine hypotheses with a different observation.
+
+\newpage
+\heading{08}{Why one price table can fail}{AN EXACT ARITHMETIC AMBIGUITY AT LEVEL FOUR}
+The local Smith factors of a primitive diagonal pair see its product. They forget which prime powers went into the numerator. Even all primes at all scales in (5) for \(k=1\) can agree for distinct slopes in the allowed interval.
+
+\subh{Two different assignments of the same factors}
+Let \(N=2^{21}\), \(x=(N+1)/N\), \(y=(2N+3)/(2N+1)\). Set
+\[
+   r_+=xy,\qquad r_-=x/y,\qquad
+        t_\pm=\tfrac12(r_\pm-1).
+\]
+Since \(x>y>1\), both slopes are positive. Also
+\(r_+-1=2/N+1/(N(2N+1))<2\delta\), so both are in (3). The integers
+\(N,N+1,2N+1,2N+3\) are pairwise coprime. In particular \(3\nmid N\) and the last two factors differ by two. Thus both ratios are reduced as written, and
+\[
+                D_1=N(N+1)(2N+1)(2N+3)
+\]
+for either assignment. The determinant at the next square separates them.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & \(r_+\) & \(r_-\)\\
+\midrule
+Numerator & \(8796103507971\) & \(8796099313665\)\\
+Denominator & \(8796095119360\) & \(8796099313664\)\\
+Slope & \(4.76837\cdot10^{-7}\) & \(5.68434\cdot10^{-14}\)\\
+\(D_2\) & \(19342859230717340816506880\) & \(19342840783964471013933056\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\panel{The full finite-place loss functions of \(T_1\) agree, yet the two spacings \(E_4-E_1\) differ by a factor exceeding eight million. For any single square step \(k\) chosen in advance, replacing both slopes by \(t_\pm/k\) gives the same ambiguity there. The Frobenius bounds in (5) need not be equal.}
+
+\subh{An alternative with an Archimedean measurement}
+For positive real \(r>1\), the normalized power sum of \((1,r)\) gives
+\[
+        \left.\frac{d^2}{du^2}\right|_{u=0}
+                   \log\frac{1+r^u}{2}=\tfrac14(\log r)^2 .
+\]
+This is the variance of log singular values used for displacement in [6, p.~3]. It recovers the ordered ratio from one curvature, even if irrational. This too requires a measured energy-weighted pair. Both approaches require energy measurements as input.
+
+\newpage
+\heading{09}{Even a full derivation can miss a shift}{THE AUXILIARY PART OF THE ORIGINAL REPRESENTATION}
+The preceding examples change a scalar function of the level. We now allow energies to vary between summands. This is relevant if one hopes to deduce that scalar dependence itself from geometric data. A particularly simple obstruction lives in the auxiliary Haar space.
+
+\subh{A reducing subspace invisible to the insertion}
+The Haar representation has copies of \(L^2(\A)\) labelled by a resolution slot \(k\ge1\), marked prime \(p\), positive rational \(n\), finite bit set \(E\), and two symmetry indices [2, pp.~7--9]. An inserted vector can occupy a slot only if \(f_p\le L_k\). Let \(P_*\) select
+\[
+             k=1,\qquad p=17,\qquad E=\varnothing
+\]
+with all rationals and all eight copies. Since \(17>16\), the inserted seed has no support here. The projection reduces the auxiliary Haar operator, the representation and both symmetries. Indeed the latter transform the physical variable, change \(n\) or permute symmetry copies, leaving the selected labels alone.
+
+On \(P_*\) the phase is the scalar \((-1)^c\) on reflection copy \(c\). It commutes with the entire represented algebra there, including the sign dilation \(\JJ^2\). The first possible energy is \(e_2\), attained at \(n=1\) since the first allowed resolution is \(2\).
+
+\panel{\topic{Identical commutators}For \(0<\eta<e_3-e_2\), put
+\[
+              D'=\D+\eta(\sgn\D)P_* .
+\]
+The perturbation is bounded and commutes with every represented element. Hence \([D',a]=[\D,a]\) as operators on the same commutator domain, also at all matrix sizes. The phase, both symmetries, the ground and every primitive crossing remain unchanged. Yet \(e_2+\eta\) is a new spectral magnitude strictly between \(e_2\) and \(e_3\).}
+
+\subh{Keeping the spectrum as well}
+Let \(X=G e(M)\) be the reference index summand and \(Y=X+\eta G\). To both models append \(Y\oplus(-Y)\) on identical representations. The opposite phases cancel in odd \(K\)-homology [4, p.~13]. The new magnitudes \(e_m+\eta\) all have infinite multiplicity, and the original inserted seed retains every \(e_m\) with infinite multiplicity. Thus the two enlarged operators now have the same spectrum with multiplicities. The new blocks have no ground at \(g\) and cost less than \(0.974+2\eta<1\) on the cones.
+
+The two full derivations still coincide. At \(e_2\) the absolute projection has lost a nonzero subprojection on \(P_*\). Page 10 gives a local criterion proving inequivalence even in this situation. This obstruction concerns the auxiliary summand. The seed has a much stronger recovery property.
+
+\newpage
+\heading{10}{An ambiguity inside the excited seed}{ALL MATRIX SEMINORMS AND BOTH GROUND PROJECTIONS FIXED}
+Can an ambiguity in the seed survive if we know the spectrum and all matrix commutator norms? Yes, if the enlarged class permits repeated sectors with different calibrations. We give an explicit construction, retaining the original minimal ground counts.
+
+\subh{Two end values hide the intermediate value}
+For \(r=2,3,4\), take the full index representation with operator
+\[
+      X_r=G e_{\sigma_r(M)},\qquad
+       \sigma_r(1)=r,\qquad \sigma_r(m)=m+3\quad (m\ge2).
+\]
+Each sequence increases strictly. Each is a bounded perturbation of \(X\) of norm at most \(\delta\), since \(\sqrt{m+3}-\sqrt m\le1\). Hence all domains and local compactness persist. No \(X_r\) has magnitude \(g\). Its cone cost is less than \(0.974+2\delta<1\). On a common representation put
+\[
+         D^{[r]}=\D\ \oplus X_2\ \oplus(-X_4)\ \oplus X_r\ \oplus(-X_2),
+               \qquad r=2,3 .
+\]
+They agree in phase, symmetries, ground projections and every crossing (2) on \(\D\). No transfer rule is imposed on the extra excited copies. The four extra phases cancel in pairs. The spectrum with multiplicities remains that of \(\D\) since all added levels are already infinitely degenerate.
+
+\panel{Let \(\theta=(e_3-e_2)/(e_4-e_2)\). On the index representation \(X_3=(1-\theta)X_2+\theta X_4\). For any matrix over the common commutator algebra,
+\[
+     \norm{[X_3,a]}\le\max\{\norm{[X_2,a]},\norm{[X_4,a]}\}.
+\]
+Both end norms are present on fixed summands. The direct sum takes a maximum. Thus the complete matrix seminorms of \(D^{[2]}\) and \(D^{[3]}\) are identical.}
+
+\subh{Why these pairs are genuinely different}
+Let \(P,Q\) be the absolute projections at \(e_2\) for the first and second operator in either enlarged pair on pages 9--10. Then \(P-Q\) is a nonzero projection. Here it includes the inserted lowest seed band of the varying copy. Choose a real compactly supported position function \(f\) with \(f(P-Q)f\ne0\), possible by nondegeneracy. Local compactness gives positive compact operators
+\(fPf\ge fQf\) with nonzero difference.
+
+Their positive eigenvalues with multiplicities cannot agree. If they agreed, the top eigenspace for the smaller operator would lie in that for the larger by the variational principle. Equal multiplicity makes them equal. Iterate on orthogonal complements. Both operators then vanish on the remaining common kernel, contradicting the difference. A unitary intertwining the representation and the operators would preserve these eigenvalues.\markend
+
+\newpage
+\heading{11}{Recovering all dimensionless seed levels}{A POSITIVE INVERSE THEOREM}
+Return to (1), or to the calibrated contrast construction of [1, p.~16] with an unknown strictly increasing positive scalar assignment in place of the fixed sequence. Assume the triple has the indicated symmetries and Fredholm module properties. Keep the Haar insertion and phase formula. We require no readout of numerical energies.
+
+\panel{\topic{Theorem}The represented actions and the single compact operator
+\[
+ C_Y=[\ph,M_{u_Y}],\qquad
+ u_Y(t,y)=1+\one_Y(y)\left(\frac{t-\im}{t+\im}-1\right),
+              \qquad Y=1/3+\UU ,
+\]
+determine, for every \(m\ge1\), the projections onto the positive and negative parts of the inserted seed at dimensionless level \(m\). The recovery is natural under unitary intertwiners of the data. It includes repeated sectors. It makes no claim to identify phase-invisible auxiliary slots.}
+
+\subh{The insertion in proof coordinates}
+In even Fourier copies use physical real coordinates. The seed is a sum of real function spaces with labels \(\lambda=(p,n,E,\text{copy})\), where \(n=a/b>0\) is reduced. Set
+\[
+   \ell=\min\{j:\max(f_p,a,b,A,\max E)\le L_j\},\quad
+   M_j=\lcm(1,\ldots,L_j),\qquad \max\varnothing=0 .
+\]
+In a general sector replace \(p\) as a label by that sector and \(f_p\) in the formulas by its conductor, as in [1]. Let \(R_j\) be the projection on real step functions on \([-L_j,L_j)\) of mesh \(1/L_j\), aligned at zero, \(R_0=0,\ H_j=R_j-R_{j-1}\).
+For \(j\ge\ell\), put
+\[
+ b_{j,\lambda}=\frac1{\sqrt j}\sum_{k=j}^{2j-1}
+       g_{k,\lambda}\otimes\ket{k,\lambda},
+ \qquad
+ g_{k,\lambda}=\sqrt n\,M_k\,\one_{z_\lambda+n M_k^2\UU}.
+\]
+The finite center \(z_\lambda\) is fixed across slots. The product formula gives unit norm. Writing \(\HH'\) for all factors except real position, the insertion is
+\[
+ V_\lambda h=\sum_{l\ge1}H_l h\otimes b_{\max(l,\ell),\lambda}.       \tag{7}
+\]
+Write \(V=\bigoplus V_\lambda\). The auxiliary phase is a scalar sign \(G_0\) per sector and copy, constant across all bits. On even copies the residual after subtracting this sign is \(Z_e=V(F_0-G_0)V^*\), with \(F_0\) the inserted seed phase before transport. The odd copies are obtained by \(\JJ\). The metric summand has zero residual.
+
+\newpage
+\heading{12}{From one winding to the even residual}{THE PART OF THE PREVIOUS INVERSE THAT USES NO ENERGIES}
+We give the argument from [1, pp.~6, 16--18] to identify precisely what is used. Write \(Z=Z_e+\JJ Z_e\JJ^*\) and \(P_Y=M_{\one_Y}\). The subtracted phase \(\ph-Z\) commutes with position and \(\JJ\). The represented positions and their Fourier conjugates generate \(B(L^2(\A))\otimes1\), since their joint commutant consists of translation-invariant multiplication fields. Thus all physical matrix elements are available.
+
+\subh{Recover two Fourier columns}
+Set \(W_s=e^{2\pi\im st}P_Y\). It is a bounded Borel function of \(M_{u_Y}\), since the Cayley transform is injective and omits \(1\). Its phase commutator is determined by \(C_Y\), using cutoffs near \(1\), trigonometric approximation and bounded strong limits. We have
+\[
+             ZP_Y=\mathrm{s}\!-\!\lim_{s\to\infty}[\ph,W_s]W_s^* .
+\]
+Indeed the error is \(-W_s Z W_s^*\). On any one multiplicity slot \(V^*\) uses finitely many finite-rank real levels and a single finite ball. Hence \(Z\) restricted to that input slot has finite rank, also on Fourier copies. Modulation tends weakly to zero there. Finite slot support and density prove the limit. Using \(\JJ^2\) and adjoints gives the column at \(-Y\) too. Conjugate by \(\JJ\) to obtain \(A_\pm=Z\Pi_\pm\), with \(\Pi_\pm=\F_f^*P_{\pm Y}\F_f\).
+
+\subh{Separate the two kinds of copies}
+Factor out physical space and set
+\(S(A)^\perp=\{x:A(h\otimes x)=0\ \forall h\in L^2(\A)\}\).
+On odd copies the supports \(S(A_+),S(A_-)\) are disjoint, since Fourier pullback tests the two disjoint cosets on each inserted ball. On even copies their intersection contains exactly slots \(k\ge\ell\).
+
+For the latter assertion, test an annihilated multiplicity vector with a real detail pulse and a finite vector in \(\ran\Pi_\pm\). Its insertion adjoint is the same pulse times a coefficient vector. If killed by \(F_0-G_0\), this vector vanishes by subtracting the equations at opposite frequencies, since the odd coefficient on page 13 is injective. Use a pulse whose Fourier transform is nonzero almost everywhere. On \(z_\lambda+\UU\) the character of frequency \(\mp1/3\) centered at \(z_\lambda\), zero outside, belongs to \(\ran\Pi_\pm\) and equals one on each ball. Thus \(\sum_{k=j}^{2j-1}x_k/M_k=0\) for \(j\ge\ell\) on each label. Since \(M_{k+1}/M_k\ge4096\), the supremum of these coefficients \(|x_k|\) is at most itself divided by \(4095\), hence zero.
+
+\panel{Restrict \(A_+\) on the right to the intersection to get \(B=Z_e\Pi_+\). The same character overlap makes \(\Pi_+\) injective on \(\ran V\), slot by slot. Thus \(P\), the projection onto \(\overline{\ran B}\), also projects onto \(\overline{\ran Z_e}\). With \(H=P\Pi_+P\) we recover \(Z_e\) as the strong limit of \((H+\epsilon I)^{-1}PB^*\) as \(\epsilon\downarrow0\), since \(PB^*=HZ_e\) and \(H\) is injective on \(\ran P\).}
+
+\newpage
+\heading{13}{The phase remembers the insertion}{RECOVERING THE MULTIPLICITY SPACES AT EACH DETAIL}
+Use real Fourier kernel \(e^{-2\pi\im t\xi}\). In the model coordinates the seed phase has the form
+\[
+ F_0(\xi)=S\,\sgn\xi\sqrt{\frac{j(\xi)}{j(\xi)+K}}
+                +C_f\sqrt{\frac{K}{j(\xi)+K}} .                    \tag{8}
+\]
+Here \(K\) is multiplication by \(\kappa(A)\) on labels. The sign \(S\) is diagonal, with the real orientation and bit parity included. On \(K>0\), \(C_f\) is the signed sum of anticommuting bit flips with coefficients \(\sqrt{w_q/\log A}\). It is a self-adjoint involution there, anticommutes with \(S\) and preserves \(K\). Set it to zero at \(K=0\). The auxiliary sign \(G_0\) commutes with all these operators. In contrast to \(E_m\), the fractions in (8) are unchanged by positive radial reweighting.
+
+\subh{A real pulse selects one detail}
+Put \(u_l=\one_{I_l}/\sqrt8\), where
+\(I_1=[0,8)\), \(I_l=[2L_{l-1},2L_{l-1}+8)\) for \(l\ge2\).
+These vectors lie in \(\ran H_l\). On the factor \(\HH'\), define
+\[
+  K_l=\br{u_l|Z_e|u_l},\qquad B_l=\one_{\R\setminus\{0\}}(K_l).
+\]
+We write \(K_l\) for a real matrix element, distinct from the label operator \(K\). Equation (7) shows that the slice acts only on the orthogonal lines
+\[
+                 \C b_{\max(l,\ell),\lambda}\quad(\lambda\text{ arbitrary}).
+\]
+In these coordinates it has matrix
+\[
+       -G_0+C_f a_l(K),\qquad
+   a_l(k)=\int|\widehat u_l(\xi)|^2\sqrt{\frac{k}{j(\xi)+k}}\,d\xi .
+\]
+The odd term integrates to zero. Different bits can enter at different levels, but each uses just its indicated line for this pulse.
+
+\panel{For every finite \(k\), \(0\le a_l(k)<1\). Thus \(B_l\) projects onto the whole closed sum of these lines and \(-\sgn K_l\) there gives exactly \(G_0\). This uses the spectral support, with no uniform cutoff at zero.}
+
+\subh{The first obstacle}
+To rebuild \(V\), we must send the line for each label at detail \(1\) to its line at every higher detail with a common phase. Knowledge of dimensions alone would not give such maps. We use overlaps wherever possible, and one extra odd matrix element of the same residual for the exceptional transition.
+
+\newpage
+\heading{14}{A coherent identification of all details}{THE ONLY DISJOINT STEP IS FROM ONE TO TWO}
+For \(l\ge3\) take the polar part of \(B_l B_{l-1}\). When the two vectors of a fixed label are already the same, this gives the identity. Otherwise their inner product equals
+\[
+            \br{b_{l,\lambda},b_{l-1,\lambda}}
+                       =\frac{l-2}{\sqrt{l(l-1)}}>0.
+\]
+The common slots run from \(l\) through \(2l-3\), with identical normalized balls. Distinct labels are orthogonal. Thus the polar part takes each earlier vector exactly to the next one.
+
+For \(l=2\), entry levels \(\ell\ge2\) give the same vectors. The lines at \(\ell=1\) have disjoint slots. Hence \(B_1,B_2\) commute, \(P=B_1B_2\) is their common part, and \(D_i=B_i-P\) for \(i=1,2\) retains precisely the lines needing a separate map.
+
+\subh{Two matrix elements fix the missing signs}
+Let \(R\) reflect only the physical real variable, with no copy shift. Put
+\[
+   O=\tfrac12(Z_e-R Z_e R),\qquad v=\one_{[-12,-4)}/\sqrt8 .
+\]
+Reflection preserves (7), so only the odd term of (8) survives. On the retained labels \(K=0\) or \(1\), since \(A\le16\). For each of the ordered pairs \((u_1,v)\) and \((u_2,u_1)\) the scalar matrix element of the real multiplier
+\(\sgn\xi\sqrt{j(\xi)/(j(\xi)+k)}\) is purely imaginary with strictly positive imaginary part for both \(k=0,1\).
+
+Indeed for \(k=0\) the separated kernel is \(\im/(\pi(t-s))\) [1, p.~9]. Distances are positive and at most \(40\), giving imaginary part at least \(8/(40\pi)\). For \(k=1\), subtract \(1/\sqrt2\) times this multiplier. The error is supported on \(|\xi|>16\) and has magnitude at most one. Each pulse has mass at most \(1/(64\pi^2)\) there, by integrating \(1/(8\pi^2\xi^2)\). Cauchy--Schwarz bounds the error by that same number, below \(8/(40\pi\sqrt2)\). Pure imaginarity follows from real pulses and oddness.
+
+\panel{Write \(\operatorname{pol}\) for the polar partial isometry. The missing transition is
+\[
+ \begin{split}
+ S_1&=\operatorname{pol}(-\im D_1\br{u_1|O|v}D_1),\\
+ U_{21}&=P+\operatorname{pol}(-\im D_2\br{u_2|O|u_1}D_1)S_1 .
+ \end{split}
+\]
+The first line recovers \(S\) on \(D_1\). The second has the same sign twice, giving the unsigned identification of the actual vectors. All other inputs are sent to zero.}
+
+Composing the adjacent identifications gives unitaries \(U_l:\ran B_1\to\ran B_l\) with \(U_1\) the identity on \(\ran B_1\).
+
+\newpage
+\heading{15}{Reading the level from the phase}{THE RELATIVE SIZE OF THE CLIFFORD COMPONENT}
+On \(L^2(\R)\otimes\ran B_1\), use the recovered maps to define the isometry
+\[
+     \mathcal W(h\otimes v)=\sum_{l\ge1}H_l h\otimes U_l v .
+\]
+Orthogonality of the details gives convergence and preservation of norm. On the proof vectors \(b_{\ell,\lambda}\) it is exactly (7), even when \(\ell>1\). Consequently the operator
+\[
+             \mathcal W^* Z_e\mathcal W +1\otimes(-\sgn K_1)|_{\ran B_1}
+\]
+is the actual seed phase. In real Fourier coordinates write its measurable multiplier as \(F_0(\xi)\).
+
+\subh{Use the even part before squaring}
+Let \(T(\xi)=\tfrac12(F_0(\xi)+F_0(-\xi))\). The geometric content of (8) is
+\[
+                       T(\xi)^2=\frac{K}{j(\xi)+K}.
+\]
+On the unit band \(0<\xi<1\) we have \(j(\xi)=1\). To avoid choosing values on null sets use the weak integral
+\[
+                H_*=\int_0^1 T(\xi)^2\,d\xi=\frac{K}{1+K}.
+\]
+
+\panel{\topic{Arithmetic label recovered}Borel functional calculus gives
+\[
+                  K=\frac{H_*}{1-H_*},\qquad
+                    M_{\rm seed}(\xi)=j(\xi)I+K .                  \tag{9}
+\]
+The eigenvalue \(1\) has zero spectral projection for \(H_*\), although it can be an accumulation point. Use the maximal square-integrability domain for this inverse. No numerical \(E_m\) was used.}
+
+\subh{One can also read the higher real thresholds}
+A label with \(A=2\) exists in every nonempty sector by taking \(n=2/d_C\), with \(d_C\) its conductor. Thus \(\ker(K-1)\ne0\). There \(T(\xi)^2\) is the scalar \(1/(j(\xi)+1)\), determining \(j(\xi)\) almost everywhere. This uses a common real band law across all labels and its low-frequency value. In particular it reads real levels even for the \(K=0\) labels on which the Clifford term by itself is silent.
+
+The argument would still read a modified common even band function satisfying (8), equal to one on \([-16,16]\) and positive and finite elsewhere, provided the insertion and label cutoffs are unchanged and the model is admissible. We use this only as a statement of identifiability.
+
+\newpage
+\heading{16}{Which projections are intrinsic?}{COMPLETING THE INVERSE THEOREM}
+The recovered operators \(M_{\rm seed}\) and \(F_0\) commute. In the following formula the matrix multipliers are in real frequency, transported back to real position before applying \(\mathcal W\). For \(\sigma=\pm1\) define
+\[
+ \begin{split}
+    P^e_{m,\sigma}
+      &=\mathcal W\F_\R^*
+         \left[\one_{\{m\}}(M_{\rm seed})\,\tfrac{1+\sigma F_0}{2}\right]
+                           \F_\R\mathcal W^*,\\
+     P_{m,\sigma}&=P^e_{m,\sigma}+\JJ P^e_{m,\sigma}\JJ^* .
+ \end{split}                                                       \tag{10}
+\]
+These are exactly the signed seed projections. All operations were defined from the represented physical factors and the measured operator, using limits, supports, polar parts and functional calculus. Thus input intertwiners carry every output projection to its counterpart. No choice of bases for repeated sectors is required.\markend
+
+\panel{\topic{What is recovered}On the inserted seed, one knows the entire signed dimensionless operator
+\[
+         \sum_{m\ge1,\ \sigma=\pm1}\sigma\sqrt m\,P_{m,\sigma}
+\]
+on its natural domain. Replacing \(\sqrt m\) by \(E_m\) changes the unbounded operator while preserving the angular data that led to (10).}
+
+\subh{A precise limit on recovering auxiliary energies}
+The first auxiliary resolution is recoverable by [1, p.~20]. There is no corresponding general reconstruction of every higher auxiliary resolution from the phase data. For example swap the slots at \(k=1\), \(E=\varnothing\), marks \(17\) and \(65537\), for all \(n\) and all symmetry copies. Both marks exceed \(L_1\), so every swapped slot is invisible to the insertion. This unitary commutes with the represented actions and the phase. At \(n=1\) the entry levels are \(2\) and \(3\), respectively. On a physical vector of the first resolution in the unrotated copy the energies therefore differ. The level projections are moved by an input symmetry.
+
+\subh{When a numerical spectrum has already been supplied}
+For a common strictly increasing unbounded assignment, the ordered positive spectrum of the seed alone gives \(E_m\) by enumeration. Its \(m\)-th member belongs on (10). This uses the entire numerical list. It differs from the repeated-sector examples of pages 9--10, which need not have a common scalar function and where the full list including multiplicities still fails to assign energies to individual sectors.
+
+We next show that a single local test of an energy commutator gives sufficient data for the scalar problem, without first measuring a list of eigenvalues.
+
+\newpage
+\heading{17}{A local test that sees the energy}{UNIFORM COUPLING ACROSS EVERY ADJACENT BAND}
+In the diagonal model take one real tent on the finite coset already used in the reconstruction. Put
+\[
+     f(t,y)=(1-|t|)_+\,\one_Y(y),\qquad Y=1/3+\UU .
+\]
+This is a compactly supported unit Lipschitz test. For real increments \(u\) of magnitude at most one use \(|u|(1-\log|u|)\le1\). Crossing the finite coset boundary costs distance one. Thus \([D[E],M_f]\) is bounded in the stated models. We will measure it as an operator on the same space as the phase commutator.
+
+\subh{A single seed line suffices for a lower bound}
+Use the unrotated label \(p=3,n=1/3,E=\varnothing\). On this label \(K=0\), all balls lie in \(Y\), and the sign of the phase is \(-\sgn\xi\). The insertion \(V_\lambda\) intertwines real multiplication by both \(\one_{[-1,1]}\) and \(\one_{[-1/2,1/2]}\), since these intervals align with every step mesh. Hence
+\[
+       \tfrac12\one_{[-1/2,1/2]}\le
+         A_f=V_\lambda^* M_f V_\lambda\le\one_{[-1,1]} .           \tag{11}
+\]
+There is no need for the tent itself to commute with the step projections.
+
+\subh{Pack two narrow intervals against a frequency edge}
+Set \(\eps=1/8\). For \(x=0\) or \(x=-L_m\), use the two unit vectors whose Fourier transforms are \(\eps^{-1/2}\) times the indicators of \([x-\eps,x]\) and \([x,x+\eps]\). Up to endpoints they occupy opposite ground signs at zero, or successive positive levels \(m+1,m\) at the negative edge. Their inverse transforms are
+\[
+       h_\pm(t)=\sqrt\eps\,e^{2\pi\im(x\pm\eps/2)t}\sinc(\pi\eps t),
+              \qquad\sinc v=\sin(v)/v .
+\]
+From (11) each diagonal quadratic form is at least
+\(\tfrac\eps2\sinc^2(\pi\eps/2)\).
+The form of \(h_+-h_-\) is at most
+\(\int_{-1}^1 4\eps\pi^2\eps^2 t^2\,dt=8\pi^2\eps^3/3\).
+Real polarization gives
+
+\panel{\[
+        \Re\br{h_+,A_f h_-}\ \ge\
+              \frac{\eps}{2}\sinc^2(\pi\eps/2)
+                   -\frac{4\pi^2\eps^3}{3}
+                 >\frac1{32}.                                    \tag{12}
+\]
+For the strict inequality use \(\sin u\ge u-u^3/6\) at \(u=\pi/16\) and \(\pi^2<10\). The bound is independent of the center frequency \(x\).}
+
+Consequently the compressions of \(M_f\) between the corresponding projections in (10) all have norm greater than \(1/32\). The estimate applies to the inserted seed itself and does not depend on the size of each eigenvalue's multiplicity.
+
+\newpage
+\heading{18}{A calibration formula without a spacing law}{WHAT ONE ADDITIONAL OBSERVATION DETERMINES}
+Assume the common scalar assignment of (1). Let \(T_f=[D[E],M_f]\). Whenever \(P,Q\) project onto subspaces of energies \(e_P,e_Q\), respectively, the bounded commutator satisfies
+\[
+                     PT_fQ=(e_P-e_Q)PM_fQ .
+\]
+In particular the formula holds on the seed subprojections (10), even in the presence of other summands at the same numerical energies. Define
+\[
+                 d_f(P,Q)=\frac{\norm{PT_fQ}}{\norm{PM_fQ}}
+\]
+for the pairs from page 17. The denominator has a uniform lower bound.
+
+\panel{\topic{Scalar recovery theorem}With \(P_{m,\pm}=P_{m,\pm1}\),
+\[
+ \begin{aligned}
+        E_1 &= \tfrac12 d_f(P_{1,+},P_{1,-}),\\
+        E_{m+1}-E_m &= d_f(P_{m+1,+},P_{m,+}),\qquad m\ge1 .
+ \end{aligned}                                                     \tag{13}
+\]
+The increasing order fixes the signs of the differences. Thus one local commutator with \(D\), together with the already recovered phase data, gives the entire sequence. Neither rationality nor a prescribed functional form is needed.}
+
+For the affine law, the first two ratios already give \(g\) and \(t\), using \(t=(E_2-E_1)/(\sqrt2-1)\). Under the unit transfer rule only the adjacent ratio is necessary. Conjugation by \(\JJ\) gives the same result with the Fourier-transformed probe and projections. A second independent experiment is unnecessary.
+
+\subh{Precision and scope}
+If \(T_f\) has an operator-norm error at most \(\eta\) with the projections and the test exact, the error in \(E_1\) is at most \(16\eta\), and in each subsequent difference at most \(32\eta\). The resulting bound at level \(m\) is \((16+32(m-1))\eta\). This controls absolute error. For the reference law the spacings tend to zero. The relative error need not be uniform and the phase reconstruction in [1] has no such stability guarantee.
+
+In a nonempty contrast family, center the test on any coset containing a \(K=0\) label and use \(+L_m\) when orientation reverses. Such a coset can be located by searching for a nonzero ground coupling using the even projections \(P^e\) in (10). The argument requires that the test have a bounded commutator.
+
+\topic{Why the whole norm fails}For the examples (3) and (4) in the certified range, \(\norm{T_f}=1\). Indeed the tent has Lipschitz constant exactly one, attained from \(0\) to \(1\) over \(Y\). The geometric summand realizes that norm [2, p.~12] while the index bound is strictly smaller. The information in (13) lies in the compressions.
+
+\newpage
+\heading{19}{One test for the whole algebra}{AN EXACT GROWTH CRITERION IN THE DIAGONAL MODEL}
+Keep (1) with a strictly increasing positive sequence \(E_m\to\infty\), on its maximal spectral domain. We now allow that domain to change. Set
+\[
+ B=\sup_{m\ge1}\frac{E_m}{\sqrt m},\qquad
+ H=\sup_{m\ge1}(E_{m+1}-E_m),\qquad
+ \omega=\frac1{1+2\log 2}.
+\]
+In the tent of page 17 lower the height on one residue class. Write
+\[
+ Z_2=1/3+2+4\UU\subset Y,\qquad
+ f_*(t,y)=(1-|t|)_+\big(\one_Y(y)-\omega\one_{Z_2}(y)\big).
+\]
+Across the smaller boundary the finite distance is at least \(\omega\). The function is Lipschitz, with constant at most two by varying one coordinate at a time.
+
+\panel{\topic{Theorem}The following three conditions are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item \([D[E],M_{f_*}]\) is bounded.
+\item Both \(B\) and \(H\) are finite.
+\item Commutators are bounded on \(\operatorname{Lip}_c(\A,d)\rtimes_{\rm alg}\Q^\times\).
+\end{enumerate}
+Local compactness holds for every such diverging assignment. Boundedness here includes domain preservation. The numerical bound needed for the point metric is a separate question.}
+
+\subh{Necessity by two marks over the same rational}
+Write \(N_*=\norm{[D[E],M_{f_*}]}\). At \(p=3,n=1/3\), empty bits, all balls lie in \(1/3+4\UU\). Thus (12) still gives \(H\le32N_*\) and \(E_1\le16N_*\).
+
+At \(p=2,n=1/3\) we have \(A=4\), \(K=1\) and just the flip at 2. The empty and flipped centers have components \(1/3,-1/3\) at 2. Their difference is \(2\bmod 4\) there. All balls stay in the indicated residues since \(4\mid M_k\). On these two labels the inserted compression of \(M_{f_*}\) is \(\operatorname{diag}(A_f,(1-\omega)A_f)\). Indeed both enter at \(\ell=1\) and their normalized slot overlaps agree, so the real tent has exactly the same compression (11).
+
+Use the same unit packet \(h\) of width \(1/8\) in real band \(j=m-1\) on both labels. The off-diagonal entry of the seed is \(E_m/\sqrt m\) there, up to sign. Pair the commutator between the packets, moving \(D[E]\) onto each packet in turn. Its absolute value is
+\[
+          \omega\,\frac{E_m}{\sqrt m}\br{h,A_f h}
+                         >\frac{\omega E_m}{32\sqrt m},\qquad m\ge2 .
+\]
+Here the diagonal estimate on page 17 suffices. Therefore \(B\le32N_*/\omega\).
+
+\newpage
+\heading{20}{Why the bounds suffice on the seed}{REAL FREQUENCY JUMPS AND FINITE CLIFFORD COEFFICIENTS}
+By scaling assume \(B,H\le1\). Fix \(p,n\) and put \(k=\kappa(A)\), \(j=j(\xi)\). In the unrotated copy the seed multiplier with the new assignment is
+\[
+       D_0[E]=\gamma S a_j+C_f b_j,\qquad
+      (a_j,b_j)=E_{j+k}\frac{(\sqrt j,\sqrt k)}{\sqrt{j+k}} .
+\]
+Here \(S\) is real frequency sign, \(\gamma\) is the signed bit parity, and \(C_f\) is the normalized finite Clifford operator of (8). We have \(a_1\le1,\ b_j\le\sqrt k\). Both coefficients have jumps of magnitude at most three. Indeed
+\[
+   \left\|\frac{x}{\norm x}-\frac{y}{\norm y}\right\|
+        \le\frac{2\norm{x-y}}{\norm x}
+\]
+for nonzero vectors. Use \(x=(\sqrt j,\sqrt k)\), \(y=(\sqrt{j+1},\sqrt k)\), multiply by \(E_{j+k}\le\norm x\), and add the energy jump.
+
+\subh{Compactly supported multiplication}
+Take a test with sup norm and Lipschitz constant at most one. Write \(X_0\) for its seed multiplication. By [2, p.~6], \(\norm{[C_f,X_0]}\sqrt k\le20\) on this fiber. This controls \([C_f,X_0]b_j\) including at \(k=0\). It remains to commute the two scalar real multipliers past \(X_0\), which is diagonal on bits.
+
+Expand each coefficient by its successive jumps across \(|\xi|=L_j\). Replace each sharp tail by \(1-\phi_j\), where \(\phi_j=2h_{L_j}-h_{L_j/2}\) and \(h_R=[1-|\xi|/R]_+\). The replacements have disjoint error bands, so the multiplier error is at most three in each expansion. By the smoothing estimates [2, p.~6], [7, p.~5], the commutators of \(1-\phi_j\) and \(S(1-\phi_j)\) cost at most \(18/\log L_j\) and \(30/\log L_j\), respectively. The constant \(b_1\) commutes with \(X_0\), and \(a_1 S\) costs at most two. Thus
+\[
+     \norm{[D_0[E],X_0]}
+      \le20+2+2\cdot3\left(2+\frac{30}{3\log2}\right)<128 .          \tag{14}
+\]
+Apply the estimates to finite jump expansions and test on pairs of vectors with finite labels and bounded frequency support. The forms stabilize there. These vectors are a core, so the bounded form gives domain preservation and the claimed commutator.
+
+\subh{Rational dilations}
+For fixed \(q>0\) rational, \(j,k\) change by bounded amounts. The same vector estimate bounds both coefficient changes by a constant depending on \(q\). Moreover \(\sqrt k\,\norm{C_f-C_f'}\) is bounded by [2, p.~6] and boundedness of \(k/\log A\) for \(A>1\). A zero weight on one side forces bounded weights on the other. Thus the change of the entire multiplier is bounded under this dilation.
+
+\newpage
+\heading{21}{Lifting the bounds to Haar space}{SUFFICIENCY FOR THE SELF-DUAL OPERATOR}
+Continue with \(B,H\le1\). For the nested seed and Haar cutoffs of [2, p.~7], write \(T,T^{\rm H}\) for the original resolution operators with weights \(\sqrt j\), and \(T_E,T_E^{\rm H}\) for the same resolutions with weights \(E_j\). Thus \(T_E^{\rm H}V=VT_E\). We retain \(T\) as a reference for error estimates even when the domain is larger.
+
+\subh{The auxiliary weights}
+Use the pairs \((X,X_0)\) of [2, p.~8]. These are multiplication and seed multiplication, Fourier-conjugated multiplication and zero, or a dilation and the seed dilation. For the uniform bounds take unit Lipschitz tests of sup norm at most one supported in a translate of \([-1,1]\times\UU\). On either resolution \(P_j\) the original estimate for the test and its adjoint gives
+\[
+                 \norm{(1-P_{j+3})XP_j}\le 100\,2^{-j}.
+\]
+In the seven block diagonals \(|i-j|\le3\), commuting \(E_j\) costs at most \(3\) per diagonal. In row \(i\ge5\) against \(P_{i-4}\), it costs at most \(2\sqrt i\cdot100\,2^{-(i-4)}\). Include the adjoint rows. Since \(\sum_{i\ge5}\sqrt i\,2^{-(i-4)}\le6\), both new resolution commutators have norm below \(4096\), by [7, p.~9].
+
+\subh{The insertion error}
+Let \(Z_X=XV-VX_0\) and \(A_E=D_0[E]-T_E\) on \(\operatorname{Dom}T\). The estimates of [2, p.~8] give
+\[
+    \norm{Z_X T}\le4100,\qquad
+    \norm{A_E T^{-1}}\le \norm{D_0 T^{-1}}+1\le33 ,
+\]
+since \(E_m\le\sqrt m\). The second bound also controls \(T^{-1}A_E\) by adjunction. On the original core \(\operatorname{Dom}T^{\rm H}\) the lifted operator is \(T_E^{\rm H}+VA_E V^*\). Indeed, truncate first in the spectrum of the original operator, then approximate in its graph norm by the old core. Since \(E_m\le\sqrt m\), this gives convergence in the new graph norm. The commutator on it is
+\[
+   [T_E^{\rm H},X]+V[A_E,X_0]V^*+VA_E Z_{X^*}^*-Z_X A_E V^* .
+\]
+Here \(X\) preserves the original resolution domain. With (14) this gives the same bound \(4096+128+4096+2\cdot4100\cdot33=278920\). For other compactly supported Lipschitz tests and fixed dilations the same estimates have finite test-dependent constants [7, pp.~9--12].
+
+The eight copies exchange the two kinds of multiplication and invert dilations. The rational sign commutes with the lifted operator. The geometric part is unchanged. Finally, the new index resolvent is a function vanishing at infinity of the old index operator because \(E_m\to\infty\), hence locally compact. This proves sufficiency. The third condition implies the first since \(f_*\) is in the algebra.\markend
+
+\newpage
+\heading{22}{Even the growth exponent can vary}{THE SAME PRIMITIVE CROSSING AND ANY FINITE LIST OF LOW LEVELS}
+The bounds on page 19 are independent. The law \(m^{3/4}\) has bounded jumps and unbounded \(B\). The law \(\sqrt m+\sum_{r\ge1:\,4^r\le m}2^r\) has \(B\le3\) and unbounded jumps. The two parts of the local test exclude different failures.
+
+\subh{Returning to the transverse metric}
+Take any strictly increasing unbounded sequence \(u_m\) with \(u_1=1\), \(u_m\le\sqrt m\) and \(u_{m+1}-u_m\le1\). Apply pages 20--21 to \(u\). Then set
+\[
+                    E_m=g+t(u_m-1),\qquad 0<t\le\delta .
+\]
+The sign term \(G(g-t)\) costs at most \(\sqrt2(g-t)\) on the cones, and \(tG u(M)\) costs at most \(278920t\). Thus the proof of page 3 preserves the point metric, primitive crossing and all phase data, including the off-zero pairing. The domain can be strictly larger than the original one.
+
+\panel{\topic{Keep an arbitrary prefix}Fix \(N\ge1\) and \(0<\alpha\le1/2\). At the original \(t=\delta\) use
+\[
+       u_m=\begin{cases}
+              \sqrt m & m\le N,\\
+              \sqrt N\,(m/N)^\alpha & m>N .
+            \end{cases}
+\]
+These values are at most \(\sqrt m\). Both pieces increase with derivative at most \(1/2\) for real \(m\ge1\) in their respective ranges. All energies through \(N\) are exactly the original ones. No finite prefix forces the asymptotic exponent.}
+
+\subh{A directly countable difference}
+Count distinct positive index energies up to \(R\ge E_N\), ignoring multiplicities. Then
+\[
+      \#\{m:E_m\le R\}=
+          \left\lfloor N\left(\frac{1+(R-g)/\delta}{\sqrt N}\right)^{1/\alpha}
+             \right\rfloor .
+\]
+At \(N=4\) and \(R=g+7\delta\) the square-root law gives \(64\) levels, the fourth-root law \(1024\). One can even use \(u_m=1+\tfrac12\log m\) on the entire sequence since \(1+\log x\le x\) at \(x=\sqrt m\). This gives exponential counting.
+
+This comparison concerns the distinct index levels. Every level has infinite multiplicity. The count gives no ordinary trace dimension, and the extra geometric spectrum is excluded. The square-root law attains the maximal possible growth order of the energies by page 19. Attainment is itself an extra requirement and would still leave its coefficient free.
+
+\newpage
+\heading{23}{How special is the dyadic scale?}{THE NORMALIZATION IN THE ORIGINAL CONSTRUCTION}
+With \(g=1/2\), the original sufficient cone bound for the affine law is
+\[
+             Ct+\sqrt2(g-t)\le1,\qquad C=278920.
+\]
+It certifies every \(t\) up to
+\[
+          t_{\rm safe}=\frac{1-1/\sqrt2}{278920-\sqrt2}
+                    \simeq 1.05010291\cdot10^{-6}.
+\]
+In particular \(2^{-20}<t_{\rm safe}<2^{-19}\). Thus \(2^{-20}\) is the largest inverse power of two certified by this particular estimate. Both restricting to those powers and preferring the largest one are choices. The constant comes from a proof bound.
+
+\begin{center}
+    \includegraphics[width=\linewidth]{energies.pdf}
+\end{center}
+{\small The three assignments share the primitive transfer, the phase and the dimensionless projections. The graded example uses \(s=\delta\) in (4). Plotting the excess over \(1/2\) makes the small changes visible on separate scales.}
+
+\subh{Would metric saturation repair the argument?}
+For the test family in [2, p.~14], the exact supremum of local costs is convex and continuous in the affine slope. At zero it is at most \(1/\sqrt2\). At \(\delta\) the upper bound is \(0.973105\), strictly inside the allowed region. The maximal slope for that test family exists and exceeds \(\delta\). It would therefore select a different value.
+
+A change of that sufficient test family could also change the extremum. The point metric itself is fixed throughout (3) by the geometric summand. Using maximality would be a variational prescription in addition to the given comparisons.
+
+\newpage
+\heading{24}{The remaining freedom}{CONCLUSIONS, REPRODUCTION AND SOURCES}
+\topic{What follows without an extra normalization}In the specified model, one winding commutator and the ad\`elic actions recover the signed seed levels. The arithmetic weights and the even and odd Fourier components retain the relative real and finite contributions. For a common increasing unbounded law in the diagonal model, bounded commutators are equivalent to \(E_m=O(\sqrt m)\) and bounded successive jumps. Even the growth exponent can vary.
+
+\topic{What fixes the values}The primitive transfer rule fixes the ground magnitude. The original dyadic step is a conservative choice. Two measured finite-place loss tables give a rational affine ratio. A local energy commutator gives all spacings for any common increasing scalar law. These are inverse statements with explicitly different inputs.
+
+\panel{\topic{A distinction for future work}An intrinsic selection must separate members of (3). The phase and all unweighted winding and level data are constant on that family. A distinguishing observation must carry information about the magnitude.}
+
+\subh{Reproducing the calculations}
+From this directory run
+\begin{verbatim}
+python3 calibration.py
+python3 calibration.py --count 4 7
+python3 check_calibration.py
+python3 check_levels.py
+\end{verbatim}
+Only the last test needs NumPy. These finite checks illustrate the proofs.
+
+\subh{Sources}
+{\small
+[1]\enspace \emph{Can local windings rebuild ground space?} Research note 12, pp.~5--10, 16--20. Haar insertion and inversion of a local phase commutator.\par
+[2]\enspace \emph{Orientation from the rational diagonal}. Research note 6, pp.~2--14. Character, flip prices, eight copies, metric bound and conditional uniqueness.\par
+[3]\enspace \emph{Does ATG force the least ground profile?} Research note 11, pp.~2--5, 8--11. Two-error rank bound and energy changes.\par
+[4]\enspace \emph{Can the representation count the states?} Research note 10, pp.~12--13. Multiplicity intertwiners and cancellation in odd \(K\)-homology.\par
+[5]\enspace \emph{Arithmetic Tensor Geometry}, supplied exposition, \S\S23, 31, 43--46, 60. We use its explicit modular comparison and simultaneous matrix loss formulas. The energy identifications are proposals tested in this note.\par
+[6]\enspace \emph{From Dynkin mutations to ad\`ele classes}. Research note 1, p.~3. Real two-site prices and logarithmic singular-value variance.\par
+[7]\enspace \emph{An explicit self-dual spectrum}. Research note 5, pp.~5, 9--12. Smoothing, block estimates, weighted errors and domains.
+}
+\end{document}
