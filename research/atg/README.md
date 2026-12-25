@@ -7,6 +7,8 @@ The third note, [Fourier duality and an odd index](fourier-index/atg-fourier.pdf
 
 The fourth note, [An index away from zero](reflection/atg-reflection.pdf), reverses orientation under real reflection and uses a winding supported over the units at 3. It combines a nonzero pairing with additive Fourier self-duality and exact ATG point distances. The [source and checks](reflection/) compare three versions and explain two obstructions.
 
+The fifth note, [An explicit self-dual spectrum](spectrum/atg-spectrum.pdf), replaces the abstract Fredholm lift with Clifford matrices and normalized adelic balls. It computes both spectral families and proves a finite-unit obstruction to canonicity. The [calculator and checks](spectrum/) evaluate prime coefficients, cylinder indices and exact level multiplicities.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

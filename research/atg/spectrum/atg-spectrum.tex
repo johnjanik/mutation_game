@@ -1,0 +1,637 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={An explicit self-dual Dirac spectrum on adele classes},pdfsubject={Arithmetic comparison, Clifford signs and a winding supported away from zero}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}EXPLICIT SPECTRUM \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{A marked operator over \(\mathbb Q\)}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.08}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathrm F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\Qx}{\mathbb Q^\times}
+\newcommand{\Kx}{K^\times}
+\newcommand{\B}{\mathcal B}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Zhat}{\widehat{\Z}}
+\newcommand{\Gr}{\Gamma}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Aunit}{\mathbb A^\times}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\La}{\Lambda}
+\newcommand{\Aoff}{\A_f\setminus\{0_f\}}
+\newcommand{\g}{\mathrm g}
+\newcommand{\Bp}{B_+}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\ch}{\chi}
+\newcommand{\uC}{u_C}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ess}{\operatorname{ess}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Dop}{D_{\rm pos}}
+\newcommand{\Dp}{D_{\rm a}}
+\newcommand{\FT}{\mathcal F}
+\newcommand{\idp}{\mathbf{1}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Kf}{\widehat{\mathbb Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Hs}{\mathcal H_0}
+\newcommand{\HH}{\mathcal H_{\rm H}}
+\newcommand{\Dhaar}{D_{\rm H}}
+\newcommand{\Dg}{D_{\rm g}}
+\newcommand{\Di}{D_{\rm i}}
+\newcommand{\nr}{\mathsf n}
+\newcommand{\htq}{\operatorname{ht}}
+\newcommand{\lev}{\operatorname{lev}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\UH}{U^{\rm H}}
+\newcommand{\sH}{\mathcal S}
+\newcommand{\BM}{\mathfrak B}
+\newcommand{\half}{\tfrac12}
+\newcommand{\evn}{\mathrm{ev}}
+\heading{01}{An explicit self-dual spectrum}{WHAT ARITHMETIC COMPARISON CAN DETERMINE}
+The previous construction [2] required a Fredholm phase supplied by the universal coefficient theorem. Here that phase is replaced by an explicit operator. Its finite coordinates record prime factors of a positive rational. A Clifford matrix flips one label at a time. The logarithmic prices of Arithmetic Tensor Geometry (ATG) determine the relative sizes of the flips.
+
+\panel{\topic{Result over \(\Q\)}For \(\B=C_0(\A_\Q)\rtimes_r\Q^\times\) we give a faithful locally compact odd spectral triple on the dense algebra of page 2. Its linear Fourier unitary \(\cJ\) and real-place reflection \(\cR\) satisfy
+\[
+ \cJ D\cJ^*=D,\quad \cJ^2=\Pi(U_{-1}),\quad
+ \cJ\Pi(U_q)\cJ^*=\Pi(U_{q^{-1}}),\quad \cR D\cR^*=-D.
+\]
+For the ATG point states and a winding over \(1\bmod 3\) in \(\Zhat\),
+\[
+ d_D(\omega_x,\omega_y)=d_{\rm ATG}(x,y),\qquad
+                    \langle[u_C],[D]\rangle=4.
+\]
+The winding unitary equals the identity near the fixed ad\`ele. The pairing therefore remains nonzero on the ideal obtained by removing zero.}
+
+\subh{What can be computed?}
+The spectrum is pure point. It consists of two explicitly enumerated sets. The index part contributes
+\[
+            \left\{\ \pm 2^{-20}\sqrt m : m=1,2,\ldots\ \right\}
+\]
+with countably infinite multiplicity at each level. The metric part adds locally finite levels indexed by rational displacements and resolutions, with the formula on page 15. A divisor sum computes the index on finite cylinders. No abstract lift, spectral root search or infinite matrix diagonalization is required for these formulas.
+
+\subh{The limit on canonicity}
+One must choose an arithmetic orientation. Even invariance of the index up to sign under an open subgroup of the finite local units forces all integer pairings from the punctured space to vanish. Pages 17--18 prove this obstruction and exhibit two unit-related cylinders with different indices. The standard rational unit \(1\) and the prime \(3\) mark the example. The resolution sequence and numerical scales are explicit choices.
+
+\topic{Scope}This is a proposed construction with proofs for review. Self-duality includes auxiliary copies as in [2]. The operator has locally compact resolvent and exact point distances. The stronger global requirements discussed on page 2 are incompatible with this index under the hypotheses there.
+
+\newpage
+\heading{02}{The metric to preserve}{ARITHMETIC COMPARISON AND THE TEST ALGEBRA}
+Write \(\A=\R\times\A_f\), \(\Zhat=\prod_p\Z_p\), \(\Gr=\Q^\times\) discrete and \(\La=\Q_{>0}^\times\). The group convention is \(U_q f U_q^*(x)=f(q^{-1}x)\). The conditional expectation \(E\) extracts the identity coefficient. Our points are the states \(\omega_x=\delta_x\circ E\) of the transformation group algebra.
+
+\subh{From a gain to a precision}
+At one tensor site the maximal normalized gain of \(\diag(1,z)\) is \(g_v(z)=\log^+|z|_v\) by contraction monotonicity and scalar covariance [1]. Divide by the largest diagonal entry in absolute value, then test the corresponding basis vector. With \(|p|_p=p^{-1}\), set
+\[
+ H(x)=\sum_v g_v(x_v),\qquad L(u)=\max\{H(u),H(u^{-1})\}\quad (u\in\A^\times).
+\]
+The product formula gives \(L(a/b)=\log\max(|a|,b)\) for nonzero reduced rationals with \(b>0\). To distinguish \(z\) from zero, use the cheapest id\`ele taking it outside \(W=(-1,1)\times\Zhat\). Thus, with \([a]_+=\max(a,0)\),
+\[
+ \begin{aligned}
+ k(z)&=\inf_{uz\notin W} L(u)
+  =\min\left\{[-\log|z_\infty|]_+,\inf_p[1+\ord_p z_p]_+\log p\right\},\\
+ d(x,y)&=\frac1{1+k(x-y)},\qquad b(z)=1+k(z)\quad(z\ne0).
+ \end{aligned}
+\]
+Zero coordinates contribute infinity. The formula follows by moving a single coordinate. This translation-invariant metric induces the ad\`ele topology, has diameter one and compact closed balls of radius less than one [1]. Subadditivity gives \(|b(uz)-b(z)|\le L(u)\), so each rational dilation is Lipschitz.
+
+\panel{Use \(\cA=\Lip_c(\A,d)\rtimes_{\rm alg}\Gr\). To recover the spectral distance it suffices to prove
+\[
+ \Lip_d(Ea)\le\|[D,\Pi(a)]\|,\qquad
+ \|[D,\Pi(f_{x,s})]\|\le1,\quad f_{x,s}(w)=[s-d(x,w)]_+,\quad 0<s<1 .
+\]
+The cones give \(\min(s,d(x,y))\), and \(s\uparrow1\) gives equality. Their supports lie in translates of \(K_0=[-1,1]\times\Zhat\).}
+
+Local compactness means \(\Pi(a)(1+D^2)^{-1/2}\) is compact for \(a\in\B\). By [2, pp.~15--17], compact resolvent with uniformly bounded cone costs, or Fourier self-duality with a uniform Lipschitz bound on every compactly supported base function, would each annihilate all integer odd pairings coming from the punctured space.
+
+\newpage
+\heading{03}{One bit for each prime}{THE EXPLICIT INPUT REPRESENTATION}
+Let \(\mathcal E\) be the finite subsets of the primes. View \(\eps\in\mathcal E\) as a bit string with \(\eps_p=\one_{p\in\eps}\). For \(n=a/b\in\La\) in lowest terms define the finite ad\`ele \(y(n,\eps)\) by
+\[
+ y_3(n,\eps)=(-1)^{\eps_3} n,\qquad
+ y_p(n,\eps)=n p^{-\eps_p}\quad (p\ne3).
+\]
+The special bit changes a unit sign. All other bits remove one local power. This is a finite ad\`ele because the bit string has finite support. The exact identity \(y(qn,\eps)=q y(n,\eps)\) will give covariance.
+
+\subh{A real line above every label}
+Take \(\Hs=\ell^2(\La\times\mathcal E)\otimes L^2(\R)\). Represent positive rational dilations and base functions by
+\[
+ \begin{aligned}
+ (M_f^0 v)_{n,\eps}(t)&= f(t,y(n,\eps))\,v_{n,\eps}(t),\\
+ (U_q^0 v)_{n,\eps}(t)&=q^{-1/2}v_{n/q,\eps}(t/q),\qquad q>0 .
+ \end{aligned}
+\]
+Only positive dilations enter here. Page 13 implements the rational sign when passing to the full crossed product.
+
+Write \(e_\eps\) for a bit basis vector. Use the real Clifford matrices
+\[
+ c_p e_\eps=(-1)^{\#\{\ell\in\eps:\ell<p\}}e_{\eps\triangle\{p\}},\qquad
+ \gamma e_\eps=-(-1)^{|\eps|}e_\eps .
+\]
+Each \(c_p\) and \(\gamma\) is a self-adjoint involution. Flipping the smaller of two different bits reverses the sign in the larger flip, so \(c_pc_\ell+c_\ell c_p=0\) for \(p\ne\ell\). Each \(c_p\) anticommutes with \(\gamma\). The minus in \(\gamma\) fixes our index orientation.
+
+\panel{\topic{The arithmetic weights}Use the reverse gain at the finite places,
+\[
+ w_p(n)=g_p(n^{-1})=[\ord_p n]_+\log p,\qquad
+                   W(n)=\sum_p w_p(n)=\log a .
+\]
+For \(a>1\), set \(F(n)=\sum_p\sqrt{w_p(n)/W(n)}\,c_p\). Then \(F(n)^2=1\). Put \(F(n)=0\) for \(a=1\).}
+
+Among real linear combinations of these flips with positive coefficients on the active bits, additivity of the squared contributions and a common proportionality to the local gains give exactly the displayed normalized coefficients. These are extra rules on how a comparison price enters a Clifford operator.
+
+\newpage
+\heading{04}{The seed operator and its spectrum}{SEPARATING THE REAL AND FINITE ENERGIES}
+Choose integer resolutions
+\[
+ L_j=2^{4^j},\quad M_j=\lcm(1,\ldots,L_j),\qquad j\ge1 .
+\]
+Here \(L_j\) is a resolution number, distinct from the reversible cost \(L(u)\). Define
+\[
+ j_\infty(\xi)=\min\{j\ge1:|\xi|\le L_j\},\qquad
+ \kappa(a)=\begin{cases}0&a=1,\\
+                  \min\{j\ge1:a\le L_j\}&a>1 .
+                    \end{cases}
+\]
+Thus \(\kappa\) counts steps on a double logarithmic scale in the numerator. The first step ends at 16, the second at 65536. The slower growth is useful for the ATG logarithmic modulus of continuity.
+
+\subh{An exact spectral resolution}
+Use \(\FT_\R v(\xi)=\int e^{-2\pi i t\xi}v(t)\,dt\) and set \(s(\xi)=\sgn(\xi)\sqrt{j_\infty(\xi)}\), taking the positive sign at zero. In the real Fourier variable, the seed \(D_0\) acts by
+\panel{\[
+  d_0(n,\xi)=\gamma s(\xi)+\sqrt{\kappa(a)}\,F(n),\qquad
+              d_0(n,\xi)^2=(j_\infty(\xi)+\kappa(a))\,I .
+\]}
+This is self-adjoint on the maximal domain given by the sum and integral of \((j_\infty+\kappa)\|v_n(\xi)\|^2\). For \(m=j_\infty+\kappa\), the two projections are
+\[
+               P_\pm(n,\xi)=\tfrac12\big(I\pm d_0(n,\xi)/\sqrt m\big).
+\]
+Every \(\pm\sqrt m\), \(m\ge1\), occurs already at \(n=1\), on a real frequency band of positive measure. Each eigenspace has countably infinite Hilbert dimension. The bands exhaust the space, so the spectral type is pure point.
+
+\subh{Local compactness}
+For a compact finite window \(Y\subset\A_f\), choose an integer \(h\ge1\) with \(Y\subset h^{-1}\Zhat\). If \(y(n,\eps)\in Y\), then \(b\mid h\) and each bit \(p\ne3\) in \(\eps\) divides \(ha\). Thus for bounded \(\kappa\) only finitely many labels meet \(Y\). A bounded energy cutoff also bounds \(|\xi|\). Multiplication by a compactly supported function after the real frequency cutoff is Hilbert--Schmidt on each of those labels. This proves local compactness by taking increasing energy cutoffs. The finite label argument uses the numerator bound and the support condition together.
+
+\newpage
+\heading{05}{Controlling rapid changes}{THE SEED COMMUTATOR}
+Suppose \(f\in\Lip_c(\A,d)\) and \(\Lip_d(f)\le1\), hence \(\|f\|_\infty\le1\). We prove the generous bound \(\|[D_0,M_f^0]\|\le128\). A bound independent of the support will later be used only on the position side.
+
+\subh{The finite part}
+Fix \(n\) with \(W=\log a>0\), \(\kappa=\kappa(a)\). For \(\kappa=1\) the bound two suffices. Otherwise put \(t=\tfrac12\log W>0\). The total weight on active primes with \(w_p\le t\) is at most \(te^t\), since \(p\le e^t\). Their Clifford sum after normalization and scaling has norm at most \(\sqrt{\kappa t e^t/W}\). This estimate follows by squaring the Clifford sum.
+
+For \(p\ne3\) the local difference in a flip has valuation \(\ord_p(n)-1\). For \(3\) it has valuation \(\ord_3(n)\). Changing any collection of bits with \(w_p>t\) therefore costs at most \(1/(1+t)\) in the metric. Freeze those bits at zero in the multiplier. The frozen multiplier commutes with the high-weight flips. The finite commutator is bounded by
+\[
+        2\sqrt{\kappa}\left(\sqrt{t}\,e^{-t/2}+\frac1{1+t}\right)<20 ,
+\]
+using \(\kappa\le4(1+t)\) and the elementary maximum of \((1+t)e^{-t/2}\).
+
+\subh{The real part}
+Write \(S\) for the sign multiplier in real frequency and \(h_R(\xi)=[1-|\xi|/R]_+\). Its convolution kernel for \(h_R\) is \(R\,\sinc^2(\pi Rt)\). At \(R=L_j\) or \(L_j/2\) the integral of the kernel against \(d((t,0),0)\) is at most \(6/\log L_j\). Indeed split at \(|t|=R^{-1/2}\) to get \(2/\log R+2/(\pi^2\sqrt R)\). This controls both the error of smoothing \(f\) in the real variable and the commutator with the smoothing operator.
+
+Take \(\phi_j=2h_{L_j}-h_{L_j/2}\), equal to one on \([-L_j/2,L_j/2]\). For \(f_j\) smoothed by \(h_{L_j/2}\), the support of its real Fourier transform gives \([S,M_{f_j}](1-\phi_j)=0\). Consequently
+\[
+         \|[S(1-\phi_j),M_f]\|\le30/\log L_j .
+\]
+Replacing the sharp cutoffs in \(s=S+\sum_{j\ge1}(\sqrt{j+1}-\sqrt j)S\one_{|\xi|>L_j}\) by \(1-\phi_j\) changes the symbol by at most one, since the transition bands are disjoint. Sum the smooth commutator bounds, using \(\sum1/\log L_j=1/(3\log 2)\). The truncated multipliers converge on the multiplier domain. Testing the uniform commutator bound on pairs of domain vectors gives domain stability. The finite squared contribution and the real squared contribution add by page 4, so their common domain is the seed domain. This proves the claimed bound.\markend
+
+\newpage
+\heading{06}{The integer on a cylinder}{THE OFF-ZERO TEST}
+For a compact open \(E'\subset\A_f\) write
+\[
+ u_{E'}(t,y)=1+\one_{E'}(y)(u(t)-1),\qquad
+ u(t)=e^{2\pi i\theta(t)},\quad \theta(t)=\max(0,\min(1,(t+1)/2)).
+\]
+Use the index of the compression to positive energy. In the real Fourier convention of page 4, compression of the unit-winding function \(u\) to positive frequencies has index \(-1\), and to negative frequencies \(+1\). For example, homotope \(u\) on the compactified line to \((t-i)/(t+i)\), the single Blaschke factor in the upper half-plane. Multiplication on the positive Hardy space misses one dimension [3].
+
+\subh{Dilation commutators}
+For \(q=c/d>0\) reduced, multiplication of \(n\) by \(q\) changes the numerator by a factor between \(1/d\) and \(c\). The vector \(v(n)=(\sqrt{w_p(n)})_p\) satisfies
+\[
+             \|v(qn)-v(n)\|_2^2\le\sum_p|\ord_p(q)|\log p=\log(cd).
+\]
+The two \(\kappa\)'s differ by a bounded amount depending on \(q\), as do the real band numbers under scaling. The change of the normalized vector is bounded by \(2\sqrt{\log(cd)/W(n)}\) when both are nonzero. Since \(\kappa(a)/\log a\) is bounded for \(a>1\), the change in the scaled Clifford matrix is bounded. If a vector vanishes, the other has bounded weight. Thus \([D_0,U_q^0]\) is bounded. Together with pages 4--5 this gives the odd module over positive dilations.
+
+\panel{\topic{Explicit seed index}Let \(E'\subset\Zhat\) be specified by residues modulo \(M\ge1\). Then
+\[
+ h(E')=\langle[u_{E'}],[D_0]\rangle
+ =\sum_{a\mid M}\ \sum_{\eps\subseteq\{3\}\cup\{p:p\mid a\}}
+           (-1)^{|\eps|}\one_{E'}(y(a,\eps)).
+\]}
+
+Integrality forces \(n=a\) a positive integer and restricts the bits as in the sum. At fixed \(a\) the active bit space is finite dimensional and reduces the operator. Removing its bounded Clifford term by a straight-line homotopy leaves the signed Hardy indices above. Other bit spaces see the identity. If \(a\nmid M\), take \(p\) with \(\ord_p(a)>\ord_p(M)\). Flipping that bit leaves membership unchanged, so the terms cancel. The full compression is Fredholm by local compactness and bounded commutators. Its block indices sum to the full index because its kernel and cokernel are finite dimensional.\markend
+
+\newpage
+\heading{07}{One uncancelled real line}{COMPUTING THE INDEX BY HAND}
+Choose \(C=(1+3\Z_3)\times\prod_{\ell\ne3}\Z_\ell\). The unitary \(u_C\) is the identity outside \([-1,1]\times C\). In particular \(u_C-1\) belongs to \(C_0(\A\setminus\{0\})\). Any class factoring through evaluation at the fixed ad\`ele pairs to zero with it.
+
+\subh{The two surviving signs}
+In the divisor sum for \(M=3\) only \(a=1,3\) need examination. The latter is excluded by the unit condition, and the former has only the two choices of the bit at 3. The empty bit string gives the negative real Hardy projection and index \(+1\) over \(C\). The other bit string gives \(+1\) for the eigenvalue of \(\gamma\), hence index \(-1\) over \(-C\).
+\[
+                           h(C)=1,\qquad h(-C)=-1 .
+\]
+For a direct view of all the terms suppressed by the divisor formula, inspect a few numerator blocks.
+\begin{center}\includegraphics[width=\linewidth]{cancellation.pdf}\end{center}
+
+\subh{A test using more digits}
+Write \(C_{s,r}=\{y\in\Zhat:y_3\equiv r\bmod 3^s\}\) for \(3\nmid r\). Page 6 again leaves only \(a=1\), since the other divisors are multiples of 3. Hence
+\[
+       h(C_{s,r})=\one_{\{r\equiv1\bmod 3^s\}}
+                       -\one_{\{r\equiv-1\bmod 3^s\}} .
+\]
+In particular \(C_{2,1}\) and \(C_{2,4}\) have the same transverse diameter, the same Haar volume and identical absolute values at 3. Their indices are \(1\) and \(0\) before the symmetries on page 13. This is where choosing the rational unit \(1\) enters the numerical answer.
+
+\panel{\topic{Why more work is needed}The position representation so far is atomic in the finite coordinates. The additive Fourier transform on the full ad\`ele ring requires Haar measure. The next step embeds these labels into normalized balls and keeps every eigenvalue of the seed.}
+
+\newpage
+\heading{08}{A common ladder of resolutions}{FINITELY MANY STATES AT EACH AUXILIARY LEVEL}
+All projections below are explicit averages over finite partitions, zero off their indicated supports. Set the level-zero projection to zero in each sequence. For nested projections \(P_j\uparrow1\) write
+\[
+       \Delta_j=P_j-P_{j-1},\qquad
+       T(P)=\sum_{j\ge1}\sqrt j\,\Delta_j .
+\]
+The domain is given by \(\sum j\|\Delta_j v\|^2<\infty\). Finite ranks give compact resolvent. These auxiliary operators differ from the locally compact \(D_0\).
+
+\subh{Three spaces}
+\topic{Real partition}Let \(R_j\) project onto step functions on \([-L_j,L_j)\) with cell width \(L_j^{-1}\), aligned at zero. For the finite coordinates let \(Q_j\) project onto functions supported on \(M_{2j}^{-3}\Zhat\) and constant on cosets of \(M_{2j}^{3}\Zhat\). These two compact open groups are annihilators of each other. Hence the finite Fourier transform leaves \(\ran Q_j\) invariant. Write \(A_j=R_j\otimes Q_j\) and \(T_{\A}=T(A)\). The ranks are
+\[
+             \rank R_j=2L_j^2,\qquad \rank A_j=2L_j^2 M_{2j}^{6}.
+\]
+
+\topic{Seed space}In \(\Hs\), impose \(R_j\) together with the label restrictions
+\[
+              \max(a,b)\le L_j,\qquad p\le L_j\ \text{for every }p\in\eps .
+\]
+Call this projection \(P_j\) and put \(T=T(P)\). We use \(\Delta_j\) for its differences.
+
+\topic{Haar space}Use \(\HH=\bigoplus_{k\ge1,n\in\La,\eps\in\mathcal E}L^2(\A)\). The label \(k\) counts auxiliary copies. Impose \(A_j\), the same rational and bit restrictions, and \(k\le 2j\). Denote the resulting projection by \(P_j^{\rm H}\), and let \(B=T(P^{\rm H})\). For \(q>0\) act by
+\[
+ (\UH_q v)_{k,n,\eps}(x)=v_{k,n/q,\eps}(q^{-1}x)
+\]
+and use \(M_f\) on \(x\). The product formula gives unitarity. Put \(\widehat M_f=\FT_\A M_f\FT_\A^*\), with the standard self-dual Haar measure and the additive character trivial on \(\Q\).
+
+\panel{\topic{Why these integers?}The relations \(L_{j+1}=L_j^4\) and \(M_j^4\mid M_{j+1}\) give room to refine after a fixed dilation. The separate restriction \(k\le2j\) will make the embedding preserve each level exactly.}
+
+\newpage
+\heading{09}{Bounds for the auxiliary operators}{AN ESTIMATE WITH EXPLICIT CONSTANTS}
+Let \(X\) be a contraction in any of the three spaces of page 8. With \(P_j\) denoting the corresponding projections suppose, for \(X\) and \(X^*\),
+\[
+             \|(1-P_{j+3})X P_j\|\le100\,2^{-j}.                 \tag{1}
+\]
+Then \(\|[T(P),X]\|\le4096\). For \(|i-j|\le3\) sum along the seven block diagonals, using \(|\sqrt i-\sqrt j|\le\sqrt3\). For \(i\ge5\) the row \(\Delta_i X P_{i-4}\) has norm at most \(100\,2^{-(i-4)}\). Commuting the weights through it costs at most \(2\sqrt i\) times that. Include the adjoint rows. Since \(\sum_{i\ge5}\sqrt i\,2^{-(i-4)}\le6\), this fits the bound. This proves the estimate first for finite-level input and output vectors. In detail, the resulting bounded form is
+\[
+   \langle T(P)u,Xv\rangle-\langle X^*u,T(P)v\rangle .
+\]
+Finite-level vectors are a core, so the bound extends to all domain vectors. Fixing \(v\) then shows that \(Xv\in\Dom T(P)\) by self-adjointness.
+
+\subh{Checking (1)}
+\topic{Position}For \(\|f\|_\infty,\Lip_d(f)\le1\), approximate \(f\) by constants on level \(j+1\) cells within the old support. Their diameters are at most \(1/(1+\log L_{j+1})\). In the finite coordinates, \(M_{2(j+1)}\) is divisible by every positive integer up to \(L_{2(j+1)}\). At a prime \(p\) the extra \(1\) in \(k_p\) gives the asserted precision. This proves the bound already with one step, including on the seed where \(y\) is fixed on each label.
+
+\topic{Fourier}For a unit real step vector at level \(j\) its Fourier mass in norm beyond \(R\ge2L_j\) is at most \(4\sqrt{L_j/R}\). Indeed its transform is \(L_j^{-1}\sinc(\pi\xi/L_j)\) times a trigonometric sum with phases at cell centers. The squared modulus of that sum is \(L_j\)-periodic with integral \(L_j^2\) per period by orthogonality. Bounding the sinc envelope and summing the inverse squares gives the estimate. The derivative of the transform has norm at most \(2\pi L_j\). Averaging on real cells at the next level therefore costs at most \(2\pi L_j/L_{j+1}\). Apply this with \(R=L_{j+1}\). The finite part preserves \(Q_j\). Three successive one-step estimates for \(\FT_\A^*,M_f,\FT_\A\) give (1) for \(\widehat M_f\).
+
+\topic{Dilations}For each fixed \(q>0\), a version of (1) holds with a constant depending on \(q\). The label cutoffs and the two finite subgroup conditions pass to the next level for all large \(j\) by divisibility. In the real part, each dilated step has length \(q/L_j\). Only its two boundary cells can produce error. Summing squared errors over steps gives a norm bound \(O_q(\sqrt{L_j/L_{j+1}})\). The inverse dilation is treated likewise. Thus each dilation commutator is bounded.
+
+\newpage
+\heading{10}{From labels to normalized balls}{AN ISOMETRY THAT PRESERVES THE LEVELS}
+The finite ad\`ele attached to each input label is now the center of a ball. For copy \(k\) use
+\[
+  g_{k,n,\eps}(y)=
+    \frac{\one_{\,y(n,\eps)+nM_k^2\Zhat}(y)}
+         {\vol(nM_k^2\Zhat)^{1/2}},\qquad
+       \vol(nM_k^2\Zhat)=\frac b{aM_k^2}\quad(n=a/b).
+\]
+Let \(A^{(k)}:\Hs\to\bigoplus_{n,\eps}L^2(\A)\) multiply each real vector by its \(g_{k,n,\eps}\). This is an isometry since the labels remain separate. It intertwines all positive dilations exactly. The change of normalization of \(g\) cancels the real factor \(q^{-1/2}\).
+
+\subh{Averaging adjacent copy labels}
+Put \(h_j(k)=j^{-1/2}\one_{\{j\le k<2j\}}\), and define
+\[
+  (\mathcal W v)_k=\sum_{j\ge1}h_j(k)\Delta_jv,\qquad
+           (Vv)_k=A^{(k)}(\mathcal W v)_k .
+\]
+Orthogonality of the input levels proves \(V^*V=1\). The weights \(h_j\) allow a bounded change of level without a large jump between orthogonal copies.
+
+\panel{\topic{Exact compatibility}For each \(j\), \(V\Delta_j\) lands in
+\(\ran(P_j^{\rm H}-P_{j-1}^{\rm H})\). Consequently \(BV=VT\) on \(\Dom T\), and \(V\Hs\) reduces \(B\).}
+
+Indeed for \(j\le k<2j\), \(a,b\mid M_j\). The subgroup \(n M_k^2\Zhat\) is contained in \(M_k\Zhat\) and contains \(M_{2j}^{3}\Zhat\). The center belongs to \(M_{2j}^{-3}\Zhat\) since the additional denominators in the bits divide \(M_j\). Thus the finite vector lies in \(\ran Q_j\), and \(k\le2j\). In the other direction, the old real or label orthogonality at \(j-1\) is retained because multiplication by \(g\) changes neither. This proves the assertion.
+
+\subh{Controlling the unbounded seed on the same domain}
+We will use \(\|D_0 T^{-1}\|\le32\). The finite squared weight \(\kappa(a)\) is at most \(j\) on \(\Delta_j\). The real squared norm is \(\|v\|^2+\sum_{j\ge1}\|\one_{|\xi|>L_j}\widehat v\|^2\). In each tail split \(v=P_{j-1}v+(1-P_{j-1})v\). The second squared norms sum to \(\|Tv\|^2\), and the first tails are bounded by \(4\sqrt{L_{j-1}/L_j}\|v\|\) for \(j>1\) by page 9. This gives the stated bound. Finite labels with Schwartz real vectors are a core of \(D_0\) contained in \(\Dom T\), by the rapidly decaying position tails and cell averaging error. Thus \(\Dom T\) is also a core.
+
+\newpage
+\heading{11}{What the Fourier side sees}{WEIGHTED INTERTWINING ERRORS}
+For a test \(X\) on \(\HH\), take \(X_0=M_f^0\) for position, \(X_0=0\) for a Fourier multiplier \(\widehat M_f\), and \(X_0=U_q^0\) for a positive dilation. Put \(Z_X=XV-VX_0\). We prove
+\[
+   \|Z_X T\|\le4100                                                   \tag{2}
+\]
+for position tests with \(\|f\|_\infty,\Lip_d(f)\le1\) and for Fourier tests also supported in a translate of \(K_0\). The product is first defined on \(\Dom T\). A finite bound depending on the test holds for every compactly supported Lipschitz function on either side and for each fixed positive dilation. The estimates also apply to adjoints.
+
+\subh{A change of copy label}
+For \(X_0\) satisfying (1), compare \((\oplus_k X_0)\mathcal W\) with \(\mathcal W X_0\). Its \((i,j)\) block has copy vector \(h_j-h_i\) multiplying \(\Delta_i X_0\Delta_j\). On the seven central diagonals after right multiplication by \(T\), the factor satisfies
+\[
+              \sqrt j\,\|h_i-h_j\|_2\le2\sqrt{|i-j|}.
+\]
+This follows by counting the overlap of the two integer intervals. On the row \(i\) against \(P_{i-4}\), each of the two terms has norm at most \(\sqrt i\,\|\Delta_i X_0P_{i-4}\|\), by the isometry of \(\mathcal W\) and its commutation with the level projections. The opposite column estimate follows in the same way, with input weight \(\sqrt i\). The sum on page 9 again gives a bound of 4096.
+
+\subh{Position and frequency errors}
+For \(v\in\ran\Delta_j\), the support of the inserted finite ball has \(d\)-radius at most \(1/(1+\log L_k)\) around the input point for \(j\le k<2j\). Replacing \(M_f A^{(k)}v\) by \(A^{(k)}M_f^0v\) costs at most this factor times \(\|v\|\). After summing over copies by their squared weights, the extra weighted error is at most \(\sum_j\sqrt j/(1+\log L_j)<2\). Dilations have no ball error.
+
+On the Fourier side the transformed normalized ball has sup norm \(\sqrt{b/a}/M_k\le L_j^{-1/2}\). The finite projection of a translate of \(K_0\) has Haar measure one. By Plancherel in the real coordinate and orthogonality of labels, \(\|\widehat M_f V\Delta_j\|\le L_j^{-1/2}\). The sum of \(\sqrt{j/L_j}\) is less than two. For a general compact window include the square root of the volume of its finite projection. This proves (2) and its variants.\markend
+
+\panel{Since \(T^{-1}\) is compact, every \(Z_X\) above is compact. The weighted estimate is what permits us to insert an unbounded operator in the next step.}
+
+\newpage
+\heading{12}{An explicit operator on Haar space}{NO ABSTRACT FREDHOLM LIFT}
+Because \(V\Hs\) reduces \(B\), we can replace the restriction of \(B\) there by the transported seed. On the direct sum of their natural domains put
+\[
+       \Dhaar=(VD_0V^*)|_{V\Hs}\ \oplus\ B|_{(V\Hs)^\perp}.
+\]
+On the core \(\Dom B\) it equals \(B+V(D_0-T)V^*\). It is important to take the closure of this formula, since the seed imposes no real position confinement. The core assertion follows from page 10.
+
+\subh{A numerical commutator budget}
+Let \(A=D_0-T\). The bounds on page 10 give \(\|AT^{-1}\|\le33\) and, by adjoint, the same bound on the extension of \(T^{-1}A\). On the core use
+\[
+        [\Dhaar,X]=[B,X]+V[A,X_0]V^*
+                   +VA Z_{X^*}^*- Z_X A V^* .
+\]
+Here \([B,X]\) is bounded by page 9, which also proves that \(X,X^*\) preserve \(\Dom B\). Equation (2) bounds \(Z_X A\) by \(4100\cdot33\). Its adjoint analogue controls \(A Z_{X^*}^*\), since \(T Z_{X^*}^*\) is bounded. For the normalized position and Fourier tests of page 11,
+\panel{\[
+        \|[\Dhaar,X]\|\le4096+(128+4096)+2\cdot4100\cdot33<2^{20}.
+\]}
+Core approximation proves domain preservation for the closed operator. For the larger test families the same proof gives finite bounds with test-dependent constants. In particular the commutators with all positive dilation multipliers are bounded.
+
+\subh{Local compactness and indices}
+For position or Fourier functions \(X\) of compact support, \(XV=VX_0+Z_X\). Apply this first to Lipschitz functions, then use uniform approximation. Page 4, compactness of \(Z_X\) and compact resolvent on the orthogonal complement give local compactness for both actions.
+
+For \(M_{u_{E'}}\) or its Fourier conjugate, subtract the identity before applying the compact error estimate. Relative to \(V\Hs\) and its complement, both off-diagonal blocks are compact. On the first subspace the diagonal block equals the seed unitary modulo compacts in position, and the identity modulo compacts in momentum. The other diagonal block must have index zero by unitarity of the full matrix. Since the complementary operator is positive, its positive compression keeps that whole block. The position pairing is therefore \(h(E')\) and the Fourier pairing is zero.
+
+\topic{Spectrum}The complementary eigenvalues are among the positive \(\sqrt j\). All of them already occur with infinite multiplicity in \(D_0\). Thus \(\Dhaar\) has exactly the spectrum on page 4.
+
+\newpage
+\heading{13}{Enforcing Fourier self-duality}{THE SIGN OF THE INDEX}
+On \(\HH\) let \(J\) be the standard additive Fourier transform in \(x\) followed by the permutation \(n\mapsto n^{-1}\). Let \(R\) reflect \(x_\infty\) alone. Both leave \(k,\eps\) unchanged. The unitaries commute, \(J^4=R^2=1\), \(J\UH_qJ^*=\UH_{q^{-1}}\), and \(R\UH_q R^*=\UH_q\). These statements concern the representation. We do not assume that either symmetry fixes the seed.
+
+For \(a\in\Z/4,\ c\in\Z/2\) put \(g_{ac}=J^a R^c\). On eight copies of \(M_f,\UH_q\) let \(L\) translate the copy labels. Define
+\[
+ \Di=\bigoplus_{a,c}(-1)^c g_{ac}\Dhaar g_{ac}^*,\qquad
+ \cJ=J\otimes L_{(1,0)},\qquad
+ \cR=R\otimes L_{(0,1)} .
+\]
+Set \(\Pi(U_{-1})=\cJ^2\). This implements simultaneous sign reversal in all ad\`ele coordinates and commutes with the positive dilations. We therefore represent \(\B\), using amenability of \(\Gr\). By reindexing the copies,
+\[
+       \cJ\Di\cJ^*=\Di,\qquad \cR\Di\cR^*=-\Di .
+\]
+These identities include the operator domains. The unitary \(\cJ\) sends base multiplication to convolution. This is stabilized additive Fourier duality. It includes the displayed auxiliary permutations.
+
+\subh{The contribution from each copy}
+Pull \(M_{u_{E'}}\) back through \(g_{ac}\). For odd \(a\) the four momentum indices vanish by page 12. For even \(a\) we obtain
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}cc>{\centering\arraybackslash}Xccc@{}}
+\toprule
+\(a\)&\(c\)&Pulled-back winding&Operator sign&Contribution&At \(C\)\\
+\midrule
+0&0& \(u_{E'}\) & \(+\) & \(h(E')\) & 1\\
+0&1& \(u_{E'}^*\) & \(-\) & \(h(E')\) & 1\\
+2&0& \(u_{-E'}^*\) & \(+\) & \(-h(-E')\) & 1\\
+2&1& \(u_{-E'}\) & \(-\) & \(-h(-E')\) & 1\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\panel{\[
+    \langle[u_{E'}],[\Di]\rangle=2\big(h(E')-h(-E')\big),\qquad
+    \langle[u_C],[\Di]\rangle=4 .
+\]
+The integer four is a multiplicity of this construction. Removing the fixed ad\`ele preserves the test \(u_C\), so the restricted class is nonzero.}
+
+The normalized operator \(2^{-20}\Di\) has commutator norm at most one on every member of the unit Lipschitz ball supported in a translate of \(K_0\). Real and simultaneous reflections preserve this family. These are the estimates needed on the index part.
+
+\newpage
+\heading{14}{A metric with diagonalizable blocks}{THE TRANSVERSE PART}
+The former metric operator [2] was a form sum with unknown eigenvalues. We replace it by a translated pair carried by a common resolution operator. Use the countable dense displacements
+\[
+  w=(\alpha;\beta,\beta,\ldots),\qquad
+               (\alpha,\beta)\in\Q^2\setminus\{(0,0)\}.
+\]
+Density follows from the density of \(\Q\) in \(\R\) and in \(\A_f\) separately, the latter by the Chinese remainder theorem after clearing denominators. For a reduced \(r=a/b\) define \(\ell(r)=\lceil\log_2\max(|a|,b)\rceil\) with \(\ell(0)=0\).
+
+Use \(L^2(\A_x)\otimes\C^2\) for each \(i\ge1,\ r\in\La,\ w\) above. Put \(z=rw\), \(S_z v(x)=v(x-z)\), \(Y_z=\diag(1,S_z^*)\), and \(N=i+\ell(r)+\ell(\alpha)+\ell(\beta)\). Represent \(f\) by \(M_f\) on both components and \(q>0\) by
+\[
+                 (U_q v)_{i,r,w}(x)=v_{i,r/q,w}(q^{-1}x).
+\]
+Define the metric block by
+\panel{\[
+ K_{i,r,w}=Y_z\left[
+    N+\frac{T_{\A}}{4096\,i}
+       +(1-1/i)b(z)\begin{pmatrix}1&1\\1&1\end{pmatrix}
+                         \right]Y_z^* .
+\]}
+The resolution operator acts identically on the two components, so the two nonscalar terms inside the brackets commute. Each block has compact resolvent and is at least \(N\), which is proper on the labels. The direct sum \(K\) therefore has compact resolvent.
+
+\subh{The matching commutator bounds}
+Conjugating \(M_f\) by \(Y_z^*\) gives the multipliers \(f(x),f(x-z)\). Page 9 bounds the resolution contribution by \(\Lip_d(f)/i\). The off-diagonal entry alone has norm
+\[
+                (1-1/i)b(z)\,\|f(\cdot-z)-f\|_\infty .
+\]
+This costs at most \((1-1/i)\Lip_d(f)\). Taking \(r=1\), a supremum over the dense displacements and \(i\to\infty\) recovers the full seminorm by continuity away from zero. In momentum, \(\widehat M_f\) commutes with the translation \(S_z\), so only the resolution term contributes. For dilations use covariance of \(Y_z\), page 9, \(|\ell(qr)-\ell(r)|\le\ell(q)\) and the bound on \(b\) from page 2.
+
+Apply the prescription of page 13 to \(K\), using \(\FT_x\) with \(r\mapsto r^{-1}\) for \(J\), keeping \(w\) fixed. This defines \(\Dg\). Its sign is scalar on each copy, commutes with the entire representation and gives the zero class. All the stated operator symmetries hold.
+
+\newpage
+\heading{15}{The full spectral formula}{ASSEMBLY AND MULTIPLICITIES}
+Use the direct sum of the representations and symmetries on pages 13--14, with
+\[
+                           D=\Dg\ \oplus\ 2^{-20}\Di .
+\]
+Compression to a single geometric copy and a fixed \(r\) eliminates every shift except the identity. Positive shifts change \(r\), and negative shifts also change the copy. These compressions reduce \(\Dg\). They prove \(\Lip_d(Ea)\le\|[D,\Pi(a)]\|\) on taking the supremum, and faithfulness using the faithful expectation \(E\). Pages 13--14 give the opposite bound on all cones. This proves the exact metric by page 2. Local compactness extends from functions to the crossed product by writing \(fU_q=U_q(U_q^*fU_q)\) and using density. The index is unchanged.
+
+\panel{\topic{Spectrum with multiplicities}The two families contribute the following signed levels per label.
+\[
+ \begin{array}{ll}
+   \displaystyle\pm 2^{-20}\sqrt m,\quad m\ge1
+     &\text{countably infinite multiplicity},\\[3pt]
+   \displaystyle\pm\left(N+\frac{\sqrt j}{4096\,i}
+          +2e(1-1/i)b(rw)\right)
+     &\text{multiplicity }4 d_j .
+ \end{array}
+\]
+In the second row take every \(i,r,w\) of page 14, \(j\ge1\), \(e=0,1\), and
+\[
+      d_j=a_j-a_{j-1},\qquad
+      a_0=0,\qquad a_j=2 L_j^2 M_{2j}^{6}.
+\]
+Add multiplicities at coincidences. The two choices of \(e\) count separately even when \(i=1\).}
+
+Indeed on the \(j\)-th difference of the Haar projections, \(T_{\A}=\sqrt j\). The constant two-by-two matrix has eigenvalues zero and two. Four copies have each sign, and unitary conjugations do not change eigenvalues. The first row follows from pages 4 and 12. There is no finite accumulation of distinct levels.
+
+\subh{Computability and size}
+Below an absolute bound \(B_*>0\) only \(m\le2^{40}B_*^2,\ N\le B_*\) and \(j\le(4096\, i B_*)^2\) need examination. These bounds and the height cutoffs are finite. The multiplicity formula is exact in symbolic form. Even \(M_2=\lcm(1,\ldots,65536)\) is enormous, so expanding the whole multiset is expensive.
+
+There is no finite ordinary counting function above the first index level and no finite ordinary heat trace. The useful objects here are the spectral projections, localizations and exact level formulas. Computability does not imply global summability.
+
+\newpage
+\heading{16}{Computing a spectral multiplicity}{ARITHMETIC OF THE LEVELS}
+For \(z=(x;y,y,\ldots)\) rational in each displayed component, the quantity \(\exp k(z)\) is rational. The real candidate is \(\max(1,1/|x|)\). The finite candidate is one for nonintegral \(y\), and for nonzero integral \(y\) it is the least positive integer \(m\ge2\) that does not divide \(|y|\). Indeed the least missing divisor must be a prime power. Omit a zero component and take the smaller candidate. Call this ratio \(Q\).
+
+\subh{Equality without floating point comparisons}
+Every positive geometric level has the form
+\[
+ c+\sqrt u+t\log Q,\qquad
+ t=2e(1-1/i),\quad c=N+t,\quad u=j/(4096\,i)^2 .
+\]
+All four parameters are rational. Fold a rational square root into \(c\). A zero logarithmic term may be dropped. Two levels can agree only if their logarithmic parts agree. Otherwise a nonzero logarithm of a positive algebraic number would be algebraic, contradicting the Hermite--Lindemann theorem. To compare two logarithmic parts clear the rational exponents and compare rational powers with integer exponents.
+
+After this test, two irrational positive square roots of rationals cannot differ by a nonzero rational, by squaring. Thus the folded rational parts and remaining radicands must match separately. A geometric level can equal \(2^{-20}\sqrt m\) only when the logarithmic part vanishes, the root folds into \(c\), and \(2^{20}c\) is integral, since \(c>0\).
+
+\subh{A finite algorithm}
+To count all coincidences for a geometric label, first test for infinite multiplicity. Otherwise search \(N'\le\lfloor c\rfloor\). For each height tuple and branch compare logarithmic terms as above. Write \(c'=N'+t'\) before folding the new square root. If \(u>0\), require \(c=c'\) and \(j'=u(4096\,i')^2\). If \(u=0\), require \(c>c'\) and \(j'=(c-c')^2(4096\,i')^2\). Accept positive integer \(j'\) and add \(4d_{j'}\).
+
+\panel{\topic{Three exact examples}Take \(r=1\) and \(w=(0;1,1,\ldots)\). The multiplicities include all geometric labels and are reported per sign.
+\begin{center}\small
+\begin{tabularx}{.96\linewidth}{@{}c>{\centering\arraybackslash}Xr@{}}
+\toprule
+\((i,j,e)\)&Positive energy&Multiplicity\\
+\midrule
+\((1,1,0)\)& \(4097/4096\) & Infinite\\
+\((1,2,1)\)& \(1+\sqrt2/4096\) & \(64d_2\)\\
+\((2,1,1)\)& \(3+1/8192+\log2\) & \(8d_1\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The first value is also the index level \(m=1{,}100{,}048{,}564{,}224\).}
+
+\newpage
+\heading{17}{An obstruction to canonicity}{THE LOCAL UNIT GROUP}
+The standard unit group \(\mathcal U=\Zhat^\times\) acts by finite-coordinate multiplication, fixing the real place and rational group multipliers. This action preserves the individual absolute values of all differences, every local gain, the escape cost and the transverse metric. What if a construction were intrinsic to these comparisons alone?
+
+\panel{\topic{Proposition}Let \(H':K_1(\B)\to\Z\) be an integer index functional. Suppose some open subgroup \(G\subseteq\mathcal U\) preserves \(H'\) up to an overall sign for each group element. Then \(H'\) vanishes on the image of \(K_1(I)\), where \(I=C_0(\A\setminus\{0\})\rtimes_r\Gr\). This includes a unitary equivalence of cycles with either sign of the Dirac operator.}
+
+For compact open \(E'\subset\A_f\) put \(\mu(E')=H'([u_{E'}])\). This is finitely additive on disjoint sets by multiplication of loops. The rational sign gives \(\mu(-E')=-\mu(E')\), since simultaneous reflection is inner and pulls \(u_{E'}\) back to \(u_{-E'}^*\). It suffices first to consider a coset \(E'=a+r\Zhat\), \(r\in\La\). If it contains zero it is symmetric, so its value vanishes.
+
+\subh{An integer cannot split equally forever}
+Otherwise some \(p\) has \(v=\ord_p a_p<\ord_p r\). Its local ball can be written \(a_p(1+p^d\Z_p)\) for \(d=\ord_p r-v\ge1\). Because \(G\) is open, it contains the units supported at \(p\) and congruent to one modulo \(p^D\) for some \(D\ge d\). Partition the local ball into finitely many cosets of this smaller group, keeping all other coordinates fixed.
+
+If the original value were nonzero, some resulting cylinder \(F\) would have \(\mu(F)\ne0\). Every element of \(1+p^D\Z_p\) supported at \(p\) stabilizes \(F\). The allowed overall sign for each such element must therefore be positive. At depth \(D+s\) its action is transitive on the \(p^s\) subcylinders of \(F\). Their integer values are all equal. Consequently
+\[
+                       \mu(F)\in\bigcap_{s\ge1}p^s\Z=\{0\},
+\]
+a contradiction. All compact open sets are finite unions of cosets of a common rational multiple of \(\Zhat\). All their winding values vanish. The reduction on the next page finishes the proof.
+
+\topic{What data are excluded?}An orientation specified by finitely many residue digits still has an open stabilizer. A marked rational unit across all depths has a much smaller stabilizer. The theorem concerns naturality under comparison symmetries. Insisting that a transformation preserve the ring unit or the diagonal embedding of \(\Q\) changes that symmetry group.
+
+\newpage
+\heading{18}{Beyond the winding tests}{WHY THE OBSTRUCTION APPLIES TO THE IDEAL}
+Here is the reduction from [2, pp.~3--4, 15]. We include its ingredients to specify precisely which part of \(K\)-homology is controlled.
+
+\subh{Positive dilations}
+For \(\Bp=C_0(\A)\rtimes_r\La\), suspension identifies \(K_1(C_0(\A))\) with \(M=C_c(\A_f,\Z)\) and \(K_0(C_0(\A))=0\). The module \(M\) is free over \(\Z[\La]\). To see this, filter the restricted tensor product by the number of nonradial factors. At \(p\) the radial part has basis \(\one_{p^j\Z_p}\), \(j\in\Z\), and the quotient is one copy of \(C(\Z_p^\times,\Z)/\Z\) per shell. This last group is free by splitting successive refinements of residue partitions. Choose lifts on the unit shell.
+
+On each graded piece the shell and ball levels form a finitely supported tuple of integers. A unique positive rational takes all zero levels to this tuple. Its unit factors change the local bases by automorphisms. This gives a free basis on the graded pieces, which lifts by finite induction on the filtration degree. Successive Pimsner--Voiculescu sequences [4] now take coinvariants, since \(1-p_*\) is injective on a free Laurent module for the next prime. By continuity \(K_1(\Bp)=M_\La\), generated by the base winding classes.
+
+\subh{The real axis and the sign}
+Put \(N_0=C_0(\R\times(\A_f\setminus\{0\}))\rtimes_r\Gr\). The images of \(K_1(N_0)\) and \(K_1(I)\) in \(K_1(\B)\) agree. Indeed restriction to the real axis followed by evaluation at zero in the even sign character induces a \(K\)-isomorphism on the real-axis algebra to \(C_r^*\La\). For the sign crossing alone, the two-point matrices on the positive half-line are diagonal at zero in the sign basis. The boundary map \(\Z^2\to\Z\) is addition up to sign, by exponentiating a cutoff in each rank-one corner. The even coordinate identifies its kernel with \(\Z\). Naturality of [4] extends this to all positive dilations. The composite vanishes on \(I\), so exactness gives the assertion.
+
+The dual sign automorphism \(\delta\) negates \(U_{-1}\) and fixes \(\Bp\). On \(K_*(N_0)\otimes\Q\) it acts trivially. Before crossing by \(\La\) it is implemented by a continuous odd sign on the nonzero finite ad\`eles, obtainable by splitting free pairs into clopen halves. At each further crossing, its negative eigenspace stays zero by exactness over \(\Q\). The two-copy regular map \(\B\to M_2(\Bp)\) followed by inclusion induces \(1+\delta_*\), by diagonalizing the flip after conjugation with \(\diag(1,U_{-1})\). Over \(\Q\), twice each class from \(N_0\) is in the image from \(\Bp\). Page 17 kills this image. The target \(\Z\) is torsion free.\markend
+
+\topic{Scope}This argument controls integer index pairings. It does not assert that all \(K\)-homology is detected by such pairings.
+
+\newpage
+\heading{19}{Reproducing the calculations}{A SMALL SPECTRUM CALCULATOR}
+The file \texttt{spectrum.py} uses only Python's standard library. Run it without arguments for the examples on pages 7 and 16. For arbitrary inputs the following commands give three types of output.
+
+\subh{Which local prices contribute?}
+\panel{\texttt{python3 spectrum.py seed 12/5 19}}
+The numerator is \(12\), with weights \(2\log2,\log3\). Thus \(\kappa=1\), \(j_\infty=2\) and the squared Clifford coefficients are
+\[
+                   \frac{2\log2}{\log12},\qquad \frac{\log3}{\log12}.
+\]
+The seed energies are \(\pm\sqrt3\). The final index levels have the additional factor \(2^{-20}\). The example illustrates the difference between a local matrix coefficient, which retains the arithmetic proportions, and a level number, which groups many inputs.
+
+\subh{Which cylinder carries a winding?}
+\panel{\texttt{python3 spectrum.py cylinder 9 4}}
+The command gives \(h(E')=h(-E')=0\). Changing the last argument to \(1\) gives \(1,-1\), hence the combined index \(4\). The first argument is the modulus. Any further arguments describe a union of residue classes in \(\Zhat\), and repetitions are ignored. The calculation uses integer congruences at each prime power of the modulus. The division \(n/p\) occurs in the integers before reduction.
+
+\subh{How many times does a level occur?}
+\panel{\texttt{python3 spectrum.py metric 2 1 0 1 1 1 -{}-count}}
+The arguments are \(i,r,\alpha,\beta,j,e\) in that order. The output gives the exact level \(24577/8192+\log2\), approximately \(3.69326925087\), and total multiplicity \(8d_1\) per sign. Fractions such as \texttt{3/5} are accepted for rational inputs. Omit the count option for large heights, since the rational enumeration grows exponentially in the budget. Squared levels, residue membership and multiplicity comparisons are exact. Decimals are for display only.
+
+\subh{Why the scale is small}
+The bounds on pages 9 and 12 motivate \(4096\) and \(2^{20}\). Smaller scales also work. For example, scaling the index part down by a factor of two retains the same point distances, reflection, Fourier duality and pairing while halving the spectral gap. An additional normalization principle would be needed to infer a unique spectrum from those properties.
+
+\newpage
+\heading{20}{What is canonical?}{CONCLUSIONS, CHECKS AND SOURCES}
+\topic{Determined by the comparison}The local logarithmic gains determine the escape precision once the unit neighborhood and reversible cost are fixed. They determine the relative squared flip weights under the rule on page 3. No exceptional-group representation or probability distribution is required to evaluate these gains.
+
+\topic{Fixed in this example}We used the standard rational unit, the first odd prime for a sign test modulo a prime, the usual prime order, a real orientation and explicit resolution and copy schedules. The two signs \(1,-1\) are distinguished at every depth of the marked local unit group. These choices and the budget constants specify a repeatable representative. The comparison metric does not fix these choices. Pages 17--18 show why even finite residue markings leave too much symmetry to select a nonzero integer pairing up to sign.
+
+\topic{Computational use}The formula on page 4 diagonalizes each seed block, and the embedding on page 10 specifies its Haar-space projection. The metric part is diagonal in the translated constant and alternating two-component combinations on the resolution differences. These formulas also evaluate functions of \(D\) by applying a scalar function to the listed levels. A Fourier-invariant filter built in this way has the same spectrum on both sides. For an odd filter, real reflection reverses its sign.
+
+\subh{Checks and limitations}
+The companion \texttt{check\_spectrum.py} tests the Clifford relations and the square identity, signed cylinder sums and refinement, the normalization of a finite ball and its Fourier transform, copy weights, and the arithmetic of coincident levels. It also tests the translated pair on a cyclic model. The full index comes from the infinite Hardy projection and the proof of local compactness. A finite square matrix by itself has index zero. The proof and the two obstructions in [2] have not been independently peer reviewed.
+
+\subh{Sources}
+{\small
+[1] \emph{Transverse distance on ad\`ele classes}, companion note, pp.~2--3. It extracts the normalized gain from the supplied \emph{Arithmetic Tensor Geometry} exposition and the local comparison laws of \href{https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{\emph{Adelic comparison for tensors and Hodge filtrations}}, Theorem A.1.
+
+[2] \emph{An index away from zero}, companion note, pp.~2--4, 11 and 15--17. The present construction replaces the existence argument for the phase and the subsequent unbounded lift. It keeps the same winding test and symmetry convention.
+
+[3] R.~G.~Douglas, \emph{Banach Algebra Techniques in Operator Theory}, 2nd ed., Springer, 1998, for Toeplitz operators and the winding index. N.~Higson and J.~Roe, \emph{Analytic K-Homology}, Oxford, 2000, for the bounded transform and pairing conventions.
+
+[4] M.~Pimsner and D.~Voiculescu, \emph{Exact sequences for K-groups and Ext-groups of certain cross-product \(C^*\)-algebras}, J.~Operator Theory \textbf{4} (1980), 93--118.
+\par}
+\end{document}
