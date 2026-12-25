@@ -27,6 +27,8 @@ The thirteenth note, [Can arithmetic fix the energy scale?](calibration/atg-cali
 
 The fourteenth note, [Does ATG force maximal spectral growth?](growth/atg-growth.pdf), recovers the prime directions of a single flip and computes their ATG cost by a primorial bound. It identifies square-root growth with preservation of the unbounded domain, constructs oscillating coefficients and recovers their limiting interval from localized essential norms. The [calculator and checks](growth/) compare the two directions of arithmetic conversion.
 
+The fifteenth note, [ATG and the Bekenstein bound](bekenstein/atg-bekenstein.pdf), converts the one-flip information rate to physical units and compares it with Schwarzschild entropy. It derives the conditional lower bound on spectral growth and checks the two-bit limit against finite area increments. The [calculator and checks](bekenstein/) vary the physical energy unit, radius and slope.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={ATG and the Bekenstein bound},pdfsubject={Physical units and the Schwarzschild entropy coefficient}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}ENTROPY BOUNDS \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Physical units and prime labels}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.08}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+\newcommand{\Ep}{E_{\rm P}}
+\newcommand{\lp}{\ell_{\rm P}}
+\newcommand{\eng}{\mathcal E}
+\newcommand{\Bh}{I_{\rm BH}}
+\newcommand{\Rs}{R_{\rm s}}
+\newcommand{\price}{\Gamma}
+\newcommand{\bits}{\log_2}
+\newcommand{\cost}{\mathcal S}
+\newcommand{\gap}{g}
+
+\heading{01}{ATG and the Bekenstein bound}{COMPARING BITS PER SQUARED ENERGY UNIT}
+The reference spectrum in note 14 gives \(2^{41}\) bits per squared ATG energy unit in a particular asymptotic comparison. What is the corresponding number in gravitational physics?
+
+\panel{\topic{Result}In four dimensions the Schwarzschild entropy is \(4\pi/\ln 2\simeq18.12944\) bits per squared Planck energy. To match the leading ATG coefficient, one ATG energy unit would have to equal approximately \(348{,}275\) Planck energies. The product of that unit with our slope \(2^{-20}\) is \(0.332141\) Planck energies. This is a conditional calibration.}
+
+\subh{Where the square comes from}
+Write \(I=S/(k_{\rm B}\ln2)\) for entropy in bits, \(\eng\) for physical total energy and \(R\) for the circumscribing radius. The usual Bekenstein bound for a complete, isolated, weakly self-gravitating system in asymptotically flat spacetime is [2, 3]
+\[
+       I\le\frac{2\pi\eng R}{\hbar c\ln2}.                          \tag{1}
+\]
+At fixed radius it is linear in energy. A coefficient of \(\eng^2\) requires a relation between radius and energy. For a neutral, nonrotating black hole use
+\[
+    \Rs=\frac{2G\eng}{c^4},\qquad
+    \lp^2=\frac{\hbar G}{c^3},\qquad \Ep=\sqrt{\frac{\hbar c^5}{G}} .
+\]
+The last definition is the ordinary, unreduced Planck energy. The semiclassical Bekenstein--Hawking area law gives [4]
+\[
+     \Bh=\frac{4\pi\Rs^2}{4\lp^2\ln2}
+           =\frac{4\pi}{\ln2}\left(\frac{\eng}{\Ep}\right)^2 .      \tag{2}
+\]
+Putting \(R=\Rs\) into the right side of (1) reproduces (2) algebraically. The area law supplies the physical justification at a horizon. The weak-gravity assumptions of (1) do not apply there.
+
+\subh{Use the same units on both sides}
+Let \(U\) denote the unknown physical energy of one ATG unit, so \(\eng=U E_m\) for a positive index energy \(E_m\). At the horizon the coefficient per squared ATG unit is
+\[
+           \price(U,1)=\frac{4\pi}{\ln2}\left(\frac U{\Ep}\right)^2.
+\]
+Equivalently, the two coefficients in bits per joule squared are
+\[
+   \frac{2^{41}}{U^2}
+        \quad\text{and}\quad
+   \frac{4\pi G}{\hbar c^5\ln2}\simeq 4.73817\times10^{-18}\ {\rm J}^{-2}
+\]
+when \(U\) is expressed in joules.
+
+Setting \(U=\Ep\) would make the ATG rate \(1.21296\times10^{11}\) times the area coefficient. This tests a proposed identification. The arithmetic model specifies neither \(U\) nor a physical horizon.
+
+\newpage
+\heading{02}{What would the bound force?}{THE MISSING LOWER COMPARISON IN NOTE 14}
+At arithmetic level \(k\ge1\) let \(r_k\) be the largest number of distinguishable prime directions of one Clifford flip. Note 14, pp.~5--9, establishes
+\[
+  r_k=\max\Big\{r:\prod_{i=1}^r p_i\le2^{4^k}\Big\},
+  \qquad \cost_k=\bits r_k=2k-\bits(2k)+o(1).
+\]
+We take the first real band, \(m=k+1\), and use positive energies. For
+\(E_m=g+t(\sqrt m-1)\), \(g=1/2\), we have
+\[
+  \lim_{k\to\infty}\frac{\cost_k}{E_{k+1}^2}
+    =\lim_{k\to\infty}\frac{\cost_k}{E_{k+1}^2-g^2}
+    =\frac{2}{t^2}=\gamma_{\rm ATG}.                               \tag{3}
+\]
+The subtraction changes finite values. It leaves this limit unchanged.
+
+\subh{A conditional implication}
+Suppose a uniform ensemble of the distinguishable labels contributes \(\cost_k\) bits to the physical entropy at energy \(U E_{k+1}\) and radius \(R=\chi\Rs\) with \(\chi\) fixed. Use \(\chi\gg1\) for (1), or \(\chi=1\) for the horizon benchmark (2). The proposed comparison is
+\[
+    \cost_k\le\price(U,\chi) E_{k+1}^2,\qquad
+    \price(U,\chi)=\frac{4\pi\chi}{\ln2}\left(\frac U{\Ep}\right)^2 .
+\]
+Since \(\cost_k/k\to2\), this would imply
+\[
+  \liminf_{m\to\infty}\frac{E_m}{\sqrt m}
+          \ \ge\ \frac{\Ep}{U}\sqrt{\frac{\ln2}{2\pi\chi}} .         \tag{4}
+\]
+Together with the bounded-commutator upper bound of [1], this would force square-root order. Saturation in the limit would also fix the coefficient. The inequality alone gives only the lower bound.
+
+\panel{\topic{Schwarzschild matching}\(\displaystyle
+       tU=\sqrt{\frac{\ln2}{2\pi}}\,\Ep\simeq0.332141\,\Ep.\)
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Slope \(t\) & ATG bits per squared unit & Matching \(U/\Ep\)\\
+\midrule
+\(2^{-20}\) & \(2^{41}\) & \(348{,}275.33\)\\
+\(2^{-21}\) & \(2^{43}\) & \(696{,}550.66\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Halving the slope doubles the matching energy unit. The product stays fixed.}
+
+Equivalently, if \(U=\Ep\) is held fixed, accommodating the original coefficient through (1) would require \(R/\Rs\ge 1.21296\times10^{11}\) asymptotically. A fixed physical size cannot accommodate the same scaling indefinitely.
+
+\newpage
+\heading{03}{Does the match hold level by level?}{THE GROUND ENERGY MAKES A LARGE FINITE DIFFERENCE}
+Fix the matching Schwarzschild scale \(U\) of page 2. Use the actual total energy in (2). The entropy \emph{difference} between the corresponding horizon areas is
+\[
+ \Delta\Bh(k)=\Bh(U E_{k+1})-\Bh(Ug)
+       =\frac{2}{t^2}\big(E_{k+1}^2-g^2\big).                       \tag{5}
+\]
+This subtracts two values of the area formula. Subtracting two upper bounds in (1) would not establish a bound on their entropy difference. In addition,
+\(E^2-g^2\) differs from \((E-g)^2\) by \(2g(E-g)\).
+
+\subh{The affine spectrum}
+For \(E_{k+1}=g+t(\sqrt{k+1}-1)\), expanding (5) gives
+\[
+       \Delta\Bh(k)=2k+4(g/t-1)(\sqrt{k+1}-1).
+\]
+Since \(2^{r_k}\le\prod_{i\le r_k}p_i\le2^{4^k}\), we have \(\cost_k\le2k\). Thus for \(0<t\le g\) this matched area increase covers the labels at every level. For the total capacity test on page 2, \(\price\ge2/t^2\) is both necessary by (3) and sufficient by this inequality.
+
+\begin{center}
+   \includegraphics[width=\linewidth]{crossover.pdf}
+\end{center}
+{\small The curve is \(2k/\Delta\Bh(k)\), an upper bound on \(\cost_k/\Delta\Bh(k)\), for \(g=1/2,\ t=2^{-20}\). The fraction tends to one only at very high levels.}
+
+At \(k=10\), the \(58{,}616\) prime directions cost \(15.8390\) bits. The matched area increase is about \(4{,}858{,}325\) bits. The reference ground already carries \(2^{39}\) bits in the proposed Schwarzschild interpretation, while the selected arithmetic ground label carries zero bits.
+
+\subh{Two other laws with the same leading coefficient}
+For the graded law \(E_{k+1}^2=g^2+t^2 k\), (5) gives exactly \(2k\) bits. For the deliberately matched law \(E_{k+1}^2=g^2+t^2\cost_k/2\), it gives \(\cost_k\) exactly. Both occur in [1, pp.~14--17]. The second builds the matching requirement into the spectrum.
+
+\newpage
+\heading{04}{The two-bit area step}{A CONSEQUENCE OF MATCHING AND ITS LIMITS}
+The asymptotic formula for \(\cost_k\) implies \(\cost_{k+1}-\cost_k\to2\) bits. At the chosen \(U\), the affine law gives
+\[
+  \Delta\Bh(k+1)-\Delta\Bh(k)
+    =2+\frac{4(g/t-1)}{\sqrt{k+2}+\sqrt{k+1}}\longrightarrow2.
+\]
+Consequently the corresponding change of horizon area would tend to
+\[
+           \boxed{8\ln 2\,\lp^2=4\ln 4\,\lp^2
+                           \simeq5.54518\,\lp^2.}                  \tag{6}
+\]
+The graded law gives this spacing exactly. The area comparison uses the horizon model and the normalization on page 2 throughout.
+
+\subh{Comparison with black-hole spectroscopy}
+Bekenstein and Mukhanov [5] discuss equally spaced areas \(4\ln d\,\lp^2\) for an integer \(d\ge2\) and favor \(d=2\), one bit per step. Our asymptotic increment corresponds numerically to \(d=4\). It is also two of their preferred one-bit steps. Here the two bits come from the resolution \(2^{4^k}\) and the prime number theorem. Changing the base \(4\) in that cutoff to \(b>1\) would give leading information \(k\bits b\) by the same counting argument. This does not by itself construct an admissible new operator.
+
+\panel{\topic{What is missing}We would need a physical Hamiltonian with a calibrated energy, a localization radius, and a reason to count precisely the one-flip alternatives as thermodynamic states. The same ATG level also admits \(2^{r_k-1}\) even bit patterns [1, p.~9]. Their log count grows faster than any fixed multiple of \(E_{k+1}^2\) in the admissible scalar family. The full index levels themselves have infinite multiplicity.}
+
+\subh{Numerical and source notes}
+For reproducibility, run \texttt{python3 bekenstein.py} and \texttt{python3 check\_bekenstein.py}. Using [6], \(\Ep\simeq1.95608\times10^9\) J. The reference matching \(U\simeq6.81255\times10^{14}\) J is a fitted scale. The ratios \(U/\Ep\) and \(tU/\Ep\) do not depend on the measured value of \(G\).
+
+{\small
+[1]\enspace \emph{Does ATG force maximal spectral growth?} Research note 14, pp.~5--17. Prime label counts and two-way comparison.\par
+[2]\enspace J.~D.~Bekenstein, \href{https://doi.org/10.1103/PhysRevD.23.287}{\emph{Universal upper bound on the entropy-to-energy ratio for bounded systems}}, Phys.\ Rev.\ D \textbf{23}, 287 (1981).\par
+[3]\enspace J.~D.~Bekenstein, \href{https://arxiv.org/abs/quant-ph/0404042}{\emph{How does the entropy/information bound work?}}, eq.~(1) and its assumptions.\par
+[4]\enspace R.~Bousso, \href{https://arxiv.org/abs/hep-th/0203101}{\emph{The holographic principle}}, Rev.\ Mod.\ Phys.\ \textbf{74}, 825 (2002), \S II.B, pp.~8--9 of the preprint.\par
+[5]\enspace J.~D.~Bekenstein and V.~F.~Mukhanov, \href{https://arxiv.org/abs/gr-qc/9505012}{\emph{Spectroscopy of the quantum black hole}}, Phys.\ Lett.\ B \textbf{360}, 7 (1995), p.~2 of the preprint.\par
+[6]\enspace NIST, \href{https://physics.nist.gov/cuu/Constants/Table/allascii.txt}{\emph{2022 CODATA adjustment of the fundamental constants}}.
+}
+\end{document}
