@@ -25,6 +25,8 @@ The twelfth note, [Can local windings rebuild ground space?](reconstruction/atg-
 
 The thirteenth note, [Can arithmetic fix the energy scale?](calibration/atg-calibration.pdf), recovers every signed seed level from the phase and characterizes which increasing energy laws give bounded commutators. The ATG metric and winding data permit different growth exponents even after any finite set of low energies has been fixed. One local Dirac commutator gives the missing spacings. The [calculator and checks](calibration/) compare counts and invert two measured arithmetic loss tables.
 
+The fourteenth note, [Does ATG force maximal spectral growth?](growth/atg-growth.pdf), recovers the prime directions of a single flip and computes their ATG cost by a primorial bound. It identifies square-root growth with preservation of the unbounded domain, constructs oscillating coefficients and recovers their limiting interval from localized essential norms. The [calculator and checks](growth/) compare the two directions of arithmetic conversion.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

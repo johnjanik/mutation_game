@@ -1,0 +1,745 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Does ATG force maximal spectral growth?},pdfsubject={Prime directions and arithmetic comparison for an adelic Dirac operator}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}SPECTRAL GROWTH \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Prime directions over \(\mathbb Q\)}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.08}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\UU}{\widehat{\Z}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\D}{D_\Delta}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Af}{\A_f}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\im}{\mathrm i}
+
+\newcommand{\idx}{D_{\rm i}}
+\newcommand{\geom}{D_{\rm geom}}
+\newcommand{\ph}{\mathfrak F}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathsf I}
+\newcommand{\preM}{\preceq_{\rm M}}
+\newcommand{\ket}[1]{|#1\rangle}
+
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\lo}{a_-}
+\newcommand{\hi}{a_+}
+\newcommand{\cost}{\mathcal S}
+\newcommand{\bits}{\log_2}
+\newcommand{\capr}{r_k}
+\newcommand{\ind}{\mathrm{ind}}
+\newcommand{\numpr}{\omega}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\sincard}{\mathcal N}
+\newcommand{\obs}{\mathcal O}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\toinf}{\longrightarrow\infty}
+
+\heading{01}{Does ATG force maximal spectral growth?}{THE ARITHMETIC COST OF DISTINGUISHING PRIMES}
+A square-root energy law gives quadratic counting of distinct positive energies. In our ad\`elic model the reference law on the index summand is
+\[
+              E_m=g+\delta(\sqrt m-1),\qquad g=\tfrac12,\quad
+              \delta=2^{-20},\quad m=1,2,\ldots
+\]
+The previous note [1] proved a square-root upper bound. Could Arithmetic Tensor Geometry (ATG) force a matching lower bound and pick the coefficient?
+
+\panel{\topic{Answer}The present comparisons leave both choices open. They do give a concrete quantity against which to test the growth. At arithmetic level \(k\), the greatest possible cost of identifying which prime a single Clifford flip changes is
+\[
+                     \cost_k=2k-\bits(2k)+o(1)\quad\text{bits}.
+\]
+This cost is recoverable from the phase in the fixed representation. The very same price occurs with square-root, fourth-root and slower energy laws.}
+
+\subh{Exactly what would close the gap}
+Put \(Q_k=E_{k+1}^2-g^2\). The following tests use the actual prime directions at level \(k\). Their encoding as an energy budget is a proposed comparison that we test explicitly.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.53\linewidth}X@{}}
+\toprule
+Test & Consequence\\
+\midrule
+Bounded commutators & \(Q_k=O(\cost_k)\)\\
+Also require \(\cost_k=O(Q_k)\) & \(E_m\asymp\sqrt m\)\\
+Match the prices in both directions, \(\cost_k=\gamma Q_k+o(k)\) & \(E_m/\sqrt m\to\sqrt{2/\gamma}\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The first bound follows already. The second is equivalent to retaining the reference operator domain. The third would fix the coefficient if the conversion \(\gamma\), in bits per squared energy unit, were known. Pages 10--12 quantify the number of extra copies needed when either comparison fails.
+
+Even with the reference domain and any finite number of initial energies fixed, \(E_m/\sqrt m\) may have an interval of positive limits. Pages 18--21 construct such examples and recover both endpoints by two localized essential norms.
+
+\subh{Scope}
+We hold the real and finite level rules, Haar insertion and Clifford phase fixed. The statements about the growth of \(E_m\) concern a common increasing scalar law on the index part. Each level has infinite multiplicity. This is a question about distinct energies and finite label spaces. There is no assertion of an ordinary two-dimensional heat trace.
+
+\newpage
+\heading{02}{Which facts about the operator enter?}{THE FIXED GEOMETRY AND THE ADMISSIBLE ENERGY LAWS}
+Write \(\A=\R\times\Af,\ \UU=\prod_p\Z_p\), and use the representation of \(C_0(\A)\rtimes_r\Q^\times\) from [2]. Its geometric part is fixed. Let \(\idx\) denote the unscaled index operator, \(G=\sgn\idx\) and \(M=|\idx|^2\), with spectrum the positive integers. For a strictly increasing, positive, unbounded sequence \(E_m\) define
+\[
+       D[E]=\geom\oplus G E(M),\qquad \ph=\sgn D[E].
+\]
+We keep \(E_1=g\). This grants the primitive unit transfer rule of [2, p.~11]. Fourier conjugation turns the primitive character into a translation with the same transfer. It adds no energy equation at the higher levels.
+
+\subh{Three inputs from the previous note}
+\topic{Domain}On the maximal spectral domain, local compactness follows from divergence of \(E_m\). Bounded commutators on \(\operatorname{Lip}_c(\A,d)\rtimes_{\rm alg}\Q^\times\) are equivalent to [1, pp.~19--21]
+\[
+     \sup_m E_m/\sqrt m<\infty,\qquad \sup_m(E_{m+1}-E_m)<\infty.    \tag{1}
+\]
+\topic{Metric}If \(u_m\) increases strictly to infinity with \(u_1=1\), \(u_m\le\sqrt m\) and \(u_{m+1}-u_m\le1\), all the choices
+\[
+           E_m=g+t(u_m-1),\qquad 0<t\le\delta                    \tag{2}
+\]
+give the same ATG distance on expectation states [1, p.~22]. Indeed the index commutator on the unit Lipschitz cones costs at most
+\(278920t+\sqrt2(g-t)<0.974\). The geometric summand realizes the distance. In fact the bound stays at most one up to
+\[
+          t_{\rm safe}=\frac{1-1/\sqrt2}{278920-\sqrt2}
+            \simeq1.05010\cdot10^{-6}>\delta .
+\]
+Thus the reference slope is strictly inside an interval of certified slopes. For later use the distance between the states at \(x,y\) is \(d(x,y)=1/(1+b(x-y))\), with
+\[
+ b(z)=\min\big\{[-\log|z_\infty|]_+,\ \inf_q[1+\ord_q z_q]_+\log q\big\}.
+\]
+Zero components contribute \(+\infty\). Here \(\log\) denotes natural logarithm, \(\bits\) denotes base two, and \([v]_+=\max(v,0)\).
+
+\topic{Level spaces}The represented actions and one local phase commutator recover every signed dimensionless level of the inserted seed [1, pp.~11--16]. Pages 5--7 use that result to recover prime directions, without a measured energy list.
+
+\panel{In (2) the phase, the ground projections and the odd pairing on the ideal away from zero stay fixed. Fourier self-duality and reversal under real reflection follow by odd functional calculus on the index summand. Thus a change in growth here occurs inside the original representation.}
+
+\newpage
+\heading{03}{Three meanings of maximal growth}{AN EXPONENT, A TWO-SIDED ESTIMATE AND A LEADING COEFFICIENT}
+Set
+\[
+   \lo=\liminf_{m\to\infty}\frac{E_m}{\sqrt m},\qquad
+   \hi=\limsup_{m\to\infty}\frac{E_m}{\sqrt m}.
+\]
+Equation (1) ensures \(0\le\lo\le\hi<\infty\). A maximal power exponent means \(\log E_m/\log m\to1/2\). Maximal \emph{order} means \(\lo>0\). A positive leading coefficient exists when \(\lo=\hi>0\).
+
+\subh{Four examples in (2)}
+Use \(t=\delta\) and set \(v(x)=\log(1+\log x)\) for \(x\ge1\).
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Shape \(u_m\) & Power exponent & \(\lo/\delta\)& \(\hi/\delta\)\\
+\midrule
+\(m^{1/4}\) & \(1/4\)&0&0\\
+\(\sqrt m/(1+\tfrac14\log m)\) & \(1/2\)&0&0\\
+\(\sqrt m\,(3+\cos v(m))/4\) & \(1/2\)&\(1/2\)&1\\
+\(1+(\sqrt m-1)/2\) & \(1/2\)&\(1/2\)&\(1/2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The second shape has derivative \((2d-1)/(4\sqrt x\,d^2)\) with \(d=1+\tfrac14\log x\). For the third,
+\[
+       \sqrt x\,u'(x)=\frac{3+\cos v(x)}8-
+                            \frac{\sin v(x)}{4(1+\log x)} .
+\]
+This lies between \((3-\sqrt5)/8\) and \((3+\sqrt5)/8\). All four shapes start at one, are unbounded, stay below or on \(\sqrt x\) and have positive derivative at most one. As \(v(m)\) increases to infinity with vanishing steps it approaches every phase modulo \(2\pi\) along a subsequence. This proves the two limits for the oscillating example.
+
+\panel{\topic{A stronger counterexample}Even observing \(E_{\lfloor cm\rfloor}/E_m\to\sqrt c\) for every fixed \(c>0\) leaves both the second and third examples. Indeed \(v(cm)-v(m)\to0\) and \((1+\tfrac14\log(cm))/(1+\tfrac14\log m)\to1\).}
+
+\subh{Any finite low-energy agreement}
+To keep the first \(N\) reference values use \(\sqrt m\) through \(N\), then \(\sqrt N\,u(m/N)\), using any displayed shape. The derivatives are controlled by the same bounds and the pieces agree at \(N\). This preserves the table of exponents and limit ratios. Thus a finite list of calibrated transitions from the original law cannot settle even the first distinction.
+
+\newpage
+\heading{04}{Why the high levels matter}{SLOWLY VARYING FACTORS SURVIVE FIXED-RATIO TESTS}
+The plot removes the additive constant \(g-\delta\) and shows the dimensionless quantity \((E_m-g+\delta)/(\delta\sqrt m)\). Displaying the continuous extensions in the coordinate \(v=\log(1+\log m)\) reveals changes which would lie far beyond a direct enumeration of levels.
+
+\begin{center}
+    \includegraphics[width=\linewidth]{growth-laws.pdf}
+\end{center}
+
+The two varying curves are \(4/(3+e^v)\) and \((3+\cos v)/4\). All three have limiting power exponent \(1/2\). Integer levels sample the continuous curves with a mesh in \(v\) tending to zero.
+
+\subh{Keeping the full commutator domain}
+Consider the reference operator and the same law with half its slope, retaining \(g\). Their domains agree. Even their full commutator domains in the represented algebra agree, because the new index operator equals half the old one plus \(gG/2\). More generally, the same holds for any two positive affine slopes by solving this bounded perturbation identity in both directions.
+
+\panel{The energy spacings in these examples change at arbitrarily high levels while their transverse point metric remains exactly fixed. Keeping the domain and requiring the maximal order still leave a continuum of positive coefficients.}
+
+Equality of commutator domains does not assert equality of the commutators as operators. Measuring one suitably localized energy commutator determines the scalar law [1, pp.~17--18]. We next ask what can be recovered using only its phase and the arithmetic data.
+
+\newpage
+\heading{05}{From arithmetic losses to a flip}{THE SAME PRIME WEIGHTS OCCUR IN THE PHASE}
+In a seed sector marked at \(p\), let \(f_2=4\), \(f_p=p\) for odd \(p\), and let \(n>0\) be rational. Put \(A=\num(f_p n)\) in lowest terms. For \(A>1\) write
+\[
+      w_q=\ord_q(A)\log q,\qquad W=\log A,\qquad \pi_q=w_q/W.
+\]
+The sum of the \(w_q\) is \(W\). They are the finite gains of the arithmetic flip tests [2, p.~4]. They can also be read from a single ATG matrix \(\operatorname{diag}(1,A)\).
+
+\subh{The local loss derivative}
+For a prime \(q\), the simultaneous matrix loss in natural logarithms [3, \S\S45--46] is
+\[
+  L_q(\lambda)=\log\frac{2}{1+e^{-\lambda w_q}},\qquad
+       2L_q'(0+)=w_q,\qquad
+       2\sum_q L_q'(0+)=\log A.                                    \tag{3}
+\]
+The last equality is the product formula for this integer. None of these inputs references an energy.
+
+\subh{How the model uses the same information}
+Let \(L_k=2^{4^k}\), \(j(x)=\min\{k\ge1:|x|\le L_k\}\),
+\(K=\kappa(A)=j(A)\) for \(A>1\) and \(\kappa(1)=0\). A seed frequency \(\xi\) has dimensionless level \(m=j(\xi)+K\). In the even Fourier copies the phase before insertion is, in model coordinates,
+\[
+ F_0(\xi)=S\,\sgn(\xi)\sqrt{\frac{j(\xi)}{m}}
+                 +C\sqrt{\frac{K}{m}},\qquad
+        C=\sum_{q\mid A}\sqrt{\pi_q}\,c_q.                         \tag{4}
+\]
+Here \(S\) is the signed parity and each \(c_q\) toggles bit \(q\) with a Clifford sign, including the copy orientation. Different flips anticommute. Hence \(C\) is an involution on \(K>0\), and is set to zero at \(K=0\). Starting at a bit string and conditioning on a flip, the probabilities of the distinct outputs are exactly \(\pi_q\).
+
+\panel{\topic{A choice to make explicit}We count which prime changes in one application of the finite part of (4). This selects a specific readable label. Its support size is \(\numpr(A)=\#\{q:q\mid A\}\). We also analyze the full bit space on page 9. The two give different comparisons.}
+
+The conversion from raw height to \(K\) is part of our operator. In particular, the number \(4\) in \(L_k\) is a resolution choice inherited from the construction. The coefficient in the next asymptotic formula depends on that choice.
+
+\newpage
+\heading{06}{Recovering directions from the phase}{THE PRIME LABELS SURVIVE CHANGES OF MULTIPLICITY BASIS}
+We show that the count from (4) is a function of the represented actions and phase data within the fixed model. This matters because several labels may have the same finite center and the same energy. The coordinates below verify the construction without being needed as inputs.
+
+\subh{Step 1. Recover the finite centers}
+By [1, pp.~11--16], the position and symmetry actions, with \([\ph,M_{u_Y}]\) for the local winding on \(Y=1/3+\UU\), recover a multiplicity space \(B\), the phase \(F_0(\xi)\), \(K\) and isometries \(U_l\) from \(B\) to the insertion lines at real detail \(l\). In proof coordinates a basis vector of \(B\) labelled by \(\lambda\) goes to
+\[
+   U_l e_\lambda=\frac1{\sqrt i}\sum_{s=i}^{2i-1}
+          g_{s,\lambda}\otimes\ket{s,\lambda},\;
+   i=\max(l,\ell_\lambda),\quad
+   g_{s,\lambda}=\sqrt n\,M_s\one_{z_\lambda+nM_s^2\UU},
+       \quad M_s=\lcm(1,\ldots,L_s).
+\]
+Here \(\ell_\lambda\) is the entry level and \(z_\lambda\) is the finite center. The \(g_{s,\lambda}\) have norm one. For every compact open subset \(V\) of \(\Af\),
+\[
+          Z(V)=\mathrm{s}\!-\!\lim_{l\to\infty}U_l^*M_{\one_V}U_l
+                  =\operatorname{diag}_\lambda\one_V(z_\lambda).
+\]
+Indeed the balls shrink at each fixed label and distinct labels remain orthogonal. Boundedness extends convergence from finite sums. The joint spectral measure is atomic. Its projections \(Z_z\) are recovered by shrinking compact open neighborhoods. Only countably many are nonzero.
+
+\subh{Step 2. Separate the prime components}
+From the even part of (4) on \(0<\xi<1\) recover \(C\) by dividing out \(\sqrt{K/(1+K)}\) on \(K>0\). Write \(z\sim_q z'\) if they differ at precisely the place \(q\). Form
+\[
+          C_q=\sum_{z\sim_q z'} Z_{z'} C Z_z .
+\]
+The sum includes both directions. Each bit toggle changes only its own coordinate, with a nonzero difference. Thus the sum retains just the signed weighted \(q\)-toggle. In proof coordinates the retained entries form a weighted partial permutation. Finite subsums have norm at most one and converge strongly.
+
+\panel{\topic{Recovered operators}The \(C_q^2\) commute, with eigenvalues \(\pi_q\) at each label. Consequently \(R=\sum_q\one_{(0,\infty)}(C_q^2)\) is exactly the number of active primes. Take the increasing spectral sum on its natural domain. The restriction to each fixed \(K\) is bounded. All these operations commute with intertwiners of the data.}
+
+\newpage
+\heading{07}{An identity tensor on one signed level}{A DIRECT REALIZATION OF THE SHARED LABEL}
+Choose a nonzero joint fiber of \(K\), the center projections and all \(C_q^2\), with \(K=k\ge1\). Let \(v\) be a unit vector in it, and \(J=\{q:\pi_q>0\}\). The vectors \(v_q=C_q v/\sqrt{\pi_q}\) have norm one. They are orthogonal since their centers differ from the starting center at different places. Each keeps the same \(K\) and probabilities.
+
+Take a unit packet \(h\) with \(|\widehat h|^2\) even and supported on \(0<|\xi|<1\). Write \(W\) for the map carrying the standard basis of \(\C^J\) to the inserted vectors \(h\otimes v_q\) using the recovered insertion of [1]. Let \(P_\pm\) be the two signed seed projections at \(m=k+1\).
+\[
+       2W^*P_\pm W=\id_{|J|},\qquad
+       2W^*D[E]P_\pm W=\pm E_{k+1}\id_{|J|}.                      \tag{5}
+\]
+Indeed the real odd term averages to zero. A further active flip either restores the starting center or changes a second place, so the compression of the finite term is zero too. Now use \((1\pm F_0)/2\). This proves (5) for every \(v\), even in a fiber of repeated sectors.
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{prime-flips.pdf}
+\end{center}
+
+For \(p=3,\ n=10\), the empty center is \(10\) at every finite place. A flip at 2 replaces its component by 5, at 3 by \(-10\), and at 5 by 2. The squared coefficients are \(\log q/\log 30\). All three outputs have \(k=2\), \(m=3\). Their wire costs \(\bits3\) bits.
+
+\panel{The first identity in (5) gives an integer shared label at a pair of sites one unit apart. Its ATG price is \(\bits |J|\) bits [3, \S7]. The second identity records the energy if that extra operator is supplied. The first one alone is unchanged for every \(E\).}
+
+We use paired orthonormal bases on the finite label and its conjugate. This assigns no integral structure to the full Hilbert space. The unit placement fixes the unit in which we report the label cost.
+
+\newpage
+\heading{08}{Exactly how many prime directions?}{A SHARP PRIMORIAL CUTOFF AT EVERY ARITHMETIC LEVEL}
+Let \(p_i\) be the \(i\)-th prime, \(P_r=\prod_{i=1}^r p_i\) and \(P_0=1\). For each \(k\ge1\) set
+\[
+         r_k=\max\{r:P_r\le 2^{4^k}\},\qquad \cost_k=\bits r_k.
+\]
+
+\panel{\topic{Theorem}The norm of \(R\) on \(K=k\) is exactly \(r_k\). The largest shared label of page 7 at total level \(m=k+1\), allowing all real bands, has the same size. As \(k\to\infty\),
+\[
+             r_k\sim\frac{4^k}{2k},\qquad
+            \cost_k=2k-\bits(2k)+o(1).                            \tag{6}
+\]}
+
+\subh{An integer extremum}
+If \(A\) has \(r\) distinct prime divisors then \(P_r\le A\). Conversely, for \(r=r_k\) take \(A=P_r\), \(p=3\) and \(n=A/3\). To see that \(A\) already lies in the desired band, a prime divisor of \(P_r+1\) gives \(p_{r+1}\le P_r+1\). Hence \(P_{r+1}\le 2P_r^2\le L_k^4=L_{k+1}\), so \(r_{k+1}>r_k\). This gives \(P_{r_k}>L_{k-1}\) for \(k>1\), with \(P_{r_1}=6>1\). Thus \(\kappa(A)=k\) and the maximum is attained. At total level \(k+1\) any real band has \(K\le k\). The real band \(j=1\) attains the maximum.
+
+\subh{Asymptotic calculation}
+The prime number theorem gives \(p_r\sim r\log r\) and \(\log P_r=\vartheta(p_r)\sim p_r\) [5]. Write \(x_k=4^k\log 2\). Since \(\log P_r\le x_k<\log P_{r+1}\), we obtain \(r\log r\sim x_k\), hence \(r\sim x_k/\log x_k\). Taking the base-two logarithm proves (6), including its constant term.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(k\)& \(r_k\) & Last prime & \(\cost_k\) in bits & \(2k-\bits(2k)\)\\
+\midrule
+1&2&3&1.0000&1.0000\\
+2&6&13&2.5850&2.0000\\
+3&15&47&3.9069&3.4150\\
+4&43&191&5.4263&5.0000\\
+6&418&2,887&8.7074&8.4150\\
+8&4,733&45,673&12.2085&12.0000\\
+10&58,616&727,711&15.8390&15.6781\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first three numerical columns use exact integer comparisons. The last estimates the cost without enumerating any primes.
+
+\newpage
+\heading{09}{Entropy and the choice of label}{WHAT CHANGES WHEN MORE THAN ONE BIT CAN VARY}
+Counting prime directions gives all outputs equal status. The phase itself supplies probabilities. How much do these two approaches differ?
+
+\subh{Shannon entropy attains the same asymptotic price}
+Define \(\mathsf h(\pi)=-\sum_{q:\pi_q>0}\pi_q\bits\pi_q\) in bits. For a fixed \(A\) the readable-block entropy [3, \S49] is at most \(\bits\numpr(A)\). For \(A=P_r\), \(r=r_k\), use the elementary inequality
+\[
+ 0\le \bits r-\mathsf h(\pi)
+     =\sum_{q\mid P_r}\pi_q\bits(r\pi_q)
+     \le\bits\!\left(\frac{r\log p_r}{\vartheta(p_r)}\right)=o(1).
+\]
+The last step follows from the prime number theorem. Thus the maximum entropy at \(K=k\) also equals \(2k-\bits(2k)+o(1)\). No claim about the exact finite entropy optimizer is necessary. At \(k=10\) the primorial distribution has entropy \(15.8327\) bits, within \(0.0063\) bits of the support bound.
+
+\panel{\topic{Why this matters}The same leading price comes from the number of directions and from the actual prime probabilities of the Clifford operator. Both quantities are known before assigning an energy to any level.}
+
+\subh{Read more bits at the same energy}
+Starting at the same center, toggle a subset \(T\) of the \(r\) active primes by the normalized operators \(C_q/\sqrt{\pi_q}\) in increasing prime order. Distinct subsets give orthogonal vectors. Their centers differ from the original at exactly the places of \(T\). All these vectors have the same \(K\).
+
+For any family of subsets of one parity, a single further toggle leaves that family. Thus the proof of (5) gives the identity on the whole chosen family. In particular, at the primorial,
+\[
+ \begin{array}{ll}
+  \text{exactly \(d\) toggles, fixed \(d\ge1\)}&
+        \bits\binom{r_k}{d}=d\cost_k-\bits(d!)+o(1),\\[2pt]
+  \text{all even subsets}&\bits(2^{r_k-1})=r_k-1 .
+ \end{array}
+\]
+These are available label spaces. Repeated application of the sum \(C\) itself would square to the identity, so it is important that the individual place components were recovered.
+
+\topic{Consequence}A bound on \emph{all} these shared-label prices by a fixed multiple of \(E_{k+1}^2\) is impossible. The even-subset price grows exponentially in \(k\), while (1) allows only \(O(k)\). The one-flip statistic has a specific motivation in the first-order phase. A choice of which labels to charge matters.
+
+\newpage
+\heading{10}{What two-error comparison protects}{A RANK ESTIMATE FOR A SEQUENCE OF GROWING LABEL SPACES}
+For identity tensors the modular preorder of [3, \S31] satisfies
+\(\id_d\preM\id_s\) exactly when \(d\le s\) [4, p.~4]. We need a related estimate in which the arithmetic level grows. We give the details to keep the two limiting procedures separate.
+
+\subh{A finite bound}
+Suppose \(\id_d=Z+G_1+L\), with \(2^b Z\) integral, \(G_1\) divisible entrywise by \(2^q\), \(b\ge0,\ q>0\) integers and \(\norm L_F=\eps\sqrt d,\ 0\le\eps<1\). Then
+\[
+   \frac{\rk Z}{d}\ \ge\
+       (1-\eps^2)\left[\frac{q-\tfrac12\bits((1+\eps)/(1-\eps))}
+                                  {q+b}\right]_+.                  \tag{7}
+\]
+Indeed \(h=\rk(\id_d-L)\ge d(1-\eps^2)\), by restricting \(L\) to the kernel of \(\id_d-L\). If \(s'=\rk Z<h\), expand a nonzero \(h\)-minor of \(Z+G_1\) by columns. Each surviving term uses at most \(s'\) columns of \(Z\), so the determinant has magnitude at least \(2^{q(h-s')-bs'}\). The arithmetic-geometric mean bound on the squared singular values gives the upper bound \(((1+\eps)\sqrt{d/h})^h\). Combining proves (7). The case \(s'\ge h\) follows directly.
+
+\subh{Two different asymptotics}
+For fixed labels of ranks \(d,s\), apply (7) to powers \(d^n,s^n\) with \(b=O(n)\), \(q=cn\), \(c>\tfrac12\bits d\) an integer. The entrywise real errors at most \(2^{-cn}\) give vanishing \(\eps\). Since \(\rk Z\le 2^{\eta n}s^n\), letting \(\eta\downarrow0\) gives \(d\le s\). Coordinate projection proves the converse.
+
+For growing ranks \(d_k,s_k\) at most exponential in \(k\), use a direct sum of \(N_k\) copies of \(\id_{s_k}\) to produce \(\id_{d_k}\). Allow the two errors above with \(q\ge c k\) for some fixed \(c>0\), \(b=O(k)\) and \(\eps=o(1)\). This includes the smaller denominator regime of [3, \S26]. For all sufficiently large \(k\), (7) gives \(N_k s_k\ge c_0 d_k\) for a constant \(c_0>0\).
+
+\panel{\topic{Optimal cost}Coordinate projection uses \(\lceil d_k/s_k\rceil\) copies with zero errors. Thus the optimal asymptotic cost, measured in bits of extra copies, is
+\[
+        [\bits d_k-\bits s_k]_++O(1).
+\]
+The lower bound holds for each admissible sequence with its own constants. This proof does not assume that the changing targets are powers of one fixed tensor.}
+
+\newpage
+\heading{11}{The missing comparison, quantified}{TWO RATES FOR THE TWO DIRECTIONS OF CONVERSION}
+Write \(Q_k=E_{k+1}^2-g^2\) and choose a trial conversion \(\gamma>0\) in bits per squared energy unit. Compare
+\[
+       X_k=\id_{r_k},\qquad Y_k(\gamma)=\id_{2^{b_k}},\qquad
+                         b_k=\lceil\gamma Q_k\rceil .
+\]
+The first tensor was constructed in (5). The second asks how many independent binary labels would fit in the proposed energy budget. The rule for constructing it is a test of a proposed identification, with \(\gamma\) still unknown.
+
+\panel{\topic{Rate theorem}For either conversion let the rate be the infimum, over admissible sequences from page 10, of \(\limsup k^{-1}\bits N_k\). Then
+\[
+ \begin{aligned}
+ \text{produce \(X_k\) from \(Y_k(\gamma)\)}\qquad
+       d(\gamma)&=[2-\gamma\lo^2]_+,\\
+ \text{produce \(Y_k(\gamma)\) from \(X_k\)}\qquad
+       e(\gamma)&=[\gamma\hi^2-2]_+ .
+ \end{aligned}\tag{8}
+\]
+The same formulas hold if the finite ranks are compared exactly with no errors.}
+
+Indeed \(\cost_k/k\to2\), while \(\liminf b_k/k=\gamma\lo^2\) and \(\limsup b_k/k=\gamma\hi^2\). The growing-rank estimate on page 10 gives (8), in both cases with the exact coordinate restrictions attaining the optimal rates.
+
+\subh{The price implicit in the proposed coefficient}
+To get \(\delta=2^{-20}\) by a two-way match one would need \(\gamma_0=2/\delta^2=2^{41}\). At that trial price the costs in bits per level are
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Energy law & \(\lo/\delta\) & \(\hi/\delta\) & \(d(\gamma_0)\) & \(e(\gamma_0)\)\\
+\midrule
+Reference & 1&1&0&0\\
+Half slope & \(1/2\)&\(1/2\)&\(3/2\)&0\\
+Fourth root & 0&0&2&0\\
+Logarithmic slowdown & 0&0&2&0\\
+Oscillation & \(1/2\)&1&\(3/2\)&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the oscillating example, raising the price to \(4\gamma_0\) removes the deficit \(d\), but the reverse rate \(e\) becomes six. No constant price makes both conversions possible with only \(2^{o(k)}\) copies. The two rates address genuinely distinct requirements.
+
+\newpage
+\heading{12}{When does the reverse bound hold?}{A DOMAIN CHARACTERIZATION OF MAXIMAL ORDER}
+By (1) and (6), \(Q_k=O(\cost_k)\) automatically. Consider also the bound in the opposite direction. In the fixed scalar model the following conditions are equivalent.
+
+\panel{\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item \(E_m\asymp\sqrt m\), equivalently \(\lo>0\).
+\item \(\cost_k=O(Q_k)\).
+\item There exists a finite \(\gamma>0\) with \(d(\gamma)=0\).
+\item \(\Dom D[E]=\Dom D_\Delta\) as sets in the given Hilbert space.
+\end{enumerate}
+Here \(D_\Delta\) is the reference operator. The domain criterion is for the unbounded Dirac operators, distinct from their algebras of bounded commutators.}
+
+The first three conditions agree by (6) and (8). On the index summand the reference graph norm squared is equivalent to \(\sum_m m\norm{x_m}^2\), where \(x_m=\one_{\{m\}}(M)x\). For \(D[E]\) the weights are \(1+E_m^2\). If \(\lo>0\), (1) makes these norms equivalent. Otherwise choose distinct \(m_i\to\infty\) with \((1+E_{m_i}^2)/m_i\le2^{-i}\). Choose a unit vector \(v_i\) at each of those levels. The sum \(\sum_i v_i/\sqrt{m_i}\) belongs to the new domain and misses the reference domain. The geometric summand is unchanged.\markend
+
+\subh{What would enforce a coefficient?}
+Both rates vanish at a given \(\gamma\) precisely when
+\[
+        \hi^2\le 2/\gamma\le\lo^2 .
+\]
+As \(\lo\le\hi\), this is equivalent to the existence of the specific coefficient
+\[
+     \lim_{m\to\infty}\frac{E_m}{\sqrt m}=\sqrt{2/\gamma}
+       \quad\Longleftrightarrow\quad \cost_k=\gamma Q_k+o(k).       \tag{9}
+\]
+If the price is free, a two-way match gives a positive coefficient and determines the price from it. It does not choose its value in advance. The primitive crossing at \(m=1\) has \(Q_0=0\) and no active prime directions. Assigning one trivial ground label gives zero bits there for every \(\gamma\). Thus the ground equation cannot price a positive excitation.
+
+\subh{Interpretation for a fixed domain}
+If keeping the unbounded domain is already part of the problem, maximal order follows. It is a consequence of that domain choice. The oscillating example preserves the domain while defeating (9) at every price. With only the point metric, symmetries, phase and dense Lipschitz algebra fixed, the second example on page 3 has a strictly larger domain.
+
+\newpage
+\heading{13}{Which ATG statements are automatic?}{TESTING THREE ROUTES FROM THE ARITHMETIC DATA}
+\topic{Fixed label spaces}Under every change (2), all signed level subspaces stay fixed. The construction of \(C_q\), the local losses (3) and the integer tensors in (5) are literally unchanged. The underlying ATG comparisons between these tensors, including all products and restrictions formed from them, therefore have identical inputs. The same holds for the ground and winding comparisons of [4]. The required \(Y_k(\gamma)\) in (8) contains new magnitude information.
+
+\subh{Raw powers have a different growth variable}
+The product of \(n\) copies of a scalar \(A>1\) has cost \(\log(A^n)=n\log A\), but its prime support and the normalized distribution \(\pi\) stay the same. Its arithmetic level is
+\[
+   \kappa(A^n)=\max\{1,\lceil\log_4(n\bits A)\rceil\}.
+\]
+At real level one, \(E_{1+\kappa(A^n)}^2/n\to0\) for every law satisfying (1). The prime envelope on page 8 is obtained by allowing new primes. It describes a different experiment from repeatedly multiplying the same numerator.
+
+Nor is the shared label of \(AB\) a tensor product of the two prime labels. For coprime \(A,B\), it has \(\numpr(A)+\numpr(B)\) prime choices, whereas the pair of independent choices has \(\numpr(A)\numpr(B)\). The latter can be encoded by two toggles. The comparison theorem does not identify these spaces.
+
+\subh{Even including scalar weights in finite matrices}
+Form finite diagonal tables of the entries \(E_{k+1}\id_{r_k}\) in (5), possibly including \(g\). At any fixed cutoff, any two laws yield mutually convertible tables in the modular comparison on real matrices. To see this, write one table as \(A_0\) times the other, with \(A_0\) invertible diagonal. In tensor power \(n\), round each diagonal entry of \(A_0^{\otimes n}\) to a multiple of \(2^{-Kn}\). If \(H\ge1\) bounds the magnitudes in the source table, the resulting error per entry is at most \(2^{-Kn}H^n\). Choose \(K>c+\bits H\). The maps have linear bit height for this fixed cutoff. Reverse using \(A_0^{-1}\). The divisible error is zero.
+
+\panel{This comparison preserves rank. An actual list of numerical local losses of primitive matrices mixing different energies can contain much more information [1, pp.~7--8]. Such a measurement already depends on the unknown energy law. The simultaneous ATG inequality holds for each choice of input. It does not prescribe the measured losses.}
+
+\newpage
+\heading{14}{An exact match at many prices}{WHAT THE SUBLEADING TERM CONTRIBUTES}
+Suppose one deliberately asks for equality between the numerical one-flip price and a multiple of squared excitation. Even this stronger request admits a continuum of answers when the conversion is left free.
+
+\panel{\topic{An explicit family}For \(0<t\le\delta\) define
+\[
+    E_1=g,\qquad E_{k+1}=\sqrt{g^2+\tfrac12 t^2\cost_k},
+                  \quad k\ge1.                                    \tag{10}
+\]
+Then \(\cost_k=(2/t^2)Q_k\) exactly. These assignments all preserve the phase, symmetries, ground crossing, off-zero class and transverse metric. Their leading coefficients are precisely \(t\).}
+
+\subh{Verification of the metric bound}
+Put \(u_1=0,\ u_{k+1}=\sqrt{\cost_k/2}\). Since \(2^{r_k}\le P_{r_k}\le2^{4^k}\), \(\cost_k\le2k\). The sequence increases strictly by page 8. Moreover \(P_{4(r_k+1)}\ge P_{r_k+1}^4>L_{k+1}\), by grouping into four successive blocks. Thus \(r_{k+1}\le4r_k+3\) and \(\cost_{k+1}-\cost_k<\bits 6\). Since \(u_2=1/\sqrt2\), all jumps are at most one, using
+\((\bits 6)/(2\sqrt2)<1\) after the first step.
+
+The proof of [1, pp.~20--21] bounds the index cost of \(G u(M)\) by \(278920\) on the cones. It uses \(u_m\le\sqrt m\) and jumps at most one. A zero first weight also follows by applying the estimate with \(u_1=\eps\in(0,u_2)\) and passing through a bounded perturbation of norm \(\eps\). Now write
+\[
+   G E(M)=tG u(M)+G\left(\sqrt{g^2+t^2u(M)^2}-t u(M)\right).
+\]
+The parentheses are bounded between zero and \(g\). The centered multiplier estimate of [1, p.~3] gives cone cost at most \(278920t+\sqrt2 g<0.974\) for the sum. Bounded perturbation gives the domain and compactness assertions.
+
+\subh{A difference between exact and leading agreement}
+Equation (6) gives
+\[
+  Q_k=t^2 k-\tfrac12 t^2\bits(2k)+o(1).
+\]
+Even a match up to boundedly many bits requires that logarithmic correction, up to \(O(1)\). The graded law \(Q_k=t^2 k\) meets (9) but misses this stronger test. For the reference affine law the discrepancy is larger still, of order \(\sqrt k\) at fixed \(t=\delta\).
+
+\newpage
+\heading{15}{How much additivity is enough?}{SUBLINEAR ERRORS CAN ACCUMULATE UNDER DOUBLING}
+Suppose we grant a composition law on the level excess \(k=m-1\), as in the graded test of [1, p.~5]. Exact \(Q_{k+l}=Q_k+Q_l\) gives \(Q_k=kQ_1\). The positive value \(Q_1\) is free. In fact every \(Q_1=t^2\), \(0<t\le\delta\), gives an admissible metric-preserving triple [1]. This composition is an extra assumption, as page 13 illustrates.
+
+\subh{A relative error going to zero still leaves oscillation}
+The oscillating and logarithmically slowed examples satisfy
+\[
+    \frac{Q_{\lfloor ck\rfloor}}{Q_k}\ \longrightarrow\ c
+                     \qquad (c>0).
+\]
+Both \(Q_k\) increase. Thus the convergence is uniform for \(c\in[0,1]\) with \(Q_0=0\). Indeed use a finite uniform mesh and sandwich all intervening values by monotonicity. With \(n=k+l\), this gives
+\[
+   \sup_{k+l=n}\frac{|Q_n-Q_k-Q_l|}{Q_n}\to0.
+\]
+Thus even imposing vanishing relative errors in every split would allow a zero lower ratio or a nontrivial interval of positive ratios.
+
+\panel{\topic{A sufficient strengthening}Suppose
+\[
+ \eps_j=\sup_{2^j\le k+l<2^{j+1}}
+        \frac{|Q_{k+l}-Q_k-Q_l|}{k+l},\qquad
+           \sum_{j\ge0}\eps_j<\infty .
+\]
+Then \(Q_k/k\) converges to some \(L\ge0\), with
+\[
+          \left|Q_k/k-L\right|\le
+                \sum_{j>\lfloor\bits k\rfloor}\eps_j .
+\]}
+
+To prove this, telescope \(Q_{2^i k}/(2^i k)\) over \(i\ge0\). Consecutive differences are bounded by \(\eps_{\lfloor\bits k\rfloor+i+1}\), giving convergence and the stated tail bound to the limit for \(k\). The function \(A(k)=\lim_i 2^{-i}Q_{2^i k}\) is additive by applying the defect bound at \(2^i k,2^i l\). Thus \(A(k)=kA(1)\), so the limit is common, \(L=A(1)\).\markend
+
+A subexponential overhead allows \(o(k)\) excess bits. This alone supplies no summability across doublings. Even the stronger condition permits \(L=0\), for instance \(Q_k=O(\sqrt k)\) in the fourth-root example. A lower comparison and a numerical unit remain separate issues.
+
+\newpage
+\heading{16}{The arithmetic cost below an energy}{A COUNTING FORMULA WITHOUT A TRIAL CONVERSION}
+We can turn the comparison around. Given \(E\), keep all one-flip maxima through an energy cutoff \(R\). Write \(J(R)=\max\{k\ge0:E_{k+1}\le R\}\) for \(R\ge g\). Count the ground once and take the direct sum of one optimal wire at each subsequent level. Its two-site price is
+\[
+        H_E(R)=\bits\left(1+\sum_{k=1}^{J(R)}r_k\right).
+\]
+This is the cost of the selected labels. In particular \(J(R)+1\), the count of distinct positive index energies, is a different quantity.
+
+\panel{\topic{Counting theorem}Use \(2/0=+\infty\) for these extended limits. Then
+\[
+ \liminf_{R\to\infty}\frac{H_E(R)}{R^2}=\frac{2}{\hi^2},\qquad
+ \limsup_{R\to\infty}\frac{H_E(R)}{R^2}=\frac{2}{\lo^2}.             \tag{11}
+\]
+The same formulas hold if we retain only the largest wire below the cutoff.}
+
+\subh{Proof and a second term}
+By (6), \(r_{k+1}/r_k\to4\). Thus \((1+\sum_{k=1}^j r_k)/r_j\to4/3\), by taking the ratio of successive differences or summing a geometrically dominated tail. For \(j=J(R)\to\infty\),
+\[
+       H_E(R)=2j-\bits(2j)+\bits(4/3)+o(1).
+\]
+Keeping just \(r_j\) removes only the constant \(\bits(4/3)\) asymptotically. Since \(E_{j+1}\le R<E_{j+2}\) and the gaps are bounded by (1), \(R/E_{j+1}\to1\). Every \(j\) occurs and the limits in (11) follow.\markend
+
+\subh{Which direction is the lower bound?}
+The energy upper bound gives a positive lower bound on \(H_E(R)/R^2\) for each operator at large \(R\). Likewise the distinct count is at least of order \(R^2\), and is \(O(R^2)\) exactly when \(\lo>0\), since \(H_E(R)\sim 2J(R)\). Slower energies allow more labels under a given energy cutoff. To force maximal order one needs an \emph{upper} bound on this amount of information. ATG gives the cost of the labels that are present. There is no prescribed limit on how many may occur at a given \(R\).
+
+For the reference law \(H_E(R)/R^2\to 2^{41}\). With half the slope it tends to \(2^{43}\). For the oscillating example these are precisely the two endpoints. The logarithmic slowdown sends the ratio to infinity even though its energy exponent is \(1/2\).
+
+\newpage
+\heading{17}{A convergence test and its boundary}{A PARTITION SUM FOR FINITE PRIME LABELS}
+The same threshold can be measured by one numerical series. In bits, let
+\[
+  Z_E(\beta)=\sum_{k\ge1}r_k\,2^{-\beta Q_k},\qquad
+  \beta_c=\inf\{\beta>0:Z_E(\beta)<\infty\}.
+\]
+This sum weights a finite number of prime directions per level. It tests the cost of the labels chosen on page 7. The ordinary heat trace of the index operator is already infinite on a single band.
+
+\panel{\topic{Critical price}The threshold is exactly
+\[
+            \beta_c=2/\lo^2=\inf\{\gamma>0:d(\gamma)=0\}.
+\]
+Convergence for at least one finite \(\beta\) is equivalent to equality of domains on page 12. A finite threshold only determines the lower endpoint of the interval.}
+
+Indeed \(k^{-1}\bits(r_k2^{-\beta Q_k})\) has upper limit \(2-\beta\lo^2\). A negative value gives geometric convergence, and a positive one gives exponentially large terms along a subsequence. If \(\lo=0\), every finite \(\beta\) fails. Use \(+\infty\) for an empty infimum.
+
+\subh{The boundary sees lower-order changes}
+Consider three assignments with the same positive coefficient \(t\le\delta\), all preserving the metric and crossing. At \(\beta=2/t^2\), (6) gives the following behavior.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Law & Term \(r_k\,2^{-\beta Q_k}\) & Series\\
+\midrule
+Exact match (10) & \(1\) & Diverges\\
+Graded, \(Q_k=t^2 k\) & \(\sim1/(2k)\) & Diverges\\
+Affine (2), \(u_m=\sqrt m\) &
+ \(\displaystyle\sim\frac{2^{-4(g/t-1)(\sqrt{k+1}-1)}}{2k}\)& Converges\\
+\bottomrule
+\end{tabularx}
+\end{center}
+For the affine example expand \(Q_k=t^2k+2t(g-t)(\sqrt{k+1}-1)\). The remaining exponential in \(\sqrt k\) makes the boundary series finite. The graded law and (10) show that even two-way agreement at leading order allows a divergent boundary.
+
+\subh{Interpretation}
+One can recover maximal order by asking for a finite critical price. This would add a summability requirement on these particular label spaces. It cannot follow from local compactness alone, which only requires the energy sequence to diverge in our increasing scalar family.
+
+\newpage
+\heading{18}{Every small interval is possible}{ARBITRARY LOW LEVELS AND ASYMPTOTIC SCALING PRESERVED}
+The oscillation from page 3 is part of a larger freedom. Let \(0\le a\le b\le\delta\) and fix any number \(N\ge1\) of initial reference levels.
+
+\panel{\topic{Realization theorem}There is a law (2) agreeing with the reference through \(N\) for which the set of subsequential limits of \(E_m/\sqrt m\) is exactly \([a,b]\). It also satisfies \(E_{\lfloor cm\rfloor}/E_m\to\sqrt c\) for every \(c>0\), even if \(a=0\).}
+
+\subh{Average a slowly varying derivative}
+For \(s\ge1\) put
+\[
+ \begin{aligned}
+   v(s)&=\log(1+\log s),\qquad h(s)=(1+\log s)^{-1/2},\\
+   z(s)&=\frac{a}{\delta}+\frac{b-a}{2\delta}\big(1+\cos v(s)\big),\\
+   w(s)&=h(s)+(1-h(s))z(s).
+ \end{aligned}
+\]
+Here \(0<h\le w\le1\). Take \(t=\delta\) in (2) and use the continuous shape
+\[
+   u(x)=
+   \begin{cases}
+       \sqrt x,&1\le x\le N,\\
+       \sqrt N+\displaystyle\int_{\sqrt N}^{\sqrt x} w(s)\,ds,&x>N .
+   \end{cases}
+\]
+Its derivative is positive and at most \(1/(2\sqrt x)\) on each piece, so \(u_m\le\sqrt m\) with bounded jumps. The integral diverges by the lower bound \(h\).
+
+\subh{Why averaging keeps the entire interval}
+We have \(|s w'(s)|\le 1/(1+\log s)\), by differentiating and using \(b-a\le\delta\). Integration by parts with \(y=\sqrt x\) yields
+\[
+  u(x)/y = w(y)+O_N\big((1+\log y)^{-1}\big).
+\]
+Indeed the integrated derivative term is bounded by \(\int_1^y ds/(1+\log s)=O(y/(1+\log y))\), by splitting at \(\sqrt y\). Since \(w(y)\ge h(y)\), this error is even \(o(w(y))\). For fixed \(c>0\), the derivative bound gives \(w(\sqrt{cx})/w(\sqrt x)\to1\), also after rounding \(cx\). This proves the asserted ratios and the power exponent \(1/2\).
+
+Finally \(w(s)-z(s)\to0\). The phase \(v(\sqrt m)\) goes to infinity with vanishing successive increments. The cluster set of \(\delta z(\sqrt m)\) is exactly \([a,b]\), and the calculation transfers it to the energies.\markend
+
+\newpage
+\heading{19}{Where the interval lives geometrically}{A RELATIVE OPERATOR ON THE RECOVERED SEED}
+We now give a representation-theoretic interpretation of the interval. This also addresses an issue with ordinary spectral multiplicity. Each individual energy occurs infinitely often, so simply passing to the essential spectrum of a function of the level retains even the low energies.
+
+Let \(P\) project onto the inserted seed in the even Fourier copies of [1, p.~16]. Work on \(P\HH\), with compressed action \(X(a)=P\pi(a)P\) of \(\mathcal B=C_0(\A)\rtimes_r\Q^\times\). Write \(T\) for the recovered signed operator with eigenvalues \(\pm\sqrt m\) there and \(T_E=D[E]|_{P\HH}\). Set
+\[
+   B_E=T_E T^{-1}=\frac{E(M)}{\sqrt M}\bigg|_{P\HH},\qquad
+                I=[\lo,\hi].
+\]
+It is bounded by (1). The successive differences of \(E_m/\sqrt m\) tend to zero, by bounded jumps and the square-root upper bound. Its cluster set is thus the whole interval \(I\). Indeed repeated passages between two limit values approach each intermediate value.
+
+One could equally divide \(T_E\) by the signed operator with magnitudes \(\sqrt{1+\cost_{m-1}/2}\), setting \(\cost_0=0\). The two denominators have ratio tending to one by (6). The resulting bounded relative operators differ by a sequence tending to zero on the levels, which becomes compact after localization as shown below.
+
+\subh{Compression and commutation modulo compacts}
+Write \([X]_{\rm ess}\) for the image of \(X\) in the Calkin algebra \(B(P\HH)/\mathcal K(P\HH)\). In this quotient \(a\mapsto[X(a)]_{\rm ess}\) is a representation. For the unrotated insertion \(V\), the error \(\pi(a)V-V\pi_0(a)\) is compact on position and positive dilation generators by [2, p.~8], also for their adjoints. This gives compact off-diagonal blocks relative to \(VV^*\). In the other even copies one conjugates by coordinate reversals. The rational sign permutes the even ranges onto each other. Thus \([P,\pi(a)]\) is compact, first on the dense algebra and then by norm approximation.
+
+For \(a\) in the dense Lipschitz algebra, \(X=X(a)\) has bounded commutators with \(T,T_E\) by compression. On \(P\HH\),
+\[
+           [B_E,X]=\big([T_E,X]-B_E[T,X]\big)T^{-1}.
+\]
+The restriction to input levels \(m>N\) has norm \(O_a(N^{-1/2})\). On low levels the left side is compact since \(X\one_{[1,N]}(M)\) is compact by local compactness, and \(B_E\) commutes with this cutoff. Hence \([B_E,X]\) is compact for every \(a\in\mathcal B\).
+
+\panel{Clamping \(B_E\) to \(I\) by nearest-point projection gives a bounded operator \(\widetilde B_E\). The change of its level values tends to zero. Therefore \(X(a)(B_E-\widetilde B_E)\) is compact for every \(a\). This localization discards the low-level values even when their multiplicities are infinite.}
+
+\newpage
+\heading{20}{The full crossed product detects it}{A FAITHFUL FAMILY OF LOCALIZED HIGH-ENERGY OBSERVABLES}
+\panel{\topic{Theorem}With the notation on page 19 the rule
+\[
+  \Phi:C(I,\mathcal B)\longrightarrow B(P\HH)/\mathcal K(P\HH),
+  \qquad u\otimes a\longmapsto
+       [u(\widetilde B_E) X(a)]_{\rm ess}
+\]
+is an injective star homomorphism. In particular for every real \(s\) and \(a\in\mathcal B\),
+\[
+  \norm{(B_E-s)X(a)}_{\rm ess}
+        =\norm a\,\max\{|\lo-s|,|\hi-s|\}.                          \tag{12}
+\]}
+The commuting representations on page 19 give the homomorphism by continuous functional calculus and \(C(I)\otimes\mathcal B=C(I,\mathcal B)\). Here the tensor norm is unique because \(C(I)\) is commutative [6]. We verify faithfulness using localized vectors.
+
+\subh{Packets at every limiting value}
+Fix a real position \(t_0\), a positive rational \(n\) and the unrotated empty-bit label marked at 3. Its finite center is the finite diagonal \(z=\Delta_f n\). Put \(K=\kappa(\num(3n))\). For \(j\ge2\) choose the unit vector \(h_j\) with Fourier transform
+\[
+       \widehat h_j(\xi)=(L_j/2)^{-1/2}
+              e^{-2\pi\im t_0\xi}\one_{[L_j/2,L_j]}(\xi).
+\]
+It belongs to real band \(j\), tends weakly to zero and its position probabilities concentrate at \(t_0\) by dilation of the squared sinc kernel. Write \(v_j\) for its inserted image.
+
+For any fixed compact open neighborhood \(V\) of \(z\), all sufficiently high insertion details have balls inside \(V\). The finitely many lower real details have finite rank, so their contribution tends to zero. More precisely, for any bounded continuous position function \(f\) one has
+\(\norm{(M_f-f(t_0,z))v_j}\to0\). To see the real localization after insertion, first use intervals containing \(t_0\) in their interior with endpoints on the mesh of some fixed detail. Their indicators commute with all sufficiently high real detail projections. The low details vanish as above. Then use product neighborhoods and continuity.
+
+\subh{Recover every expectation state}
+Fix \(\lambda\in I\) and pass to a subsequence with \(E_{j+K}/\sqrt{j+K}\to\lambda\). Nonidentity dilations change the rational label or the copy. For an elementary tensor \(F=u\otimes a\), the vectors are eigenvectors of \(\widetilde B_E\) with eigenvalues approaching \(\lambda\). Their matrix elements on any lift of \(\Phi(F)\) tend to \(\EE(F(\lambda))(t_0,z)\), first for finite crossed-product sums and then by density. Compact differences vanish on the weakly null vectors, and the limit for general \(F\) follows by approximation in the quotient norm. The positive rational diagonals are dense in \(\Af\) by the Chinese remainder theorem. The faithful expectation of the reduced crossed product therefore detects every positive nonzero \(F\). This proves injectivity and (12).\markend
+
+\newpage
+\heading{21}{A local arithmetic bound on the coefficient}{AN UPPER BOUND FROM THE METRIC ITSELF}
+The preceding interval can also be seen through an ordinary prime flip. Here we use equality of the point metric and the ATG distance, without a particular sufficient cone estimate. Take \(p=3,\ n=2/3\) so \(A=2,\ K=1\). The empty string and the string flipped at 2 have finite centers \(z_0,z_1\) differing only at 2, where the entries are \(2/3,1/3\). At the same \(t_0\) their distance is
+\[
+                d_*=\frac1{1+\log 2}.
+\]
+Insert the packet of page 20 on these two labels, giving \(v_j^0,v_j^1\). They have the same total level \(m=j+1\). For \(a\) in the Lipschitz crossed product set \(f=\EE a\). The only summand connecting the two labels in the commutator is the off-diagonal part of \(D[E]\) against the identity coefficient of \(a\). Up to an immaterial sign,
+\[
+ \br{v_j^1,[D[E],\pi(a)]v_j^0}
+    = \frac{E_{j+1}}{\sqrt{j+1}}
+           \left(\br{v_j^0,M_f v_j^0}-\br{v_j^1,M_f v_j^1}\right).   \tag{13}
+\]
+Indeed the diagonal real term keeps the bit unchanged, while the finite Clifford term switches exactly these two bits with coefficient \(1/\sqrt{j+1}\) in the phase. Move \(D[E]\) onto the packets in the two terms separately. Nonidentity dilations change \(n\) or the copy, just as on page 20.
+
+\subh{Take the whole Lipschitz ball}
+Let \(s_j\) be the supremum of the absolute value of (13) over self-adjoint \(a\) of commutator norm at most one. The geometric summand forces \(\operatorname{Lip}_d(f)\le1\) [2, p.~12]. Thus the expectation errors in replacing the two diagonal entries by \(f(t_0,z_i)\) tend to zero uniformly. Each is bounded by the average distance from the center, which tends to zero by packet concentration and boundedness of \(d\). The supremum of the point difference equals \(d_*\) by the metric hypothesis. Hence
+\[
+        s_j=d_*\,E_{j+1}/\sqrt{j+1}+o(1),\qquad 0\le s_j\le1 .
+\]
+\panel{\topic{Conclusion}The cluster interval of \(s_j\) is \(d_*I\). In particular \(\hi\le1+\log 2\). A uniform positive response for all sufficiently high packets is equivalent to maximal order. The fixed distance alone supplies no such lower response, by page 18.}
+
+\subh{Two measurements instead of a sequence}
+For any single \(a\in\mathcal B\) of norm one, (12) gives an alternative exact recovery. Take \(s=1+\log 2\). Then
+\[
+    \hi=\norm{B_E X(a)}_{\rm ess},\qquad
+    \lo=s-\norm{(B_E-s)X(a)}_{\rm ess}.
+\]
+These measurements use the relative energy operator. The sharp supremum allowed by the metric remains open.
+
+\newpage
+\heading{22}{What can be concluded intrinsically?}{A TEST FOR EACH PART OF THE QUESTION}
+The one-flip price grows as \(2k-\bits(2k)+o(1)\) bits in this resolution. Both the log support size and the Shannon entropy give that answer without any numerical energies.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.37\linewidth}X@{}}
+\toprule
+Desired property & Equivalent test in the scalar family\\
+\midrule
+Maximal order & Same domain as the reference, or \(Z_E(\beta)<\infty\) for some finite \(\beta\)\\
+Positive coefficient \(a\) &
+\(\norm{(B_E-a)X(f)}_{\rm ess}=0\) for one nonzero \(f\in C_0(\A)\), with \(a>0\)\\
+Reference coefficient \(\delta\) & Two-way comparison with \(2^{o(k)}\) copies at the price \(\gamma=2^{41}\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\panel{Each test uses information about energy or its domain. The arithmetic comparison principles apply to the same phase tensors for every example. They do not require the reverse energy bound or a particular exchange rate. Even selecting a coefficient would leave lower-order spacings free.}
+
+One concrete open problem is the largest attainable \(\hi\) for a scalar law preserving the exact point metric. The supremum lies between \(t_{\rm safe}>2^{-20}\) and \(1+\log 2\). Asking to attain it would add a variational condition.
+
+\subh{Reproduction}
+\begin{verbatim}
+python3 growth.py --capacity 10
+python3 growth.py --price 1
+python3 check_growth.py
+python3 check_channels.py
+\end{verbatim}
+Only the last test needs NumPy.
+
+\subh{Sources}
+{\small
+[1]\enspace \emph{Can arithmetic fix the energy scale?} Note 13, pp.~2--5, 11--23. Phase and metric.\par
+[2]\enspace \emph{Orientation from the rational diagonal}. Note 6, pp.~4--14. Haar insertion and phase.\par
+[3]\enspace \emph{Arithmetic Tensor Geometry}, supplied exposition, \S\S7, 23, 26--27, 31, 45--46, 49. Matrix and entropy formulas.\par
+[4]\enspace \emph{Does ATG force the least ground profile?} Note 11, p.~4. Two-error matrix estimate.\par
+[5]\enspace H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Springer, 2000. Prime number theorem in the Chebyshev function formulation.\par
+[6]\enspace N.~P.~Brown and N.~Ozawa, \emph{\(C^*\)-Algebras and Finite-Dimensional Approximations}, AMS, 2008. Nuclearity of commutative \(C^*\)-algebras.
+}
+\end{document}
