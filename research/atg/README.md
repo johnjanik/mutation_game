@@ -1,0 +1,16 @@
+# From Dynkin mutations to adèle classes
+[Read the note](atg-lie.pdf) or open [the seven-weight example](g2-weight-loss.html) locally in a browser. Both stand alone from the teaching site.
+
+The editable note uses pdfLaTeX. Run these commands from the extracted directory.
+
+```sh
+pdflatex -interaction=nonstopmode -halt-on-error atg-lie.tex
+pdflatex -interaction=nonstopmode -halt-on-error atg-lie.tex
+python3 check.py
+```
+
+The included vector figure is sufficient to build the document. To redraw it, run `python3 hexagon.py` with ReportLab installed.
+
+The checks use Python 3.10 or later and the standard library. They enumerate the two root orbits, test the coroot multiplicities and the metric normalization, and compare the local losses with the global height identity. They also sample the cocycle law, including zero components, and the derivative at the boundary orbit. These calculations do not verify the general comparison theorem.
+
+The weight coordinates use a short first simple root of squared length 2. Costs in this note use natural logarithms. The default numerical example has width and arithmetic scale both equal to three times the square root of two.

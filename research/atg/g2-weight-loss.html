@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G₂ weights and arithmetic loss</title>
+<style>
+:root {
+  color-scheme: light dark; --background:Canvas; --foreground:CanvasText;
+  --viz-series-1:light-dark(#1169b4,#7fc3ff); --viz-series-2:light-dark(#b8580b,#ffaa69);
+  --viz-series-3:light-dark(#087763,#7edac9); --viz-series-4:light-dark(#a3326a,#ff9ed0);
+  --viz-series-5:light-dark(#6742aa,#ceb1ff); --rule:color-mix(in srgb,CanvasText 18%,Canvas);
+}
+body { margin:4vh auto; padding:0 16px; max-width:750px; font:16px/1.5 system-ui,sans-serif; }
+h3 { margin:0; }
+.viz-controls,.viz-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.form-label { flex:1 1 220px; display:grid; gap:6px; }
+.btn { background:Canvas; color:CanvasText; border:1px solid var(--rule); border-radius:25px; font:inherit; font-size:14px; padding:.55rem .8rem; cursor:pointer; }
+.btn[aria-pressed=true] { color:Canvas; background:CanvasText; }
+table { border-collapse:collapse; font-size:14px; }
+td,th { text-align:left; padding:9px 0; border-bottom:1px solid var(--rule); }
+.text-end { text-align:right; }
+table,.tabular-nums { font-variant-numeric:tabular-nums; }
+a { color:var(--viz-series-1); }
+</style>
+<body>
+<div id="g2-weight-loss">
+  <style>
+    #g2-weight-loss { display:grid; gap:14px; container-type:inline-size; }
+    #g2-weight-loss .g2-scene { display:grid; align-items:center; gap:18px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+    #g2-weight-loss .g2-diagram { display:block; width:100%; }
+    #g2-weight-loss .g2-details { display:grid; gap:12px; }
+    #g2-weight-loss .g2-report { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:3px 12px; }
+    #g2-weight-loss .g2-dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-inline-end:8px; }
+    #g2-weight-loss .g2-coef { font-family:Georgia,serif; font-size:18px; font-style:italic; }
+    @container (max-width:575px) {
+      #g2-weight-loss .g2-scene { grid-template-columns:minmax(0,1fr); gap:10px; }
+    }
+  </style>
+  <h3>Seven G₂ weights at the prime 2</h3>
+  <div class="viz-controls">
+    <div role="group" class="viz-row" aria-label="Simple coroot">
+      <button type="button" class="btn" data-g2="long" aria-pressed="true">Long coroot</button>
+      <button type="button" class="btn" data-g2="short" aria-pressed="false">Short coroot</button>
+    </div>
+    <label class="form-label">
+      <span>Power of 2 &nbsp; <output class="tabular-nums" id="g2-power" for="g2-m">x = 2</output></span>
+      <input id="g2-m" class="form-range" type="range" step="1" min="0" max="8" value="1">
+    </label>
+  </div>
+  <div class="g2-scene">
+    <svg class="g2-diagram" role="img" aria-label="The six short roots and the zero weight, with the coefficient assigned to each"></svg>
+    <div class="g2-details">
+      <table class="table table-sm">
+        <thead><tr><th>Coefficient</th><th class="text-end">Copies</th><th class="text-end">2-adic size</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="g2-report tabular-nums" aria-live="polite">
+        <span>Local loss</span><strong id="g2-amount"></strong>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("g2-weight-loss")
+  const svg = root.querySelector("svg")
+  const body = root.querySelector("tbody")
+  const dial = root.querySelector("#g2-m")
+  const buttons = root.querySelectorAll("[data-g2]")
+  const points = [[2,1],[1,1],[-1,0],[-2,-1],[-1,-1],[1,0],[0,0]]
+  const inks = [1,2,3,4,5].map(n => "var(--viz-series-"+n+")")
+  const names = ["1","x","x²","x³","x⁴"]
+  const w = 3*Math.sqrt(2)
+  const ns = "http://www.w3.org/2000/svg"
+  const sup = n => String(n).split("").map(d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(d)]).join("")
+  let coroot = "long", m = 1
+  const exp = ([u,v]) => coroot === "long" ? 1-u+2*v : 2+2*u-3*v
+  function add(kind,attrs,caption) {
+    const item = document.createElementNS(ns,kind)
+    for (const [k,v] of Object.entries(attrs)) item.setAttribute(k,String(v))
+    if (caption !== undefined) item.textContent = caption
+    svg.appendChild(item)
+    return item
+  }
+  function draw() {
+    const width = Math.floor(svg.getBoundingClientRect().width)
+    if (width < 2) return
+    const R = Math.min(117, (width-72)/2)
+    const height = Math.ceil(Math.sqrt(3)*R+64)
+    svg.setAttribute("viewBox",["0","0",width,height].join(" "))
+    svg.setAttribute("height",height)
+    svg.replaceChildren()
+    const loc = points.map(([u,v]) => [width/2+u*R/2,height/2-Math.sqrt(3)*R*(v-u/2)])
+    const edge = "color-mix(in srgb,var(--foreground) 42%,var(--background))"
+    add("polygon",{points:loc.slice(0,6).map(p=>p.join(",")).join(" "),stroke:edge,"stroke-width":1.2,fill:"color-mix(in srgb,var(--foreground) 3%,var(--background))"})
+    for (let k=0;k<3;k++) add("line",{x1:loc[k][0],y1:loc[k][1],x2:loc[k+3][0],y2:loc[k+3][1],stroke:edge,"stroke-width":1,"stroke-dasharray":"3 5"})
+    const describe = []
+    points.forEach((p,k) => {
+      const [x,y] = loc[k], e = exp(p)
+      const label = "("+p.join(", ")+")".replaceAll("-","−")
+      const fill = "color-mix(in srgb,"+inks[e]+" 17%,var(--background))"
+      add("circle",{cx:x,cy:y,r:28,fill,stroke:inks[e],"stroke-width":1.6})
+      const text = {x,"text-anchor":"middle",fill:"var(--foreground)"}
+      add("text",{...text,y:y-1,"font-family":"Georgia,serif","font-style":e?"italic":"normal","font-size":19},names[e])
+      add("text",{...text,y:y+15,"font-size":12},label)
+      describe.push(label+" has coefficient "+names[e])
+    })
+    svg.setAttribute("aria-label",describe.join(". "))
+  }
+  function repaint() {
+    for (const button of buttons) button.setAttribute("aria-pressed",String(button.dataset.g2 === coroot))
+    dial.value = String(m)
+    dial.setAttribute("aria-valuetext","2 to the power "+m+", x equals "+2**m)
+    root.querySelector("#g2-power").textContent = "x = "+2**m
+    const counts = []
+    for (const p of points) counts[exp(p)] = (counts[exp(p)] || 0) + 1
+    body.replaceChildren()
+    let mass = 0
+    counts.forEach((count,e) => {
+      const row = body.insertRow()
+      const col = row.insertCell()
+      const marker = document.createElement("span")
+      marker.className = "g2-dot"
+      marker.style.background = inks[e]
+      const power = document.createElement("span")
+      power.className = "g2-coef"
+      power.textContent = names[e]
+      col.append(marker,power)
+      const howMany = row.insertCell(), size = row.insertCell()
+      howMany.className = size.className = "text-end"
+      howMany.textContent = String(count)
+      size.textContent = m*e === 0 ? "1" : "2⁻"+sup(m*e)
+      mass += count*2**(-m*e)
+    })
+    root.querySelector("#g2-amount").textContent = (w*Math.log(7/mass)).toFixed(3)+" nats"
+    draw()
+  }
+  function save() {
+    window.openai?.setWidgetState?.({modelContent:{coroot,valuationAt2:m},privateContent:null}).catch(()=>{})
+  }
+  function restore(state) {
+    const values = state?.modelContent
+    coroot = values?.coroot === "short" ? "short" : "long"
+    const next = values?.valuationAt2
+    m = Number.isInteger(next) && next>=0 && next<=8 ? next : 1
+    repaint()
+  }
+  for (const button of buttons) button.addEventListener("click",()=>{
+    coroot = button.dataset.g2
+    repaint()
+    save()
+  })
+  dial.addEventListener("input",()=>{m = dial.valueAsNumber; repaint()})
+  dial.addEventListener("change",save)
+  restore(window.openai?.widgetState)
+  window.addEventListener("openai:set_globals",({detail})=>{
+    if (detail?.globals && "widgetState" in detail.globals) restore(detail.globals.widgetState)
+  })
+  new ResizeObserver(draw).observe(svg)
+})()
+</script>
+<p>The slider sets x to a power of two. Both width and arithmetic scale equal 3√2.
+The coordinates use the short simple root first. See <a href="atg-lie.pdf">the research note</a>, pages 2, 4 and 9.</p>
+</body>
+</html>
