@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adelic symmetry and tensor locality · ATG 23</title>
+<style>
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+.chart{margin:8px 0}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.laws{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:17px 0 10px}
+.laws b{font-size:.86rem}
+.bar{display:flex;align-items:stretch;width:100%;height:20px;border-radius:4px;overflow:hidden;gap:2px;background:#e9eeee;margin:6px 0}
+.bar span{display:block;min-width:0;flex-basis:0;background:currentColor}
+.bar span:nth-child(even){opacity:.74}
+.laws small{overflow-wrap:anywhere}
+.error{font-weight:600;color:var(--rust);padding-top:12px}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}.laws{gap:10px}
+}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.laws small{font-size:.78rem}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+h3{font-size:.95rem}
+fieldset{border:0;padding:0;margin:.85rem 0 .25rem}
+legend{font-size:.91rem;font-weight:690;padding:0}
+fieldset .controls{margin:.4rem 0 0}
+.readout{min-height:1.25em;font-size:1.6rem}
+table{border-spacing:4px;width:100%;margin:4px 0 10px;table-layout:fixed}
+th{color:var(--muted);font-size:.83rem;font-weight:570}
+td{border-radius:5px;background:var(--mint);padding:10px 1px;color:var(--teal);font-size:1rem;font-weight:700;text-align:center;overflow-wrap:anywhere}
+td.dim{background:#f2f5f5;color:var(--muted)}
+#shared td:not(.dim),td.warn{background:var(--peach);color:var(--rust)}
+caption{font-size:1rem;font-weight:700;padding-bottom:5px}
+.laws table{margin:0}
+output[for]{font-size:1rem}
+.bar{height:17px}
+.bar i{border-radius:4px;background:currentColor;transition:width .18s ease-in-out}
+.row{display:flex;justify-content:space-between;font-size:.92rem;gap:5px;align-items:center}
+.row b{font-size:1rem}
+hr{border:none;border-top:1px solid var(--line);margin:17px 0}
+#tape{display:flex;gap:5px;align-items:center;justify-content:center;margin:10px 0}
+#tape span{border-radius:4px;flex:1;background:#eff3f4;font-size:1rem;text-align:center;padding:8px 0}
+#tape span.kept{background:var(--mint);color:var(--teal)}
+#tape span.key{font-weight:bold;border:2px solid var(--rust);padding:6px 0}
+#tape span.key.kept{border-color:var(--teal)}
+.chip{padding:2px 6px;border-radius:5px;background:var(--mint);font-weight:600;color:var(--teal)}
+@media(max-width:520px){.laws{grid-template-columns:1fr}.values{grid-template-columns:1fr 1fr}.readout{font-size:1.38rem}td{font-size:.89rem}th{font-size:.75rem}.row{font-size:.83rem}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="over"><span>Arithmetic Tensor Geometry</span><span>Research note 23 &nbsp; / &nbsp; Interactive examples</span></div>
+<h1>Adelic symmetry and tensor locality</h1>
+<p class="intro">Measure a rational dilation, recover two unordered records and test whether sharing a random sign couples two primes.</p>
+</header>
+<nav aria-label="Experiments">
+<button aria-controls="arrows" aria-pressed="true">Doubling</button>
+<button aria-controls="records" aria-pressed="false">Unordered records</button>
+<button aria-controls="signs" aria-pressed="false">Prime signs</button>
+</nav>
+<section id="arrows">
+<div class="grid">
+<div class="panel">
+<div class="tag">01 &nbsp; / &nbsp; Source and arrow</div>
+<h2>Choose a dilation</h2>
+<label for="shell">Source shell <output id="shellOut" for="shell"></output></label>
+<input type="range" id="shell" min="2" max="12" step="1" value="2">
+<fieldset><legend>Rational factor q</legend>
+<div class="controls" id="family">
+<button aria-pressed="true" data-value="double">2</button>
+<button aria-pressed="false" data-value="small">3/2</button>
+<button aria-pressed="false" data-value="near">2 + 1/b</button>
+</div></fieldset>
+<div id="denCtl" hidden>
+<label for="den">Denominator b <output id="denOut" for="den"></output></label>
+<input type="range" id="den" min="3" max="128" value="3">
+</div>
+<p class="formula" id="point"></p>
+<fieldset><legend>Second replica</legend>
+<div class="controls" id="replica">
+<button aria-pressed="true" data-value="idle">Keep idle</button>
+<button aria-pressed="false" data-value="repeat">Repeat first</button>
+<button aria-pressed="false" data-value="two">Double in shell 2</button>
+</div></fieldset>
+<p class="hint">A shell j consists of points with j &lt; 1/λ &lt; j + 1. The example uses a finite integer y valid at both endpoints of the arrow.</p>
+</div>
+<div class="panel" aria-live="polite">
+<div class="tag">Radial distance and displacement</div>
+<div id="verdict" class="readout"></div>
+<div class="chart">
+<div class="row x">Distance to zero · d(x, 0)<b id="radial"></b></div><div class="bar x"><i id="bar0"></i></div>
+<div class="row y">Distance moved · d(x, qx)<b id="moved"></b></div><div class="bar y"><i id="bar1"></i></div>
+</div>
+<div class="values">
+<div><small>Precision gap</small><b id="gap"></b></div>
+<div><small>Target shell</small><b id="target"></b></div>
+<div><small>Finite ratio a</small><b id="ratio"></b></div>
+</div>
+<h3>Can these arrows survive prime exchanges?</h3>
+<p id="compare"></p>
+<p class="formula" id="arrowResult"></p>
+</div>
+</div>
+<div class="strip"><p><b>Two different tests.</b> Doubling is the unique rational arrow with d(x, qx) = d(x, 0) off the exceptional levels. On replicated labels, the normalized ratios a = q L<sub>source</sub> / L<sub>target</sub> must agree. Here L<sub>j</sub> is the least common multiple of 1 through j.</p></div>
+</section>
+<section id="records" hidden>
+<div class="grid">
+<div class="panel">
+<div class="tag">02 &nbsp; / &nbsp; Local precision</div>
+<h2>Hide the order</h2>
+<fieldset><legend>Prime p</legend><div class="controls" id="primes">
+<button aria-pressed="false" data-value="2">2</button>
+<button aria-pressed="true" data-value="3">3</button>
+<button aria-pressed="false" data-value="5">5</button>
+<button aria-pressed="false" data-value="7">7</button>
+</div></fieldset>
+<label for="digits">Root digits a <output id="digitsOut" for="digits"></output></label>
+<input type="range" id="digits" min="1" max="6" value="2">
+<label for="kept">Coefficient digits t <output id="keptOut" for="kept"></output></label>
+<input type="range" id="kept" min="0" max="3" value="2">
+<div class="controls"><button id="short">One digit short</button><button id="exact">Use sharp bound</button></div>
+<p class="formula">Compare the records (0, 0) and (v, −v) with v = p<sup>a−1</sup>. Their monic polynomials are T² and T² − v².</p>
+</div>
+<div class="panel" aria-live="polite">
+<div class="tag">Sum and product</div>
+<div class="readout" id="collision"></div>
+<p id="pairInfo"></p>
+<table aria-label="Pairs and polynomial coefficients">
+<thead><tr><th scope="col">Root pair</th><th scope="col">Sum</th><th scope="col">Product</th></tr></thead>
+<tbody><tr><td>(0, 0)</td><td>0</td><td>0</td></tr>
+<tr><td id="pair2"></td><td>0</td><td id="prod2"></td></tr></tbody></table>
+<hr>
+<h3>Digits of the absolute product difference</h3>
+<div id="tape"></div>
+<p class="note">Least significant digit first. Shaded digits are visible. The outlined digit is the first nonzero one.</p>
+<p class="formula" id="threshold"></p>
+</div>
+</div>
+<div class="strip"><p><b>Why the extra digits?</b> Two roots can both be close to zero. Their product then hides a difference until digit 2a − 1. The bound applies to coefficients measured on higher-precision lifts. On finite records one can also exchange the labels directly.</p></div>
+</section>
+<section id="signs" hidden>
+<div class="grid">
+<div class="panel">
+<div class="tag">03 &nbsp; / &nbsp; Residues at 3 and 5</div>
+<h2>Share a sign</h2>
+<label for="prob">Negation probability <output id="probOut" for="prob"></output></label>
+<input type="range" id="prob" min="0" max="16" value="4">
+<div class="controls">
+<button id="never">Never</button><button id="quarter">One quarter</button><button id="fair">Fair coin</button>
+</div>
+<p>Both channels send 1 to −1 with the same probability at each prime. One uses a common sign. The other draws twice.</p>
+<p class="formula">Start at 1 mod 15. Rows record 1 or 2 mod 3. Columns record 1 or 4 mod 5. All other outputs have probability zero.</p>
+<p class="hint" id="haar" hidden>Here both channels are conditional expectations. The first averages over rational units ±1. The second averages over all profinite units whose square is 1.</p>
+</div>
+<div class="panel" aria-live="polite">
+<div class="tag">Joint output laws</div>
+<div class="readout" id="dependence"></div>
+<div class="laws">
+<table id="shared"><caption class="y">Shared sign</caption></table>
+<table id="independent"><caption class="x">Independent signs</caption></table>
+</div>
+<div class="values">
+<div><small>Shared rank</small><b id="rank"></b></div>
+<div><small>Mutual information</small><b id="entropy"></b></div>
+<div><small>Two-copy defect</small><b id="defect"></b></div>
+</div>
+<p id="signResult"></p>
+</div>
+</div>
+<div class="strip"><p><b>One-copy symmetry leaves a choice.</b> Both operations preserve the trace and the arithmetic state and fix every canonical rational arrow. Only product laws pass the prime exchange test. The independent law has rank one and zero mutual information for every setting.</p></div>
+</section>
+<footer><span>ATG &nbsp; / &nbsp; Adèle classes</span><span>Runs offline · All logarithms are natural</span></footer>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const show = (id,s) => el(id).textContent=s;
+const slider = id => +el(id).value;
+const choice = id => el(id).querySelector("button[aria-pressed=true]").dataset.value;
+function gcd(a,b){ return b ? gcd(b,a%b) : a; }
+function lcm(a,b){ return a/gcd(a,b)*b; }
+function shellLCM(j){let r=1; for(let i=2;i<=j;i++)r=lcm(r,i);return r;}
+function frac(a,b){
+  const g=gcd(a,b);
+  return b===g?String(a/g):String(a/g)+"/"+String(b/g);
+}
+function paintArrows(){
+  const j=slider("shell"), b=slider("den"), family=choice("family");
+  show("shellOut",j); show("denOut",b);
+  el("denCtl").hidden=family!=="near";
+  const [n,d]=family==="double"?[2,1]:family==="small"?[3,2]:[2*b+1,b];
+  // u = 1/lambda. If the midpoint is a target endpoint, move it
+  // halfway to the upper end. All factors here exceed one.
+  let U=Math.max(j*d,n)+(j+1)*d, V=2*d;
+  if((U*d)%(V*n)===0){U+=V*(j+1); V*=2;}
+  const u=U/V, k=Math.floor(U*d/(V*n));
+  const L=shellLCM(j), M=shellLCM(k), Lnum=n*L, Lden=d*M;
+  const g=gcd(Lnum,Lden), a=frac(Lnum,Lden), y=L*lcm(d,Lden/g);
+  const diff=y/d*(n-d);
+  let m=2; while(diff%m===0) m++;
+  const s=Math.log(u), f=Math.min(Math.max(0,s-Math.log((n-d)/d)),Math.log(m));
+  const radial=1/(1+s), moved=1/(1+f);
+  const equal=family==="double";
+  show("point","x = ("+frac(V,U)+", "+y+")   ·   q = "+frac(n,d)+"   ·   L = "+L);
+  show("verdict",equal?"Doubling matches exactly":"The distances differ");
+  show("radial",radial.toFixed(7)); show("moved",moved.toFixed(7));
+  el("bar0").style.width=radial*100+"%";el("bar1").style.width=moved*100+"%";
+  show("gap",equal?"0":Math.abs(s-f).toFixed(6));
+  show("target",k); show("ratio",a);
+  const a2=choice("replica")==="idle"?"1":choice("replica")==="two"?"4":a;
+  const same=a===a2;
+  show("compare","The first finite label scales by "+a+" and the second by "+a2+
+    ". The first arrow carries "+(g===Lden?"the entire source fiber":frac(g,Lden)+" of the source fiber")+" onto "+frac(g,Lnum)+" of the target fiber.");
+  show("arrowResult",same?"Allowed. The two normalized ratios agree, so the graph survives every prime exchange.":
+    "Excluded. The normalized ratios differ. A prime exchange would break the rational graph.");
+}
+function paintRecords(){
+  const p=+choice("primes"), a=slider("digits"), need=2*a-1;
+  el("kept").max=need;
+  const t=slider("kept"), v=p**(a-1), m=p**a, h=p**t;
+  show("digitsOut",a);show("keptOut",t+" / "+need);
+  show("collision",t<need?"Distinct pairs look identical":"The product separates the pairs");
+  show("pairInfo","The roots are displayed modulo "+m+". The coefficients are measured modulo "+h+" using the original lifts.");
+  show("pair2","("+v+", "+(m-v)+")");
+  show("prod2",(h-v*v%h)%h);
+  el("prod2").className=t<need?"warn":"";
+  el("tape").replaceChildren();
+  for(let i=0;i<need;i++){
+    const digit=document.createElement("span");
+    digit.className=(i<t?"kept ":"")+(i===need-1?"key":"");
+    digit.textContent=i===need-1?"1":"0";el("tape").append(digit);
+  }
+  show("threshold","Sharp bound for two records · "+need+(need===1?" digit":" digits")+" modulo "+p**need+
+    ". "+(t<need?"The product difference is still divisible by "+h+".":"Every pair can be recovered up to order at this precision."));
+}
+function paintTable(id,probs){
+  const table=el(id);
+  table.replaceChildren(table.caption);
+  const head=table.createTHead().insertRow();
+  for(const s of ["","1 mod 5","4 mod 5"]){
+    const th=document.createElement("th");th.scope="col";th.textContent=s;head.append(th);
+  }
+  const body=table.createTBody();
+  for(let i=0;i<2;i++){
+    const row=body.insertRow(), th=document.createElement("th");
+    th.scope="row";th.textContent=(i+1)+" mod 3";row.append(th);
+    for(let j=0;j<2;j++){
+      const v=probs[2*i+j], cell=row.insertCell(); cell.textContent=frac(v,256);
+      if(!v)cell.className="dim";
+    }
+  }
+}
+function paintSigns(){
+  const n=slider("prob"),m=16-n,q=n/16;
+  el("haar").hidden=n!==8;
+  show("probOut",frac(n,16));
+  paintTable("shared",[16*m,0,0,16*n]);
+  paintTable("independent",[m*m,n*m,n*m,n*n]);
+  const entropy=n*m?-q*Math.log(q)-(1-q)*Math.log(1-q):0;
+  const scale=512/gcd(n*m,512);
+  show("dependence",n*m?"Same marginals, different joint laws":"A deterministic sign for both primes");
+  show("rank",n*m?2:1);show("entropy",entropy.toFixed(6)+" nats");
+  show("defect",frac(n*m,512));
+  show("signResult",n*m?"For the shared law, prime exchanges reduce the probability of the ordered pair ((1, 1), (2, 4)) from "+frac(n*m,256)+" to "+frac(n*m,512)+". Scaling the difference by 2 to the power "+(Math.log2(scale)-1)+" gives an odd half-turn.":
+    "There is no random choice left. Both tables factor and their two-copy defects vanish.");
+}
+for(const button of document.querySelectorAll("nav button")){
+  button.addEventListener("click",()=>{
+    for(const item of document.querySelectorAll("nav button")){
+      item.setAttribute("aria-pressed",String(item===button));
+      el(item.getAttribute("aria-controls")).hidden=item!==button;
+    }
+  });
+}
+for(const [id,paint] of [["family",paintArrows],["replica",paintArrows],["primes",paintRecords]]){
+  const buttons=el(id).querySelectorAll("button");
+  for(const button of buttons) button.addEventListener("click",()=>{
+    for(const item of buttons)item.setAttribute("aria-pressed",String(item===button));
+    paint();
+  });
+}
+for(const id of ["shell","den"])el(id).addEventListener("input",paintArrows);
+function setDigits(offset){
+  el("kept").max=2*slider("digits")-1;
+  el("kept").value=+el("kept").max-offset;
+  paintRecords();
+}
+el("digits").addEventListener("input",()=>setDigits(1));
+el("kept").addEventListener("input",paintRecords);
+el("short").addEventListener("click",()=>setDigits(1));
+el("exact").addEventListener("click",()=>setDigits(0));
+el("prob").addEventListener("input",paintSigns);
+for(const [id,n] of [["never",0],["quarter",4],["fair",8]]){
+  el(id).addEventListener("click",()=>{el("prob").value=n;paintSigns();});
+}
+paintArrows();paintRecords();paintSigns();
+</script>
+</body>
+</html>

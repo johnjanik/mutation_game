@@ -43,6 +43,8 @@ The twenty-first note, [Relative entropy and ATG comparison](entropy/atg-entropy
 
 The twenty-second note, [Modular inclusions and local tensor maps](inclusions/atg-inclusions.pdf), derives linear dyadic height from preservation of invisible errors and recovers tensor locality from two-copy exchange expectations. It explains which choices remain in specifying the experiments and the sites. The [interactive examples](inclusions/inclusions.html) and [calculator and checks](inclusions/) give explicit witnesses for failed bounds and forbidden correlations.
 
+The twenty-third note, [Adelic symmetry and tensor locality](selection/atg-selection.pdf), identifies the doubling sector by a metric equality and derives independent replica exchanges from the finite adelic ring. It gives the largest algebra supporting those exchanges, classifies channels preserving both states and the trace norms of the rational arrows, and shows where independence across primes remains a choice. The [interactive experiments](selection/selection.html) and [calculator and checks](selection/) compare the metric, the precision of unordered records and two arithmetic sign laws.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
