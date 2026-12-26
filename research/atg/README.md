@@ -47,6 +47,8 @@ The twenty-third note, [Adelic symmetry and tensor locality](selection/atg-selec
 
 The twenty-fourth note, [Modular sufficiency and prime independence](sufficiency/atg-sufficiency.pdf), proves that the smallest algebra sufficient for the clock, rational arrows and one-prime outputs uses independent local averages. Ordinary sufficiency for the original first residue fields forces independence even without minimization. The [interactive examples](sufficiency/sufficiency.html) and [calculator and checks](sufficiency/) measure hidden relations, compare the arithmetic and worst-case losses, and test the limits of both conclusions.
 
+The twenty-fifth note, [Transverse distance and residue fields](residues/atg-residues.pdf), tests whether the first residue fields must be recoverable. A sign average passes ordinary ATG restriction. Requiring a single translated comparison to survive at each prime forces recovery and independence. The loss equals both the tensor recovery cost and the sum of local operator gains. The [interactive experiments](residues/residues.html) and [calculator and checks](residues/) test translated tensors, rational arrows and repeated observations.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
