@@ -49,6 +49,8 @@ The twenty-fourth note, [Modular sufficiency and prime independence](sufficiency
 
 The twenty-fifth note, [Transverse distance and residue fields](residues/atg-residues.pdf), tests whether the first residue fields must be recoverable. A sign average passes ordinary ATG restriction. Requiring a single translated comparison to survive at each prime forces recovery and independence. The loss equals both the tensor recovery cost and the sum of local operator gains. The [interactive experiments](residues/residues.html) and [calculator and checks](residues/) test translated tensors, rational arrows and repeated observations.
 
+The twenty-sixth note, [The arithmetic cost of averaging](averaging/atg-averaging.pdf), shows why the product formula permits positive operator height per copy. It computes the exact cost with both approximation errors, prices the randomness of an implementation and distinguishes metric balls from individual residue moduli. The [interactive experiments](averaging/averaging.html) and [calculator and checks](averaging/) compare local prices, precision and the number of Haar seeds.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

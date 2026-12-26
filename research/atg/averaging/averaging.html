@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The arithmetic cost of averaging · ATG 26</title>
+<style>
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+.chart{margin:8px 0}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.laws{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:17px 0 10px}
+.laws b{font-size:.86rem}
+.bar{display:flex;align-items:stretch;width:100%;height:20px;border-radius:4px;overflow:hidden;gap:2px;background:#e9eeee;margin:6px 0}
+.bar span{display:block;min-width:0;flex-basis:0;background:currentColor}
+.bar span:nth-child(even){opacity:.74}
+.laws small{overflow-wrap:anywhere}
+.error{font-weight:600;color:var(--rust);padding-top:12px}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}.laws{gap:10px}
+}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.laws small{font-size:.78rem}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+aside{align-self:start}
+p.note{max-width:none}
+h3{font-size:1.01rem;font-weight:600}
+.line{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;font-size:.9rem;margin:14px 0 4px}
+.line b{font-weight:650;text-align:right;overflow-wrap:anywhere}
+.bar{height:14px;margin:4px 0 10px;gap:0}
+.bar span{flex-basis:auto}
+i{font-family:Georgia,serif}
+.smallnum{font-weight:640;font-size:1.2rem;color:var(--teal)}
+abbr{border:0;text-decoration:none}
+#costchart{margin:8px 0 16px}
+#costchart svg{max-width:535px;margin:auto;font-size:12px}
+#share{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+#share .bar span:nth-child(even){opacity:1}
+#parities{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:10px 0 7px}
+#parities div{min-width:0;text-align:center;line-height:1.2}
+#parities b,#parities small{display:block;border-radius:4px;padding:7px 1px;margin-top:3px}
+#parities small{background:#ecf1f3}.green b{background:var(--mint)}.red b{background:var(--peach)}
+#seedplot{margin:0 0 12px;display:flex;gap:2px;height:126px;border-bottom:1px solid var(--line);align-items:end;overflow:hidden;background:linear-gradient(0deg,#f9fcfb,#fff)}
+#seedplot span{flex:1;min-width:0;background:var(--teal);opacity:.86}
+#seedplot .high{background:var(--rust);opacity:1}
+#seedplot .new{background:var(--ink)}
+#seedplot span:last-child{outline:1px solid var(--ink)}
+#seedscale{display:flex;justify-content:space-between;gap:4px;margin:-9px 0 10px}
+#feasible{margin-bottom:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.orange{color:var(--rust)}
+@media(max-width:780px){
+  aside h2{display:none}aside .tag{margin-bottom:.3rem}
+  label{margin-top:.4rem}aside .formula{margin-top:6px}
+  .line{font-size:.84rem}
+  .values small{font-size:.8rem}
+  #seedplot{gap:1px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="over"><span>Arithmetic tensor geometry</span><span>Note 26 &nbsp; / &nbsp; Operator height</span></div>
+ <h1>What does averaging cost?</h1>
+ <p class="intro">A fair sign is a real contraction. Its denominator has a price at 2. Explore the net effect on a single rational input, then see how precision and random choices affect the cost.</p>
+</header>
+<nav aria-label="Experiment">
+ <button aria-controls="prices" aria-pressed="true">Local prices</button>
+ <button aria-controls="errors" aria-pressed="false">Precision</button>
+ <button aria-controls="seeds" aria-pressed="false">Haar seeds</button>
+</nav>
+<section id="prices" aria-labelledby="p-title">
+ <div class="grid">
+ <aside class="panel">
+  <div class="tag">01 &nbsp; / &nbsp; Residue averaging</div>
+  <h2>Choose a field</h2>
+  <div class="pair">
+   <label for="p">Prime p<select id="p"></select></label>
+   <label for="d">Group size d<select id="d"></select></label>
+  </div>
+  <label for="bias">Weight at 0 <output id="bval" for="bias"></output>
+   <input type="range" id="bias" min="0" max="32" step="1" value="0"></label>
+  <small>Give residue 1 weight one. Keep the weight at zero fixed under averaging. Divide by the total to get probabilities.</small>
+  <p id="sample" class="formula"></p>
+  <div class="controls">
+   <button id="fair">Sign at 3</button>
+   <button id="six">All units at 7</button>
+   <button id="id">Identity</button>
+  </div>
+ </aside>
+ <div class="panel">
+  <div class="tag">The same input at every place</div>
+  <h2 id="p-title">Where does the gain occur?</h2>
+  <p class="note">Each bar shows the magnitude of a local change in bits. The finite gains come from the denominator. Spreading the input lowers its real Euclidean norm.</p>
+  <div id="changes"></div>
+  <div class="values" aria-live="polite">
+   <div><small>Finite gain</small><b class="green" id="finite"></b></div>
+   <div><small>Real change</small><b class="red" id="real"></b></div>
+   <div><small>Net price change</small><b id="gain"></b></div>
+  </div>
+  <p id="gap" class="note"></p>
+  <div id="share">
+   <h3>Using randomness to implement eight copies</h3>
+   <label for="random">Randomized copies <output id="randval" for="random"></output>
+    <input type="range" id="random" min="0" max="8" value="3"></label>
+   <div class="bar" aria-hidden="true"><span id="seedbar" style="color:#066860"></span><span id="mapbar" style="color:#a74420"></span></div>
+   <div class="line"><b class="green" id="entropy"></b><b class="red" id="height"></b></div>
+   <small id="total"></small>
+  </div>
+ </div>
+ </div>
+ <div class="strip"><p>The product formula cancels scalar rescaling. A positive net change remains possible because ATG requires a map to be contractive at a place before local monotonicity applies there.</p></div>
+</section>
+<section id="errors" aria-labelledby="e-title" hidden>
+ <div class="grid">
+ <aside class="panel">
+  <div class="tag">02 &nbsp; / &nbsp; Two errors</div>
+  <h2>Set the accuracy</h2>
+  <label for="size">Group size d<select id="size"></select></label>
+  <label for="copies">Copies n <output id="nval" for="copies"></output>
+   <input type="range" id="copies" min="1" max="32" value="8"></label>
+  <label for="k">Precision k in bits <output id="kval" for="k"></output>
+   <input type="range" id="k" min="1" max="40" value="12"></label>
+  <small>Each matrix entry may differ by an integer multiple of 2ᵏ plus a residual of size at most 2⁻ᵏ.</small>
+  <div class="controls">
+   <button id="coarse">Coarse</button>
+   <button id="sharp">High precision</button>
+  </div>
+  <div class="formula" id="bounds"></div>
+ </aside>
+ <div class="panel">
+  <div class="tag">Prescribed matrix on all inputs</div>
+  <h2 id="e-title">Two regimes of operator height</h2>
+  <p class="note">The curve gives the limiting height in bits per copy at precision slope c. The selected point uses c = k/n. The finite bounds for n copies are shown below.</p>
+  <div id="costchart"></div>
+  <div class="values" aria-live="polite">
+   <div><small>Finite lower bound</small><b id="lower"></b></div>
+   <div><small>Finite upper bound</small><b id="upper"></b></div>
+   <div><small>Limiting rate</small><b id="limit"></b></div>
+  </div>
+  <p class="note">All three quantities are bits per copy. The finite bounds may differ even when the limiting formula is exact.</p>
+  <p class="formula" id="cert"></p>
+ </div>
+ </div>
+ <div class="strip"><p>This experiment prices the specified averaging matrix. ATG comparison for a particular input tensor allows its own choice of operation.</p></div>
+</section>
+<section id="seeds" aria-labelledby="s-title" hidden>
+ <div class="grid">
+ <aside class="panel">
+  <div class="tag">03 &nbsp; / &nbsp; Metric partitions</div>
+  <h2>Compare sign laws</h2>
+  <label for="cut">Metric cutoff j <output id="jval" for="cut"></output>
+   <input type="range" id="cut" min="2" max="101" value="8"></label>
+  <div id="presets" class="controls"></div>
+  <p class="note">Use a fair sign at each odd prime. A common sign shares one bit. Independent signs each need their own bit. One Haar seed supplies a uniform label modulo Lⱼ = lcm(1,…,j).</p>
+  <p id="available" class="formula"></p>
+  <small id="common"></small>
+ </aside>
+ <div class="panel">
+  <div class="tag">Independent signs</div>
+  <h2 id="s-title">Can the seed respect every split?</h2>
+  <p class="note">Each column gives the minimum number of seeds for that level alone. Orange marks the largest demand so far. All levels must fit for a reversible isometry.</p>
+  <div id="seedplot" role="img"></div>
+  <div id="seedscale"><small>Level 2</small><small id="end"></small></div>
+  <div class="values" aria-live="polite">
+   <div><small>Bits required</small><b id="need"></b></div>
+   <div><small>Seeds at level j</small><b id="here"></b></div>
+   <div><small>Seeds through j</small><b id="peak"></b></div>
+  </div>
+  <p id="feasible" class="note"></p>
+  <div id="signexample">
+   <h3 style="margin-top:20px">One sign at 3 from a seed modulo 6</h3>
+   <div id="parities"></div>
+   <small>The top row gives the seed and the bottom row the observed residue for input 1. Seeds 0 and 3 agree modulo 3. Their different parities give different outputs.</small>
+  </div>
+ </div>
+ </div>
+ <div class="strip"><p>Metric balls test the nested moduli Lⱼ. Requiring the implementation to respect every residue modulus separately forces sufficiency at all first fields.</p></div>
+</section>
+<footer><span>ATG &nbsp; / &nbsp; The arithmetic cost of averaging</span><span>Runs offline · Logarithms shown in bits</span></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const set=(id,x)=>{$(id).textContent=x;};
+const val=id=>Number($(id).value);
+const num=x=>String(Number(x.toFixed(5)));
+const bits=x=>num(x)+(x===1?' bit':' bits');
+const list=n=>Array.from({length:n},(_,i)=>i);
+const prime=n=>n>1 && !list(Math.floor(Math.sqrt(n))+1).some(t=>t>1 && n%t===0);
+const primes=list(32).filter(prime);
+function fill(id,values,initial){
+  $(id).replaceChildren(...values.map(x=>new Option(x,x)));
+  $(id).value=String(initial);
+}
+function bar(name,change,scale){
+  const cl=change<0?'red':'green';
+  const txt=(change>0?'+':'')+num(change);
+  const percent=scale?100*Math.abs(change)/scale:0;
+  return '<div class="line"><span>'+name+'</span><b class="'+cl+'">'+txt+
+    '</b></div><div class="bar" aria-hidden="true"><span class="'+cl+'" style="width:'+percent+'%"></span></div>';
+}
+function prices(){
+  const p=val('p'),d=val('d'),b=val('bias'),r=val('random');
+  const price=Math.log2(d);
+  const real=Math.log2((b*b+1/d)/(b*b+1))/2;
+  const net=price+real;
+  set('bval',b);set('randval',r);
+  const orbit=list(p).filter(x=>{
+    let t=1;
+    for(let j=0;j<d;j++)t=t*x%p;
+    return t===1;
+  });
+  set('sample','The mass at 1 is spread uniformly over {' + orbit.join(', ') +
+    '}. Each member receives 1/'+(d*(b+1))+' of the probability.');
+  let changes='';
+  for(const q of primes){
+    if(d%q)continue;
+    let f=q;
+    while(d%(q*f)===0)f*=q;
+    changes+=bar('Place '+q+' · local norm '+f,Math.log2(f),price);
+  }
+  changes+=bar('Residue prime '+p,0,price)+bar('Real place',real,price);
+  $('changes').innerHTML=changes;
+  set('finite',num(price));set('real',num(real));set('gain',num(net));
+  set('gap',d===1?'The identity has zero height and preserves every input.':
+    'The operator costs '+bits(price)+' per copy. The selected input gains '+bits(net)+
+    '. Increasing the weight at zero brings the gain closer to the operator cost.');
+  $('seedbar').style.width=(d===1?0:100*r/8)+'%';
+  $('mapbar').style.width=(d===1?0:100*(8-r)/8)+'%';
+  set('entropy',bits(r*price)+' of randomness');
+  set('height',bits((8-r)*price)+' of height');
+  set('total','Choose independent unit multipliers on '+r+' of the eight copies and average the rest. The combined cost is '+bits(8*price)+'.');
+}
+function changePrime(d){
+  const p=val('p');
+  fill('d',list(p).filter(t=>t>0 && (p-1)%t===0),d??(p===2?1:2));
+  prices();
+}
+function errors(){
+  const n=val('copies'),d=val('size');
+  $('k').max=5*n;
+  const k=val('k'),c=k/n,t=Math.log2(d);
+  const lower=Math.max(0,Math.min(t,(k-Math.log2(2*(d+1)))/n));
+  const upper=Math.min(t,c);
+  const M=2n**BigInt(k),bound=2n*BigInt(d+1)*BigInt(d)**BigInt(n);
+  set('nval',n);set('kval',k);
+  set('bounds','Slope c = '+num(c)+' bits per copy. The exact rational operation has height '+bits(t)+' per copy.');
+  set('lower',num(lower));set('upper',num(upper));set('limit',num(upper));
+  set('cert',d===1?'The identity realizes the zero minimum at every precision.':
+      M>bound?'The bounds coincide. Every minimizer is proportional to the exact tensor power.':
+      M===bound?'The bounds coincide. The proportionality test uses a strict inequality and is inconclusive here.':
+      c<t?'Truncating the orbit blocks gives the upper bound. Increase k to see when this stops improving the limiting rate.':
+      'Rounding a common scalar gives the upper bound. Higher precision can certify the finite minimum.');
+  const X=x=>43+69*x, Y=y=>186-37*y;
+  let g='<svg viewBox="0 0 410 222" role="img" aria-label="Limiting bits per copy at slope '+num(c)+' are '+num(upper)+
+    '. The curve levels off at '+num(t)+'."><g fill="#476270">';
+  for(let j=0;j<=4;j++){
+    g+='<path d="M43 '+Y(j)+' H388" stroke="#d5e1e2"/><text x="31" y="'+(Y(j)+4)+'" text-anchor="end">'+j+'</text>';
+  }
+  for(let j=0;j<=5;j++)g+='<text x="'+X(j)+'" y="204" text-anchor="middle">'+j+'</text>';
+  g+='<text x="15" y="17">Bits per copy</text><text x="213" y="220" text-anchor="middle">Precision slope c</text></g>';
+  g+='<path d="M43 186 L'+X(t)+' '+Y(t)+' H388" fill="none" stroke="#066860" stroke-width="3.3" stroke-linejoin="round"/>';
+  g+='<path d="M'+X(c)+' 186 V'+Y(upper)+'" stroke="#a74420" stroke-dasharray="3 4" stroke-width="1.8"/>';
+  g+='<circle cx="'+X(c)+'" cy="'+Y(upper)+'" r="5.5" stroke="white" stroke-width="1.5" fill="#a74420"/>';
+  g+='<text x="385" y="'+(Y(t)-11)+'" text-anchor="end" fill="#066860">log₂ '+d+' = '+num(t)+'</text></svg>';
+  $('costchart').innerHTML=g;
+}
+function seeds(){
+  const j=val('cut'),rows=[];
+  let peak=0,odd=0;
+  for(let i=2;i<=j;i++){
+    if(i>2 && prime(i))odd++;
+    const here=Math.ceil(odd/Math.floor(Math.log2(i)));
+    rows.push(here);peak=Math.max(peak,here);
+  }
+  const at=rows[rows.length-1];
+  set('jval',j);set('end','Level '+j);
+  set('need',odd);set('here',at);set('peak',peak);
+  set('common',odd?'One common sign at every odd prime needs just one seed through this cutoff.':'No signs are visible at this level.');
+  set('available','At level '+j+', each seed supplies '+bits(Math.floor(Math.log2(j)))+' from the power of 2 in Lⱼ.');
+  set('feasible',peak>at?'An earlier split requires more seeds. Level '+(rows.indexOf(peak)+2)+' already needs '+peak+', so '+at+' cannot work through this cutoff.':
+    !peak?'The first sign appears at 3.':'The current level reaches the maximum demand through this cutoff. All levels can be implemented together with '+peak+(peak===1?' seed.':' seeds.'));
+  $('seedplot').innerHTML=rows.map((t,i)=>'<span title="Level '+(i+2)+' needs '+t+'" class="'+
+    (peak===t?'high':'')+'" style="height:'+(t*100/Math.max(1,peak))+'%"></span>').join('');
+  $('seedplot').setAttribute('aria-label','Minimum seeds for levels 2 to '+j+' in order: '+rows.join(', '));
+}
+document.querySelectorAll('nav button').forEach(btn=>btn.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(other=>{
+    other.setAttribute('aria-pressed',btn===other);
+    $(other.getAttribute('aria-controls')).hidden=other!==btn;
+  });
+});
+fill('p',primes,3);
+fill('size',[1,2,3,4,5,6,8,10,12,16],3);
+$('p').onchange=()=>changePrime();
+$('d').onchange=prices;
+for(const name of ['random','bias'])$(name).oninput=prices;
+$('fair').onclick=()=>{$('p').value=3;$('bias').value=0;changePrime(2);};
+$('six').onclick=()=>{$('p').value=7;$('bias').value=0;changePrime(6);};
+$('id').onclick=()=>changePrime(1);
+$('size').onchange=errors;
+for(const name of ['k','copies'])$(name).oninput=errors;
+$('coarse').onclick=()=>{$('k').value=val('copies');errors();};
+$('sharp').onclick=()=>{$('k').value=5*val('copies');errors();};
+$('cut').oninput=seeds;
+for(const n of [3,7,8,31,101]){
+  const btn=document.createElement('button');
+  btn.dataset.value=n;btn.textContent=n;
+  btn.onclick=()=>{$('cut').value=n;seeds();};
+  $('presets').append(btn);
+}
+$('parities').innerHTML=list(6).map(n=>'<div class="'+(n%2?'red':'green')+'"><small>'+n+'</small><b>'+(1+n%2)+'</b></div>').join('');
+changePrime();errors();seeds();
+</script>
+</body>
+</html>
