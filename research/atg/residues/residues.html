@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which residues survive averaging? · ATG 25</title>
+<style>
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+.chart{margin:8px 0}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.laws{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:17px 0 10px}
+.laws b{font-size:.86rem}
+.bar{display:flex;align-items:stretch;width:100%;height:20px;border-radius:4px;overflow:hidden;gap:2px;background:#e9eeee;margin:6px 0}
+.bar span{display:block;min-width:0;flex-basis:0;background:currentColor}
+.bar span:nth-child(even){opacity:.74}
+.laws small{overflow-wrap:anywhere}
+.error{font-weight:600;color:var(--rust);padding-top:12px}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}.laws{gap:10px}
+}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.laws small{font-size:.78rem}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+fieldset{border:0;margin:0;padding:0;min-width:0}
+#orbits{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.orbit{border-radius:6px;font-size:.91rem;padding:3px 8px;background:var(--mint);color:var(--teal);font-weight:650}
+.orbit:first-child{background:var(--peach);color:var(--rust)}
+.laws{text-align:center}.laws>div{min-width:0}
+.laws svg{margin:0 auto 5px;max-width:218px;width:95%}
+#explain{margin:.35rem 0 0}.hint{max-width:none}
+#selector{align-self:start}
+#arrows .panel{padding:0}.tests{margin:12px 0;border-top:1px solid var(--line)}
+.tests div{display:flex;gap:10px;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;font-size:.93rem}
+.tests strong{text-align:right;max-width:54%;overflow-wrap:anywhere}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end;margin:14px 0}
+.pair label{margin-top:0}.pair b{padding-bottom:14px}.controls{margin:8px 0}
+#copies{margin:18px 0}#copies .row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 10px;margin-top:12px;font-size:.94rem}
+#copies .row b{font-size:1.1rem}
+#copies .bar{height:14px}
+#copies .bar span{transition:width .15s ease-out;flex-basis:auto}
+#copies .row + .bar + small{font-size:.8rem}
+@media(max-width:780px){
+ .pair{margin:8px 0}
+ #selector fieldset{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ #selector h2{display:none}
+ #selector label{margin-top:0}
+ #selector .tag{margin-bottom:7px}
+ #selector .hint{margin-top:6px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="over"><span>Arithmetic tensor geometry</span><span>Note 25 &nbsp; / &nbsp; Residue fields</span></div>
+ <h1>Which residues survive averaging?</h1>
+ <p class="intro">Choose a prime and a group of unit multipliers. Test whether an observer can still distinguish the original residues by looking at a tensor, a rational dilation or a block of copies.</p>
+</header>
+<nav aria-label="Experiment">
+ <button aria-controls="fields" aria-pressed="true">Field test</button>
+ <button aria-controls="arrows" aria-pressed="false">Rational arrows</button>
+ <button aria-controls="powers" aria-pressed="false">Copies</button>
+</nav>
+<div class="grid">
+ <aside id="selector" class="panel">
+  <div class="tag">First split at p</div>
+  <h2>Unit averaging</h2>
+  <fieldset>
+   <label for="prime">Prime p<select id="prime"></select></label>
+   <label for="order">Group order a<select id="order"></select></label>
+  </fieldset>
+  <p class="hint" id="coeff"></p>
+  <p class="note">Each group below is an orbit. Its labels have identical observations.</p>
+  <div id="orbits"></div>
+  <p id="summary" class="formula" aria-live="polite"></p>
+  <p id="local" class="hint"></p>
+ </aside>
+ <div>
+ <section id="fields" class="panel" aria-labelledby="fieldtitle">
+  <div class="tag">01 &nbsp; / &nbsp; Translation by one</div>
+  <h2 id="fieldtitle">Can the comparison survive?</h2>
+  <p class="note">Share a nonzero label between two records. In the second input, add one to each record. Average the records independently. Each square shows the resulting matrix in residue order, starting at zero.</p>
+  <div class="laws">
+   <div><b class="green">Omit 0</b><div id="matrixX"></div><small>Observed rank <strong id="rx"></strong></small></div>
+   <div><b class="red">Omit 1</b><div id="matrixY"></div><small>Observed rank <strong id="ry"></strong></small></div>
+  </div>
+  <div class="values">
+   <div><small>Both input ranks</small><b id="initial"></b></div>
+   <div><small>Translation cost</small><b id="trans"></b></div>
+   <div><small>Recovery cost</small><b id="price"></b></div>
+  </div>
+  <p id="explain" aria-live="polite"></p>
+  <p class="hint">Each colored orbit block contributes one to rank. Translation cost is the price of producing the right matrix from the left. Recovery cost restores the original nonzero equality from the left. Both are bits per copy.</p>
+ </section>
+ <section id="arrows" class="panel" aria-labelledby="arrowtitle" hidden>
+  <div class="tag">02 &nbsp; / &nbsp; First-shell rational arrows</div>
+  <h2 id="arrowtitle">Does this arrow get shorter?</h2>
+  <p class="note">Use a positive ratio A/B. The test asks for a positive-measure set of first-shell arrows at the original distance w(p) = 1 / (1 + log p) that become strictly shorter.</p>
+  <div class="pair">
+   <label for="num">Numerator A<input id="num" type="number" min="1" max="1000000" step="1" value="5"></label>
+   <b>/</b>
+   <label for="den">Denominator B<input id="den" type="number" min="1" max="1000000" step="1" value="4"></label>
+  </div>
+  <small id="labelnote">Try one label for each prime divisor of p − 1. Together they detect every lost field at this prime.</small>
+  <div id="labels" class="controls"></div>
+  <div id="answer" aria-live="polite">
+   <p class="error" id="error" hidden>Use whole numbers from 1 to 1,000,000 for both entries.</p>
+   <div id="valid">
+    <div class="tests">
+     <div><span>Reduced ratio, up to inversion</span><strong id="ratio"></strong></div>
+     <div><span>Real gap condition</span><strong id="gap"></strong></div>
+     <div><span>Unit ratio modulo p</span><strong id="res"></strong></div>
+     <div><span>Nonidentity group member</span><strong id="member"></strong></div>
+    </div>
+    <div class="readout" id="drop"></div>
+    <p class="note" id="reason"></p>
+    <p class="formula" id="arrowdetail"></p>
+   </div>
+  </div>
+ </section>
+ <section id="powers" class="panel" aria-labelledby="powertitle" hidden>
+  <div class="tag">03 &nbsp; / &nbsp; Repeating the observation</div>
+  <h2 id="powertitle">How many extra copies?</h2>
+  <p class="note">Share a word of nonzero residues between two records. Within each record, choose one independent multiplier per block. The two records always use independent choices.</p>
+  <label for="n">Word length n <output id="word" for="n"></output><input id="n" type="range" min="1" max="10" value="8"></label>
+  <label for="b">Number of blocks b <output id="blocks" for="b"></output><input id="b" type="range" min="1" max="8" value="3"></label>
+  <div id="copies" aria-live="polite"></div>
+  <p class="formula" id="wordcost"></p>
+  <p class="hint">Bars show bits per letter relative to independent repetitions. The numbers count total direct copies for exact rational recovery. Only independent repetitions give the tensor powers of the one-copy observation.</p>
+ </section>
+ </div>
+</div>
+<div class="strip"><p id="lesson"></p></div>
+<footer><span>ATG &nbsp; / &nbsp; Transverse distance and residue fields</span><span>Finite calculations · Runs offline</span></footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const show = (id,value) => { $(id).textContent = value; };
+const list = n => Array.from({length:n},(_,i)=>i);
+const fmt = x => Number(x.toFixed(4)).toString();
+const bits = x => fmt(x)+(x===1?' bit':' bits');
+const gcd = (a,b) => b ? gcd(b,a%b) : a;
+const fraction = (a,b) => {
+  const d=gcd(a,b);
+  return b===d ? String(a/d) : a/d+'/'+(b/d);
+};
+function pow(t,a,p) {
+  let v=1;
+  for(let i=0;i<a;i++) v=(v*t)%p;
+  return v;
+}
+function options(id,values,chosen) {
+  $(id).replaceChildren(...values.map(v=>new Option(v,v)));
+  $(id).value=String(chosen);
+}
+const primes=[2,3,5,7,11,13,17,19];
+let p,a,group,orbits,tab='fields';
+function parseGroup(){
+  a=Number($('order').value);
+  group=list(p).filter(x=>pow(x,a,p)===1);
+  orbits=[];
+  const seen=new Set();
+  for(let x=0;x<p;x++) if(!seen.has(x)){
+    const orbit=[...new Set(group.map(u=>u*x%p))].sort((x,y)=>x-y);
+    orbit.forEach(t=>seen.add(t));
+    orbits.push(orbit);
+  }
+  $('orbits').replaceChildren(...orbits.map(orbit=>{
+    const chip=document.createElement('span');
+    chip.className='orbit';
+    chip.textContent='{'+orbit.join(', ')+'}';
+    return chip;
+  }));
+  show('coeff',a===1?'The identity preserves all labels.':
+    'Each nonzero input gives weight 1/'+a+' to each residue in its orbit. '+((a&(a-1))===0?'These entries are dyadic.':'These are rational, non-dyadic entries.'));
+  show('summary',a===1?'Sufficient. All '+p+' labels are recoverable.':
+    'Field lost. Only '+orbits.length+' of '+p+' classes remain distinguishable. The entropy loss at residue 1 is '+bits(Math.log2(a))+'.');
+  const contributions=primes.filter(t=>a%t===0).map(t=>{
+    let norm=t;
+    while(a%(norm*t)===0)norm*=t;
+    return bits(Math.log2(norm))+' at '+t;
+  });
+  show('local',a===1?'The operator gain is zero at every place.':
+    'The denominator costs '+contributions.join(' and ')+'. At the residue prime '+p+' the operator gain is zero.');
+}
+function matrix(id,omit,color){
+  const step=200/p;
+  const label='Observed equality excluding '+omit+', with '+p+' rows. ';
+  let svg='<svg viewBox="0 0 206 206" role="img" aria-label="'+label+'">'+
+          '<rect x="2" y="2" width="202" height="202" fill="#e9eeee"/>';
+  for(const o of orbits){
+    const count=o.length-Number(o.includes(omit)),den=o.length**2;
+    for(const i of o) for(const j of o){
+      if(!count)continue;
+      const x=3+j*step, y=3+i*step;
+      const text=fraction(count,den);
+      svg+='<rect x="'+x+'" y="'+y+'" width="'+(step-1)+'" height="'+(step-1)+'" rx="1" fill="'+color+'" opacity="'+(0.53+0.47*count/o.length)+'"><title>('+i+', '+j+') = '+text+'</title></rect>';
+      if(p<=7)svg+='<text x="'+(x+step/2)+'" y="'+(y+step/2+4)+'" text-anchor="middle" fill="white" font-size="'+Math.min(16,step/3)+'">'+text+'</text>';
+    }
+  }
+  $(id).innerHTML=svg+'</svg>';
+}
+function fields(){
+  const s=(p-1)/a,t=s+Number(a>1);
+  matrix('matrixX',0,'#066860');
+  matrix('matrixY',1,'#a74420');
+  show('rx',s); show('ry',t); show('initial',p-1);
+  show('trans',bits(Math.log2(t/s)));show('price',bits(Math.log2(a)));
+  show('explain',a===1?'The comparison survives. Both observed tensors keep exactly '+s+' independent '+(s===1?'label.':'labels.'):
+    'The comparison fails. The right matrix gains the zero orbit. Deleting 1 still leaves '+(a-1)+' other '+(a===2?'residue':'residues')+' in its orbit.');
+}
+function makeLabels(){
+  const ell=primes.filter(x=>(p-1)%x===0);
+  $('labels').replaceChildren();
+  show('labelnote',p===2?'At two the unit group of the field is trivial.':
+    'Try one label for each prime divisor of p − 1. Together they detect every lost field at this prime.');
+  const setPair=(x,y)=>{$('num').value=x;$('den').value=y;};
+  for(const order of ell){
+    const r=list(p).find(t=>t>1 && pow(t,order,p)===1);
+    const b=p+list(p).find(t=>t*(r-1)%p===1);
+    const btn=document.createElement('button');
+    btn.dataset.value=order;
+    btn.textContent=(b+1)+'/'+b+' · order '+order;
+    btn.onclick=()=>{setPair(b+1,b);arrows();};
+    $('labels').append(btn);
+    if(order===2)setPair(b+1,b);
+  }
+  if(p===2)setPair(4,3);
+}
+function arrows(){
+  const x=Number($('num').value), y=Number($('den').value);
+  const ok=[x,y].every(v=>Number.isInteger(v)&&v>=1&&v<=1000000);
+  $('error').hidden=ok; $('valid').hidden=!ok;
+  if(!ok)return;
+  const d=gcd(x,y),A=Math.max(x,y)/d,B=Math.min(x,y)/d,k=A-B;
+  const gap=0<k && p*k<2*B;
+  const r=list(p).find(t=>t>0 && (B*t-A)%p===0 && B%p!==0);
+  const member=(r!==1 && group.includes(r));
+  const hit=gap && member;
+  show('ratio',fraction(A,B));show('gap',gap?'Pass':'Fail');
+  show('res',r===undefined?'No unit ratio':r);show('member',member?'Yes':'No');
+  show('drop',hit?'Strict drop':'No strict drop');
+  $('drop').className='readout '+(hit?'red':'green');
+  let reason;
+  if(!k)reason='The identity never has original length w(p).';
+  else if(!gap)reason='The real gap cannot be smaller than 1/p on this shell. Check p(A − B) < 2B after reduction.';
+  else if(!member)reason='A nonzero pair of different p-digits can align only if the reduced ratio is a nonidentity unit in the group.';
+  else reason='In the displayed orientation take 1/2 < λ < '+(k*p<A?fraction(B,A):fraction(B,p*k))+
+    '. Choose z divisible by lcm(1,…,'+(p-1)+') and a unit at '+p+'. The finite pair Bz, Az aligns through this split.';
+  show('reason',reason);
+  let info;
+  if(hit && a===2){
+    let t=A+B, j=0;
+    while(t%p===0){j++;t/=p;}
+    const scale=Math.min(2*B/k,p**(j+1)),w=n=>fmt(1/(1+Math.log(n)));
+    const s=2*B<=k*p**(j+1)?fraction(2*B,k):String(p**(j+1));
+    info='For the local sign lift, j = '+j+'. The infimum on this arrow is w('+s+') ≈ '+w(scale)+', below w('+p+') ≈ '+w(p)+'.';
+  }else if(hit)info='This label witnesses a lost first field. The full p-adic lift can affect the exact infimum on this graph.';
+  else if(a===1)info='All arrows starting at the prime radius keep that length. The first field is sufficient.';
+  else info='This label misses the loss. The selected group moves 1 through '+a+' residues. Try the label of order '+primes.find(t=>a%t===0)+'.';
+  show('arrowdetail',info);
+}
+
+function powers(){
+  const n=Number($('n').value);
+  $('b').max=n;
+  const b=Number($('b').value);
+  show('word',n); show('blocks',b);
+  let html='';
+  const fmtInt=t=>t.toLocaleString('en-US');
+  for(const [name,k,color] of [['Common multiplier',1,'#066860'],['Selected blocks',b,'#386692'],['Independent copies',n,'#a74420']]){
+    const rate=k/n*Math.log2(a),number=a**k,rank=(p-1)**n/number;
+    html+='<div class="row"><span>'+name+'</span><b>'+fmtInt(number)+(number===1?' copy':' copies')+
+      '</b></div><div class="bar" aria-hidden="true"><span style="background:'+color+';width:'+(a===1?0:k/n*100)+
+      '%"></span></div><small>Observed rank '+fmtInt(rank)+' · '+bits(rate)+' per letter</small>';
+  }
+  $('copies').innerHTML=html;
+  show('wordcost','With '+b+(b===1?' block':' blocks')+', the exact copy count is aᵇ = '+fmtInt(a**b)+
+    '. '+(a===1?'The identity costs zero at every length.':'The price per letter is (b/n) log₂ a. At one block it tends to zero as words grow longer.'));
+}
+function render(){
+  parseGroup(); fields(); arrows(); powers();
+  const lessons={
+    fields:'ATG allows the averaging map itself. Requiring a height-zero translation comparison to survive that map is stronger. It forces recovery of all first-field states.',
+    arrows:'At any lost prime field there are original arrows of length w(p) whose observed lengths tend to zero. Each individual nonidentity arrow retains a positive real gap.',
+    powers:'Using one multiplier on a whole word can conceal a one-letter loss at zero asymptotic rate. Taking powers of the fixed observed tensor uses a fresh multiplier on every copy.'
+  };
+  show('lesson',lessons[tab]);
+}
+function changePrime(){
+  p=Number($('prime').value);
+  options('order',list(p).filter(t=>t>0 && (p-1)%t===0),p===2?1:2);
+  makeLabels();render();
+}
+document.querySelectorAll('nav button').forEach(btn=>btn.onclick=()=>{
+  tab=btn.getAttribute('aria-controls');
+  for(const nav of document.querySelectorAll('nav button')){
+    nav.setAttribute('aria-pressed',nav===btn);
+    $(nav.getAttribute('aria-controls')).hidden=nav!==btn;
+  }
+  render();
+});
+$('prime').onchange=changePrime;
+$('order').onchange=render;
+for(const name of ['num','den'])$(name).oninput=arrows;
+for(const name of ['n','b'])$(name).oninput=powers;
+options('prime',primes,3);
+changePrime();
+</script>
+</body>
+</html>

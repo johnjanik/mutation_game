@@ -1,0 +1,807 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Modular sufficiency and prime independence},pdfsubject={Relative entropy and arithmetic conditional expectations}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}MODULAR SUFFICIENCY \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Modular sufficiency and prime independence}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\Ql}{\Q_{>0}^{\times}}
+\newcommand{\Dir}{\mathcal D}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Ent}{\operatorname{D}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Lset}{\mathcal L}
+\newcommand{\X}{\mathcal X}
+\newcommand{\rec}{\mathcal R}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\PP}{\mathrm{PP}}
+\newcommand{\hull}{H[\Lset]}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ff}{\mathbb F}
+\newcommand{\vph}{\varphi}
+\newcommand{\td}{\mathbin{\overline\otimes}}
+\newcommand{\ang}{\xi}
+\newcommand{\nuu}{\widehat{\Z}^{\times}}
+\newcommand{\R}{\mathbb R}
+\heading{01}{Modular sufficiency and prime independence}{NOTE 24 \quad / \quad ARITHMETIC TENSOR GEOMETRY}
+Suppose we know what an arithmetic conditional expectation does at each individual prime. How much of the noncommutative algebra must we retain to recover exactly those observations and the arithmetic clock?
+
+\panel{\topic{Main result}In the measured ad\`ele window of notes 19--23 let \(R\) be the finite factor, \(\tau\) its trace and \(\psi\) its arithmetic state. Keep the canonical rational arrows. A conditional expectation preserving these data averages over a closed subgroup
+\[
+                  H\ \le\ U=\prod_p\Z_p^\times .
+\]
+Write \(H_p\) for the image at \(p\) and \(P=\prod_p H_p\). The smallest von Neumann subalgebra sufficient for the clock, arrows and the single-prime outputs is
+\[
+                 \boxed{\quad R^P\ \subseteq\ R^H .\quad}
+\]
+The minimum is taken over \emph{all} unital von Neumann subalgebras of \(R\). Its state-preserving expectation uses independent local multipliers. Two relative-entropy equalities with an explicit faithful perturbation suffice to characterize the minimum.}
+
+\subh{What is forced?}
+Every algebra sufficient for these measurements contains \(R^P\). The original range \(R^H\) is itself sufficient, even when the primes are correlated. It is \emph{minimal} sufficient exactly when the law is independent. Thus the minimal statistic of the stated experiment is intrinsic. There is also a stronger result. Ordinary sufficiency for the original first residue fields already forces independence, even without minimizing the range.
+
+\subh{What is the cost of the extra information?}
+The maximal relative entropy lost in passing from \(R^H\) to \(R^P\) equals \(\log[P:H]\), possibly infinite. This is both the logarithm of the probabilistic index and the optimal worst-case entropy cost of recovery. On a single explicit state, additivity across any partition of the primes is equivalent to independence across its blocks. A finite residue table detects every failure of independence. For conditional expectations a positive defect is at least one bit at some finite level.
+
+{\small\color{teal}Pages 2--5 construct the arithmetic algebras. Pages 6--11 prove the universal property. Pages 12--18 quantify its cost and test examples. Pages 19--24 study the first residues and scalar data. Pages 25--28 give a test for every partition, conclusions and checks.}
+
+\newpage
+\heading{02}{The measured arithmetic model}{WHICH DATA ARE BEING PRESERVED?}
+Let \(\A=\R\times\A_f\) be the rational ad\`eles and \(\Zh=\prod_p\Z_p\). Use the window and multiplication action of [19--20],
+\[
+\begin{aligned}
+ W&=\{(e^{-s},y):y\in\Zh,\quad
+             0\le s\le\inf_p(1+v_p(y_p))\log p\},\\
+ R&=e\big(L^\infty(\A)\rtimes\Q^\times\big)e,\qquad
+ e=\one_W,\qquad \Dir=L^\infty(W).
+\end{aligned}
+\]
+This is the untwisted Haar crossed product cut down to a type \(\II_1\) factor. We use the factor property from [19]. In particular the countable rational orbit relation on \(W\) is ergodic. On this positive real window only positive rational multipliers have arrows. All assertions about measured sets are modulo null sets.
+
+\subh{Trace, state and modular flow}
+Let \(E_{\Dir}\) take the identity Fourier coefficient. The two faithful normal states integrate that coefficient against
+\[
+      d\tau=V^{-1}e^{-s}ds\,dy,\qquad
+      d\psi=Z^{-1}ds\,dy .
+\]
+Here \(dy\) is probability Haar measure on \(\Zh\) and \(V,Z\) normalize the two measures. The first is the trace. The product formula makes the Haar action trace preserving. With \(h=d\psi/d\tau\),
+\[
+ h=(V/Z)e^s,\qquad K=\log(h/\inf\spec h)=s,\qquad
+ \sigma^\psi_t=\ad h^{it}.
+\]
+The observable \(K\) also records the radial distance \(d(x,0)=(1+K(x))^{-1}\) in the transverse point geometry of [20].
+
+\panel{\topic{Arithmetic conditional expectations}For \(q\in\Ql\) write \(w_q=eU_qe\) for the canonical partial isometry of \(x\mapsto qx\). In this note an arithmetic expectation is a normal conditional expectation \(E:R\to B\subseteq R\) preserving \(\tau,\psi\) and fixing each \(w_q\). This is the class of expectations at issue in [23, pp.~21--25].}
+
+The arrows are marked by the untwisted representation. Arbitrarily rephasing them can change this condition. On this model \(\sigma_t^\psi(w_q)=q^{-it}w_q\), and different rational labels have different frequencies. The centralizer \(R^\psi\) is exactly \(\Dir\).
+
+\newpage
+\heading{03}{What remains after averaging all units?}{THE COMMON PART OF THE ARITHMETIC EXPERIMENTS}
+The group \(U=\nuu\) acts by \((\lambda,y)\mapsto(\lambda,uy)\). Let \(\beta_u\) act on functions by pullback under the inverse and fix the \(w_q\). This is an action by automorphisms preserving both states. For a closed subgroup \(J\le U\) put
+\[
+               E_J x=\int_J\beta_u(x)\,du,\qquad N_J=R^J .
+\]
+Haar probability gives the unique trace-preserving expectation onto \(N_J\). The action is continuous in trace \(L^2\), first on finite cylinders and finite Fourier sums and then by density.
+
+\panel{\topic{Common algebra}
+\[
+                A:=W^*(K,\{w_q:q\in\Ql\})=N_U .
+\]
+An affiliated operator in a generating set denotes all its spectral projections. Every arithmetic expectation fixes \(A\).}
+
+\subh{Proof}
+For \(P_q=w_q^*w_q\) and \(a\ge1\) we have
+\[
+     \one_{\{v_p(y_p)\ge a\}}=\bigvee_{v_p(q)\le-a}P_q .
+\]
+The forward containment follows because almost every source reaches the positive-measure set of points with unit \(p\)-coordinate by ergodicity. The return multiplier then has valuation \(-v_p(y_p)\). For the reverse containment, the target is integral. This is the valuation argument of [20, p.~4].
+
+The \(U\)-orbits on the diagonal are determined by \(s\) and all finite valuations. Conditional on these, the unit directions are product Haar, as detailed on page 5. Consequently \(A\) contains the invariant diagonal. Averaging a bounded finite Fourier sum acts on its coefficients alone. The trace \(L^2\) density of those sums now gives \(N_U\subseteq A\). The generators give the reverse inclusion.
+
+For an arithmetic expectation onto \(B\), the equality \(\psi E=\psi\) implies \(E(h)=h\) in trace \(L^1\), by duality and trace preservation. Hence \(K\) is affiliated with \(B\). The arrows are fixed by hypothesis. \markend
+
+In fact \(A'\cap R=\C\). A commuting operator commutes with \(K\), so is diagonal. Commuting with every \(w_q\) then makes it invariant along the ergodic relation. Every intermediate algebra containing \(A\) is therefore a factor.
+
+\newpage
+\heading{04}{All intermediate algebras}{WHY THE UNIVERSAL PROPERTY CAN RANGE OVER ARBITRARY COMPETITORS}
+Let \(A\subseteq B\subseteq R\) be any von Neumann algebra. Its trace-preserving expectation \(F_B\) fixes the arrows and preserves \(\psi\) because \(h\) is affiliated with \(A\).
+
+\panel{\topic{Order correspondence}Every such \(B\) equals \(N_J\) for a unique closed subgroup \(J\le U\). The correspondence reverses inclusions,
+\[
+                   N_J\subseteq N_L \quad\Longleftrightarrow\quad L\subseteq J .
+\]
+In particular all arithmetic conditional expectations are Haar averages.}
+
+\subh{The channel argument}
+Here are the steps of [23, pp.~21--23] in this setting. Bimodularity over \(A\) makes \(F_B\) commute with the modular action, so it maps \(\Dir\) into itself. On the standard Borel window its diagonal restriction is given by a probability kernel. The depth and valuation projections from page 3 are fixed. Thus a source \(x=(\lambda,y)\) samples points \(x'=(\lambda,y')\) of equal depth and equal valuations at every prime.
+
+All finite components are nonzero almost surely. Therefore \(u_p=y_p/y'_p\) defines a unique unit tuple. Bimodularity at \(w_q\) gives \(F_B(w_q^*fw_q)=w_q^*F_B(f)w_q\). Hence the conditional law of the tuple \(u\) is unchanged along every rational graph, since the two arguments scale by the same \(q\). Ergodicity applied to countably many residue cylinders gives a single probability law \(\mu\). Thus \(F_B=\int\beta_u\,d\mu(u)\) on the diagonal and then on all \(fw_q\). The law is unique by the ratio formula.
+
+\subh{Idempotence forces Haar measure}
+Composition convolves the laws. Hence \(\mu*\mu=\mu\). In each finite unit quotient the support is a subgroup, being closed under multiplication in a finite group. At a point of largest mass the convolution formula expresses that mass as a convex average. Every mass on the support must be the same. The compatible uniform laws are Haar on \(J=\supp\mu\), a closed subgroup, since finite cylinders determine probability measures.
+
+If \(N_J\subseteq N_L\), then \(E_L E_J=E_J\). The law on the left is Haar on \(LJ\), as \(U\) is abelian. Uniqueness gives \(LJ=J\). The converse follows by taking fixed points. \markend
+
+\newpage
+\heading{05}{The direction of a finite coordinate}{A UNIT OBSERVATION REPEATED AT EVERY PRIME POWER}
+Write \(S_n=\one_{[\log n,\log(n+1))}(K)\) for the \(n\)-th shell and \(L_n=\operatorname{lcm}(1,\ldots,n)\). The finite fiber of this shell is \(L_n\Zh\) away from endpoints. It has Haar mass \(1/L_n\), so
+\[
+      t_n=\tau(S_n)=\frac{1}{Vn(n+1)L_n},\qquad
+      b_n=\psi(S_n)=\frac{\log(1+1/n)}{Z L_n}.                    \tag{1}
+\]
+In particular \(K\) has finite mean for both states. For this it suffices that \(L_n\ge n\).
+
+\subh{Removing the valuation}
+Almost everywhere define the angular component of \(y\) by
+\[
+              \xi_p=p^{-v_p(y_p)}y_p\in U_p:=\Z_p^\times,
+                       \qquad \xi=(\xi_p)_p\in U .
+\]
+Multiplication by \(u\in U\) sends \(\xi\) to \(u\xi\). Conditional on \(s\) and the valuations, its law is Haar on \(U\). Indeed the conditioning variables are fixed by every unit multiplication and both measures are invariant. Averaging a cylinder function of \(\xi\) over \(U\) gives its constant Haar integral. This proves independence from the conditioning variables and product Haar law under either state.
+
+\panel{\topic{Finite reductions}For any integer \(m\ge2\) write
+\[
+   G_m=(\Z/m\Z)^\times,\quad
+   \pi_m:U\longrightarrow G_m,\quad H(m)=\pi_m H,\quad
+   C_m=\one_{\{\pi_m\xi=1\}} .
+\]
+The Chinese remainder theorem identifies \(G_m\) with the product of its prime-power groups. For \(p^a\Vert m\), \(H(p^a)\) is the image of the compact local group \(H_p\) at precision \(a\).}
+
+The set \(C_m\) has probability \(1/\vph(m)\), where \(\vph(m)=|G_m|\). It tests the unit part even when the original finite coordinate is divisible by \(p\). Changing the reference residue from one to any unit translates the corresponding coset. Its stabilizer is unchanged.
+
+The observation uses the positive prime \(p\) as uniformizer. A rational arrow \(q\) multiplies \(\xi_p\) by the unit \(q p^{-v_p(q)}\). Thus this observation also makes sense along the full measured relation.
+
+\newpage
+\heading{06}{Sufficiency as equality of relative entropy}{A DIRECT PROOF FOR THE TWO REFERENCE STATES}
+For a unital von Neumann subalgebra \(B\subseteq R\) write \(\rho_B=\rho|_B\) and let \(F_B\) be the trace-preserving normal conditional expectation. Use natural logarithms. For trace densities \(d_\rho,d_\nu\) we use the Araki relative entropy
+\[
+         \Ent(\rho\Vert\nu)=\tau(d_\rho(\log d_\rho-\log d_\nu))
+\]
+with the usual support and extended-value conventions. The identity below only uses states of finite entropy relative to \(\tau\).
+
+\panel{\topic{Entropy loss}For every such \(\rho\),
+\[
+ \Ent(\rho\Vert\tau)-\Ent(\rho_B\Vert\tau_B)
+                =\Ent(\rho\Vert \rho_B\circ F_B).                \tag{2}
+\]
+It vanishes exactly when \(d_\rho\) is affiliated with \(B\). If equality holds for \(\rho=\psi\), the same identity holds with \(\psi\) in place of the reference trace on the left whenever \(\rho(|\log h|)<\infty\).}
+
+\subh{Proof}
+The restricted density and the recovered density are both \(d'=F_B(d_\rho)\), viewed in the respective trace spaces. For every bounded Borel \(f\), \(\tau(d_\rho f(d'))=\tau(d'f(d'))\). Truncate \(\log d'\) above and below and pass to the limit. The negative part is integrable against \(d'\), and the positive part is finite by entropy monotonicity. The support of \(d'\) dominates that of \(d_\rho\) by faithfulness of the trace. This proves (2). Relative entropy vanishes exactly for equal states.
+
+Applying (2) to \(\psi\) puts the spectral projections of \(h\) in \(B\). Then the two terms involving \(\log h\) cancel upon restriction, giving the second assertion. \markend
+
+\subh{Sufficiency for a family containing the trace}
+A single recovery channel must recover every state from its restriction. This implies equality of the relative entropies by data processing in both directions. Conversely equality against the trace for every state gives the common recovery \(\theta\mapsto\theta\circ F_B\). When \(h\) is affiliated with \(B\), this also recovers \(\psi\) and \(F_B\) commutes with its modular flow. This is the finite tracial form of the sufficiency criterion of Petz [P].
+
+\newpage
+\heading{07}{One experiment for a list of moduli}{HOW TO CALIBRATE THE COARSE OBSERVATIONS}
+Start with an arithmetic expectation \(E_H\). Let \(\Lset\subseteq\{2,3,\ldots\}\) describe which moduli the experiment reads. For a diagonal projection \(C\ne0\) let
+\(\psi_C(x)=\psi(CxC)/\psi(C)\). The observed state for \(m\in\Lset\) is
+\[
+   \rho_m^H=\psi_{C_m}\circ E_H=\psi_{A_m^H},\qquad
+   A_m^H=\one_{\{\pi_m\xi\in H(m)\}} .                              \tag{3}
+\]
+Indeed \(E_H(C_m)=A_m^H/|H(m)|\), since Haar on \(H\) is uniform on the image. Also \(\psi(A_m^H)=|H(m)|/\vph(m)\). Thus the density of (3) is \(h A_m^H/\psi(A_m^H)\).
+
+\subh{Keeping the arrows observable}
+Here is a countable family of faithful clock perturbations extending [21, p.~4]. Fix \(q>1\) rational. Split \(P_q\) into strips \(P=P_q\one_{[j\log q,(j+1)\log q)}(K)\), \(j\ge1\), dropping null pieces. Put \(v=w_q P\) and \(Q=vv^*\). The target lies one strip lower, so \(PQ=0\). Define
+\[
+        b=1-P-Q+(P-Q+v+v^*)/\sqrt{2},
+        \qquad \rho_{q,j}(x)=\psi(bxb).
+\]
+The operator \(b\) is a self-adjoint unitary fixed by every arithmetic expectation. Its state is unchanged by precomposing with \(E_H\). On the two corners the two diagonal densities of \(\psi\) are \(hP\) and its transported multiple \(q^{-1}v hP v^*\). Matrix multiplication gives
+\[
+        Q d_{\rho_{q,j}} P=\tfrac12(1-q^{-1})v hP.                \tag{4}
+\]
+All these states have finite entropy relative to the trace. For (3) this follows from (1) and independence of the directions. For \(\rho_{q,j}\) it follows by unitary conjugation.
+
+\panel{\topic{The experiment}Use \(\tau,\psi\), the \(\rho_{q,j}\) and the \(\rho_m^H\) for \(m\in\Lset\). The clock and arrow part is common to every \(H\). Only the observations in (3) depend on the chosen moduli and their measured outputs. One may replace each (3) by its equally weighted mixture with \(\psi\) to obtain a faithful family.}
+
+\newpage
+\heading{08}{The least sufficient algebra}{THE UNIVERSAL PROPERTY FOR ANY SET OF RESOLUTIONS}
+Define a closed subgroup directly from the recorded finite images,
+\[
+                   \hull=\bigcap_{m\in\Lset}\pi_m^{-1}(H(m)).
+                                                                    \tag{5}
+\]
+The empty intersection is \(U\). This is the largest subgroup with the indicated images. It contains \(H\) and has the same projections on the list.
+
+\panel{\topic{Minimal sufficiency theorem}A unital von Neumann subalgebra \(B\subseteq R\) is sufficient for the experiment of page 7 exactly when
+\[
+                             N_{\hull}\subseteq B .                \tag{6}
+\]
+Every such \(B\) is invariant under modular time and admits a single recovery preserving the two reference states. The least sufficient algebra is \(N_{\hull}\).}
+
+\subh{Necessity}
+By page 6, sufficiency forces \(h\) and each clock density to be affiliated with \(B\). To use (4) one must first obtain the source and target projections, which depend on the arrow domain. Let \(I_j=\one_{[j\log q,(j+1)\log q)}(K)\). These strips already lie in \(B\). Since the off-diagonal block of the perturbed density is entirely supported on \(Q,P\),
+\[
+        I_{j-1}\,d_{\rho_{q,j}}\,I_j
+                     =\tfrac12(1-q^{-1})v hP .
+\]
+It is bounded on the strip. Right multiplication by the bounded \(h^{-1}\) recovers \(v\). Summing the pieces recovers every \(w_q\), using adjoints for \(q<1\). Hence \(A\subseteq B\), and page 4 gives \(B=N_J\) for some closed subgroup \(J\).
+
+For each \(m\in\Lset\), the density in (3) forces \(A_m^H\in N_J\). The stabilizer of this projection is exactly \(\pi_m^{-1}(H(m))\). Indeed every residue has positive probability and translation preserves a subgroup precisely for elements of the subgroup. Thus \(J\subseteq\hull\), proving (6).
+
+\subh{Sufficiency}
+The algebra \(N_{\hull}\) contains the entire common algebra \(A\) and all recorded projections by (5). All test densities are affiliated with it. Equation (2) recovers the experiment there and in every larger algebra. \markend
+
+\newpage
+\heading{09}{Why the minimum is independent}{THE PRODUCT IS DERIVED FROM THE EXPERIMENT}
+Use the list \(\Lset_1=\{p^a:p\text{ prime},\ a\ge1\}\). These are precisely the moduli \(m\ge2\) for which \(\Z/m\Z\) has no nontrivial idempotent. Thus the list can be specified using just the indecomposable finite residue rings. No probability distribution coupling separate primes is specified.
+
+\panel{\topic{Independence theorem}For \(P=\prod_p H_p\) we have
+\[
+ H[\Lset_1]=P,\qquad
+ N_P=\bigvee_p N_{\,H_p\times\prod_{\ell\ne p}U_\ell}
+                 =\min\{B:B\text{ sufficient for }\Lset_1\}.       \tag{7}
+\]
+In particular the original arithmetic expectation has minimal sufficient range for its one-prime outputs exactly when it uses independent unit multipliers.}
+
+Indeed for a given \(p\), all congruences at \(p^a\) recover exactly \(H_p\), since that image is compact and hence closed. Intersecting the resulting conditions gives \(P\). For the join, any upper bound of the individual algebras contains \(A\). By the order correspondence its group lies in their intersection, which is \(P\). Equation (6) proves the minimum. Haar measure on \(P\) is product Haar, and equality \(N_H=N_P\) forces \(H=P\). \markend
+
+\subh{A universal property of expectations}
+Suppose the observed outputs (3) at every prime power are fixed, without specifying the rest of the law. For every arithmetic expectation \(F\) with those outputs,
+\[
+                       F E_P= E_P F=E_P .                          \tag{8}
+\]
+Indeed the outputs determine every \(H_p\), so the group of \(F\) lies in \(P\). The map \(E_P\) itself has the required outputs. Equations (8) characterize it uniquely among these expectations by applying them in both directions to two proposed minima. Passing to the minimum twice changes nothing.
+
+For any list \(\Lset\) the minimum is unchanged if one adds moduli whose tests already follow from (5). With the empty list the minimum is \(A\). With all moduli the minimum is \(N_H\), because all finite images determine the closed subgroup \(H\). Thus the same sufficiency principle can retain very different amounts of joint information.
+
+\newpage
+\heading{10}{One faithful input for the whole experiment}{PACKING THE ARROWS AND THE RESIDUES INTO ONE DENSITY}
+The preceding family is convenient for interpretation. Its sufficient algebras can also be recovered using \(\tau,\psi\) and a single additional state after the channel. This state can be prepared without knowing \(H\).
+
+\subh{A bounded arithmetic observable}
+Take the trace shell probabilities \(t_n\) from (1). Define
+\[
+\begin{split}
+  G&=\sum_{\substack{a>b\ge1\\(a,b)=1}} t_a t_b
+                 \big(w_{a/b}+w_{a/b}^*\big),\\
+  L_{\Lset}&=\sum_{m\in\Lset}S_m C_m,\qquad
+  g_{\Lset}=1+G+L_{\Lset}.
+\end{split}                                                        \tag{9}
+\]
+The first series is norm convergent, since
+\[
+       \|G\|\le 2\sum_{a>b} t_a t_b=1-\sum_n t_n^2<1 .
+\]
+The second sum is a projection in the strong topology, by the disjoint depth shells. In particular \(c1\le g_{\Lset}\le3\,1\) with \(c=\sum_n t_n^2>0\).
+
+\panel{\topic{Preparation and output}Normalize by
+\[
+          Z_{\Lset}=\psi(g_{\Lset})
+                 =1+\sum_{m\in\Lset} b_m/\vph(m).
+\]
+Use the faithful state \(\eta_{\Lset}\) with trace density \(h^{1/2} g_{\Lset} h^{1/2}/Z_{\Lset}\). Its output \(\eta_{\Lset}^H=\eta_{\Lset}\circ E_H\) has density
+\[
+    \frac{h^{1/2}}{Z_{\Lset}}\left(1+G+
+          \sum_{m\in\Lset} S_m\,\frac{A_m^H}{|H(m)|}\right)h^{1/2}. \tag{10}
+\]}
+
+The identity coefficient of \(G\) vanishes. Formula (10) follows from \(A\)-bimodularity, first truncating \(h\) and then passing in trace \(L^1\). The output density lies between \(c h/Z_{\Lset}\) and \(3h/Z_{\Lset}\). Therefore its relative entropy against \(\psi\) is finite by operator monotonicity of the logarithm. Its expectation of \(|\log h|\) is finite by (1).
+
+The formula uses the arithmetic shell weights as a convenient choice. Any absolutely summable real coefficients on the positive frequencies with no zeros and twice the sum of absolute values less than one give the same test.
+
+\newpage
+\heading{11}{Two relative-entropy equalities suffice}{THE SPECTRAL SEPARATION OF THE MEASUREMENTS}
+For brevity set \(\eta=\eta_{\Lset}^H\). Let \(B\subseteq R\) be any unital von Neumann subalgebra.
+
+\panel{\topic{Two tests}The containment \(N_{\hull}\subseteq B\) is equivalent to the simultaneous equalities
+\[
+\begin{aligned}
+       \Ent(\psi\Vert\tau)&=\Ent(\psi_B\Vert\tau_B),\\
+       \Ent(\eta\Vert\psi)&=\Ent(\eta_B\Vert\psi_B).
+\end{aligned}                                                       \tag{11}
+\]
+Consequently \(\tau,\psi,\eta\) have exactly the same sufficient algebras as the countable family of page 7.}
+
+\subh{Proof}
+The first equality puts \(h\) in the affiliated operators of \(B\), so \(B\) is invariant under \(\sigma^\psi\). The second equality puts the density of \(\eta\) there as well, by (2). Because \(h^{-1/2}\) is bounded, we can recover the bounded observable
+\[
+         Y=Z_{\Lset}\, h^{-1/2}d_\eta h^{-1/2}
+            =1+G+\sum_{m\in\Lset}S_m A_m^H/|H(m)|\in B .
+\]
+For \(q=a/b>1\) in lowest terms take the average
+\[
+       \lim_{T\to\infty}\frac1{2T}\int_{-T}^T
+                q^{it}\sigma^\psi_t(Y)\,dt=t_at_b\,w_q .
+\]
+Each coefficient of (9) has a different modular frequency, while the residue sum has frequency zero. Termwise averaging is valid in norm by absolute convergence. This places all \(w_q\), and hence \(A\), in \(B\).
+
+Now \(B=N_J\) for some \(J\) by page 4. Subtract \(1+G\) and cut by \(S_m\). The stabilizer of \(S_m A_m^H\) is still \(\pi_m^{-1}H(m)\), since \(S_m\) has positive measure and the angular variable is Haar at that depth. Therefore \(J\subseteq\hull\). Conversely \(N_{\hull}\) contains all the required densities as affiliated operators. Apply (2) again. \markend
+
+The criterion concerns exact equality. Small entropy errors need not resolve tiny coefficients or deep shells. Page 18 quantifies that limitation.
+
+\newpage
+\heading{12}{The entropy of a hidden relation}{ONE FINITE MODULUS GIVES AN EXACT DEFECT}
+Write \(P=\prod_pH_p\), \(P(m)=\pi_m P\). The subgroup \(H(m)\) has all the given one-prime projections. Its index inside their product is the positive integer
+\[
+            d_m=[P(m):H(m)]
+             =\frac{\prod_{p^a\Vert m}|H(p^a)|}{|H(m)|}.
+\]
+
+\panel{\topic{Three readings of the same number}Let \(\mu_m\) be uniform on \(H(m)\), with one-prime marginals \(\mu_{p^a}\). Then
+\[
+\begin{aligned}
+ \log d_m
+   &=\Ent\left(\mu_m\ \Big\Vert\!
+                      \bigotimes_{p^a\Vert m}\mu_{p^a}\right)\\
+   &=\Ent(\rho_m^H\Vert \rho_m^P)\\
+   &=\Ent(\rho_m^H\Vert\psi)
+             -\sum_{p^a\Vert m}\Ent(\rho_{p^a}^H\Vert\psi).
+\end{aligned}                                                       \tag{12}
+\]
+The last line uses only entropy readings on the original arithmetic algebra. It needs no independently prepared product output.}
+
+\subh{Proof}
+On the support of \(\mu_m\) its likelihood ratio to the product of its marginals is \(d_m\). The projections in (3) satisfy \(A_m^H\le A_m^P\), with probability ratio \(\psi(A_m^P)/\psi(A_m^H)=d_m\). Their conditional densities commute with \(h\), so the second relative entropy is the same logarithm. Finally
+\[
+       \Ent(\rho_m^H\Vert\psi)=\log\vph(m)-\log|H(m)|.
+\]
+Euler's function multiplies over relatively prime factors, giving the last identity. \markend
+
+\subh{Every failure has a finite witness}
+If every \(d_m=1\), the closed subgroups \(H\) and \(P\) have the same image at every modulus, hence coincide. If one differs, its logarithm is at least \(\log2\). For \(m\mid n\), projection maps \(P(n)/H(n)\) onto \(P(m)/H(m)\). Therefore \(d_m\mid d_n\).
+
+The first line of (12) is the total correlation of the finite output law. The second is the loss in recovering \(\rho_m^H\) through the smaller algebra, because \(\rho_m^H\circ E_P=\rho_m^P\). The third makes the loss a failure of additivity of observed entropy prices.
+
+\newpage
+\heading{13}{The index of the sufficient inclusion}{A NONCOMMUTATIVE INTERPRETATION OF THE ENTROPY DEFECT}
+Set \(M=N_H,\ B=N_P,\ F=E_P|_M\). The quotient group \(P/H\) acts on \(M\) because \(U\) is abelian. Its Haar average is \(F\) and its fixed algebra is \(B\). Put \(d=[P:H]\), using \(+\infty\) for infinite index. Write
+\[
+ \operatorname{Ind}_{\PP}(F)
+  =\left(\sup\{\lambda\ge0:F(x)\ge\lambda x\ \text{for every }x\in M_+\}\right)^{-1}
+\]
+for the probabilistic index of Pimsner and Popa [PP].
+
+\panel{\topic{Index and entropy theorem}Over all normal states \(\theta\) of \(M\),
+\[
+\begin{split}
+       \sup_m d_m&=d=\operatorname{Ind}_{\PP}(F),\\
+       \sup_\theta\Ent(\theta\Vert\theta|_B\circ F)&=\log d .
+\end{split}                                                        \tag{13}
+\]
+The upper bounds, when finite, apply to arbitrary noncommuting states. Commuting angular observations already give sharp lower bounds.}
+
+\subh{Proof}
+Every finite quotient on page 12 is a quotient of \(P/H\). Conversely a finite list of distinct cosets in \(P/H\) stays distinct in some finite quotient. For each pair their ratio is outside the closed \(H\), hence separated at a finite modulus. Take the least common multiple of those moduli. This proves \(\sup_m d_m=d\).
+
+If \(d\) is finite, \(F\) averages \(d\) automorphisms including the identity, so \(F(x)\ge x/d\) for \(x\ge0\). Dually \(\theta|_B\circ F\ge\theta/d\). Relative entropy is at most \(\log d\) by monotonicity of the operator logarithm, or the domination bound for relative entropy [R].
+
+For each \(m\), the projection \(A_m^H\in M\) satisfies \(F(A_m^H)=A_m^P/d_m\). Compressing to \(A_m^H\) forces \(\lambda\le 1/d_m\). The state \(\theta=\rho_m^H|_M\) attains \(\log d_m\) since its density and the recovered density are both affiliated with \(M\), and (12) applies there. Taking suprema proves both formulas. \markend
+
+Identical arguments apply to \(N_J\subseteq N_H\) for any closed \(J\supseteq H\), using \([J:H]\).
+
+\newpage
+\heading{14}{Can a different recovery do better?}{AN EXACT MINIMAX THEOREM}
+Let a recovery \(\rec\) send states of \(B\) back to states of \(M\), by the predual of any normal unital completely positive map \(M\to B\). The natural recovery is \(\rec_F(\nu)=\nu\circ F\). On the two reference states it is also the recovery fixed by modular sufficiency. Use the predual norm for state differences.
+
+\panel{\topic{Optimal worst-case errors}
+\[
+\begin{aligned}
+ \inf_{\rec}\sup_\theta\Ent(\theta\Vert\rec(\theta|_B))&=\log d,\\
+ \inf_{\rec}\sup_\theta\tfrac12\|\theta-\rec(\theta|_B)\|&=1-1/d .
+\end{aligned}                                                       \tag{14}
+\]
+Here \(1/\infty=0\). Both infima are achieved by \(\rec_F\). The suprema are over all normal states on \(M\), beyond the sufficient family of page 7.}
+
+\subh{Upper bounds}
+Use (13) for entropy. For finite \(d>1\) the recovered state is the mixture of \(\theta\) with weight \(1/d\) and a state of weight \(1-1/d\). This bounds the half norm by \(1-1/d\). The case \(d=1\) is exact recovery. For infinite index the universal half-norm bound is one.
+
+\subh{A finite family that no recovery can separate}
+Fix \(m\). The \(d_m\) cosets of \(H(m)\) inside \(P(m)\) define disjoint nonzero projections \(e_i\in M\) by taking the corresponding events for \(\pi_m\xi\). They sum to \(A_m^P\). The states \(\theta_i=\psi_{e_i}|_M\) restrict identically to \(B\). Indeed the action of \(P\) permutes the cosets transitively, preserves \(\psi\) and fixes \(B\).
+
+Every recovery therefore returns one common state \(\nu\). Some \(i\) has \(\nu(e_i)\le1/d_m\). The binary measurement of \(e_i\) gives
+\[
+ \Ent(\theta_i\Vert\nu)\ge-\log\nu(e_i)\ge\log d_m,\qquad
+ \tfrac12\|\theta_i-\nu\|\ge1-\nu(e_i)\ge1-1/d_m.
+\]
+Taking the supremum over \(m\) proves (14). The argument only uses that the recovery assigns a common output to identical data. \markend
+
+A nontrivial lost relation therefore gives worst-case entropy cost at least one bit and half-norm error at least \(1/2\).
+
+\newpage
+\heading{15}{The two arithmetic sign averages}{THE DISTINCTION BETWEEN SUFFICIENT AND MINIMAL SUFFICIENT}
+The rational units \(H=\Q\cap U=\{1,-1\}\) act by a common sign at every finite place. The product of their local images is \(P=\{u\in U:u^2=1\}\), since each \(\Z_p\) is a domain. Haar on the latter gives independent fair signs. These are the two conditional expectations of [23, p.~24].
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{cosets.pdf}
+\end{center}
+
+At \(m=15\), \(H(15)=\{1,14\}\) and \(P(15)=\{1,4,11,14\}\). The two \(H(15)\)-cosets inside \(P(15)\) are \(\{1,14\}\) and \(\{4,11\}\). The projection testing whether the signs agree belongs to \(N_H\). Averaging over \(P\) replaces its indicator by \(1/2\) on these four residues.
+
+\subh{Compute the defect from the state}
+For the shared sign the relative entropy of (3) against \(\psi\) is zero at \(3\), \(\log2\) at \(5\), and \(\log4\) at \(15\). The difference is \(\log2\). For the independent signs the first two readings are the same and the third is \(\log2\), so the difference vanishes.
+
+\panel{\topic{Every local experiment agrees}Both expectations give exactly the same state \(\eta_{\Lset_1}^H\) in (10). Both ranges pass (11). The independent range is the unique least one. The correlated range remembers an extra bit already at \(15\).}
+
+On \(k\) distinct odd primes the shared sign has \(d_m=2^{k-1}\). Thus \([P:H]\) is infinite. The one-bit difference in the first example grows without bound even though no one-prime test ever sees a change. At the prime two, distinguishing the two signs requires at least modulus four.
+
+\newpage
+\heading{16}{When every pair of primes agrees}{HIGHER ORDER DEPENDENCE AND THE FAMILY OF SUFFICIENT ALGEBRAS}
+For \(r\ge1\), let \(\Lset_r\) contain all moduli supported on at most \(r\) distinct primes. Denote the corresponding subgroup in (5) by \(H^{[r]}\). It is determined by all \(r\)-prime marginal observations, at arbitrary local precision.
+
+\panel{\topic{A nested family}
+\[
+ N_P=N_{H^{[1]}}\ \subseteq\ N_{H^{[2]}}\ \subseteq\cdots
+                     \subseteq N_H,\qquad
+           \bigvee_{r\ge1}N_{H^{[r]}}=N_H .
+\]
+The information still missing at stage \(r\) has worst-case recovery cost \(\log[H^{[r]}:H]\).}
+
+The groups decrease and intersect in \(H\), since every integer has finite support. Apply the order correspondence on page 4 to the join. The cost follows from pages 13--14 with \(H^{[r]}\) in place of \(P\). This statement takes the global subgroup in (5) before reducing to a finite level.
+
+\subh{A single relation on \(k\) primes}
+Choose \(k\ge3\) distinct odd primes \(p_1,\ldots,p_k\). Let \(P\) consist of all sign choices there and the identity elsewhere. Define the closed subgroup
+\[
+       H=\{(\epsilon_i)_{i=1}^k\in P:
+                       \epsilon_1\epsilon_2\cdots\epsilon_k=1\}.
+\]
+Every proper subset of the signs is uniform and independent under Haar on \(H\). To extend a choice on a proper subset, freely choose all but one remaining sign, then solve for the last sign. The number of extensions is constant. Higher digits cannot help, because each sign is a single fixed local unit.
+
+Thus \(H^{[r]}=P\) for \(1\le r<k\) and \(H^{[k]}=H\). At the first modulus seeing all \(k\) places the defect is \(\log2\). For \(k=3\) use \(3,5,7\). Every one-prime and two-prime experiment is identical to the independent one. Modulus \(105\) sees the missing bit.
+
+\subh{A comparison with shared signs}
+Shared signs on the same finite set are determined by all their pairs. In that example \(H^{[2]}=H\) even though the one-prime deficit is \((k-1)\log2\). The number of primes needed to witness a relation and its information cost measure different features.
+
+\newpage
+\heading{17}{One state measures the entire defect}{USING THE ARITHMETIC SHELL MASSES AS WEIGHTS}
+A separate construction makes (12) a single relative entropy. On shell \(n\) prepare the unit direction at residue \(1\bmod n\). Put \(G_1=\{1\}\), \(C_1=1\), \(\vph(1)=d_1=1\). Define the normal state \(\zeta\) by
+\[
+                  d_\zeta=h\sum_{n\ge1}\vph(n) S_n C_n .
+\]
+It is normalized since directions are uniform at every depth. Each shell has unchanged mass \(b_n\). The input is determined by the window and the reference unit. It does not depend on the expectation being tested.
+
+\subh{Outputs and relative entropy}
+Write \(\zeta^J=\zeta\circ E_J\). The density on shell \(n\) becomes \(hS_n A_n^J\,\vph(n)/|J(n)|\). Relative entropy of two of these states with nested subgroups splits as a sum over disjoint shells, because they agree on the shell masses and the densities are diagonal.
+
+\panel{\topic{An intrinsic weighted test}
+\[
+ \begin{aligned}
+ \Delta(H)&:=\Ent(\zeta^H\Vert\zeta^P)
+                 =\sum_{n\ge1}b_n\log d_n\\
+           &=\Ent(\zeta^H\Vert\psi)-\Ent(\zeta^P\Vert\psi).
+ \end{aligned}                                                       \tag{15}
+\]
+This number is finite, nonnegative, and zero exactly for independent Haar multipliers. It is the loss on the state \(\zeta^H\) when restricting from \(N_H\) to \(N_P\) and recovering by \(E_P\).}
+
+Indeed \(0\le\log d_n\le\log\vph(n)\le\log n\) and \(\sum b_n\log n<\infty\) by (1). Every \(b_n\) is positive. Thus (15) vanishes exactly when all finite defects vanish. The second expression follows by averaging (12) over the shells. One can compute it from the measured local and joint prices on the last line of (12), without implementing the smaller channel.
+
+\subh{Three different uses of entropy}
+Equation (11) detects whether a proposed algebra is sufficient. Equation (13) measures the worst information loss from using the minimum. Equation (15) is the loss on a particular state. For the shared sign on infinitely many primes (13) is infinite while (15) is finite.
+
+\newpage
+\heading{18}{What finite precision can certify}{LOCAL GAPS AND A FAILURE OF UNIFORM STABILITY}
+For conditional expectations the finite defects are logarithms of integers. This gives a resolution certificate for the weighted test. For any \(M\ge2\),
+\[
+                  \Delta(H)< b_M\log2
+          \quad\Longrightarrow\quad d_m=1\quad(1\le m\le M).       \tag{16}
+\]
+Indeed \(b_m\) is decreasing by (1), so one violating modulus would contribute at least the threshold. In particular the single-modulus implication holds with \(M=m\). Equation (16) concerns only those reductions. Combining small primes into a large composite can reveal new information.
+
+\subh{Certified truncation}
+Let \(Z_M=\sum_{n\le M}\log(1+1/n)/L_n\) and \(A_M=\sum_{n\le M}\log(1+1/n)\log d_n/L_n\). The elementary estimate \(L_n\ge 2^n/(n+1)\) follows since all \(\binom nk\) divide \(L_n\). For each prime, the valuation formula for the binomial coefficient is a sum of at most \(\lfloor\log_p n\rfloor\) nonzero terms, each at most one. At least one coefficient reaches \(2^n/(n+1)\).
+
+Consequently \(\log(1+1/n)/L_n\le2\cdot 2^{-n}\). Bound \(\log d_n\) by \(n\) and sum the geometric tails to obtain
+\[
+       \frac{A_M}{Z_M+2^{1-M}}
+            \le \Delta(H)\le
+              \frac{A_M+(M+2)2^{1-M}}{Z_M}.                        \tag{17}
+\]
+These are analytic tail bounds. Outward rounding is also needed to turn a numerical implementation into rigorous floating-point intervals.
+
+\panel{\topic{No uniform converse}Use a common sign only on \(3\) and a varying odd prime \(\ell>3\), fixing all other coordinates. Its product hull has index two over the group. Then
+\[
+            \Delta(H)=(\log2)\sum_{3\ell\mid n} b_n
+                             \longrightarrow0 \qquad(\ell\to\infty).
+\]
+The worst-case loss is always \(\log2\), and the optimal worst-case half-norm error remains \(1/2\).}
+
+For \(\ell=5\) the first difference occurs in shell 15. Numerically \(\Delta(H)\simeq1.28166624\cdot10^{-7}\) nats, despite a full bit of worst-case loss.
+
+\newpage
+\heading{19}{When local data force a unique global law}{EXACTLY WHICH PRIME GROUPS CAN SHARE A QUOTIENT?}
+Minimal sufficiency always gives a preferred extension of local Haar laws. In some cases there is only one possible arithmetic expectation with those local laws, even if minimality is never requested.
+
+Fix closed subgroups \(J_p\le U_p\), and let \(\Sigma_p\) be the set of rational primes \(\ell\) dividing \(|\pi_{p^a}J_p|\) for some \(a\ge1\). The prime \(\ell\) describes the order of a finite group. It may differ from its place \(p\).
+
+\panel{\topic{Uniqueness criterion}Every closed subgroup \(H\le\prod_p J_p\) projecting onto each \(J_p\) equals the full product if and only if the sets \(\Sigma_p\) are pairwise disjoint.}
+
+\subh{Proof}
+If the sets are disjoint, the local image orders at any finite modulus are pairwise coprime. Each divides the order of \(H(m)\) by surjectivity. Their product must divide it too, so the image is the full product. This holds for all moduli. Closedness gives the result.
+
+Suppose two sets share \(\ell\). There are continuous surjections \(\chi_p:J_p\to\Z/\ell\Z\) and \(\chi_q:J_q\to\Z/\ell\Z\), since each has a finite abelian image of order divisible by \(\ell\). Impose just
+\[
+                          \chi_p(u_p)=\chi_q(u_q) .
+\]
+The resulting subgroup is closed of index \(\ell\) in the product. It still projects onto each factor, since either of the two constrained values can be matched by the other. Its Haar law has the same local laws and a hidden relation costing \(\log\ell\). \markend
+
+\subh{An example beyond signs}
+At \(7\) and \(13\) take the inverse images of the groups generated by \(2\bmod7\) and \(3\bmod13\), each of order three. Leave the remaining places unrestricted. Require the two exponents modulo three to agree. At modulus \(91\) only
+\[
+                     (1,1),\quad(2,3),\quad(4,9)
+\]
+remain from nine possible pairs. The loss is \(\log3\). Thus the one-bit lower bound does not mean all costs are integer multiples of one bit.
+
+\newpage
+\heading{20}{Independence from the first residue fields}{AN ORDINARY SUFFICIENCY THEOREM WITHOUT MINIMIZATION}
+Can the coprime case on page 19 arise directly from the ad\`eles? In the first shell define
+\[
+ B_{p,r}=S_1\one_{\{y_p\equiv r\bmod p\}},\qquad
+ \omega_{p,r}=\psi_{B_{p,r}},\qquad \omega_*=\psi_{S_1}.
+\]
+These are the elementary residue states of [20, p.~9] and [21, p.~11]. Both the divisibility event \(r=0\) and the unit event \(r=1\) have conditional mass \(1/p\). Their relative entropy against \(\omega_*\) is \(\log p\).
+
+\panel{\topic{First residue theorem}For an arithmetic expectation \(E_H\), put \(B=N_H\). The following statements are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item For each prime, restricting \(\omega_{p,1},\omega_*\) to \(B\) loses less than one bit of their relative entropy.
+\item The restriction is sufficient for \(\omega_*\) and all \(\omega_{p,1}\).
+\item Every \(H_p\) lies in \(U_p^1=\ker(U_p\to\mathbb F_p^\times)=1+p\Z_p\).
+\end{enumerate}
+Every one of these conditions forces \(H=\prod_p H_p\). No minimality condition is required.}
+
+\subh{Proof}
+The output of the unit event is uniform on \(|H(p)|\) residue classes in the first shell. Its recovered density is the conditional density of their union, while \(\omega_*\) is unchanged. Computing in the subalgebra therefore gives
+\[
+  \Ent((\omega_{p,1})_B\Vert(\omega_*)_B)=\log p-\log |H(p)|.       \tag{18}
+\]
+A loss strictly below \(\log2\) forces \(|H(p)|=1\). Conversely trivial residue action fixes each input projection. The common recovery via \(E_H\) then proves sufficiency, which implies no loss by data processing.
+
+Finally \(U_p^1\) has image of order \(p^{a-1}\) modulo \(p^a\), including at \(p=2\). Every subgroup therefore has only \(p\)-power orders at its own place. Page 19 applies. \markend
+
+The same conclusion holds if the observed price for \(r=1\) equals that for \(r=0\) at every prime. Unit multiplication always fixes the divisibility event. Thus preserving the equality of two translated prices suffices.
+
+\newpage
+\heading{21}{How much residue information is necessary?}{THE SHARPNESS OF THE SUFFICIENCY HYPOTHESIS}
+The fields \(\mathbb F_p\) are the canonical simple quotients of the local integer rings. Their appearance on page 20 is independent of a choice of precision scale or of particular joint tests. Any nonzero reference residue at each prime works, since the multiplicative action on nonzero residues is free.
+
+\subh{The minimum and the larger sufficient algebras}
+Put \(U^1=\prod_p U_p^1\). Among arithmetic expectations sufficient for the first residue observations, the least range is \(N_{U^1}\). Indeed (18) gives \(H\subseteq U^1\), and \(U^1\) itself fixes the observations. The same minimum among arbitrary algebras results after including the reference states and arrows of page 7. This follows either by repeating (6) with first-shell events or by taking \(H=\{1\}\) and the list of primes.
+
+There are many larger sufficient ranges. Every one whose algebra contains \(A\) is \(N_{\prod H_p}\) with \(H_p\le U_p^1\). Thus independence is forced throughout this class even though the amount of local averaging is undetermined.
+
+\panel{\topic{No odd place may be omitted}Suppose the first residue at one odd prime \(q\) is left untested. Use a shared fair sign at \(2\) and \(q\), fixing all other places. This arithmetic expectation retains every tested first residue. At two, both signs are \(1\bmod2\). Yet at \(4q\) its image has order two inside a product of order four.}
+
+The same example has loss exactly one bit at \(q\). Thus weakening the strict bound in statement 1 of page 20 to a non-strict bound of one bit would invalidate the implication. The measurement at \(2\) itself adds no constraint.
+
+\subh{Why the existing divisibility tests do not imply (18) with zero loss}
+The price \(\log m\) in [21, p.~3] uses \(S_1\one_{m\Zh}(y)\). All \(E_H\) fix this projection, including the shared sign. For a nonzero residue the arithmetic geometry supplies the test, but its preservation is a separate property of an operation. The common sign fixes the trace, the state, every rational arrow and the modular rotation experiments, and still erases one bit at every odd prime.
+
+Thus the first residue theorem selects independence for observers sufficient for those existing residue states. The reference pair and the rational arrows alone do not force such sufficiency.
+
+\newpage
+\heading{22}{Why idempotence matters}{ARITHMETIC CHANNELS OUTSIDE THE CLASS OF EXPECTATIONS}
+Let \(\mu\) be an arbitrary Borel probability on \(U\), and \(T_\mu=\int\beta_u\,d\mu(u)\). Such a channel still fixes the arrows and preserves \(\tau,\psi\). Note 23 shows that this describes all normal unital completely positive maps with those properties.
+
+\subh{What the minimum detects}
+Let \(\mu_m\) denote the residue law of \(u\). The trace density for \(\psi_{C_m}\circ T_\mu\) is
+\[
+                 h\,\vph(m)\,\mu_m\big((\pi_m\xi)^{-1}\big).
+\]
+The inverse comes from evaluating the pushforward on the identity residue. For Haar measures on subgroups it makes no difference. The stabilizer of this function under \(U\) is the preimage of the group of translations preserving the probability vector \(\mu_m\). Consequently the proof on page 8 still gives a minimum, with the translation stabilizers in place of \(H(m)\) in (5). This statistic retains the locations of equalities forced by symmetry. Different nonsymmetric laws can have the same trivial stabilizers.
+
+\panel{\topic{A counterexample inside the principal units}Take \(u_3=4\), \(u_5=6\), \(u_p=1\) elsewhere and let
+\[
+                      T=\tfrac12(\id+\beta_u).
+\]
+It fixes every first residue state, every arrow and both functionals. At moduli \(9\) and \(25\) each local multiplier is a fair choice between two units. The joint law supports only \((1,1)\) and \((4,6)\). It loses one bit of independence at \(225\).}
+
+The channel is not idempotent. The square gives positive mass to \(u^2\), distinct from both original multipliers modulo \(225\). Uniform selection from the two-element support does not give Haar measure on a subgroup. This example also has dyadic weights, so merely requiring dyadic entries would leave it available.
+
+\subh{Which entropy test survives?}
+For any law, total correlation \(\Ent(\mu_m\Vert\bigotimes_{p^a\Vert m}\mu_{p^a})\) still equals the joint price minus the sum of the marginal prices. This follows by expanding the classical entropies of the displayed densities. Vanishing at every modulus is equivalent to product law. Positive values can now approach zero continuously. For instance take a common sign with vanishingly small probability of negation at two odd primes.
+
+\newpage
+\heading{23}{What changes for ATG tensor maps?}{INDEPENDENCE, DYADIC HEIGHT AND THE TRANSVERSE METRIC}
+On a fixed finite residue space the unit expectation is a stochastic matrix averaging the permutations given by \(H(m)\). The column of the identity input is uniform on \(H(m)\). The matrix is a tensor product over the prime powers precisely when \(H(m)=P(m)\). Necessity follows from the identity column. Sufficiency follows by independent local averaging. This agrees with the replicated joint-kernel criterion of [23, p.~19].
+
+\panel{\topic{A dyadic consequence}Suppose an arithmetic expectation is sufficient for the first residue fields. If all its finite residue matrices are literally dyadic, then \(H_p=\{1\}\) at every odd prime. Conversely, any closed subgroup acting at two alone has dyadic finite residue matrices and is sufficient for those first residue fields.}
+
+Indeed a finite matrix is dyadic exactly when \(|H(m)|\) is a power of two. Sufficiency follows from averaging that many permutations, and necessity from the identity column. Under page 20 the local orders at an odd prime are also powers of that prime. Only order one is possible at every precision. At two all finite unit groups have order a power of two and the first residue is fixed. \markend
+
+At any fixed modulus, tensor powers of such a map have entries of magnitude at most one and denominator exponent at most \(n\log_2|H(m)|\). This gives the required linear height for those repetitions. Conversely an odd prime in the order at a fixed modulus persists in the denominators of the identity column of every tensor power. This concerns exact maps. The ATG comparison allows changing approximants with the requested accuracy [22, pp.~19--20].
+
+\subh{A metric interpretation of the test}
+On the first shell, the transport metric of [20, pp.~8--9] on the coordinate laws gives the exact displacement
+\[
+           W_1^d(\omega_{p,1},\omega_{p,1}\circ E_H)
+               =\frac{1-1/|H(p)|}{1+\log p}.
+\]
+Indeed, mass \(1-1/|H(p)|\) leaves that residue. Every such move costs at least \(1/(1+\log p)\), since the first \(p\)-adic digit differs. This lower bound times the moved mass is attained by keeping the real and other finite coordinates fixed and sampling a uniform local multiplier from the image. Lift the multiplier to a unit. The input is uniform at the other primes, so this gives exactly the output marginal even for a correlated group.
+
+Thus exact retention of these marked points in the space of probability measures gives the same local criterion. Merely contracting distance allows the shared sign, since averages of unit isometries are contractions on measures.
+
+\newpage
+\heading{24}{If only the entropy values are known}{SCALAR CALIBRATION AND A VARIATIONAL FORM OF THE MINIMUM}
+The universal property on page 9 uses output states. Suppose instead that we know only the numbers \(c_{p^a}=\Ent(\rho_{p^a}^H\Vert\psi)\). Assume they are consistent with at least one arithmetic expectation. For any such expectation define
+\[
+       I(E_H)=\Ent(\zeta^H\Vert\psi),\qquad
+       I_0=\sum_{n\ge1} b_n\!\sum_{p^a\Vert n} c_{p^a}.
+\]
+All series converge by the bound on page 17. The empty sum is zero.
+
+\panel{\topic{Scalar variational principle}
+\[
+                 I(E_H)-I_0=\Delta(H)\ \ge\ 0 .                    \tag{19}
+\]
+The minimizers among the calibrated expectations are exactly the independent ones. For fixed local \emph{states} the minimizer is unique and coincides with the least sufficient expectation. For fixed local \emph{values} the minimizer need not be unique.}
+
+Indeed (12) and (15) give (19). Replacing \(H\) by \(\prod_p H_p\) always attains the lower bound with the same calibration. A positive weight on every modulus makes a strict gap whenever even one finite relation is present.
+
+\subh{Where numerical calibration loses information}
+At an odd prime the unit group modulo \(p^a\) is cyclic. Its subgroup of order \(\vph(p^a)e^{-c_{p^a}}\) is unique. At two consider the two subgroups of \(\Z_2^\times\) obtained by taking inverse images under reduction modulo eight of
+\[
+                         \{1,3\}\qquad\text{and}\qquad\{1,7\}.
+\]
+Both surject onto the units modulo four. At every \(2^a\) with \(a\ge3\) their reductions have the same order \(2^{a-2}\). Extend each by the identity at all odd places. They give distinct independent expectations with identical prices for \emph{every} modulus, even with first-field sufficiency and exact dyadic matrices. Their outputs at eight have different supports.
+
+\subh{A scalar test that resolves the ambiguity}
+At \(m=2^a\), mix the two inputs conditioned on angular residues \(1,r\in G_m\) with equal weights. Measure the relative entropy of the output against \(\psi\). It equals \(c_m\) if \(r\in H(m)\) and \(c_m-\log2\) otherwise. Indeed the two output cosets coincide or are disjoint. Running over \(r\) recovers the subgroup using only local entropy readings. This refinement requires no joint observations.
+
+\newpage
+\heading{25}{Do the local expectations commute?}{CONDITIONAL INDEPENDENCE OVER THE COMMON ARITHMETIC ALGEBRA}
+There are two independence questions. Do the individual observed algebras satisfy the usual factorization of conditional averages? Do the multipliers of the original expectation have product law? The first property holds even for the shared sign.
+
+Write \(\mathcal P\) for the set of primes and \(U(I)\) for the subgroup of units equal to one off \(I\subseteq\mathcal P\). Inside \(M=N_H\) consider the observations at \(I\),
+\[
+  B_I=M\cap R^{U(I^c)}=N_{H\,U(I^c)},\qquad
+  F_I=E_{H\,U(I^c)}|_M .
+\]
+In particular \(B_\varnothing=A\), \(B_{\mathcal P}=M\). These expectations preserve the trace and the clock state, so they commute with modular time.
+
+\panel{\topic{Commuting squares}For all sets \(I,J\),
+\[
+               F_I F_J=F_J F_I=F_{I\cap J}.
+\]
+For disjoint \(I,J\) and \(x\in B_I,\ y\in B_J\) this gives
+\[
+               F_\varnothing(xy)=F_\varnothing(x)F_\varnothing(y).
+                                                                    \tag{20}
+\]
+The factorization is over \(A\), which contains the noncommuting arithmetic arrows.}
+
+Indeed the law of the two consecutive averages is Haar on the product of the two compact subgroups. That product equals \(H\,U((I\cap J)^c)\). For (20) apply \(F_I\) to \(xy\), obtaining \(xF_\varnothing(y)\), then apply \(F_\varnothing\). \markend
+
+\subh{The entropy inequality}
+Let \(\theta\) be a normal state on \(M\) with finite entropy against \(\tau|_M\) and finite mean of \(|\log h|\). For an intermediate algebra \(B\) put \(D(B)=\Ent(\theta|_B\Vert\psi|_B)\) and \(D_I=D(B_I)\). Then
+\[
+  D_{I\cup J}-D_I\ \ge\
+  D(B_I\vee B_J)-D_I\ \ge\ D_J-D_{I\cap J}.                        \tag{21}
+\]
+The first inequality is monotonicity. By (2) the middle difference is relative entropy in the join against the state recovered using \(F_I\). On restriction to \(B_J\) that recovered state is \(\theta\circ F_{I\cap J}\), by the commuting square. Apply monotonicity and (2) again.
+
+Thus even these inequalities place no independence requirement on \(H\). Their equality cases depend on which state is tested.
+
+\newpage
+\heading{26}{One state tests every partition}{WHEN THE LOCAL OBSERVATIONS SUFFICE FOR THE JOINT ALGEBRA}
+Let \(\mathcal C\) be any partition of the primes into nonempty blocks. Put
+\[
+  P_{\mathcal C}=\prod_{I\in\mathcal C}\pr_I H,\qquad
+  B_{\mathcal C}^{\rm join}=\bigvee_{I\in\mathcal C} B_I=N_{P_{\mathcal C}} .
+\]
+Here \(\pr_I\) projects onto the places in the block. The join formula follows by intersecting \(H\,U(I^c)\) over the blocks and applying page 4.
+
+Use the \emph{same} state \(\zeta\) of page 17 on \(R\) for every \(H\) and partition. In (21) take \(\theta=\zeta|_M\). Its trace entropy and depth mean are finite by (1) and the bound \(\log\vph(n)\le\log n\).
+
+\panel{\topic{An additivity criterion}The following four properties are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item The relative entropy is additive, \(D_{\mathcal P}=\sum_{I\in\mathcal C}D_I\).
+\item The join is sufficient for \(\zeta|_M,\psi|_M\).
+\item The join is all of \(M\).
+\item \(H=P_{\mathcal C}\), so the multipliers are independent across blocks.
+\end{enumerate}
+In particular, additivity over the individual primes is equivalent to independence. The equality uses only restrictions of two states on the given algebra.}
+
+\subh{Proof}
+Write \(n_I=\prod_{p^a\Vert n,\,p\in I}p^a\). Averaging outside \(I\) erases those unit coordinates in shell \(n\). As in (12),
+\[
+       D_I=\sum_n b_n\log\frac{\vph(n_I)}{|H(n_I)|}.
+\]
+In particular \(D_\varnothing=0\). Summing these nonnegative expressions gives exactly \(D(B_{\mathcal C}^{\rm join})\), since \(P_{\mathcal C}(n)\) is the product of the \(H(n_I)\). Therefore
+\[
+ D_{\mathcal P}-\sum_{I\in\mathcal C}D_I
+       =\sum_n b_n\log[P_{\mathcal C}(n):H(n)].                     \tag{22}
+\]
+The left side is the entropy loss on restriction to the join. It vanishes precisely for sufficiency by (2), since the canonical recovery already preserves \(\psi\). The right side vanishes precisely for equality of the two groups by positivity of every shell weight and closedness. Page 4 gives the algebra equality. \markend
+
+For a two-block split the second inequality in (21) is always sharp on this state. The first is sharp precisely when the split is independent. The commuting square alone misses this distinction.
+
+\newpage
+\heading{27}{What the geometry determines}{THREE EXPERIMENTS AND THREE DIFFERENT ANSWERS}
+\subh{Only the two reference states}
+The least sufficient algebra for \(\tau,\psi\) alone is \(W^*(K)\) by (2). This abelian algebra measures real depth. If the canonical arrow experiments are kept as well, the least sufficient algebra becomes \(A=R^U\). It averages over every unit and therefore erases all angular information. Any \(N_H\) retains these same experiments.
+
+\subh{A calibrated experiment at each prime}
+Given the one-prime outputs of an arithmetic expectation, the least sufficient extension is determined by (7) or (11). It uses precisely the product of the measured local laws. It can be constructed by generating an algebra from the local sufficient algebras over their common arithmetic part \(A\). Page 26 also detects it by entropy additivity on one state. Every family of closed \(H_p\le U_p\) has this extension.
+
+Admitting every joint measurement instead recovers the original \(H\). The two choices agree exactly for independent laws. Coprime local group orders are the exact condition for unique extension even before taking a minimum.
+
+\subh{The original first residue states}
+Retaining the price of \(1\bmod p\) relative to the whole first shell at each odd prime forces the local groups into the principal units. All sufficient arithmetic expectations then factor across primes. In this experiment there is no need to impose a product rule or require minimality. The probes already occur in the ad\`ele geometry.
+
+\panel{\topic{Answer to the selection question}Modular sufficiency gives a universal construction of the independent expectation from specified local data. The first residue fields supply a particularly small experiment for which ordinary sufficiency itself forces independence. The arithmetic state does not oblige an operation to retain those observations or to discard all information beyond the calibrated local outputs. This is exactly where a choice of admissible morphisms remains.}
+
+\subh{Scope}
+The proofs use the measured window and its canonical rational arrows. They concern conditional expectations on that factor. General ATG maps can be singular, signed or rectangular and need not be conditional expectations. No change to the self-dual Dirac operator or its index is required for this argument.
+
+\newpage
+\heading{28}{Reproduction and references}{FINITE TESTS AND DEPENDENCIES OF THE PROOFS}
+Open \texttt{sufficiency.html} locally to compare visible residue laws, the first-field test and the depth weights. From the \texttt{sufficiency} directory use Python 3.10 or newer.
+{\small\begin{verbatim}
+python3 sufficiency.py signs shared 3 5
+python3 sufficiency.py signs parity 3 5 7
+python3 sufficiency.py signs shared 4 7
+python3 sufficiency.py group 91 16
+python3 sufficiency.py group 225 31
+python3 sufficiency.py shells 15 --limit 80
+python3 check_sufficiency.py
+\end{verbatim}}
+The \texttt{group} command generates a finite multiplicative subgroup from the supplied residues. The \texttt{shells} command takes the first detecting modulus for a single shared sign, for example \(15\) for \(3,5\) or \(4q\) for \(2,q\) with \(q\) odd prime. It implements (17). The code uses exact integer group calculations and numerical logarithms. The tests verify finite formulas, including examples of the minimum, index, recovery bound and the principal-unit condition. They do not replace the infinite-dimensional proofs.
+
+\subh{Earlier notes}
+{\small
+\textbf{[19--20]} See \texttt{modular/atg-modular.pdf}, pp.~4--6, for the construction of the measured crossed product. For the finite corner see \texttt{measured/atg-measured.pdf}, pp.~2--9, for the window, depth, valuation domains and residue distances.
+
+\textbf{[21--22]} See \texttt{entropy/atg-entropy.pdf}, pp.~3--4 and 11, for the conditional states and clock experiment. See \texttt{inclusions/atg-inclusions.pdf}, pp.~8--15 and 19--20, for literal dyadic maps and comparison with varying accuracy.
+
+\textbf{[23]} See \texttt{selection/atg-selection.pdf}, pp.~19--25, for the replicated kernel test, marked channel classification and shared-sign obstruction. Page 4 here includes the argument for the expectation class.
+}
+\subh{Background}
+{\small
+\textbf{[P]} D. Petz, \href{https://doi.org/10.1007/BF01212345}{\emph{Sufficient subalgebras and the relative entropy of states of a von Neumann algebra}}, Commun. Math. Phys. 105 (1986), 123--131. The criterion used here is proved on page 6.
+
+\textbf{[PP]} M. Pimsner and S. Popa, \href{https://doi.org/10.24033/asens.1504}{\emph{Entropy and index for subfactors}}, Ann. Sci. \'Ecole Norm. Sup. (4) 19 (1986), 57--106. We compute the order bound directly.
+
+\textbf{[R]} H. Araki, \href{https://doi.org/10.2977/prims/1195191148}{\emph{Relative entropy of states of von Neumann algebras}}, Publ. RIMS 11 (1975--76), 809--833. See also M. Ohya and D. Petz, \emph{Quantum Entropy and Its Use}, Springer, 1993, for relative entropy and monotonicity.
+}
+\end{document}

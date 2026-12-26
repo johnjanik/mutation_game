@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modular sufficiency and prime independence · ATG 24</title>
+<style>
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+.chart{margin:8px 0}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.laws{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:17px 0 10px}
+.laws b{font-size:.86rem}
+.bar{display:flex;align-items:stretch;width:100%;height:20px;border-radius:4px;overflow:hidden;gap:2px;background:#e9eeee;margin:6px 0}
+.bar span{display:block;min-width:0;flex-basis:0;background:currentColor}
+.bar span:nth-child(even){opacity:.74}
+.laws small{overflow-wrap:anywhere}
+.error{font-weight:600;color:var(--rust);padding-top:12px}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}.laws{gap:10px}
+}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.laws small{font-size:.78rem}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+table{border-collapse:collapse;width:100%;margin:.7rem 0;font-size:.92rem}
+th,td{font-weight:540;text-align:right;border-bottom:1px solid var(--line);padding:6px}
+th{color:var(--muted);font-weight:650;font-size:.85rem}td:first-child,th:first-child{text-align:left}
+.sign{font-weight:700;letter-spacing:.2em;font-variant:normal;white-space:nowrap}
+.fill{background:var(--mint);color:var(--teal);font-weight:650}
+.zero{background:var(--peach);color:var(--rust)}
+#place button{padding:7px 15px;font-weight:650;font-size:.93rem}
+#place button[aria-pressed=true]::before{content:"✓ "}
+h3{font-size:.96rem;margin-top:1.3rem}
+.fieldForm{display:grid;grid-template-columns:1fr 1.5fr;gap:.7rem}
+button.full{background:var(--teal);color:white;width:100%;padding:9px;margin-top:7px}
+button.full:hover{background:var(--ink)}
+button:disabled{opacity:.7;cursor:default}
+#fieldDetails p,.explain{font-size:.93rem}
+#fieldTitle{overflow-wrap:anywhere}
+#chart{margin:1.2rem 0}
+.band{display:grid;grid-template-columns:3.6rem 1fr 6.2rem;gap:8px;align-items:center;font-size:.9rem;min-height:40px}
+.band b:last-child{text-align:right;font-weight:550}
+.rail{background:#e6eeee;border-radius:4px;overflow:hidden}
+.rail div{height:16px;background:var(--teal)}
+.band.active,.band.active b:last-child{color:var(--rust);font-weight:750}
+.band.active .rail div{background:var(--rust)}
+@media(max-width:500px){td,th{padding:5px 4px;font-size:.82rem}.band{font-size:.82rem;grid-template-columns:2.9rem 1fr 5.5rem}.sign{letter-spacing:.12em}nav button{font-size:.8rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="over"><span>Arithmetic tensor geometry</span><span>Experiment 24 &nbsp; / &nbsp; Adèle classes</span></div>
+ <h1>What can one prime tell us?</h1>
+ <p class="intro">Compare an arithmetic average with the smallest algebra that preserves its one-prime outputs. The difference measures how much joint information the average remembers.</p>
+</header>
+<nav aria-label="Experiments">
+ <button aria-pressed="true" aria-controls="laws">Sign laws</button>
+ <button aria-pressed="false" aria-controls="fields">First residues</button>
+ <button aria-pressed="false" aria-controls="shells">Depth weights</button>
+</nav>
+<noscript>Enable JavaScript to compute the finite examples locally.</noscript>
+<section id="laws">
+ <div class="grid">
+  <aside class="panel">
+   <div class="tag">01 &nbsp; / &nbsp; Joint observations</div>
+   <h2>Choose a sign rule</h2>
+   <div class="controls" id="rule" role="group" aria-label="Sign rule">
+    <button data-value="independent">Independent</button>
+    <button data-value="shared">Shared</button>
+    <button data-value="parity">Even parity</button>
+   </div>
+   <p id="ruleExplain" class="explain"></p>
+   <h3>Which primes do you observe?</h3>
+   <div class="controls" id="place" role="group" aria-label="Visible primes">
+    <button aria-pressed="true" id="p3" data-value="3">3</button>
+    <button aria-pressed="true" id="p5" data-value="5">5</button>
+    <button aria-pressed="true" id="p7" data-value="7">7</button>
+   </div>
+   <small>Hiding a prime sums over its possible signs. Keep at least one place visible.</small>
+   <div class="formula"><b>Try this</b><br>With even parity, hide one prime. Then reveal it again. A relation invisible to every pair costs one bit on the full triple.</div>
+  </aside>
+  <div class="panel" aria-live="polite">
+   <div class="tag" id="level"></div>
+   <h2 id="decision"></h2>
+   <div class="values">
+    <div><small>Index d</small><b id="idx"></b></div>
+    <div><small>Lost bits</small><b id="bits"></b></div>
+    <div><small>Half-norm error</small><b id="half"></b></div>
+   </div>
+   <table aria-label="Observed sign probabilities compared to the independent product">
+    <thead><tr><th id="positions">Signs</th><th>Residue</th><th>Joint</th><th>Product</th></tr></thead>
+    <tbody id="signs"></tbody>
+   </table>
+   <small id="count"></small>
+  </div>
+ </div>
+ <div class="strip"><p>Each visible prime alone has a fair sign. The independent product keeps all those laws. Its worst possible recovery loss at the visible modulus is log₂ d bits, where d is the product support size divided by the joint support size.</p></div>
+</section>
+<section id="fields" hidden>
+ <div class="grid">
+  <aside class="panel">
+   <div class="tag">02 &nbsp; / &nbsp; Arithmetic expectation</div>
+   <h2>Generate a subgroup</h2>
+   <div id="presets" class="controls" role="group" aria-label="Examples">
+    <button data-value="15,14">Shared signs</button>
+    <button data-value="15,4 11">Separate signs</button>
+    <button data-value="28,27">Two and seven</button>
+    <button data-value="91,16">Order three</button>
+    <button data-value="225,31">Principal units</button>
+    <button data-value="8,3">⟨3⟩ at 8</button>
+    <button data-value="8,7">⟨7⟩ at 8</button>
+   </div>
+   <form id="finite" novalidate>
+    <div class="fieldForm">
+     <label>Modulus<input id="mod" type="number" min="2" max="2000" step="1" required></label>
+     <label>Generators<input id="gen" autocomplete="off" maxlength="100" required></label>
+    </div>
+    <small>Choose a modulus from 2 to 2000. Enter one or more units separated by spaces.</small>
+    <button class="full" type="submit">Compute the Haar average</button>
+    <div class="error" role="alert" id="error" hidden></div>
+   </form>
+   <div class="formula">Compare the two groups at 8. They have the same order and first-field price. Mixing inputs at 1 and 3 distinguishes them.</div>
+  </aside>
+  <div class="panel" id="fieldDetails" aria-live="polite">
+   <div class="tag" id="fieldTitle"></div>
+   <h2 id="fieldDecision"></h2>
+   <div class="values">
+    <div><small>Joint order</small><b id="joint"></b></div>
+    <div><small>Product order</small><b id="prod"></b></div>
+    <div><small>Lost bits</small><b id="localBits"></b></div>
+   </div>
+   <table aria-label="Local orders and entropy losses">
+    <thead><tr><th>Power</th><th>Local order</th><th>Field order</th><th>Field loss (bits)</th></tr></thead>
+    <tbody id="orders"></tbody>
+   </table>
+   <p id="conclusion"></p><p id="unique"></p>
+   <small id="dyadic"></small>
+   <p class="formula" id="mixture" hidden></p>
+  </div>
+ </div>
+ <div class="strip"><p>A field test asks how well one can distinguish the residue 1 modulo p from a uniform sample of the first shell. Its loss is log₂ |H(p)|. When every such loss is below one bit, the local groups have coprime orders and the average must factor at this resolution.</p></div>
+</section>
+<section id="shells" hidden>
+ <div class="grid">
+  <aside class="panel">
+   <div class="tag">03 &nbsp; / &nbsp; Arithmetic state</div>
+   <h2>Move the second prime</h2>
+   <p class="explain">A fair sign acts simultaneously at 3 and a second prime q. It fixes all other places. A joint relation becomes visible only in shells divisible by 3q.</p>
+   <h3>Second prime q</h3>
+   <div id="other" class="controls" role="group" aria-label="Second prime">
+    <button data-value="5">5</button><button data-value="7">7</button>
+    <button data-value="11">11</button><button data-value="13">13</button><button data-value="17">17</button>
+   </div>
+   <label for="cap">Last shell M <output id="last" for="cap"></output></label>
+   <input type="range" min="10" max="160" step="1" value="100" id="cap">
+   <div class="formula" id="tail"></div>
+  </aside>
+  <div class="panel" aria-live="polite">
+   <div class="tag">Weighted loss &nbsp; / &nbsp; Worst-case loss</div>
+   <h2 id="detection"></h2>
+   <div class="values">
+    <div><small>Weighted nats</small><b id="weighted"></b></div>
+    <div><small>Worst loss</small><b>1 bit</b></div>
+    <div><small>Half-norm error</small><b>1/2</b></div>
+   </div>
+   <h3>How small is the weighted loss?</h3>
+   <small>Bar length gives −log₁₀ of the loss in nats, through shell M. A longer bar means a smaller positive loss. Numbers on the right are in nats.</small>
+   <div id="chart"></div>
+   <small id="accuracy"></small>
+  </div>
+ </div>
+ <div class="strip"><p>The weight of shell n is proportional to log(1 + 1/n) divided by lcm(1,…,n). The normalized loss is the weighted average of log 2 on the detecting shells and zero everywhere else. Finite precision can hide a relation with a full bit of worst-case cost.</p></div>
+</section>
+<footer><span>ATG &nbsp; / &nbsp; Research note 24 · Equations (12)–(19)</span><span>All examples run locally.</span></footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const put = (id, value) => { $(id).textContent = value; };
+const all = selector => [...document.querySelectorAll(selector)];
+const pressed = (el,on) => el.setAttribute("aria-pressed", String(on));
+const product = xs => xs.reduce((a,b)=>a*b,1);
+const pretty = x => Number(x.toFixed(5)).toString();
+const sci = x => x === 0 ? "0" : x.toExponential(4);
+const gcd = (a,b) => b ? gcd(b, a % b) : a;
+const residues = (xs,n) => new Set([...xs].map(x => x % n));
+function exclusive(id, initial, fn){
+ const buttons=all("#"+id+" button");
+ function select(button){
+  buttons.forEach(b=>pressed(b,b===button));
+  fn(button.dataset.value);
+ }
+ buttons.forEach(b=>b.onclick=()=>select(b));
+ select(buttons.find(b=>b.dataset.value===initial));
+}
+all("nav button").forEach(button=>button.onclick=()=>{
+ for (const b of all("nav button")){
+  pressed(b,b===button);
+  $(b.getAttribute("aria-controls")).hidden = b!==button;
+ }
+});
+const descriptions={
+ shared:"All three signs come from one fair coin. Only uniform triples occur.",
+ parity:"Choose uniformly from the four triples with an even number of minus signs.",
+ independent:"Toss a separate fair coin at each of 3, 5 and 7. All eight sign triples are equally likely."
+};
+const places=[3,5,7];
+let rule="parity";
+function signLaws(){
+ const selected=all("#place button[aria-pressed=true]").map(b=>Number(b.dataset.value));
+ const m=product(selected);
+ all("#place button").forEach(b=>b.disabled=selected.length===1 && selected[0]===Number(b.dataset.value));
+ const counts=new Map();
+ let total=0;
+ for(let z=0;z<8;z++){
+  const signs=places.map((p,i)=>z & (1<<i) ? -1 : 1);
+  if(rule==="shared" && new Set(signs).size!==1)continue;
+  if(rule==="parity" && product(signs)!==1)continue;
+  const key=selected.map(p=>signs[places.indexOf(p)]).join(",");
+  counts.set(key,(counts.get(key)||0)+1);
+  total++;
+ }
+ const count=2**selected.length, d=count/counts.size;
+ put("ruleExplain",descriptions[rule]);
+ put("level","Modulus "+m+"  /  "+selected.join(" × "));
+ put("decision",d===1?"The observed signs are independent":"The joint law retains a relation");
+ put("idx",d);put("bits",Math.log2(d));put("half",d===1?"0":(d-1)+"/"+d);
+ put("positions",selected.join("   ·   "));
+ let rows="";
+ for(let x=1;x<m;x++){
+  if(!selected.every(p=>x%p===1||x%p===p-1))continue;
+  const signs=selected.map(p=>x%p===1 ? 1 : -1);
+  const n=counts.get(signs.join(","))||0;
+  rows+='<tr><td class="sign">'+signs.map(s=>s===1?"+":"−").join(" ")+"</td><td>"+x+
+        '</td><td class="'+(n?"fill":"zero")+'">'+(n?"1/"+(total/n):"0")+"</td><td>1/"+count+"</td></tr>";
+ }
+ $("signs").innerHTML=rows;
+ put("count",counts.size+" of "+count+" possible sign patterns occur. The residue is the simultaneous solution to the visible sign congruences.");
+}
+all("#place button").forEach(b=>b.onclick=()=>{
+ pressed(b,b.getAttribute("aria-pressed")!=="true"); signLaws();
+});
+exclusive("rule","parity",v=>{rule=v;signLaws()});
+
+function primePowers(m){
+ const pairs=[];
+ for(let p=2;p<=m;p++){
+  if(m%p)continue;
+  let n=1;
+  while(m%p===0){m/=p;n*=p}
+  pairs.push([p,n]);
+ }
+ return pairs;
+}
+function fields(){
+ const m=Number($("mod").value), input=$("gen").value.trim();
+ const error=message=>{
+  put("error",message); $("error").hidden=false;$("fieldDetails").hidden=true;
+ };
+ if(!Number.isInteger(m)||m<2||m>2000)return error("Use an integer modulus from 2 to 2000.");
+ if(!/^-?\d+(\s+-?\d+)*$/.test(input))return error("Separate integer units with spaces.");
+ const gens=input.split(/\s+/).map(Number);
+ if(gens.some(x=>!Number.isSafeInteger(x)||gcd(m,Math.abs(x))!==1))
+  return error("Each generator must be a safe integer coprime to the modulus.");
+ $("error").hidden=true; $("fieldDetails").hidden=false;
+ const group=new Set([1]);
+ const reduced=gens.map(x=>((x%m)+m)%m);
+ for(const x of group)for(const y of reduced)group.add((x*y)%m);
+ let rows="", pass=true, unique=true, prod=1;
+ for(const [p,n] of primePowers(m)){
+  const k=residues(group,n).size,f=residues(group,p).size;
+  rows+="<tr><td>"+n+"</td><td>"+k+"</td><td>"+f+'</td><td class="'+(f===1?"fill":"zero")+'">'+pretty(Math.log2(f))+"</td></tr>";
+  pass=pass && f===1;unique=unique && gcd(prod,k)===1;prod*=k;
+ }
+ const d=prod/group.size;
+ put("fieldTitle","Modulus "+m+"  /  Generators "+reduced.join(", "));
+ put("fieldDecision",d===1?"The group is a product":"The prime actions are correlated");
+ put("joint",group.size);put("prod",prod);put("localBits",pretty(Math.log2(d)));
+ $("orders").innerHTML=rows;
+ put("conclusion",pass?"Every first residue is retained. All local orders are powers of their respective primes.":
+  "At least one first residue loses a bit or more. These field measurements alone cannot certify independence here.");
+ put("unique",unique?"The local orders are pairwise coprime. These local groups admit just one joint subgroup at this modulus.":
+  "Two local orders have a common prime divisor. The same local groups admit distinct joint subgroups at this modulus.");
+ put("dyadic",(group.size & (group.size-1))===0?
+  "Exact dyadic average. The group order is a power of two.":"The exact averaging matrix needs an odd denominator factor.");
+ $("mixture").hidden=m!==8;
+ if(m===8){
+  const price=Math.log2(4/group.size);
+  put("mixture","H = {"+[...group].sort((a,b)=>a-b).join(", ")+"}. The price at 1 is "+price+
+   " bit(s). Mixing 1 and 3 gives "+(price-(group.has(3)?0:1))+" bit(s) because their cosets "+(group.has(3)?"agree.":"are disjoint."));
+ }
+}
+exclusive("presets","225,31",v=>{[$("mod").value,$("gen").value]=v.split(",");fields()});
+$("finite").onsubmit=e=>{e.preventDefault(); fields()};
+$("finite").oninput=()=>all("#presets button").forEach(b=>pressed(b,false));
+
+const primes=[5,7,11,13,17];
+let current=5;
+function depth(first,M){
+ let L=1n,A=0,Z=0;
+ for(let n=1;n<=M;n++){
+  const y=BigInt(n);
+  L=(L/BigInt(gcd(n,Number(L%y))))*y;
+  const weight=Math.log1p(1/n)/Number(L);
+  Z+=weight;
+  if(n%first===0)A+=weight*Math.LN2;
+ }
+ const tail=2**(1-M);
+ return {value:A/Z,low:A/(Z+tail),high:(A+(M+2)*tail)/Z};
+}
+function shells(){
+ const M=Number($("cap").value);
+ const first=3*current, result=depth(first,M);
+ put("last",M);put("detection","First detection at shell "+first);
+ put("weighted",sci(result.value));
+ put("tail","Analytic bounds in nats, evaluated numerically. Lower "+sci(result.low)+", upper "+sci(result.high)+". Rounding can hide the gap.");
+ put("accuracy",M<first?"The selected relation has not yet appeared. Increase M to at least "+first+".":
+ "The selected sum includes "+Math.floor(M/first)+" detecting shell(s). Bars with no detections are marked unseen.");
+ $("chart").innerHTML=primes.map(p=>{
+  const x=depth(3*p,M).value;
+  const w=x===0 ? 0 : Math.min(100,-100*Math.log10(x)/25);
+  return '<div class="band '+(p===current?"active":"")+'"><b>3 × '+p+
+   '</b><div class="rail"><div style="width:'+w+'%"></div></div><b>'+(x?sci(x):"unseen")+"</b></div>";
+ }).join("");
+}
+$("cap").oninput=shells;
+exclusive("other","5",v=>{current=Number(v);shells()});
+</script>
+</body>
+</html>

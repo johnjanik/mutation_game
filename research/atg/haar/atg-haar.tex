@@ -1,0 +1,568 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Haar probabilities and ATG comparison},pdfsubject={When do averages preserve the denominators of Haar probabilities?}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}HAAR PROBABILITIES \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Haar probabilities and ATG comparison}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\Ql}{\Q_{>0}^{\times}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\widehat{\Z}^{\times}}
+\newcommand{\HT}{h_{\rm op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\operatorname D}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Sh}{\operatorname{Ent}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\preM}{\preceq_{\rm M}}
+\newcommand{\dout}{d_m^{\rm out}}
+\heading{01}{Haar probabilities and ATG comparison}{NOTE 27 \quad / \quad ARITHMETIC TENSOR GEOMETRY}
+At resolution \(m\) the uniform Haar labels have mass \(1/m\). They generate the ring \(B_m=\Z[1/m]\). Must an arithmetic conditional expectation preserve this ring because it satisfies the ATG comparison rules?
+
+\panel{\topic{Answer}No. A fair sign at three fixes Haar measure but sends the indicator of \(1\) to a function with values \(0\) and \(1/2\). The average is an exact dyadic restriction at every tensor power. Even conditioning the original Haar sample on being nonzero produces these halves. The local ATG prices detect the new denominator. The comparison inequalities allow it.}
+
+\subh{How much can be recovered?}
+\topic{The original probabilities}The ring is recoverable from finite-place prices relative to a single Haar mass. Two normalized averages modulo nine nevertheless have the same rank and are mutually convertible under rational tensor comparison. Only one preserves the ring.
+
+\topic{The role of accuracy}With \(k\) independent \(m\)-valued samples there are \(M=m^k\) equally likely seeds. Let \(D\) be the size of the multiplier group for the required tensor power, and \(r=M\bmod D\). The least worst-case total variation error is
+\[
+                         \frac{r(D-r)}{MD}.
+\]
+Linear sample counts with a constant depending on accuracy suffice even when a new denominator appears. One linear bound that works for every accuracy would force preservation.
+
+\topic{A geometric characterization}A reversible implementation may use extra Haar coordinates. Pull the transverse metric back by multiplication by \(q^n\). Whenever a finite-seed isometry exists, the least limiting ratio of its Lipschitz constant to \(n\log q\) detects the first residue prime needing the denominator \(q\).
+
+\subh{What remains a choice}
+All first fields are sufficient exactly when a single reversible isometric implementation can have zero slope at every prime. This condition concerns the implementation before its auxiliary variables are forgotten. Every averaged channel already contracts all of the pulled-back transport distances.
+
+{\small\color{teal}Pages 2--7 distinguish comparison from preservation. Pages 8--13 give exact simulation bounds. Pages 14--19 prove the geometric criterion. Page 20 gives sources and checks.}
+
+\newpage
+\heading{02}{Three meanings of Haar probability}{THE MEASURED CORNER AND ITS ORIGINAL LABELS}
+Use \(F=\Zh=\prod_p\Z_p\), \(U=F^\times\) and the rational ad\`eles \(\A\). In the type \(\II_1\) corner of [19--20] take
+\[
+\begin{aligned}
+ W&=\{(e^{-s},y):y\in F,\quad 0\le s\le\inf_p(1+v_p(y_p))\log p\},\\
+ R&=e\big(L^\infty(\A)\rtimes\Q^\times\big)e,\qquad e=\one_W .
+\end{aligned}
+\]
+An arithmetic expectation preserves the trace, the arithmetic state and each canonical rational arrow \(eU_qe\) for \(q>0\). By [23--24] it averages unit multiplication over a closed subgroup \(H\le U\) with Haar probability. We denote this expectation by \(E_H\). The two reference functionals, normalized on the first shell \((1/2,1]\times F\), both give probability Haar measure on the finite coordinates.
+
+\subh{Fix the resolution first}
+Write \(C_m=\Z/m\Z\), \(m\ge2\), and let \(e_x\) be the indicator of \(x\in C_m\). Let \(H(m)\) be the image of \(H\) in \(C_m^\times\), \(d_m=|H(m)|\) and \(O_x=H(m)x\). On columns of functions and also on columns of probability masses,
+\[
+    A_m e_x=\frac1{d_m}\sum_{u\in H(m)}e_{ux}
+           =\frac1{|O_x|}\sum_{t\in O_x}e_t.                       \tag{1}
+\]
+This matrix is a symmetric stochastic projection. The orbit of \(0\) has size one. The orbit of \(1\) has size \(d_m\).
+
+\panel{\topic{Unconditional probabilities}An event on \(k\) independent labels has probability \(b/m^k\), \(0\le b\le m^k\). Every such value occurs, by choosing \(b\) atoms. Their union over \(k\) is exactly \(B_m\cap[0,1]\), with \(B_m=\Z[1/m]\). Ring preservation means \(A_m B_m^{C_m}\subseteq B_m^{C_m}\).}
+
+\topic{All resolutions}The union of \(B_m\) over all \(m\) is \(\Q\). Asking only for preservation of this union gives no prime-specific restriction.
+
+\topic{Conditional probabilities}At one fixed \(m\), allowing arbitrary conditioning on replicas gives every rational in \([0,1]\). To obtain \(a/b\), take \(m^k\ge b\) and condition on a \(b\)-atom set containing the \(a\) favorable atoms.
+
+\newpage
+\heading{03}{Why the original measure permits a half}{A COUNTEREXAMPLE PRESERVING THE MARKED ARITHMETIC DATA}
+Let \(u_3=-1\) and \(u_p=1\) for all other primes. For \(H=\{1,u\}\), \(E_H\) is the average of the identity and a unit symmetry. Both transformations preserve the two reference functionals and commute with rational multiplication. Their average is a normal conditional expectation fixing all the marked arrows.
+
+\[
+ A_3=\begin{pmatrix}
+ 1&0&0\\
+ 0&1/2&1/2\\
+ 0&1/2&1/2
+ \end{pmatrix},\qquad
+        A_3e_1=\tfrac12(e_1+e_2),\qquad \tfrac12\notin B_3.
+\]
+It preserves the uniform law. The orbit average is the original Haar conditional probability \(\Pr(x=1\mid x\ne0)=(1/3)/(2/3)=1/2\) on the nonzero orbit. Preserving the integral of a function imposes no requirement that each conditional value keep its original denominators.
+
+\panel{\topic{The exact ATG witness}Under [A, Definition 5.1], \(X\preM Y\) allows, for each \(\eps>0\) and positive integer \(c\), all large powers to satisfy
+\[
+ X^{\otimes n}=P_n+G_n+L_n,\quad
+ (G_n)_i\in 2^{cn}\Z,\qquad |(L_n)_i|\le2^{-cn}.
+\]
+Here \(P_n\) is a local restriction of at most \(2^{\eps n}\) direct copies of \(Y^{\otimes n}\), with dyadic entry heights \(O_{X,Y,c,\eps}(n)\). Acting on one end of the three-label identity wire by \(A_3^{\otimes n}\) takes one copy, has height at most \(n\) bits and has both errors zero.}
+
+This is a map at one tensor site in a two-site comparison. The same sign expectation acts independently of other primes. Requiring a product of primewise maps does not remove it.
+
+\subh{The smallest enlarged ring}
+At any \(m\), the ring generated by \(B_m\) and the entries of \(A_m\) is exactly
+\[
+                  B_m[1/d_m]=\Z[1/(m d_m)] .                       \tag{2}
+\]
+Every orbit size divides \(d_m\), and the column at \(1\) contains \(1/d_m\). Across all possible arithmetic expectations at this fixed modulus the smallest common ring is \(\Z[1/(m\varphi(m))]\), since the full unit group realizes order \(\varphi(m)\).
+
+\newpage
+\heading{04}{A pair the tensor preorder identifies}{TWO DIFFERENT CONDITIONAL EXPECTATIONS MODULO NINE}
+Consider two subgroups at \(3\), acting trivially elsewhere. The principal units \(1+3\Z_3\) have image \(J=\{1,4,7\}\) at nine. The signs have image \(K=\{1,8\}\). Let \(A_J,A_K\) denote their matrices on all nine labels.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{orbits.pdf}
+\end{center}
+
+For \(J\) there are three fixed residues and two orbits of size three. For \(K\) there is one fixed residue and four pairs. Both matrices are orthogonal projections with rank five and real spectrum \(1^5,0^4\). The \(J\)-matrix preserves \(\Z[1/9]=\Z[1/3]\), while the \(K\)-matrix introduces \(1/2\).
+
+\panel{\topic{Mutual comparison}With rows and columns at two distinct sites,
+\[
+                           A_J\preM A_K,\qquad A_K\preM A_J .
+\]
+Indeed rational row and column reductions take either matrix to an identity of size five padded with zeros, and inverse changes recover it. Rational restrictions are included in the ATG order by [A, Lemma 5.2] using integral representatives.}
+
+This proves that preservation of the original ring at a fixed modulus does not descend to equivalence classes of two-site tensors under this order. The reductions need not preserve probabilities or the marked labels. Those requirements would change the comparison.
+
+At the coarser modulus three the two ranks already differ. Information about several resolutions and the prime-specific prices on the next page can detect the difference. Detectability does not force every admissible expectation to pass the test.
+
+\newpage
+\heading{05}{What simultaneous ATG prices can see}{A TEST FROM THE INTEGER MATRIX AT ONE SCALE}
+The simultaneous adelic theorem [B] supplies local functionals at every prime for all scales. At a single point integral maps are contractions for the local price. For an integral tensor \(T\), the comparison is
+\[
+ P_{\ell,\lambda}(T)\le \mathcal G(T),\qquad
+ \sum_\ell\mathbb E\big(\mathcal G(T)-P_{\ell,\lambda}(T)\big)
+            \le \lambda h_\infty(T).
+\]
+Here \(\mathcal G\) is the geometric value, \(\lambda>0\) and \(h_\infty\) is the logarithmic Frobenius norm for rational tensors. We apply the theorem to a specified integral representative.
+
+Let \(d=d_m\), and let \(s_1,\ldots,s_t\) be the orbit sizes at this resolution. Take \(T=dA_m\) with its two legs one unit apart. It is primitive integral because the unit block contains an entry one. Subtracting the first row and column of each block from the others reduces it by integral invertible changes to nonzero diagonal entries \(d/s_i\) and zeros.
+
+\panel{\topic{Denominator detection}For any \(\lambda>0\) the local loss is
+\[
+ \Delta_\ell(T)=\mathcal G(T)-P_{\ell,\lambda}(T)=
+ \log\frac{t}{\sum_{i=1}^t\ell^{-\lambda v_\ell(d/s_i)}}.           \tag{3}
+\]
+It is positive exactly when \(\ell\mid d\). Hence \(A_m\) preserves \(B_m\) exactly when the loss vanishes at every \(\ell\nmid m\).}
+
+The direct sum rule proves (3) for every price in the support. If \(\ell\mid d\), the singleton orbit of zero gives a summand strictly below one. If \(\ell\nmid d\), all summands equal one. By (2) this is the claimed test. \markend
+
+\subh{Why the inequality permits a loss}
+At every prime the loss is bounded above by \(\lambda v_\ell(d)\log\ell\). The sum is at most \(\lambda\log d\), within the budget \(\lambda(\log d+\tfrac12\log t)\) because \(A_m\) is an orthogonal projection. This verifies the simultaneous inequalities at all scales.
+
+For \(2A_3\) the loss at two is \(\log(2/(1+2^{-\lambda}))>0\). Its presence costs part of the available budget. The theorem gives no rule assigning this budget only to the prime three.
+
+\newpage
+\heading{06}{Reconstructing the probability ring}{A RELATIVE TEST USING THE ORIGINAL HAAR MASS}
+At one site let \(P_\ell=P_{\ell,\lambda}\). The integral contraction and scalar rules of [B] give \(P_\ell(x)=\lambda\log\max_j|x_j|_\ell\) for a nonzero rational vector. Extract a largest coordinate and use it to rescale the vector to an integral column for the converse bound. The single mass \(b_m=1/m\) has price \(\lambda v_\ell(m)\log\ell\).
+
+\panel{\topic{The ring is determined by prices}
+\[
+   x\in B_m^{C_m}
+    \quad\Longleftrightarrow\quad
+    \exists k\in\Z_{\ge0}\quad P_\ell(x)\le kP_\ell(b_m)
+                         \quad\text{for all finite primes }\ell.    \tag{4}
+\]
+The bound says exactly that \(m^kx\) is integral. The formula includes zero using \(P_\ell(0)=-\infty\).}
+
+The uniform increase divided by \(\lambda\) for the matrix (1) at \(\ell\) is \(g_\ell=v_\ell(d_m)\log\ell\) by [26, p.~4]. This follows by looking at the entry at \((1,1)\) and multiplying \(A_m\) by \(d_m\) to make it integral. Define
+\[
+     \dout=\prod_{\ell\nmid m}\ell^{v_\ell(d_m)},\qquad
+                \sum_{\ell\nmid m}g_\ell=\log\dout .                \tag{5}
+\]
+Thus the prices reconstruct both the ring and the cost outside it. The cost multiplies by \(n\) under independent tensor powers.
+
+\subh{What first-field sufficiency adds}
+At \(m=p\) we have \(d_p\mid p-1\), so \(\dout=d_m\) there. Preservation requires \(d_p=1\). A nontrivial image identifies the states supported on \(1\) and any distinct element of its orbit. For a trivial image the expectation fixes all first-field events, and precomposition with it recovers their conditional states on the shell.
+
+Conversely if \(d_p=1\) for all \(p\), then \(d_{p^j}\mid p^{j-1}\) by reduction modulo \(p\). At fixed \(m\) these local orders are coprime and each divides the joint order. The joint image is contained in the product, so it equals the product and \(d_m\mid m\). Taking inverse limits gives \(H=\prod_p H_p\), with \(H_p\) its local projection. Thus a requirement of price domination by the original mass is enough. Its imposition on the outputs is an extra step.
+
+\newpage
+\heading{07}{What if the Haar labels define the phases?}{THE ACTUAL MAP VERSUS A CONVERSION AT A CHOSEN ACCURACY}
+There is a second recovery of \(B_m\), directly from the masses of replicas. For a real array sequence \(x_n\), write \(\norm t_\T\) for distance to the nearest integer. Use the phase test
+\[
+     \max_{i,\ |j|\le cn}\norm{m^j x_{n,i}}_\T\longrightarrow0
+                \qquad\text{for every positive integer }c.         \tag{6}
+\]
+The \(m^{-j}\) come from masses of \(j\) replicas. The opposite powers give the reciprocal scales. This is the base-\(m\) version of the dyadic experiment in [22], introduced here to test the consequence of matching the two scales.
+
+\panel{\topic{One witness suffices}The specified maps \(A_m^{\otimes n}\) preserve every sequence invisible under (6) if and only if \(A_m\) preserves \(B_m\). A failing map is detected by one sequence of multiples of the basis vector at the word \((1,0,\ldots,0)\).}
+
+For \(0<\delta<1/(m+1)\), having all phases at steps \(-r,\ldots,r\) within \(\delta\) of integers is equivalent to
+\[
+                   x\in m^r\Z+[-\delta m^{-r},\delta m^{-r}].
+\]
+Indeed successive nearest integers differ from exact multiplication by \(m\) by less than one, so the recurrence is exact. The endpoints then give the displayed form. The converse is immediate.
+
+If \(d_m\mid m^a\), each tensor entry has denominator dividing \(m^{an}\). The input box at radius \((c+a)n\) is sent into the box at \(cn\), since the row sums are one and entries are nonnegative. This works for arbitrarily small \(\delta\), proving preservation.
+
+If some \(\ell\mid d_m\) does not divide \(m\), use \(x_n=m^{n^2}e_{(1,0,\ldots,0)}\). It is invisible. The same output entry is \(m^{n^2}/d_m\), always at least \(1/d_m\) away from an integer. Even the phase at step zero fails. \markend
+
+The sign at three respects the original dyadic test, yet this new test at \(m=3\) detects a half-turn on every power. An ATG comparison asks for a restriction at each requested accuracy. It does not require the actual expectation to act on these phase classes.
+
+\newpage
+\heading{08}{The best finite simulation}{WHAT CAN BE DONE WITH THE ORIGINAL HAAR LABELS ALONE?}
+Fix \(m\), \(d=d_m\), and \(n\) independent copies. Take \(k\) fresh uniform labels from \(C_m\). An implementation uses these labels and the input word deterministically. One may keep the seed and require the full map to be a permutation. After discarding the seed, compare the output distribution with \(A_m^{\otimes n}e_x\) at every input word \(x\).
+
+Put \(M=m^k\), \(D=d^n\), and \(M=bD+r\) with \(0\le r<D\). Total variation on a finite set is half the sum of absolute differences of probabilities.
+
+\panel{\topic{Sharp formula}The least possible worst-case error is
+\[
+                  \boxed{\quad\delta_{m,n,k}
+                         =\frac{r(D-r)}{MD}.\quad}                 \tag{7}
+\]
+A permutation retaining the seed attains the optimum. Exact simulation is possible precisely when \(D\mid M\).}
+
+\subh{Lower bound}
+At the all-one input the required output is uniform on the \(D\) words of \(H(m)^n\). A deterministic simulator has integer counts summing to \(M\). Mass outside these words can be reassigned to a deficient word without increasing the error. Balancing any two counts that differ by at least two cannot increase the sum of their absolute deviations from \(M/D\), by convexity. Thus an optimum has \(r\) counts \(b+1\) and \(D-r\) counts \(b\). Their total excess above the uniform law is exactly (7).
+
+\subh{Matching construction}
+Assign the seed labels to the \(D\) multiplier words with these balanced counts. At seed \(z\) apply its assigned word \(u(z)\) coordinatewise and return the seed unchanged,
+\[
+                              (x,z)\longmapsto (u(z)x,z).
+\]
+This is a permutation. Every input law is the pushforward of the multiplier law by \(u\mapsto ux\). Total variation cannot increase under such a map. The all-one input attains the bound. \markend
+
+For exact simulation the least \(k\) is \(\max_{\ell\mid m}\ceil{n v_\ell(d)/v_\ell(m)}\) when \(\dout=1\). No finite \(k\) suffices otherwise. All probabilities of the simulated channel lie in \(B_m\) regardless of success at exact simulation.
+
+\newpage
+\heading{09}{A change in the order of quantifiers}{WHEN DOES LINEAR COST FORCE PRESERVATION?}
+For fixed \(m\), ask for simulation on all input words at total variation error at most \(2^{-cn}\). Allow a different implementation at each accuracy. The issue is how many uniform \(m\)-valued labels an implementation can use in the worst case.
+
+\panel{\topic{Two budgets}Write \(k_n(c)\) for the allowed number of samples.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item With \(k_n(c)\le C_c n\) for all sufficiently large \(n\), every \(A_m\) can be simulated to every fixed accuracy rate \(c\).
+\item With \(k_n(c)\le C n\) for one finite \(C\) working for every positive integer \(c\), this is possible exactly when \(A_m\) preserves \(B_m\).
+\end{enumerate}
+In both cases the threshold for sufficiently large \(n\) may depend on \(c\).}
+
+Indeed \(r(D-r)\le D^2/4\). Taking
+\[
+             k_n(c)=\ceil{n(\log_m d+c\log_m 2)}
+\]
+makes \(M\ge D\,2^{cn}\), sufficient by (7). Conversely if \(\dout>1\), then \(D\ge2\) and every \(M=m^k\) leaves \(1\le r\le D-1\). Hence
+\[
+   \delta_{m,n,k}\ge\frac{D-1}{MD}\ge\frac1{2M}
+                            \ge\frac12 m^{-Cn}\quad(k\le Cn).
+\]
+Choosing \(c>C\log_2 m\) precludes this accuracy for all large \(n\). If \(\dout=1\), the exact sample count on page 8 works at every accuracy. \markend
+
+\subh{Relation to the two ATG errors}
+The same statements hold with maximum entry errors. At the all-one input a wrong output outside the target support costs at least \(1/M\). On the support a nonzero remainder requires counts on both sides of \(M/D\), so the worst entry error is at least \(1/(2M)\). For normalized stochastic matrices an entry difference of size at most one cannot use a nonzero high multiple \(2^{cn}\) with residual at most \(2^{-cn}\), for \(cn\ge1\).
+
+These simulations use \(m\)-ary grids, which can differ from the dyadic coefficient ring in [A]. They test a possible derivation from the original source of randomness. The sign on page 3 independently answers the question for the actual dyadic preorder.
+
+\newpage
+\heading{10}{Why exact idempotence matters}{THE DISTANCE BETWEEN DISTINCT HAAR EXPECTATIONS}
+The finite simulators on page 8 are doubly stochastic and preserve the original probability ring. They need not be conditional expectations. What happens if the approximating maps themselves must be genuine expectations?
+
+For a finite uniform set \(X\), every unital subalgebra of the functions on \(X\) corresponds to a partition. The Haar-preserving conditional expectation replaces a column at \(x\) by the uniform distribution on the block containing \(x\). This follows by integrating over each block. For two stochastic matrices put
+\[
+              \rho(B,C)=\max_{x\in X}\TV(Be_x,Ce_x).
+\]
+
+\panel{\topic{A uniform gap}Distinct Haar-preserving conditional expectations on the same finite set have \(\rho\ge1/2\). If \(\dout>1\), every \(B_m\)-preserving Haar expectation on \(C_m^n\) is at least \(1/2\) from \(A_m^{\otimes n}\), at every power \(n\ge1\).}
+
+Choose two labels in the same block of one partition and different blocks of the other, exchanging the partitions if needed. One pair of output columns is identical. The other pair has disjoint supports and total variation distance one. The triangle inequality gives the lower bound. The identity and the fair sign at three attain it. When \(\dout>1\), the all-one column contains \(1/d_m^n\notin B_m\). Thus the two expectations cannot coincide. \markend
+
+\subh{Arbitrarily good approximate idempotence}
+If \(B\) is within \(\delta\) of \(A=A_m^{\otimes n}\), then
+\[
+              \rho(B^2,B)\le
+                \rho(B^2,BA)+\rho(BA,A^2)+\rho(A,B)\le3\delta .
+\]
+Left composition contracts total variation, and right composition takes convex combinations of columns. The balanced choices on page 8 can therefore be made exponentially close to idempotent.
+
+The gap concerns worst-case columns. It also excludes maximum entry approximations at all accuracy rates, since \(\rho(B,A)\le m^n\max_{i,j}|B_{ij}-A_{ij}|/2\). Requiring exact expectation-valued witnesses is substantive. The comparison in [A] allows general linear maps.
+
+\newpage
+\heading{11}{Exact output with a variable number of samples}{THE OPTIMAL STOPPING LAW}
+Allow the sampler to read fresh uniform \(m\)-valued labels until it decides to stop. No other randomness is supplied. Require exact output and termination with probability one. Use \(D=d_m^n\) and let \(K\) be the number of labels read.
+
+\panel{\topic{Optimal tails}At the all-one input every exact sampler satisfies
+\[
+                  \Pr(K>k)\ge\frac{m^k\bmod D}{m^k}.                \tag{8}
+\]
+One sampler attains all these bounds simultaneously for every input. In particular the minimum worst-input mean is
+\[
+      \sum_{k\ge0}\frac{m^k\bmod D}{m^k}
+              \ \in\ [\log_m D,\ \log_m D+m/(m-1)].              \tag{9}
+\]}
+
+At depth \(k\), expand earlier decisions to full words of length \(k\). Each of the \(D\) equally likely outputs can occupy at most \(\floor{m^k/D}\) words. The rest must be undecided. For equality, assign as many equal groups as possible to all the multiplier words, using one seed string per output in each group. Extend only the leftover strings. If \(r_k=m^k\bmod D\) remain, the next step leaves \(mr_k\bmod D=r_{k+1}\). Start at \(k=0\) and allow immediate termination if \(D=1\). All assigned outputs have equal probability and the tail tends to zero. Apply the chosen multiplier to the input.
+
+For the lower mean bound a stopping string of length \(k\) has mass \(m^{-k}\le1/D\). For the upper bound let \(a=\log_m D\), \(t=a-\floor a\). Sum the bound one through depth \(\floor a\), then \(D/m^k\) afterwards. The excess over \(a\) is at most \(1-t+m^t/(m-1)\le m/(m-1)\) by convexity. \markend
+
+\subh{The limiting rate cannot see the obstruction}
+The mean cost per copy tends to \(\log_m d_m\), whether or not the ring is preserved. If \(\dout>1\), a positive fraction of strings remains undecided at every finite depth. Conditioning on success by depth \(k\), when possible, already gives the exact law with optimal success probability \(1-r_k/m^k\). This conditioning divides by a probability and can introduce new prime factors.
+
+\newpage
+\heading{12}{A fair sign from the original three-adic Haar law}{PRIMEWISE MEASURABILITY VERSUS CONTINUITY}
+At an odd prime \(p\), let \(d=d_p\mid p-1\). A single Haar sample \(z\in\Z_p\) has independent uniform digits. For \(d>1\) read up to its first nonzero digit \(a\). Then
+\[
+                   u=a^{(p-1)/d}\bmod p
+\]
+is uniform on \(H(p)\). Indeed \(a\) is uniform on the cyclic group \(\F_p^\times\) and the indicated power has image the unique subgroup of order \(d\). The exceptional seed \(z=0\) is null. Assign it the identity.
+
+The probability of reading more than \(k\) digits is \(p^{-k}\), optimal by (8) since \(p^k\bmod d=1\). At three, the first nonzero digit \(1\) gives the identity and \(2\) gives the sign. The mean cost is \(3/2\) ternary digits. The choice only uses the place being observed.
+
+\panel{\topic{A measurable classification}A realization of (1) at every modulus with the output at \(p\) depending only on the \(p\)-data and independent local Haar seeds exists exactly when \(H=\prod_p H_p\). In that case it can be chosen reversible before forgetting the seed.}
+
+For necessity, fix the data at \(1\). Output coordinates computed from independent seeds are independent, so every finite group image with its uniform law is a product. For a law specified only almost everywhere in the input, use the positive-measure data cylinder \(y=1\bmod m\) at each modulus and choose a valid input in it. Closedness gives the conclusion.
+
+For sufficiency start the local choice as above, using no digit when \(d_p=1\). From \(p^j\) to \(p^{j+1}\), each element of the current image has either one or \(p\) lifts in the next image, because the full reduction kernel has order \(p\). Choose the lift uniformly using the next fresh digit when needed. The unused digits after a first nonzero digit remain independent and uniform, by conditioning on its finite stopping string. Compatible choices give Haar law on \(H_p\), including at two. Multiply \(y_p\) by this unit and retain the seed. The inverse uses its reciprocal. \markend
+
+The sign choice has no continuous version at zero. Every neighborhood there contains positive-measure sets choosing either sign. The next page quantifies this obstruction for any local sampler.
+
+\newpage
+\heading{13}{How much regularity does accuracy cost?}{THE SHARP LOCAL LIPSCHITZ BOUND}
+Use the finite transverse metric from [2] on \(\Z_p\). Points differing first at digit \(k\ge1\), counting the least significant digit first, have distance
+\[
+       w(p^k)=\frac1{1+k\log p}.
+\]
+On \(\F_p\) give different labels distance \(w(p)\). Fix \(d=d_p>1\). We approximate the first-field multiplier with one \(p\)-adic Haar seed, using a map from \(\Z_p\) into \(H(p)\). This is also the output test at data \(1\).
+
+\panel{\topic{Sharp bound}Set \(L_0=0\), \(L_k=w(p)/w(p^k)\) for \(k\ge1\). For a Lipschitz allowance \(L_k\le L<L_{k+1}\) the best total variation error is
+\[
+                         \frac{d-1}{d\,p^k}.                       \tag{10}
+\]
+In particular no finite local Lipschitz constant suffices for exact sampling.}
+
+If two seeds agree through \(k\) digits their distance is at most \(w(p^{k+1})\). Under the strict bound their outputs agree. Conversely every map of \(k\) digits has Lipschitz constant at most \(L_k\). Formula (7) with \(M=p^k\), \(D=d\) and remainder one proves the assertion. It is attained by stopping the construction on page 12 after \(k\) digits and assigning the remaining all-zero string to one group member. \markend
+
+The corresponding controlled multiplication of the first field, retaining the seed, and its inverse have Lipschitz constant at most \(\max(1,L_k)\) for the maximum metric. A change in the data is an isometry at fixed seed. A change in the multiplier costs at most \(w(p)\) on the data output.
+
+\subh{Even ordinary continuity has a consequence}
+A continuous function from a finite power of \(\Z_p\) into a finite discrete set is constant on sufficiently small uniform cylinders, by compactness. Thus every output probability has a power of \(p\) as denominator. The uniform law on \(d\mid p-1\) different labels violates this when \(d>1\).
+
+This obstruction uses continuity and primewise dependence together. A continuous operation may still read another prime. We next characterize this possibility by the original transverse metric under rational dilations.
+
+\newpage
+\heading{14}{Testing one implementation at every scale}{PULLBACKS OF THE TRANSVERSE METRIC}
+On a finite power \(F^s\) use the maximum of the transverse distances on its components. Write
+\[
+ t_p(x,x')=\max_{1\le i\le s}w\big(p^{1+v_p(x_{i,p}-x'_{i,p})}\big),
+ \qquad d_f(x,x')=\sup_p t_p(x,x'),
+\]
+with \(w(a)=1/(1+\log a)\) for \(a\ge1\), \(w(\infty)=0\). For a positive integer \(a\), pull the metric back by multiplication on all components,
+\[
+ d_a(x,x')=d_f(ax,ax')
+     =\sup_p\frac{t_p(x,x')}{1+v_p(a)\log p\,t_p(x,x')}.           \tag{11}
+\]
+The arithmetic height of this dilation is \(\log a\) by the product formula [2]. These are metrics on finite coordinates. Multiplication by \(a\) need not act onto the measured window.
+
+\panel{\topic{What the channel already satisfies}Let \(\mu_y^H\) be the law of \(uy\) for Haar \(u\in H\). For every \(a\),
+\[
+          W_1^{d_a}(\mu_y^H,\mu_{y'}^H)\le d_a(y,y').
+\]
+Couple the endpoints using the same multiplier. Every unit is an isometry for all of (11). This argument works for every \(H\), including the sign at three.}
+
+\subh{Before forgetting the auxiliary variables}
+Use \(s=1+k\). A reversible implementation is a bijection \(\Phi\) of \(F^{1+k}\) with data \(y\in F\) and \(k\) independent additive Haar seeds \(z\in F^k\). The first component of \(\Phi(y,z)\) must have law \(\mu_y^H\) at each \(y\). We study implementations that are isometries for \(d_f\). This implies preservation of Haar measure by permutation of equal-mass balls. Such a map is continuous, so the law on finite labels extends from almost every \(y\) to every \(y\).
+
+Define \(K_\Phi(a)=\Lip_{d_a}(\Phi)\). Each metric uses the same change of scale at the input and output. We keep \(\Phi\) fixed throughout the test. A uniform bound on these constants would convey information about how the seed is used that the averaged channel alone does not supply.
+
+\newpage
+\heading{15}{The slope measures dependence across primes}{A GENERAL LIPSCHITZ IDENTITY}
+For a prime \(q\), allow a pair of inputs to differ only in their \(q\)-coordinates, in any of the components. Measure the largest resulting displacement at the other primes,
+\[
+  s_q(\Phi)=
+   \sup_{x_p=x'_p\ \forall p\ne q}\ \sup_{p\ne q} t_p(\Phi x,\Phi x').
+\]
+In this formula \(x_p\) denotes the tuple of all coordinates at \(p\). The definition applies to an arbitrary Lipschitz map on \(F^s\).
+
+\panel{\topic{Slope theorem}Let \(K=\Lip_{d_f}(\Phi)\) and \(h=n\log q\). Then
+\[
+   h\,s_q(\Phi)\ \le\ K_\Phi(q^n)\
+        \le\ \max(1,K)+h\,s_q(\Phi).
+\]
+In particular,
+\[
+             \boxed{\displaystyle
+        \lim_{n\to\infty}\frac{K_\Phi(q^n)}{n\log q}
+                   =s_q(\Phi).}                                   \tag{12}
+\]}
+
+\subh{Proof}
+First vary only the \(q\)-tuple by original distance \(t>0\). The new input distance is \(t/(1+ht)\). A displacement \(b\) at other primes is unchanged. The resulting ratio there is \(b/t+hb\), between \(hb\) and \(K+h s_q(\Phi)\). Taking suprema gives the lower bound.
+
+For the output at \(q\), the transformed ratio is at most
+\[
+                        \frac{K(1+ht)}{1+hKt}\le\max(1,K).
+\]
+If a pair agrees at \(q\), the input distance is unchanged and the output distance can only decrease. For a general pair first change the \(q\)-tuple alone and then the other coordinates. Each input step costs at most the distance of the pair, and the ultrametric inequality bounds the output distance by the larger step. This proves the upper bound. \markend
+
+\subh{Vanishing at every prime}
+All slopes vanish exactly when each output prime depends only on the input at the same prime. Indeed one may change any finite list of other primes without affecting the output at \(p\). Finite changes approximate arbitrary changes away from \(p\) in the product topology, and the map is continuous. The converse follows from the definition.
+
+\newpage
+\heading{16}{Every new prime factor forces a slope}{A LOWER BOUND FOR ALL CONTINUOUS IMPLEMENTATIONS}
+At the first field \(p\) write \(d_p=|H(p)|\). Given a possible denominator prime \(q\), define
+\[
+   \alpha_q(H)=\sup\{w(p):p\ {\rm prime},\ q\mid d_p\},
+                 \qquad \sup\varnothing=0 .
+\]
+Because \(d_p\mid p-1\), every prime occurring in this set is strictly larger than \(q\). Its smallest member, if present, gives the maximum.
+
+\panel{\topic{Necessary dependence}Every reversible implementation from page 14 satisfies
+\[
+                         s_q(\Phi)\ \ge\ \alpha_q(H).              \tag{13}
+\]
+The proof needs only continuity of the implementation, the required output law and the original independent Haar seeds.}
+
+Set the data equal to \(1\in F\) and inspect the first output digit at \(p\). Its law is uniform on \(d_p\) labels, so the probability of the output \(1\) is \(1/d_p\). This digit is a continuous function on the compact seed space into a finite discrete space. It factors through finitely many seed congruences, all of which can be taken at one common modulus.
+
+If no change at \(q\) alone could change the output digit, the \(q\)-power part of this modulus could be dropped by the Chinese remainder theorem. The probability would then have a denominator coprime to \(q\). For \(q\mid d_p\) this is impossible. The change in a \(p\)-digit costs \(w(p)\), proving (13). \markend
+
+\subh{Reading the original ring at a composite modulus}
+If \(q\nmid m\), then
+\[
+        q\mid d_m
+           \quad\Longleftrightarrow\quad
+        q\mid d_p\ \text{for some }p\mid m.                        \tag{14}
+\]
+Indeed reduction from \(p^j\) to \(p\) has a \(p\)-group kernel. The local image orders divide the joint one, and the joint one divides their product.
+
+Thus every new denominator prime at a composite resolution already has a first-field witness. Conversely a large composite modulus can conceal an obstruction. The sign at three passes the ring test at six, because \(1/2\in\Z[1/6]\), yet fails at three.
+
+\newpage
+\heading{17}{Attaining every lower bound at once}{A REVERSIBLE CONSTRUCTION WITH THE MINIMUM NUMBER OF SEEDS}
+Let \(L_j=\lcm(1,\ldots,j)\), \(L_1=1\), and abbreviate \(G_j=H(L_j)\). By the transverse formula, a strict ball of radius \(w(j)\) is a congruence class modulo \(L_j\). An isometric implementation with \(k\) seeds requires
+\[
+                           |G_j|\mid L_j^k\qquad(j\ge2).            \tag{15}
+\]
+Indeed the isometry permutes these balls. At input \(1\) the \(L_j^k\) equally likely seed classes give the uniform distribution on \(G_j\), as in [26, p.~16].
+
+\panel{\topic{Sharp simultaneous construction}Whenever (15) holds, one isometry \(\Phi\) with these \(k\) seeds satisfies
+\[
+                        s_q(\Phi)=\alpha_q(H)
+                          \qquad\text{for every prime }q.          \tag{16}
+\]
+The same equalities hold for its inverse. Thus minimizing the slopes does not require any extra seeds.}
+
+\subh{Use one part of the group at a time}
+The finite abelian group \(G_j\) is the product of its subgroups \(G_{j,q}\) of elements of \(q\)-power order. Reductions \(G_j\to G_{j-1}\) are onto and respect these decompositions. For each \(q\) construct compatible uniform maps
+\[
+       (\Z/q^{v_q(L_j)}\Z)^k \longrightarrow G_{j,q}.
+\]
+The domain has size \(N_j=q^{k v_q(L_j)}\), divisible by \(|G_{j,q}|\) by (15). At level one start with the trivial map. Above each old group value there are \(N_j/|G_{j-1,q}|\) new seed labels. Partition them equally among its \(|G_{j,q}|/|G_{j-1,q}|\) lifts. The divisibility just proved makes this possible.
+
+Multiply the independent \(q\)-parts at every level. The inverse limit gives a continuous Haar multiplier \(u(z)\in H\). Then \(\Phi(y,z)=(u(z)y,z)\) and its inverse preserve all \(L_j\)-congruences, hence the transverse metric. For \(p\ne q\) the \(q\)-part acts trivially at every power of \(p\) unless \(q\mid d_p\), by (14). Thus a change of the \(q\)-seed affects other places by at most \(\alpha_q(H)\). The inverse uses reciprocal multipliers with the same property. Apply (13) to both maps. \markend
+
+\newpage
+\heading{18}{The sign at three revisited}{A SHARP EXAMPLE AND THE FINITE RESOLUTION CASE}
+Choose a single Haar seed \(z\in F\). Let \(\epsilon(z)=z_2\bmod2\), and let \(u\) be the multiplier acting by \(-1\) at three alone. The map
+\[
+                   \Phi(y,z)=(u^{\epsilon(z)}y,z)
+\]
+is an involution. It preserves the partitions at every \(L_j\) because parity is already known at \(j=2\). Thus \(K_\Phi(1)=1\). Its only nonzero slope is \(s_2(\Phi)=w(3)\).
+
+\panel{\topic{Finite scales}For every \(n\ge0\),
+\[
+       K_\Phi(2^n)=
+          \max\left\{1,\frac{1+(n+1)\log2}{1+\log3}\right\}.
+                                                                    \tag{17}
+\]
+The average after discarding the seed contracts the transport distance for every \(n\) by page 14.}
+
+Fix \(y=1\) and choose seeds that differ at two by a unit and agree elsewhere. Their distance after scaling is \(w(2^{n+1})\) and the output at three differs by \(w(3)\). A ratio of one occurs with a fixed seed. Conversely if the parity is unchanged the same unit acts on the data. Otherwise the input distance is at least \(w(2^{n+1})\), and the only possible extra displacement is at three, bounded by \(w(3)\). This proves (17).
+
+\subh{Other single-prime groups}
+For \(d=d_p\) take a lift of \(H(p)\) acting trivially at other primes, with the same order \(d\). Such a lift uses the roots of \(X^d-1\), which lift uniquely at each digit since their derivatives are units. For each \(q\mid d\) use \(v_q(d)\) independent first \(q\)-digits to label the \(q\)-part of the group uniformly. The same full seeds can supply digits at different primes. Changes at \(q\) affect the data at \(p>q\) only when a first \(q\)-digit changes. This is an isometry before scaling.
+
+The exact constant at \(q^n\) is (17) with \(2,3\) replaced by \(q,p\) if \(q\mid d\), and one otherwise. This is minimal. Equation (13) uses a pair differing only at \(q\), whose scaled input distance is at most \(w(q^{n+1})\), and the output changes at \(p\) by \(w(p)\). Surjectivity also forces a constant at least one.
+
+\subh{If no finite number of seeds works globally}
+At each cutoff \(J\), (15) through \(J\) is feasible with finite \(k\), since every prime divisor of \(|G_j|\) divides \(L_j\). Run page 17 through \(J\), then lift each final local residue by its least positive representative at \(p\le J\) and use \(1\) elsewhere. This realizes the truncated law. All finer partitions are preserved because seeds congruent modulo \(L_J\) give identical lifts.
+
+The resulting isometry has slopes \(\max\{w(p):p\le J,\ q\mid d_p\}\) with empty maximum zero. The same lower bound applies by testing the first digits through \(J\). This gives the sharp obstruction at every finite cutoff even for groups needing unboundedly many seeds.
+
+\newpage
+\heading{19}{What follows without a new axiom?}{A CHARACTERIZATION OF THE MISSING REQUIREMENT}
+Combine the price, sampling and geometric results. Each row below defines exactly the same class of arithmetic expectations. Here \(m\) ranges over all moduli and \(q\) over all primes.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\bfseries}p{.22\linewidth}X@{}}
+\toprule
+Haar rings & \(A_m\) preserves the original \(B_m\)-valued functions.\\
+Prices & At every \(m\), the primitive tensor \(d_mA_m\) has zero loss (3) outside primes dividing \(m\).\\
+Phases & The literal powers of \(A_m\) preserve invisibility in (6) with the original \(m\)-label scales.\\
+Accuracy & At each \(m\), one linear sample budget works for all accuracy rates in the uniform simulation on page 9.\\
+Geometry & There is a fixed reversible transverse isometry with finitely many Haar seeds such that \(K_\Phi(q^n)=o(n\log q)\) for every fixed \(q\).\\
+Recovery & Every first field is sufficient, or equivalently \(H\le\prod_p(1+p\Z_p)\).\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subh{Why the geometric row is equivalent}
+Vanishing slopes imply that all \(\alpha_q(H)\) are zero by (13). Any \(d_p>1\) has a prime divisor \(q\), contradicting this. Conversely sufficiency gives \(d_m\mid m\) by page 6. One seed therefore suffices in (15), and (16) gives all slopes zero. In fact the resulting map respects every congruence in both directions and is an isometry for every metric (11).
+
+\panel{\topic{Logical conclusion}The original Haar labels and local ATG prices specify which primes a denominator uses. An admissible ATG restriction can introduce a new one. Requiring a single implementation to preserve the original arithmetic precision, or requiring one of the equivalent rows above, adds a condition on the allowed observations.}
+
+Every expectation passing these tests is independent across primes by page 6. The smallest range in the rational model is the fixed algebra for \(\prod_p(1+p\Z_p)\), as in [25]. The converse from independence alone fails for the sign at three. The averaged channel contracts every pulled-back distance even in that example, so a test solely of that contractivity cannot supply the missing condition.
+
+\newpage
+\heading{20}{Experiments and sources}{REPRODUCING THE RESULTS}
+Open \texttt{haar.html} locally to compare orbit matrices, simulate finite and variable sampling, and rescale the transverse metric. The Python examples and finite checks use only the standard library. The vector figure is supplied with the source.
+
+{\small\begin{verbatim}
+python3 haar.py ring 9 4
+python3 haar.py ring 9 8
+python3 haar.py ring 15 14
+python3 haar.py sample 3 2 1 4
+python3 haar.py sample 7 3 4 5
+python3 haar.py slope 3 2 2 8
+python3 haar.py slope 7 6 3 12
+python3 check_haar.py
+\end{verbatim}}
+
+The ring command takes a modulus and unit generators. Sampling takes \(m,d_m,n,k\), with \(n\) independent outputs and \(k\) uniform input digits. The last experiment takes \(p,d_p,q,n\) and uses the displacement at the first \(p\)-digit and arithmetic height \(n\log q\). These examples use the first-digit implementation on page 18. The finite checks do not certify the infinite arguments.
+
+\subh{Comparison theorems}
+{\small
+\textbf{[A]} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}}, December 2026 preprint. See \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L925-L1064}{Definition 5.1 and Lemma 5.2} for the two error bounds, linear heights, rational restrictions and flattening ranks.
+
+\textbf{[B]} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}{\emph{Simultaneous adelic comparison and arithmetic tensor geometry}}, December 2026 preprint. See \href{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex\#L174-L312}{the local axioms, simultaneous comparison theorem and matrix specialization}. The supplied ATG survey discusses these results in sections 31 and 46.}
+
+\subh{Earlier notes in the archive}
+{\small
+\textbf{[2, 19--20]} The transverse metric, scalar heights, arithmetic window and modular state. \textbf{[22--24]} The dyadic phase test [22, pp.~8--10], channel classification and the closed averaging groups [23, pp.~21--25 and 24, pp.~2--5].
+
+\textbf{[25--26]} \emph{Transverse distance and residue fields}, pp.~3--8, and \emph{The arithmetic cost of averaging}, pp.~4 and 14--19, give first-field sufficiency, the original ring condition and the existence criterion for metric implementations. The current note develops the sampling bounds and the sharp slopes for a fixed implementation. These arguments have not been independently peer reviewed.}
+\end{document}

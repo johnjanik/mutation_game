@@ -45,6 +45,16 @@ The twenty-second note, [Modular inclusions and local tensor maps](inclusions/at
 
 The twenty-third note, [Adelic symmetry and tensor locality](selection/atg-selection.pdf), identifies the doubling sector by a metric equality and derives independent replica exchanges from the finite adelic ring. It gives the largest algebra supporting those exchanges, classifies channels preserving both states and the trace norms of the rational arrows, and shows where independence across primes remains a choice. The [interactive experiments](selection/selection.html) and [calculator and checks](selection/) compare the metric, the precision of unordered records and two arithmetic sign laws.
 
+The twenty-fourth note, [Modular sufficiency and prime independence](sufficiency/atg-sufficiency.pdf), proves that the smallest algebra sufficient for the clock, rational arrows and one-prime outputs uses independent local averages. Ordinary sufficiency for the original first residue fields forces independence even without minimization. The [interactive examples](sufficiency/sufficiency.html) and [calculator and checks](sufficiency/) measure hidden relations, compare the arithmetic and worst-case losses, and test the limits of both conclusions.
+
+The twenty-fifth note, [Transverse distance and residue fields](residues/atg-residues.pdf), tests whether the first residue fields must be recoverable. A sign average passes ordinary ATG restriction. Requiring a single translated comparison to survive at each prime forces recovery and independence. The loss equals both the tensor recovery cost and the sum of local operator gains. The [interactive experiments](residues/residues.html) and [calculator and checks](residues/) test translated tensors, rational arrows and repeated observations.
+
+The twenty-sixth note, [The arithmetic cost of averaging](averaging/atg-averaging.pdf), shows why the product formula permits positive operator height per copy. It computes the exact cost with both approximation errors, prices the randomness of an implementation and distinguishes metric balls from individual residue moduli. The [interactive experiments](averaging/averaging.html) and [calculator and checks](averaging/) compare local prices, precision and the number of Haar seeds.
+
+The twenty-seventh note, [Haar probabilities and ATG comparison](haar/atg-haar.pdf), shows how local prices detect a new denominator even when ATG permits the averaging map. It computes the optimal cost of simulation with the original uniform labels and characterizes ring preservation by the growth of Lipschitz constants under prime dilations. The [interactive experiments](haar/haar.html) and [calculator and checks](haar/) compare two projections at nine, finite sampling errors and the effect of rescaling one prime.
+
+The twenty-eighth note, [Tensor comparison and arithmetic dilation](dilation/atg-dilation.pdf), proves that a fair sign forces linear Lipschitz growth in every exact lift with the original Haar seeds. A comparison on the graph of a fixed isometry recovers every dilated constant. The [interactive experiments](dilation/dilation.html) and [calculator and checks](dilation/) test the approximation threshold, competing dilation bounds and all 4,608 isometries modulo twelve.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

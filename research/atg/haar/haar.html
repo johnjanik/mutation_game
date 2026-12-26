@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haar probabilities and ATG comparison · ATG 27</title>
+<style>
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+.chart{margin:8px 0}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.laws{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:17px 0 10px}
+.laws b{font-size:.86rem}
+.bar{display:flex;align-items:stretch;width:100%;height:20px;border-radius:4px;overflow:hidden;gap:2px;background:#e9eeee;margin:6px 0}
+.bar span{display:block;min-width:0;flex-basis:0;background:currentColor}
+.bar span:nth-child(even){opacity:.74}
+.laws small{overflow-wrap:anywhere}
+.error{font-weight:600;color:var(--rust);padding-top:12px}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}.laws{gap:10px}
+}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.laws small{font-size:.78rem}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+
+aside{align-self:start}
+small{overflow-wrap:anywhere}
+p.note{max-width:none}.tag{margin-bottom:.45rem}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-align:center;margin:17px 0}
+.compare strong{font-size:.94rem}
+.cells{display:grid;gap:2px;aspect-ratio:1;max-width:228px;margin:10px auto 8px}
+.cells span{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;background:#ebf1f3;color:white;border-radius:2px;font:bold .68rem/1 system-ui}
+.cells span.fixed{background:var(--ink)}.cells span.good{background:var(--teal)}.cells span.bad{background:var(--rust)}
+.plate{display:inline-block;padding:5px 10px;border-radius:5px;font-size:.8rem;font-weight:680;margin:7px 0}
+.plate.yes{background:var(--mint);color:var(--teal)}.plate.no{background:var(--peach);color:var(--rust)}
+.labelrow{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:.88rem;margin-top:12px}
+.labelrow b{text-align:right;overflow-wrap:anywhere}
+small.math{font-size:.95rem;overflow-wrap:anywhere}
+#groups{margin:14px 0}
+#groups .bar{height:18px;gap:0}#groups .bar span{flex-basis:auto;opacity:1}
+#risk{margin:18px 0 10px}
+#sampleResults{border-top:1px solid var(--line);margin:16px 0 12px}
+#curve svg{max-width:540px;margin:10px auto 15px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.84rem;margin:12px 0 3px;font-weight:650}
+.marker{display:inline-block;width:20px;height:0;border-top:3px solid currentColor;margin-right:.35rem;vertical-align:middle}
+.dash{border-top:2px dashed currentColor}
+footer span{min-width:0}
+@media(max-width:780px){
+ aside h2{display:none}.compare{gap:10px}
+ label{margin:.25rem 0 0}.pair{gap:10px}
+ .note{font-size:.85rem}.legend{font-size:.81rem}
+}
+@media(max-width:585px){
+ .cells{gap:1px}.cells span{font-size:clamp(.39rem,1.63vw,.59rem)}
+ .compare strong{font-size:.83rem}.plate{font-size:.76rem;padding:4px 7px}
+ .compare small{font-size:.78rem}.labelrow{font-size:.83rem}.values b{font-size:1.04rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="over"><span>Arithmetic tensor geometry</span><span>Note 27 &nbsp; / &nbsp; Haar probabilities</span></div>
+ <h1>Where does the denominator come from?</h1>
+ <p class="intro">A uniform label at resolution m has mass 1/m. Compare the fractions available from finite samples with those that appear when an observer averages over a group of units.</p>
+</header>
+<nav aria-label="Experiment">
+ <button aria-controls="rings" aria-pressed="true">Orbit matrices</button>
+ <button aria-controls="samples" aria-pressed="false">Haar samples</button>
+ <button aria-controls="slopes" aria-pressed="false">Metric slope</button>
+</nav>
+<section id="rings" aria-labelledby="ringtitle">
+ <div class="grid">
+  <aside class="panel">
+   <div class="tag">01 &nbsp; / &nbsp; Haar denominators</div>
+   <h2>Compare two groups</h2>
+   <label for="res">Resolution m<select id="res"></select></label>
+   <p id="ringname" class="formula"></p>
+   <p class="note">Each column spreads a single input label uniformly over its orbit. A group of order d has a column with entry 1/d at label 1.</p>
+   <small>Dark cells are fixed labels. Teal marks an allowed orbit denominator and rust marks a new prime factor. Empty cells have value zero.</small>
+   <div class="controls"><button id="reset">Compare at 9</button><button id="sign">Sign at 3</button></div>
+  </aside>
+  <div class="panel">
+   <div class="tag">Two-site ATG comparison</div>
+   <h2 id="ringtitle">What can rank tell us?</h2>
+   <small>Each matrix uses the original residue order starting at zero. The row is the output and the column is the input.</small>
+   <div class="compare" id="matrices">
+    <div><strong id="name0"></strong><div class="cells" id="cells0" role="img"></div>
+     <small id="stats0"></small><span id="pass0" class="plate"></span><small id="primes0"></small></div>
+    <div><strong id="name1"></strong><div class="cells" id="cells1" role="img"></div>
+     <small id="stats1"></small><span id="pass1" class="plate"></span><small id="primes1"></small></div>
+   </div>
+   <p id="contrast" class="formula" aria-live="polite"></p>
+   <small>For two separate sites, mutual rational comparison is equivalent to equal rank. The simultaneous local prices also see the prime factors of the denominators.</small>
+  </div>
+ </div>
+ <div class="strip"><p>Averaging preserves the uniform probability distribution. Preserving its original ring additionally requires every matrix entry to have denominator dividing some power of m.</p></div>
+</section>
+<section id="samples" aria-labelledby="sampletitle" hidden>
+ <div class="grid">
+  <aside class="panel">
+   <div class="tag">02 &nbsp; / &nbsp; Finite samples</div>
+   <h2>Allocate the seeds</h2>
+   <div class="pair">
+    <label for="m">Resolution m<select id="m"></select></label>
+    <label for="d">Group order d<select id="d"></select></label>
+   </div>
+   <label for="n">Copies n <output id="nval" for="n"></output>
+    <input type="range" id="n" min="1" max="6" value="1"></label>
+   <label for="k">Input labels k <output id="kval" for="k"></output>
+    <input type="range" id="k" min="0" max="10" value="4"></label>
+   <small>Use k independent m-valued labels to simulate n independent uniform multipliers. The all-one input requires every multiplier word to be equally likely.</small>
+   <div class="controls"><button id="three">Fair sign</button><button id="native">Units at 9</button><button id="seven">Order 3 at 7</button></div>
+   <p id="exact" class="formula"></p>
+  </aside>
+  <div class="panel">
+   <div class="tag">Balancing uniform counts</div>
+   <h2 id="sampletitle">When can sampling stop?</h2>
+   <div class="values" aria-live="polite">
+    <div><small>Seeds M = mᵏ</small><b id="M"></b></div>
+    <div><small>Outputs D = dⁿ</small><b id="D"></b></div>
+    <div><small>Remainder r</small><b id="r"></b></div>
+   </div>
+   <div id="groups">
+    <div class="labelrow"><span class="green" id="smaller"></span><b class="red" id="larger"></b></div>
+    <div class="bar" aria-hidden="true"><span id="lightbar" class="green"></span><span id="heavybar" class="red"></span></div>
+    <small id="assignment"></small>
+   </div>
+   <div id="sampleResults">
+    <div class="labelrow"><span>Minimum total variation error</span><b id="err" class="red"></b></div>
+    <div class="labelrow"><span>Undecided after k labels</span><b id="tail" class="green"></b></div>
+   </div>
+   <p id="risk" class="formula"></p>
+   <small>The first experiment always stops at k labels. The second must be exact, so it reads more labels whenever the seed has not yet been assigned.</small>
+  </div>
+ </div>
+ <div class="strip"><p>Exponential accuracy is possible with linearly many samples at every fixed error rate. A single linear budget that works at every accuracy forces exact preservation of the ring.</p></div>
+</section>
+<section id="slopes" aria-labelledby="slopetitle" hidden>
+ <div class="grid">
+  <aside class="panel">
+   <div class="tag">03 &nbsp; / &nbsp; A reversible map</div>
+   <h2>Rescale one prime</h2>
+   <div class="pair">
+    <label for="p">Data prime p<select id="p"></select></label>
+    <label for="a">Group order d<select id="a"></select></label>
+   </div>
+   <label for="q">Dilation prime q<select id="q"></select></label>
+   <label for="power">Exponent n <output id="pow" for="power"></output>
+    <input type="range" id="power" min="0" max="20" value="8"></label>
+   <small>Multiply the data and auxiliary inputs and outputs by qⁿ when measuring distances. Keep the implementation fixed while changing n.</small>
+   <div class="controls"><button id="parity">Sign at 3</button><button id="thirds">Order 3 at 7</button><button id="away">Unrelated prime</button></div>
+   <p id="relation" class="formula"></p>
+  </aside>
+  <div class="panel">
+   <div class="tag">Transverse distance</div>
+   <h2 id="slopetitle">Does another prime move?</h2>
+   <div class="legend">
+    <span class="red"><i class="marker"></i>Reversible implementation</span>
+    <span class="green"><i class="marker dash"></i>After forgetting the seed</span>
+   </div>
+   <div id="curve"></div>
+   <div class="values" aria-live="polite">
+    <div><small>Height n log q</small><b id="h"></b></div>
+    <div><small>Lipschitz constant</small><b id="lip"></b></div>
+    <div><small>Limiting slope</small><b id="rate"></b></div>
+   </div>
+   <small id="slopeexplain"></small>
+  </div>
+ </div>
+ <div class="strip"><p>The reversible map reads first digits of independent Haar seeds. The averaged channel contracts transport distance at every scale because two inputs can use the same random unit.</p></div>
+</section>
+<footer><span>ATG &nbsp; / &nbsp; Haar probabilities and ATG comparison</span><span>Runs offline · Natural logarithms</span></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const set=(id,x)=>{$(id).textContent=x;};
+const val=id=>Number($(id).value);
+const num=x=>String(Number(x.toFixed(5)));
+const list=n=>Array.from({length:n},(_,i)=>i);
+const primes=[2,3,5,7,11,13,17,19];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const divisors=n=>list(n+1).filter(i=>i>0 && n%i===0);
+const comma=n=>n.toLocaleString('en-US');
+function fill(id,items,v){
+  $(id).replaceChildren(...items.map(x=>new Option(x,x)));
+  $(id).value=String(v);
+}
+const cases={
+  3:[['Identity',[1]],['Signs',[1,2]]],
+  5:[['Signs',[1,4]],['All units',[1,2,3,4]]],
+  6:[['Identity',[1]],['Signs',[1,5]]],
+  7:[['Order three',[1,2,4]],['Signs',[1,6]]],
+  9:[['Principal units',[1,4,7]],['Signs',[1,8]]],
+  15:[['Common sign',[1,14]],['Separate signs',[1,4,11,14]]]
+};
+function matrix(i,m,example){
+  const [name,group]=example, d=group.length;
+  const outside=size=>primes.filter(q=>size%q===0 && m%q!==0);
+  const extra=outside(d);
+  const columns=list(m).map(x=>new Set(group.map(u=>u*x%m)));
+  const rank=new Set(columns.map(col=>Math.min(...col))).size;
+  const el=$('cells'+i);
+  el.style.gridTemplateColumns='repeat('+m+',1fr)';
+  el.style.gridTemplateRows='repeat('+m+',1fr)';
+  const html=[];
+  for(let x=0;x<m;x++)for(let y=0;y<m;y++){
+    const col=columns[y],s=col.size;
+    if(!col.has(x)){html.push('<span></span>');continue;}
+    const text=s===1?'1':'1/'+s;
+    const cl=s===1?'fixed':outside(s).length?'bad':'good';
+    html.push('<span class="'+cl+'" title="Row '+x+', column '+y+' = '+text+'">'+(m<=9?text:'')+'</span>');
+  }
+  el.innerHTML=html.join('');
+  el.setAttribute('aria-label',name+' at '+m+' with rank '+rank+' and denominator '+d);
+  set('name'+i,name);set('stats'+i,'Rank '+rank+' · d = '+d);
+  set('pass'+i,extra.length?'Ring fails':'Ring preserved');
+  $('pass'+i).className='plate '+(extra.length?'no':'yes');
+  set('primes'+i,extra.length?'New prime '+extra.join(', '):'No new primes');
+  return {rank,extra};
+}
+function rings(){
+  const m=val('res'),allowed=primes.filter(q=>m%q===0);
+  set('ringname','In ℤ[1/'+m+'], reduced denominators may use only '+(allowed.length===1?'the prime ':'the primes ')+allowed.join(' and ')+'.');
+  const [a,b]=cases[m].map((item,i)=>matrix(i,m,item));
+  let msg;
+  if(a.rank===b.rank)msg='Both matrices have rank five. ATG compares them in both directions, yet only the first keeps the original denominators.';
+  else if(!b.extra.length)msg='Here both matrices preserve the ring. A half is allowed because 2 divides 6. The same sign acting at resolution 3 would introduce a new denominator.';
+  else if(!a.extra.length)msg='Averaging 1 and 2 equally gives 1/2. The original Haar label has mass 1/3. The sign average introduces a denominator at 2.';
+  else msg='Both groups introduce new denominators. The ranks differ, so the two rational matrices are comparable in only one direction.';
+  set('contrast',msg);
+}
+function fraction(x,y){
+  const h=gcd(x,y);
+  return y===h?String(x/h):String(x/h)+'/'+String(y/h);
+}
+function changeM(chosen){
+  const m=val('m');
+  const size=list(m).filter(x=>gcd(m,x)===1).length;
+  const ds=divisors(size);
+  fill('d',ds,chosen??ds[Math.min(1,ds.length-1)]);
+  samples();
+}
+function samples(){
+  const m=val('m'),d=val('d'),n=val('n'),k=val('k');
+  const M=BigInt(m)**BigInt(k),D=BigInt(d)**BigInt(n);
+  const b=M/D,r=M%D,err=r*(D-r),den=M*D;
+  set('nval',n);set('kval',k);
+  set('M',comma(M));set('D',comma(D));set('r',comma(r));
+  set('err',fraction(err,den));set('tail',fraction(r,M));
+  set('smaller',comma(D-r)+(D-r===1n?' output':' outputs')+' × '+comma(b));
+  set('larger',comma(r)+(r===1n?' output':' outputs')+' × '+comma(b+1n));
+  const width=100*Number(r)/Number(D);
+  $('lightbar').style.width=(100-width)+'%';$('heavybar').style.width=width+'%';
+  set('assignment','The bar groups outputs by how many seeds they receive. The '+comma(M)+' seeds are allocated as evenly as possible.');
+  let remaining=D,depth=0;
+  while(remaining>1n && gcd(remaining,BigInt(m))>1n){remaining/=gcd(remaining,BigInt(m));depth++;}
+  set('exact',remaining===1n?'Exact sampling is possible from '+depth+(depth===1?' label':' labels')+' onward.':
+     'No fixed number of these labels suffices. The missing prime factors survive every finite depth.');
+  const decimal=x=>x>=1e-4?num(x):x.toExponential(2);
+  set('risk',r===0n?'All counts are equal. Either procedure can stop exactly.':
+    'If we stop now, the best error is about '+decimal(Number(err)/Number(den))+
+    '. To stay exact we must continue on '+comma(r)+' of the '+comma(M)+' seeds.');
+}
+function sampleExample(m,d,n,k){
+  $('m').value=m;$('n').value=n;$('k').value=k;changeM(d);
+}
+function changeP(chosen){
+  const p=val('p');fill('a',divisors(p-1),chosen??(p===2?1:2));slopes();
+}
+function slopes(){
+  const p=val('p'),a=val('a'),q=val('q'),n=val('power'),hit=a%q===0;
+  const w=1/(1+Math.log(p));
+  const K=j=>hit?Math.max(1,(1+(j+1)*Math.log(q))*w):1;
+  set('pow',n);set('h',num(n*Math.log(q)));set('lip',num(K(n)));set('rate',num(hit?w:0));
+  set('relation',hit?'The group order '+a+' is divisible by '+q+'. This implementation reads the seed at '+q+' to change a residue at '+p+'.':
+   'The group order '+a+' is coprime to '+q+'. No input at this prime has to move a digit at another prime.');
+  set('slopeexplain',hit?'The limiting slope is 1 / (1 + log '+p+'). The ratio uses logarithmic height as its denominator. The horizontal axis shows the integer exponent n.':
+   'The two curves coincide at one. Rescaling this prime leaves the implementation isometric.');
+  const t=Math.max(2,Math.ceil(K(20)/4)*4);
+  const X=j=>34+j*18.2,Y=v=>185-150*v/t;
+  let g='<svg viewBox="0 0 414 222" role="img" aria-label="Lipschitz constant as the exponent increases, current value '+num(K(n))+'">';
+  for(let j=0;j<=4;j++){
+    const y=Y(j*t/4);
+    g+='<path d="M34 '+y+' H398" stroke="#cbd7d8"/><text x="25" y="'+(y+4)+'" text-anchor="end" fill="#476270">'+(j*t/4)+'</text>';
+  }
+  for(let j=0;j<=20;j+=5)g+='<text x="'+X(j)+'" y="204" fill="#476270" text-anchor="middle">'+j+'</text>';
+  g+='<text x="12" y="17" fill="#476270">Lipschitz constant</text><text x="216" y="220" fill="#476270" text-anchor="middle">Exponent n</text>';
+  g+='<polyline fill="none" stroke="#a74420" stroke-width="3" points="'+list(21).map(j=>X(j)+','+Y(K(j))).join(' ')+'"/>';
+  g+='<path d="M34 '+Y(1)+' H398" stroke-width="2.5" stroke-dasharray="6 4" stroke="#066860"/>';
+  g+='<path d="M'+X(n)+' 185 V'+Y(K(n))+'" stroke="#a74420" stroke-dasharray="3 3"/>';
+  g+='<circle cx="'+X(n)+'" cy="'+Y(K(n))+'" r="5.5" stroke="white" stroke-width="1.5" fill="#a74420"/>';
+  $('curve').innerHTML=g+'</svg>';
+}
+function slopeExample(p,d,q){
+  $('p').value=p;$('q').value=q;$('power').value=8;changeP(d);
+}
+document.querySelectorAll('nav button').forEach(btn=>btn.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(other=>{
+    other.setAttribute('aria-pressed',btn===other);
+    $(other.getAttribute('aria-controls')).hidden=other!==btn;
+  });
+});
+fill('res',Object.keys(cases),9);
+$('res').onchange=rings;
+$('reset').onclick=()=>{$('res').value=9;rings();};
+$('sign').onclick=()=>{$('res').value=3;rings();};
+fill('m',[2,3,5,6,7,9,12,15,21],3);
+$('m').onchange=()=>changeM();
+$('d').onchange=samples;
+for(const id of ['n','k'])$(id).oninput=samples;
+$('three').onclick=()=>sampleExample(3,2,1,4);
+$('native').onclick=()=>sampleExample(9,3,2,1);
+$('seven').onclick=()=>sampleExample(7,3,4,5);
+fill('p',primes,3);fill('q',primes,2);
+$('p').onchange=()=>changeP();$('a').onchange=slopes;$('q').onchange=slopes;$('power').oninput=slopes;
+$('parity').onclick=()=>slopeExample(3,2,2);
+$('thirds').onclick=()=>slopeExample(7,3,3);
+$('away').onclick=()=>slopeExample(3,2,5);
+rings();changeM();changeP();
+</script>
+</body>
+</html>

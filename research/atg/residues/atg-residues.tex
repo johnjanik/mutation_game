@@ -1,0 +1,707 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Transverse distance and residue fields},pdfsubject={When arithmetic averaging preserves ATG comparison}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}RESIDUE FIELDS \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Transverse distance and residue fields}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\Ql}{\Q_{>0}^{\times}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Ent}{\operatorname{D}}
+\newcommand{\pr}{\preceq_{\rm M}}
+\newcommand{\eqatg}{\sim_{\rm M}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\rate}{\operatorname{cost}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\lllcm}{\operatorname{lcm}}
+\newcommand{\vph}{\varphi}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Log}{\operatorname{ht}}
+\newcommand{\Tp}{\mathcal T_p}
+\newcommand{\T}{\mathcal T}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\adm}{\mathcal H}
+\newcommand{\wh}{\widehat}
+\newcommand{\cross}{\times}
+\newcommand{\nuu}{\widehat{\Z}^{\times}}
+\heading{01}{Transverse distance and residue fields}{NOTE 25 \quad / \quad ARITHMETIC TENSOR GEOMETRY}
+Does an arithmetic conditional expectation have to retain the first residue fields because the geometry detects them and ATG compares tensors? The answer depends on what we ask of the expectation. An allowed local restriction can erase a residue. An observation through which even one particular comparison per prime must pass cannot.
+
+\panel{\topic{A test using only one translated comparison}At the first metric split into \(p\) children let \(X_p\) share a label on all children except zero. Translate both records by one child, obtaining \(Y_p\). These are two-site tensors related by height-zero isometries. Let \(\Tp\) apply the given arithmetic expectation separately to the two records. Then
+\[
+   \boxed{\quad
+     \Tp(Y_p)\pr\Tp(X_p)
+          \quad\Longleftrightarrow\quad
+      \text{the first field at }p\text{ is sufficient.}\quad}
+\]
+The original comparison \(Y_p\pr X_p\) is automatic. Its survival after observation is the issue. If a field is lost, the two observed matrices have ranks differing by exactly one. The full asymptotic comparison detects this difference even with both allowed errors.}
+
+\subh{A test using only distances on rational arrows}
+Inside the first shell look at arrows of original length \(w(p)=1/(1+\log p)\). The infimum of their lengths after observation is either \(w(p)\) or zero. The first case is equivalent to sufficiency at \(p\). For an expectation with exact dyadic residue matrices, testing just
+\[
+                       q_p=\frac{3p+1}{3p-1}
+\]
+for a strict drop at this length suffices at each odd prime. This choice has optimal rational height for detecting a sign.
+
+\subh{What follows without a product axiom}
+Either test at every odd prime forces independence of the unit multipliers by the coprime argument of note 24. A fair sign at one odd prime nevertheless contracts transport, fixes every arrow-length function and is an exact ATG restriction. Those requirements permit residue loss. Its cost is one bit each for entropy loss, tensor recovery and the total gain in local operator prices.
+
+{\small\color{teal}Pages 2--6 give the model and obstruction. Pages 7--13 derive comparison tests and rates. Pages 14--18 give the distance tests. Pages 19--25 discuss replication, local prices, the minimum and finite checks.}
+
+\newpage
+\heading{02}{What is being observed?}{THE MEASURED CORNER AND ITS CANONICAL ARROWS}
+Use the rational ad\`eles \(\A=\R\times\A_f\), the profinite integers \(F=\Zh=\prod_p\Z_p\) and \(U=F^\times\). In the measured model of [19--20] take
+\[
+\begin{aligned}
+ W&=\{(e^{-s},y): y\in F,\quad 0\le s\le\inf_p(1+v_p(y_p))\log p\},\\
+ R&=e\big(L^\infty(\A)\rtimes\Q^\times\big)e,\qquad e=\one_W .
+\end{aligned}
+\]
+The action is rational multiplication. This is a finite factor of type \(\II_1\). On the identity Fourier coefficient, the trace \(\tau\) and arithmetic state \(\psi\) have respective probability densities proportional to \(e^{-s}ds\,dy\) and \(ds\,dy\), with \(dy\) probability Haar on \(F\). The density \(h=d\psi/d\tau\) is a constant times \(e^s\). The modular flow is conjugation by \(h^{it}\). It multiplies the canonical arrow \(w_q=eU_qe\) by \(q^{-it}\) for \(q\in\Ql\).
+
+\panel{\topic{Class of maps}As in note 24, take a normal conditional expectation preserving \(\tau,\psi\) and fixing every \(w_q\). It is
+\[
+   E_H=\int_H\beta_u\,du,\qquad M=E_H(R)=R^H,
+\]
+for a unique closed subgroup \(H\le U\). Here \(du\) is Haar probability, and \(\beta_u\) acts on functions by pullback along \((\lambda,y)\mapsto(\lambda,u^{-1}y)\). It fixes the arrows.}
+
+\subh{Why this description applies}
+We use the classification of [24, pp.~2--4]. In brief, the two functionals fix depth, and the arrow domains recover every valuation. The expectation is bimodular over these data and preserves the diagonal. Its diagonal kernel therefore samples points at the same depth and valuations. The ratio of finite coordinates gives a unit almost surely. Commutation with the rational graphs makes the ratio law invariant along the measured relation, hence constant by ergodicity. Idempotence makes its finite images uniform on subgroups.
+
+\subh{Two different uses of a prime}
+A prime indexes a finite coordinate of an ad\`ele. A tensor site is a record on which ATG allows a separate linear map. We compare two records of the same residue as two sites. Grouping the records at one site would remove the rank test used below.
+
+\newpage
+\heading{03}{The precise meaning of sufficiency}{ORIGINAL INPUTS ON THE FIRST SHELL}
+Write \(S=\{1/2<\lambda\le1\}\times F\) for the first shell and also for its projection. Its real and finite marginals are independent for both normalized restrictions. The finite marginal is Haar. For a nonzero diagonal projection \(C\) write \(\psi_C(x)=\psi(CxC)/\psi(C)\). Set
+\[
+       B_{p,r}=S\one_{\{y_p=r\bmod p\}},\quad
+       \omega_{p,r}=\psi_{B_{p,r}},\quad\omega_*=\psi_S .
+\]
+We say that the field at \(p\) is sufficient when restriction to \(M\) allows a single normal channel to recover these original states for all \(r\) and \(\omega_*\). This is a property of their observation in \(M\).
+
+\panel{\topic{The field criterion}Write \(H(m)\) for the image of \(H\) in \((\Z/m\Z)^\times\), \(a_p=|H(p)|\). The relative entropy lost for \(r=1\) is
+\[
+ \Ent(\omega_{p,1}\Vert\omega_*)-
+ \Ent(\omega_{p,1}|_M\Vert\omega_*|_M)=\log a_p .                 \tag{1}
+\]
+Sufficiency is equivalent to \(a_p=1\). This is automatic at two.}
+
+Indeed the initial price is \(\log p\). Restriction and recovery by \(E_H\) turn the unit event into its uniform orbit of \(a_p\) residues. The recovered density relative to \(\omega_*\) on the shell is \(p/a_p\) times the projection of that orbit. Both trace densities belong to the shell corner of \(M\), so the restricted price is \(\log(p/a_p)\). A positive loss precludes recovery by data processing. If \(a_p=1\), all the input projections are fixed, and precomposition with \(E_H\) recovers every input.
+
+\subh{The implication for correlations}
+If all first fields are sufficient, the image of \(H\) modulo \(p^j\) has order dividing \(p^{j-1}\). The local orders at any finite modulus are pairwise coprime. Each divides the joint order by surjectivity, so their product divides it. The opposite bound follows from containment in the product. Hence all finite images split, and closedness gives
+\[
+                    H=\prod_p \operatorname{pr}_p H .             \tag{2}
+\]
+Haar measure on this product is independent. The converse fails, as page 6 illustrates.
+
+\newpage
+\heading{04}{Where the first field appears in the metric}{A PRIME RADIUS AND ITS CHILDREN}
+For real coordinates let \(g(t)=(1+[-\log t]_+)^{-1}\) for \(t>0\), \(g(0)=0\). On \([0,1]\times F\) the transverse metric of [2, pp.~2--3] is
+\[
+ d((\lambda,y),(\mu,z))=\max\{g(|\lambda-\mu|),d_f(y,z)\},
+ \qquad d_f(y,z)=\sup_p w(p^{1+v_p(y_p-z_p)}),
+\]
+where \(w(t)=(1+\log t)^{-1}\) for \(t\ge1\), \(w(\infty)=0\). The local cost comes from the first power of \(p^{-1}\) that moves an integral difference outside \(\Z_p\). It depends on the difference, so it sees distinct units.
+
+\subh{The finite partitions}
+On a fiber of fixed real coordinate let \(L_n=\lcm(1,\ldots,n)\), \(L_1=1\). For integers \(n\ge1\),
+\[
+     d_f(y,z)<w(n)\quad\Longleftrightarrow\quad y=z\bmod L_n .
+                                                                    \tag{3}
+\]
+Both sides say that no prime power at most \(n\) detects a difference. Thus the strict balls refine exactly at prime powers. At a prime \(p\) every parent at level \(p-1\) has \(p\) children. The first occurrence of a split by \(p\) is at \(n=p\).
+
+\panel{\topic{The parent containing zero}Here \(C=L_{p-1}F\) and the children form
+\[
+                  C/L_pF\simeq\Z/p\Z,\qquad y\longmapsto y_p\bmod p .
+\]
+Each two distinct children are at distance \(w(p)\). The unit group \(U\) preserves \(C\) and acts on the labels by its ordinary reduction at \(p\). Translation by a lift of \(1\) in \(C\) cyclically permutes the children and is an isometry.}
+
+Conditioning on this parent imposes restrictions only at earlier primes. It does not change the law of the \(p\)-digit. The action on the children is exactly the action on the first residue field on all of \(S\). Consequently a test inside this one parent decides (1).
+
+The metric alone does not name the children. The zero and addition used here come from the ad\`ele ring. Page 11 gives a version requiring no choice of a child or parent.
+
+\newpage
+\heading{05}{What the arithmetic comparison says}{TWO SITES, BOTH ERRORS AND THE COST OF EXTRA COPIES}
+We use \(X\pr Y\) with demand on the left. In [A, Definition 5.1], on fixed labeled sites and with integral representatives, for every \(\epsilon>0\) and positive integer \(c\), all sufficiently large \(n\) must allow
+\[
+ X^{\otimes n}=P_n+G_n+L'_n,\qquad
+ (G_n)_i\in 2^{cn}\Z,\quad |(L'_n)_i|\le2^{-cn}.
+\]
+Here \(P_n\) is obtained from at most \(2^{\epsilon n}\) direct copies of \(Y^{\otimes n}\) by a separate dyadic linear map at each site. Each denominator and absolute entry value is at most \(2^{O(n)}\). Maps and constants may depend on \(c,\epsilon\). Write \(X\eqatg Y\) for both comparisons. A direct copy label is shared across the sites.
+
+\panel{\topic{Two-record formula}For nonzero rational matrices with the row and column records kept separate, write \(u=\rk X,\ v=\rk Y\). Then
+\[
+     X\pr Y\ \Longleftrightarrow\ u\le v,\qquad
+      \rate(X\mid Y)=[\log(u/v)]_+ .                               \tag{4}
+\]
+Here cost is the infimum \(r\ge0\) for which the comparison works with at most \(e^{(r+\epsilon)n}\) direct copies for every \(\epsilon>0\). It is in nats per copy.}
+
+\subh{Proof including the asymptotic lower bound}
+Rational restrictions are included and bipartite flattening rank is monotone by [A, Lemma 5.2]. Rational row and column operations reduce any matrix to a diagonal of size its rank. This proves the first equivalence and permits clearing scalar denominators.
+
+For the lower bound let a rate \(r\) work. For integers \(b,k\ge1\) with \(\log b>kr\), use the comparison at \(n=kN\). With small enough slack the copies fit in \(b^N\), giving \(X^{\otimes k}\pr D_b\otimes Y^{\otimes k}\) where \(D_b\) is the identity matrix of size \(b\). Rank gives \(u^k\le b v^k\). Approximate \(r\) from above by \((\log b)/k\).
+
+Conversely use \(\max(1,\lceil (u/v)^n\rceil)\) copies and rational diagonal reductions. Tensor powers of fixed basis changes, selection and padding have at most exponential sizes and magnitudes. Round the resulting two maps to \(Kn\) binary places. Each output changes by at most \(2^{O(n)-Kn}\). Taking \(K\) large for the requested \(c\) proves the upper bound. \markend
+
+\newpage
+\heading{06}{A local counterexample}{HEIGHT ONE, EXACT TENSOR LOCALITY AND A LOST FIELD}
+Fix an odd prime \(p\). Let \(u_p=-1\), with every other finite component of \(u\) equal to \(1\). Take
+\[
+                 H=\{1,u\},\qquad E_H=\tfrac12(\id+\beta_u).
+\]
+It preserves the two functionals and every canonical rational arrow. Its law is already a product. Only one place has any randomness.
+
+\subh{The metric bound holds at every resolution}
+Every unit acts by isometries for \(d\). Thus on diagonal functions \(f\),
+\[
+     \operatorname{Lip}_d(E_H f)\le\operatorname{Lip}_d(f).
+\]
+Equivalently applying the same random unit to a coupled pair of points gives a coupling of the observed measures whose cost equals the initial cost. Taking infima gives contraction in \(W_1^d\). Distances from zero and all divisibility events survive.
+
+In fact every arrow-length \emph{function} is retained. Extend \(f_q(x)=d(x,qx)\) by zero off the arrow domain. This domain is unit invariant, and \(d(ux,uqx)=d(x,qx)\). Hence \(E_H f_q=f_q\) for every \(q\). Equivalently these lengths use only depth, valuations and the rational label [20, p.~6]. The distance \emph{between observed endpoints} on page 14 is a different test. For doubling the real gap attains the whole length, so even that test detects no loss.
+
+\subh{The restriction is arithmetically admissible}
+On every finite additive residue space the map is the average of the identity and a permutation. It acts as a tensor product over the prime powers. Its \(n\)-fold tensor power is dyadic of height at most \(n\), since all entries are between zero and one and the common denominator divides \(2^n\). Applying it independently at the tensor sites takes one copy and zero error for the corresponding forward restriction. Thus it also passes the locality and height tests of [22--23].
+
+\panel{\topic{One bit is lost}The original first-field states at \(1\) and \(-1\) have identical restrictions to \(M\). Equation (1) gives loss \(\log2\). This example works even if the requirements include independent action across primes.}
+
+\subh{The logical distinction}
+For an allowed restriction \(\T\) one has \(\T(X)\pr X\). It does not follow that
+\[
+                   Y\pr X\ \Longrightarrow\ \T(Y)\pr\T(X).          \tag{5}
+\]
+A conversion from \(X\) may need information missing from \(\T(X)\). The next two pages test (5) on a single reversible permutation.
+
+\newpage
+\heading{07}{One translated tensor suffices}{A TEST OF COMPARISON ON THE OBSERVED RECORDS}
+In the parent of page 4 let \(e_r\) denote the basis of child indicators. Let \(S_p e_r=e_{r+1}\), and write \(A_p e_r=|H(p)|^{-1}\sum_{u\in H(p)}e_{ur}\). This real symmetric idempotent acts as the averaging matrix on both functions and distributions. Set \(\Tp=A_p\otimes A_p\). On matrices this is \(Z\mapsto A_pZA_p^{\mathsf T}\).
+
+\[
+ X_p=\sum_{r\ne0}e_r\otimes e_r,\qquad
+ Y_p=(S_p\otimes S_p)X_p=\sum_{r\ne1}e_r\otimes e_r .              \tag{6}
+\]
+These are the equality tests for two records, excluding one child. Both changes of basis use only entries zero and one. Hence \(X_p\eqatg Y_p\).
+
+\panel{\topic{Translated comparison theorem}For \(a=a_p\) and \(s=(p-1)/a\),
+\[
+\begin{aligned}
+ \rk\Tp(X_p)&=s,\\
+ \rk\Tp(Y_p)&=s+\one_{\{a>1\}} .
+\end{aligned}
+\]
+In particular \(\Tp(Y_p)\pr\Tp(X_p)\) exactly when the original field is sufficient. The cost of that direction for \(a>1\) is \(\log(1+1/s)\).}
+
+\subh{Proof}
+Write \(v_O=|O|^{-1}\sum_{r\in O}e_r\) for each orbit \(O\). For any set of children \(J\),
+\[
+        \Tp\left(\sum_{r\in J}e_r\otimes e_r\right)
+               =\sum_O |J\cap O|\,v_O\otimes v_O .
+\]
+The nonzero terms have disjoint supports, so the rank counts the orbits met. Zero is a singleton, and there are \(s\) nonzero orbits of size \(a\). Omitting zero leaves \(s\) orbits. Omitting one adds zero and removes a whole nonzero orbit only for \(a=1\). Apply (4) and then (1). \markend
+
+The test works for rational averages even when \(1/a\) is not dyadic. The compared resources are rational matrices. Page 5 handles their integral representatives. The inverse permutation comparison after observation always holds, so the direction in the theorem matters.
+
+\newpage
+\heading{08}{The obstruction at three}{TWO HEIGHT-ZERO EQUIVALENT INPUTS WITH INEQUIVALENT OUTPUTS}
+Take the fair sign at \(3\). In the parent \(2F\), a lift of \(+1\bmod3\) is the even integer \(4\). Addition by \(4\) on finite coordinates preserves the parent and cyclically permutes its children modulo six. In the order \(0,1,2\bmod3\) the averaging matrix is
+\[
+          A_3=\begin{pmatrix}1&0&0\\0&1/2&1/2\\0&1/2&1/2\end{pmatrix}.
+\]
+\begin{center}
+\includegraphics[width=.985\linewidth]{branches.pdf}
+\end{center}
+
+\subh{Why the comparison fails after averaging}
+The left output has one nonzero rank-one block. The right output has an additional, disjoint block at zero. Their ranks are one and two. Producing the right output from the left therefore costs \(\log 2\) nats per copy. Exponentially many direct copies are needed at this rate, by (4).
+
+\panel{\topic{What a common random isometry would test}Using one sign on \emph{both} labels is a different operation. For example a common sign preserves the entire equality matrix \(D_3\), whereas separate averaging gives \(A_3D_3 A_3^{\mathsf T}=A_3\). The common-sign operation on the two records is not the tensor product of the two averaging maps.}
+
+The two input matrices use the same number of labels. Thus a count of prepared labels, before checking what the expectation retains, cannot detect this obstruction.
+
+\newpage
+\heading{09}{The entropy loss is an ATG price}{RECOVERING A SHARED NONZERO LABEL}
+The translated test asks whether an existing comparison survives. A second question is how much it costs to restore the original equality tensor after the expectation. Because zero is the one fixed label for a nontrivial subgroup, removing it gives an exact formula.
+
+\panel{\topic{Identity of costs}With \(a=a_p\), use \(X_p\) from (6). Then
+\[
+  \boxed{\quad \rate(X_p\mid \Tp(X_p))
+       =\log a
+       =\Ent(\omega_{p,1}\Vert\omega_*)-
+        \Ent(\omega_{p,1}|_M\Vert\omega_*|_M).\quad}               \tag{7}
+\]
+Hence reverse comparison of this single shared label is equivalent to modular sufficiency. It takes at least one bit per copy to recover any lost field, uniformly in the prime.}
+
+Indeed \(\rk X_p=p-1\), while the observed rank is \((p-1)/a\). Apply (4) and (1). Counting direct copies at a fixed power gives a matching exact rational construction. At power \(n\), \(a^n\) direct copies of the observed matrix have precisely the rank of the demanded matrix. The two sites can choose orbit bases, use the copy labels to supply the missing choices and undo the scalar coefficients. Page 5 explains why variable-accuracy dyadic maps give the same rate.
+
+\subh{Reading the price from a displacement}
+On the first shell let \(\delta_p\) be the transport distance between the coordinate laws of \(\omega_{p,1}\) and \(\omega_{p,1}\circ E_H\). Then
+\[
+ \delta_p=w(p)(1-1/a),\qquad
+ \rate(X_p\mid \Tp(X_p))=-\log(1-\delta_p/w(p)).                  \tag{8}
+\]
+Mass \(1-1/a\) must move to another \(p\)-digit, at cost at least \(w(p)\). Other finite coordinates are uniform and the real coordinate is unchanged. Couple them identically and keep the common mass fixed to attain the bound [24, p.~23].
+
+\subh{Three numerical answers at five}
+For a sign at \(5\), \(a=2\). The price in (7) is one bit. The translated comparison costs \(\log_2(3/2)\) bits. Restoring equality on \emph{all} the children, including zero, costs \(\log_2(5/3)\) bits because the observed rank is three. These are distinct demands.
+
+\newpage
+\heading{10}{Can the translation act after observation?}{DESCENT OF AN ISOMETRY AND THE ROLE OF THE EQUIVALENCE RELATION}
+An observer with access only to \(A_p x\) can carry out the original translation on the observed data if there is a map \(B\) on the range with
+\[
+                        B A_p=A_p S_p .                           \tag{9}
+\]
+Even a nonlinear map on observed probability distributions would have to assign equal outputs to equal observations.
+
+\panel{\topic{A single translation}The following are equivalent at each \(p\).
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item The original first-field states are recoverable.
+\item Translation by \(1\) descends in the sense of (9).
+\item Every ATG comparison between two-record tensors on these children survives separate application of \(A_p\) at both sites.
+\item The single comparison of page 7 survives.
+\end{enumerate}}
+
+If \(a_p=1\), \(A_p\) is the identity, giving the first three conditions. For \(a_p>1\), take \(t\in H(p)\setminus\{1\}\). Then \(A_p e_{-1}=A_p e_{-t}\), but translation sends them before observation to the distinct orbits of \(0\) and \(1-t\). This contradicts (9). The third condition includes the fourth, which implies the first by page 7. \markend
+
+\subh{Why this is a compatibility requirement}
+A translation of the finite coordinates preserves the first shell, its conditional measures and all transverse distances on it. Its induced permutation is a reversible integral restriction at every tensor power. It need not act on the full measured crossed product as a symmetry of the marked rational arrows. The test is imposed on first-shell finite observations.
+
+There is a weaker operation which is always available. Given observed data, take the uniform distribution on each observed orbit, translate that distribution, then average again. This uses \(A_p S_p A_p\) and is a perfectly valid compressed operation. It agrees with the observation of the translated original data for every input precisely when (9) holds.
+
+Thus demanding that the old comparison or the old translation continue to have their original meaning after observation gives a derivation of sufficiency. Merely allowing operations on what remains gives no such conclusion.
+
+\newpage
+\heading{11}{A test without labeling the children}{THE ENTIRE PARTITION AT TWO CONSECUTIVE RESOLUTIONS}
+Use all the strict metric balls (3) at once. Let \(Q_n=F/L_nF\), and let \(J_n\) be the two-record equality matrix on \(Q_n\). Observe each record by the induced averaging projection \(A^{(n)}\), obtaining
+\[
+       K_n=A^{(n)}J_n(A^{(n)})^{\mathsf T}=A^{(n)},\qquad
+       r_n=\rk K_n=\#(H\backslash Q_n).
+\]
+Neither the matrix of equality nor its rank uses a choice of origin within a ball. At a prime step, \(J_p\eqatg D_p\otimes J_{p-1}\), because every parent has \(p\) children. The \(D_p\) on the right is an external shared label counting the size of the split.
+
+\panel{\topic{Full growth criterion}
+\[
+ D_p\otimes K_{p-1}\pr K_p
+       \quad\Longleftrightarrow\quad r_p=p r_{p-1}
+       \quad\Longleftrightarrow\quad a_p=1 .                     \tag{10}
+\]
+At a deficient split the cost is \(\log(p r_{p-1}/r_p)>0\).}
+
+\subh{Proof}
+Take a representative \(x\) of each parent orbit. Put \(H_x=\{u\in H:ux=x\text{ in }Q_{p-1}\}\) and \(b_x=|H_x(p)|\). By the Chinese remainder theorem \(Q_p=Q_{p-1}\times\F_p\) as an \(H\)-set. Above the orbit of \(x\), each orbit meets the fiber at \(x\), and two points in that fiber lie in the same orbit exactly when related by \(H_x\). Hence
+\[
+             r_p=\sum_{[x]\in H\backslash Q_{p-1}}
+                        \left(1+\frac{p-1}{b_x}\right)\le p r_{p-1}.
+\]
+If \(a_p=1\), each \(b_x=1\). Conversely the parent containing zero has stabilizer \(H\), so a nontrivial \(H(p)\) gives a strict deficit. Apply (4). \markend
+
+The rank on the right is obtained from the actual observed tensor. The criterion asks it to pay for a full \(p\)-fold refinement. Applying the same lossy averaging to the external comparison label would change the demand.
+
+\newpage
+\heading{12}{Why the full growth test can be delicate}{A LARGE LOCAL LOSS CAN MAKE A SMALL CHANGE IN A GLOBAL RANK}
+Let \(p\ge5\) be prime, \(L=L_{p-1}\), and use one common sign \(H=\{1,-1\}\) on all finite places. At each of the even moduli \(L\) and \(pL\) the sign fixes two classes, namely \(0\) and half the modulus. All other classes are paired. Therefore
+\[
+      r_{p-1}=(L+2)/2,\qquad r_p=(pL+2)/2 .
+\]
+The cost in (10) is
+\[
+             \log\frac{p(L+2)}{pL+2}
+                =\log\!\left(1+\frac{2(p-1)}{pL+2}\right).
+\]
+It tends to zero with \(p\). The local cost in (7) stays exactly one bit. In this example most parents have trivial stabilizer, so their children all survive even though the parent containing zero still loses information.
+
+\subh{Independent signs give a different rank}
+For a sign at \(p\) alone, every parent has stabilizer \(H\). In this case \(r_{p-1}=L\), \(r_p=L(p+1)/2\), and the cost is \(\log(2p/(p+1))\). The same ratio holds with arbitrary independent actions on the other places.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ Prime & \(L_{p-1}\) & Common sign & Separate sign & Nonzero label\\
+\midrule
+ \(5\)& \(12\)& \(0.1751\)& \(0.7370\)& \(1\)\\
+ \(7\)& \(60\)& \(0.0405\)& \(0.8074\)& \(1\)\\
+ \(11\)& \(2520\)& \(0.0010\)& \(0.8745\)& \(1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\color{teal}All costs in the table are bits per copy. The two middle columns measure (10). The last column measures (7) for either sign law.}
+
+\panel{\topic{Order of limits}For each fixed \(p\), every positive cost violates the zero-rate comparison. A vanishing sequence of costs as the place varies does not show that any of those fixed-place comparisons holds.}
+
+\newpage
+\heading{13}{Joint labels and the earlier index}{RECOVERING THE ENTROPY OF A HIDDEN PRIME RELATION BY ATG}
+The same two-record construction gives an arithmetic comparison interpretation of the defect in [24]. For \(m\ge2\) use the set \(G_m=(\Z/m\Z)^\times\) of unit residues on \(S\). They can also be read from the angular components of [24, p.~5]. For a closed subgroup \(J\le U\), let \(T_m^J\) be the matrix obtained by applying its averaging projection separately to both records of equality on \(G_m\).
+\[
+        \rk T_m^J=\frac{\vph(m)}{|J(m)|},
+            \qquad \vph(m)=|G_m| .
+\]
+Indeed the multiplication action of the image on units is free, and the observed equality matrix has one rank-one block per orbit.
+
+\panel{\topic{A conversion with exactly the information cost}Put \(P=\prod_p\operatorname{pr}_p H\). Then
+\[
+\begin{aligned}
+ \rate(T_m^H\mid T_m^P)
+    &=\log [P(m):H(m)]\\
+    &=\log\frac{\prod_{p^j\parallel m}|H(p^j)|}{|H(m)|}.            \end{aligned}\tag{11}
+\]
+The supremum of the costs is \(\log[P:H]\), including the infinite case.}
+
+The two-record formula (4) proves the finite equality. Each quotient is an image of \(P/H\). Conversely finitely many distinct cosets of \(H\) remain distinct at some common modulus, by closedness and taking the least common multiple of finitely many distinguishing moduli. This proves the supremum. By [24, pp.~12--14] the same supremum is the logarithm of the probabilistic index of \(R^P\subseteq R^H\) and the optimal worst-case relative entropy loss in recovery.
+
+\subh{Two losses with different meanings}
+A sign at \(3\) alone costs one bit in (7) and zero in (11) for every modulus. A sign shared by \(3\) and \(5\) costs one bit at each of those fields and one additional bit in (11) at \(15\). Only the second kind of loss measures a relation between distinct primes.
+
+The tensor sites in (11) are the two records. A shared multiplier on several primes inside one record need not be a local restriction if each prime is itself declared a separate tensor site. The rank comparison of the resulting rational resources remains well defined.
+
+\newpage
+\heading{14}{Distances between observed points}{A QUOTIENT FORMULA ON THE TRANSVERSE SPACE}
+On \(S\) let \(u\cdot(\lambda,y)=(\lambda,uy)\). The coordinate law observed at \(x\) is the image \(\mu_x^H\) of Haar probability under \(u\mapsto u\cdot x\). This is defined for every point from the continuous action. In particular we do not evaluate arbitrary elements of a diffuse von Neumann algebra at a point.
+
+Use the transverse transport formula of [20, pp.~8--9] on the continuous algebra. For coordinate laws on \([0,1]\times F\) the distance of the self-dual operator is \(W_1^d\), the minimum expected \(d\) over couplings.
+
+\panel{\topic{Orbit distance}For any two such points put
+\[
+       d_H(x,x')=W_1^d(\mu_x^H,\mu_{x'}^H)
+              =\min_{u\in H} d(x,u\cdot x').                      \tag{12}
+\]
+In particular \(d_H\le d\). This is a metric on the orbit space and a pseudometric on the original space.}
+
+For each pair of orbit points, the distance is at least the minimum on the right by invariance under a common unit. Compactness gives a minimizer \(u_0\). Taking \(v\) Haar and coupling \(v\cdot x\) with \((vu_0)\cdot x'\) has the required marginals and constant cost equal to that minimum. This proves (12). \markend
+
+\subh{Why arrows give a genuine test}
+If \(d_H=d\) on all points of the first shell, \(H\) must be trivial. Indeed \(d_H(x,u\cdot x)=0\) for every \(u\in H\). Taking \(y=1\in F\) detects every nonidentity unit. That requirement would rule out even averaging that only changes higher digits.
+
+Instead consider just the pairs \(x,qx\in S\), where \(q\in\Ql\), at a specified original distance. On each graph use the first-shell source measure and disregard null sets. The trace and the state have the same null sets. Every nonidentity arrow changes the real coordinate, so \(d_H(x,qx)>0\) individually. The question is whether these positive lengths have a nonzero lower bound at a fixed prime radius.
+
+The coupling that moves both endpoints by the same unit always has cost \(f_q(x)\) from page 6. Formula (12) optimizes over all couplings. A strict improvement means that the original length is still measurable as an arrow observable but the two endpoint laws are closer in the induced geometry.
+
+\newpage
+\heading{15}{Which arrows detect a lost digit?}{A FINITE CRITERION FOR STRICT SHORTENING}
+Fix a prime \(p\) and a positive rational \(q\ne1\). Say \(q\) detects a drop at \(p\) if a positive-measure set of sources \(x\) satisfies
+\[
+        x,qx\in S,\qquad d(x,qx)=w(p),\qquad d_H(x,qx)<w(p).
+\]
+Inverting \(q\) leaves this property unchanged. Write \(q=A/B>1\) with \(A,B\) coprime, \(k=A-B\).
+
+\panel{\topic{Arrow criterion}A drop occurs exactly when
+\[
+ \boxed{\quad pk<2B,\qquad p\nmid AB,\qquad
+                 A B^{-1}\bmod p\in H(p)\setminus\{1\}.\quad}     \tag{13}
+\]
+Thus testing lengths of a known rational arrow can report membership of a nonidentity residue in the averaging group.}
+
+\subh{Necessity}
+The real gap \(\lambda k/B\) is unchanged. It must be strictly less than \(1/p\), and \(\lambda>1/2\), so \(pk<2B\). The finite components must disagree for the first time at \(p\). The two integral finite coordinates have the form \(Bz,Az\) for \(z\in F\), since \(A,B\) are coprime. Their \(p\)-digits differ and must become equal after multiplying one by a unit of \(H\). Neither can be zero modulo \(p\). Thus \(p\nmid AB\), \(z_p\) is a unit, and the required ratio belongs to \(H(p)\) and differs from one.
+
+\subh{Sufficiency}
+Choose the real source in the open interval
+\[
+                \frac12<\lambda<\min\{B/A,\ B/(pk)\}.
+\]
+It has positive length since \(pk<2B\) implies \(k<B\) for \(p\ge2\). Take \(z\in L_{p-1}F\) with \(p\nmid z_p\), a positive-measure set. Then \(x=(\lambda,Bz)\) and \(qx=(q\lambda,Az)\) are in \(S\) and agree through level \(p-1\). Their first difference is the \(p\)-digit. Choose a lift in \(H\) of \(B A^{-1}\bmod p\). Multiplying the target by it preserves agreement at all earlier levels because both finite coordinates vanish there. The two finite coordinates now agree through \(p\). Equation (12) gives the strict drop. \markend
+
+\newpage
+\heading{16}{A gap at each prime radius}{RATIONAL HEIGHT CONTROLS THE COLLAPSE}
+Let \(\ell_p(H)\) be the infimum over positive rational graphs of the essential infimum of \(d_H(x,qx)\) on the sources with \(x,qx\in S\) and \(d(x,qx)=w(p)\). Ignore graphs where this source set is null. There are such graphs at every prime. For example take \(q=(B+1)/B\) with \(B>p\), \(z\in L_{p-1}F\) a unit at \(p\), and \(x=(\lambda,Bz)\) as on page 15.
+
+\panel{\topic{Metric dichotomy}
+\[
+        \ell_p(H)=
+       \begin{cases}
+          w(p),& a_p=1,\\
+          0,& a_p>1 .
+       \end{cases}                                                \tag{14}
+\]
+Thus it is enough to exclude arbitrarily short observed arrows at the original prime radii. No numerical lower bound common to the primes is needed.}
+
+If \(a_p=1\), (13) excludes any drop. Otherwise choose \(u\in H\) nontrivial at the first \(p\)-digit. For an integer \(N\ge p\), let \(P=p^{\floor{\log_p N}}\). Choose the unique integer
+\[
+        N\le B<N+P,\qquad B\equiv(u_p-1)^{-1}\pmod P .
+\]
+Set \(q=(B+1)/B\). Take \(z\in(L_N/P)F\) with \(z_p\) a unit, and \(1/2<\lambda<B/(B+1)\). These choices have positive measure. The original distance between \((\lambda,Bz)\) and \((q\lambda,(B+1)z)\) is \(w(p)\). But \(u Bz=(B+1)z\bmod L_N\), and the real gap is below \(1/N\). Hence \(d_H<w(N)\) there. This proves (14). \markend
+
+\subh{A sharp leading constant}
+Let \(\ell_p(H;M)\) restrict to reduced labels with \(\max(A,B)\le M\). Any real gap is greater than \(1/(2M)\). In the construction \(B+1\le2N\). Thus for \(a_p>1\) and integers \(M\ge2p\),
+\[
+       w(2M)\le\ell_p(H;M)\le w(\floor{M/2}),\qquad
+          \lim_{M\to\infty}(\log M)\ell_p(H;M)=1 .                 \tag{15}
+\]
+Here \(\log M\) bounds the reversible arithmetic height of the rational dilation [2, p.~2]. It is distinct from the entry height of an ATG matrix.
+
+\newpage
+\heading{17}{How many rational labels are needed?}{A FINITE TEST AT EACH ODD PRIME}
+For odd \(p\), every \(r\in\F_p^\times\setminus\{1\}\) can be queried using a single arrow. Choose \(B\) in \([p,2p)\) with \(B\equiv(r-1)^{-1}\bmod p\) and use \(q=(B+1)/B\). By (13), it detects a drop exactly when \(r\in H(p)\).
+
+\panel{\topic{Optimal number of membership tests}For each prime divisor \(\ell\) of \(p-1\), choose a residue \(r_\ell\) of order \(\ell\). The corresponding arrows detect every nontrivial \(H(p)\). Among tests that ask a yes-or-no question about a drop at this radius for one label at a time, the minimum worst-case number is the number of distinct prime divisors of \(p-1\).}
+
+Indeed \(\F_p^\times\) is cyclic. Each nontrivial subgroup contains the unique subgroup of some prime order. Conversely the possible prime-order subgroups have pairwise trivial intersections. Each is realizable by taking its inverse image at \(p\) with all other places fixed. A label can detect at most one of these alternatives by (13). On the all-negative path of any correct procedure, every alternative must be tested. \markend
+
+\subh{The exact dyadic case}
+Suppose the residue matrix at \(p\) itself has dyadic entries. Its column at \(1\) shows that \(a_p\) is a power of two. A nontrivial subgroup of such order contains \(-1\). Thus one label suffices,
+\[
+             q_p=\frac{3p+1}{3p-1}
+                  =\frac{(3p+1)/2}{(3p-1)/2}.
+\]
+The reduced numerator and denominator are consecutive and have ratio \(-1\bmod p\). A drop for \(q_p\) is now equivalent to a lost first field.
+
+\subh{Optimal height for a sign}
+To detect \(H(p)=\{1,-1\}\) with any single label, invert it if necessary. Equation (13) requires \(p\mid A+B\) and \(B>p(A-B)/2\). If \(A-B\ge2\), then \(A+B>2p\). If \(A-B=1\), the sum is odd and greater than \(p\). Either way \(A+B\ge3p\), so \(A\ge(3p+1)/2\). Our label attains this minimum. This optimality concerns strict drops on the first-shell graphs, with height \(\log\max(A,B)\).
+
+\newpage
+\heading{18}{What a fixed arrow can resolve}{A FINITE-PRECISION FORMULA AND AN EXAMPLE}
+Suppose \(q=A/B>1\) passes (13), and \(k=A-B\). Define the maximum agreement at \(p\) by
+\[
+     j=\sup\{i\ge1:AB^{-1}\bmod p^i\in H(p^i)\}.
+\]
+Use \(w(p^\infty)=0\). On the sources of page 15 with original distance \(w(p)\), the essential infimum of the observed distance is
+\[
+                 \max\{w(2B/k),\,w(p^{j+1})\}.                    \tag{16}
+\]
+Membership at all levels corresponds to an exact lift at the \(p\)-coordinate by compactness.
+
+\subh{Proof}
+The real contribution is at least \(w(2B/k)\). If a source admits any shortening, \(z_p\) in the notation of page 15 is a unit. Its aligned difference at \(p\) therefore cannot have valuation greater than \(j\) when \(j\) is finite. Sources with no shortening have distance \(w(p)\), which also satisfies the lower bound.
+
+Choose \(\lambda\) arbitrarily close to \(1/2\) from above in the interval of page 15. Force \(z\) into \((L_N/p^{\floor{\log_p N}})F\) with \(p\nmid z_p\) for arbitrarily large \(N\). Then all the other places agree through \(N\) under any unit. Align the source by a lift attaining \(j\) or agreeing to arbitrary precision in the infinite case. Each finite choice leaves positive measure. This attains the stated infimum in the limit. \markend
+
+\panel{\topic{A sign at three}The least-height detector is \(q=5/4\). Since \(5+4=9\), \(j=2\) for the sign subgroup. Equation (16) gives an infimum \(w(8)\). One concrete point uses \(\lambda=2/3\), \(z=20\) embedded at every finite place,
+\[
+               x=(2/3,80),\qquad qx=(5/6,100).
+\]
+The original difference is \(20\) at all finite places, so the first disagreement is at three. Flipping the source at three replaces the difference there by \(180\), divisible by nine. The remaining finite differences agree through six. The real gap \(1/6\) now gives \(d_H(x,qx)=w(6)<w(3)\).}
+
+The example is a coordinate pair in the continuous model. The open real interval and congruences in (13) yield positive-measure witnesses in the factor.
+
+\newpage
+\heading{19}{Which matrices have to be dyadic?}{FIXED OPERATIONS AND VARIABLE ACCURACY}
+There are two different arithmetic conditions in the argument. Page 17 makes an assumption about the entries of the observation itself. Page 5 uses the ATG order between the observed resources. In this order the dyadic maps witnessing a comparison can depend on the accuracy.
+
+\subh{A group invisible to the sign test}
+At \(7\), let the local group be the inverse image of \(\{1,2,4\}\) under reduction, with trivial components elsewhere. Then \(a_7=3\). The sign label \(q_7=11/10\) sees no drop. The label \(9/8\) has residue \(2\) and does see a drop. The observed ranks of the translated pair are two and three, and the cost to restore the nonzero label is \(\log 3\).
+
+The observation matrix has a column containing \(1/3\). It is a rational local map. To implement its tensor powers for a given error rate, round to sufficiently many binary places as on page 5. This observation is excluded by requiring literal dyadic entries. The local ATG comparison with its stated quantifiers allows it.
+
+\panel{\topic{Exact dyadic averaging at all resolutions}If the actual averaging matrix is dyadic on every finite residue ring and all first fields are sufficient, the allowed groups are exactly
+\[
+                      H=H_2\times\prod_{p>2}\{1\},
+                \qquad H_2\le\Z_2^\times\ \text{closed}.
+\]
+Indeed the unit column at \(p^j\) gives a power of two for \(|H(p^j)|\). For odd \(p\), sufficiency makes this number divide \(p^{j-1}\), so it is one. Conversely all finite images of \(H_2\) have order a power of two, and every orbit size divides the group order.}
+
+\subh{A higher digit that may still be lost}
+With rational observations, take \(H_3=1+3\Z_3\) alone. This fixes every first field. Modulo nine the orbit of \(1\) is \(\{1,4,7\}\). The loss on this class against the normalized first shell is \(\log 3\) by the same argument as (1). The first-field comparison imposes no constraint on this loss. Even with literal dyadic averaging, the sign at two can still erase the distinction between \(1\) and \(3\) modulo four.
+
+\newpage
+\heading{20}{One multiplier for an entire block}{WHY THE ORDER OF REPLICATION AND AVERAGING MATTERS}
+Each of the two ATG sites carries a word of length \(n\) over the \(p-1\) nonzero labels. Keep the two sites separate throughout. The question on this page concerns dependence \emph{among copies within a site}. Write \(P_u e_r=e_{ur}\), \(a=|H(p)|\).
+
+\subh{Two procedures}
+For \(A_p^{\otimes n}\) use a fresh independent multiplier at each position of the word. Applying this map at both sites gives precisely \(\Tp(X_p)^{\otimes n}\). For a single multiplier on the word, apply instead
+\[
+                C_n=\frac1a\sum_{u\in H(p)}P_u^{\otimes n}
+\]
+at each site, with the two choices independent. Both prescriptions give \(A_p\) for \(n=1\), and both give the same observations at any one position.
+
+\panel{\topic{Exact rational costs}Partition the positions into \(b\) nonempty blocks, with an independent multiplier for each block at each site. The observation of \(X_p^{\otimes n}\) then has
+\[
+             \text{rank }(p-1)^n/a^b,\qquad
+             \text{exact direct copies needed }a^b .
+\]
+Every word has a free orbit under the \(b\) multipliers because each block contains a nonzero letter. The observed equality has one rank-one block per orbit. Its rank proves necessity over the rationals.}
+
+For a direct construction, pick one representative of each orbit at both sites. The submatrix on these representatives is the identity times \(1/a^b\). Multiply one side by \(a^b\), take the stated number of copies and permute the resulting labels. These recovery maps even have integer entries of height \(O(n)\). \markend
+
+\subh{The asymptotic consequence}
+For a single common multiplier, \(b=1\) and the exact copy overhead is constant. It has zero rate even when a first field is lost. More generally this happens when \(b=o(n)\). For independent repetitions \(b=n\), page 9 proves that the positive rate \(\log a\) is necessary even with both ATG errors when \(a>1\).
+
+Only the latter sequence is formed by taking powers of the fixed one-copy observed tensor. The constant-overhead construction for \(C_n\) does not supply a comparison of those powers.
+
+\newpage
+\heading{21}{Where does the price appear?}{THE SAME LOSS IN THE LOCAL ATG OPERATOR PRICES}
+The ATG rule behind the transverse metric [2, p.~2] controls how much a specified local linear operation can raise a price. Here the operation is the normalized average \(A=A_p\), on the whole first field including zero. Distinguish the residue prime \(p\) from the place \(v\) at which the rational entries of \(A\) are priced.
+
+For a local price \(P_{v,\lambda}\) with scalar law \(\lambda\log|c|_v\), \(\lambda>0\), and monotonicity under norm-one contractions, define
+\[
+ G_v(A)=\lambda^{-1}\sup_T
+   \left(P_{v,\lambda}((A\otimes I)T)-P_{v,\lambda}(T)\right).
+\]
+Use nonzero inputs and outputs and allow auxiliary legs. Take the Euclidean operator norm at infinity and the operator norm for the maximum coordinate norm at a finite place.
+
+\panel{\topic{Price identity}Put \(a=|H(p)|\). For any such local prices,
+\[
+ \begin{aligned}
+ G_\infty(A)&=0,\quad G_\ell(A)=v_\ell(a)\log\ell,\\
+ \sum_v G_v(A)&=\log a
+      =\rate(X_p\mid\Tp(X_p))=\text{entropy loss in (1)} .
+ \end{aligned}                                                     \tag{17}
+\]
+This uses the same two local rules as the price of a scalar dilation. The operator norms themselves give the identity without choosing any tensor functionals.}
+
+At infinity \(A\) is an orthogonal projection fixing \(e_0\), so the supremum is zero. At a finite prime \(\ell\), \(aA\) is integral of norm one. Monotonicity and scalar covariance give \(G_\ell(A)\le\log|1/a|_\ell\). Use input \(e_1\) with trivial extra legs and project the output back onto that same coordinate. The projection is contractive and gives \(e_1/a\). This attains the upper bound. Summing and using (7) proves (17). \markend
+
+\subh{The cost is always at other primes}
+Since \(a\mid p-1\), \(G_p(A)=0\) even for a completely merged nonzero field. The sign at \(3\) gives the entire \(\log 2\) at the place \(2\). A group of order three at \(7\) gives the entire \(\log 3\) at \(3\). Such a denominator is an arithmetic cost of a local map. It need not represent statistical dependence between the two primes.
+
+\newpage
+\heading{22}{Can normalization hide this cost?}{PROJECTIVE HEIGHT AND THE QUANTIFIERS ON APPROXIMATION}
+For a nonzero rational matrix \(D\), consider the operator height
+\[
+                      h_{\rm op}(D)=\sum_v\log\|D\|_v
+\]
+with the norms of page 21. The untruncated sum makes this invariant under multiplication by any nonzero rational scalar by the product formula. The selected norms multiply under tensor products, by singular values at infinity and by the maximum entry formula elsewhere.
+
+\panel{\topic{Any scalar normalization}For \(c_n\in\Q^\times\),
+\[
+           h_{\rm op}(c_n A_p^{\otimes n})=n\log a_p .              \tag{18}
+\]
+In particular sublinear operator height for exact powers forces first-field sufficiency. Even minimizing the sum of positive local logarithms over rational rescalings gives \(n\log a_p\). It is bounded below by the sum in (18) and attained for \(c_n=1\).}
+
+Clearing denominators by replacing \(A_p\) with \(a_p A_p\) moves the whole gain to infinity. It cannot erase it. The ATG order allows nonzero rational scalar changes and does not impose zero operator height on its witnesses.
+
+\subh{The actual normalized matrix under both errors}
+There is also an elementary bound for approximating the entries of the prescribed powers themselves. Let \(a=a_p>1\) and \(c>\log_2 a\) be an integer. Suppose
+\[
+     A_p^{\otimes n}=D_n+G_n+L'_n
+\]
+with the two error bounds on page 5 and dyadic \(D_n\) of entry height at most \(h_n\) in bits. Then
+\[
+                        \liminf_n h_n/n\ \ge\ \log_2 a .
+\]
+At the entry from the all-one word to itself the target is \(a^{-n}\). Subtract the low error. For large \(n\) the result lies between \(a^{-n}/2\) and \(2a^{-n}\). It is a nonzero dyadic number of denominator at most \(2^{h_n}\), since the high error is integral. Thus \(2^{-h_n}\le 2a^{-n}\). For dyadic \(1/a\), the exact normalized powers attain the rate. \markend
+
+This last bound tests a specified matrix on all entries. A general ATG conversion may choose entirely different maps for its input. The rank argument on page 5 is what controls that freedom for the two-record test.
+
+\newpage
+\heading{23}{Where the characterization stops}{HIGHER RESOLUTIONS AND NONIDEMPOTENT CHANNELS}
+One might ask for comparison to survive at every finite additive resolution. This is stronger than the first-field condition. It discards all nontrivial unit averaging.
+
+\panel{\topic{All finite resolutions}For an arithmetic expectation the following are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Every comparison between two-record tensors survives observation at every \(Q_n\).
+\item Every simultaneous translation of a two-label equality tensor gives equivalent observed tensors at every \(Q_n\).
+\item \(H=\{1\}\).
+\end{enumerate}}
+
+The first statement implies the second since simultaneous translation is a permutation at each site. If \(H\ne\{1\}\), choose a finite \(Q_n\) at which \(1\) and \(u\cdot 1\) differ for some \(u\in H\). Use these two labels for equality. Observation gives rank one. Translating by \(-1\) sends the labels to zero and a nonzero class. They lie in distinct orbits, so observation gives rank two. This contradicts the second statement. The identity gives the first statement directly. \markend
+
+This is also the conclusion from requiring \(d_H=d\) on every point pair on the shell, by page 14. In contrast, testing only the first prime splits leaves all higher principal-unit groups available in the rational case.
+
+\subh{Why idempotence matters}
+At a single odd prime take the arithmetic channel with residue matrix
+\[
+                B=\tfrac34 I+\tfrac14 P_{-1}.
+\]
+It preserves the reference functionals and arrows and contracts transverse transport. Its inverse on the field is \(\tfrac32 I-\tfrac12 P_{-1}\). Both matrices are dyadic with linear entry height on tensor powers. Thus applying \(B\) at both sites preserves all ATG equivalences and comparisons on the field.
+
+But the two original unit states at \(1,-1\) become overlapping mixtures. Their total variation distance drops from one to one half, and a recovery channel cannot restore it. Equivalently, their norm distance as normal states drops from two to one. The inverse matrix has a negative entry. This example explains why matrix invertibility for a general channel has no statistical recovery implication. The averaging projections of page 2 are essential.
+
+\newpage
+\heading{24}{The least algebra selected by these tests}{WHAT IS INTRINSIC AND WHAT REMAINS TO BE REQUIRED}
+In the arithmetic expectation class put
+\[
+      U^1=\ker\!\left(U\longrightarrow\prod_p\F_p^\times\right)
+             =\prod_p(1+p\Z_p).
+\]
+At \(2\) this local kernel is the entire unit group. Consider the following conditions at every odd prime.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\bfseries}p{.24\linewidth}X@{}}
+\toprule
+Comparison & The translated comparison on the first \(p\) children survives (page 7).\\
+Refinement & The observed equality rank grows by \(p\) at the prime split (page 11).\\
+Distance & The observed lengths at original radius \(w(p)\) on first-shell rational arrows have positive infimum (page 16).\\
+Local prices & The total operator gain vanishes on the first field (page 21).\\
+Recovery & The original \(p\)-field states are recoverable from the range (page 3).\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\panel{\topic{Minimum}Each row separately singles out exactly \(H\le U^1\). The unique least range satisfying any of them is \(R^{U^1}\), with expectation \(E_{U^1}\). Every such group splits across primes, even without taking the minimum.}
+
+Indeed all five tests are equivalent to \(H(p)=\{1\}\) at each prime. Larger groups have smaller fixed algebras. The group \(U^1\) is itself allowed, and the trace-preserving expectation onto a given range is unique. Independence for every allowed group follows from (2). Under the further restriction of literal dyadic entries at every precision, replace \(U^1\) in the minimum by the unit group at two acting alone (page 19).
+
+\subh{What has been derived?}
+The prime scales, the translated comparisons and the costs can be constructed before asking which expectations preserve them. If the observation must respect the original comparisons of height-zero isometric relabelings on these splits, sufficiency and independence follow. The test needs no input entropy target and no independence postulate.
+
+The ATG preorder by itself specifies which resources can be obtained from others. It allows the sign restriction on page 6. The decision to require these comparisons to survive observation, or to require the indicated distances to stay separated, is additional. This is the precise remaining choice.
+
+\newpage
+\heading{25}{Reproducing the calculations}{FINITE CHECKS AND SOURCES}
+The accompanying \texttt{residues.html} runs offline. Change the prime and subgroup to see the orbits, test individual rational arrows and compare independent repetitions with a common multiplier. The Python programs use the standard library.
+
+{\small\begin{verbatim}
+python3 residues.py field 3 2
+python3 residues.py field 7 3
+python3 residues.py labels 13
+python3 residues.py arrow 3 2 5/4
+python3 residues.py arrow 7 3 9/8
+python3 residues.py height 5 50
+python3 residues.py copies 5 2 8
+python3 check_residues.py
+\end{verbatim}}
+
+The second field parameter is the subgroup order \(a_p\). A first-field order alone need not determine (16). The calculator supplies the fixed-label infimum for the local sign lift when \(a_p=2\). The height example uses that lift too. The checks compare exact finite matrices, congruences, ranks and arrow tests. They do not verify the infinite-dimensional arguments.
+
+\subh{Arithmetic comparison}
+{\small
+\textbf{[A]} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}}, December 2026 preprint cited in the supplied survey \emph{Arithmetic Tensor Geometry}. We use the \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L925-L1064}{dyadic comparison and flattening lemma}, Definition 5.1 and Lemma 5.2. Formula (4) uses blocking and the flattening lemma. Formula (17) uses local scalar covariance and contractive monotonicity as in [2].}
+
+\subh{Earlier research notes in the archive}
+{\small
+\textbf{[2]} \emph{Transverse distance on ad\`ele classes}, pp.~2--3, for the radius convention and the height of a dilation.
+
+\textbf{[19--20]} \emph{Modular time and the adelic factor}, pp.~3--6, and \emph{The trace, the state and ATG distance}, pp.~2--9, for the measured corner, real depth, doubling and transport formula.
+
+\textbf{[21--22]} \emph{Relative entropy and ATG comparison}, pp.~5--8, and \emph{Modular inclusions and local tensor maps}, pp.~2 and 19--20, for copy labels, locality and variable accuracy.
+
+\textbf{[23--24]} \emph{Adelic symmetry and tensor locality}, pp.~21--25, and \emph{Modular sufficiency and prime independence}, pp.~2--6, 12--14 and 19--23, for the arithmetic channel classification, orbit averages, relative entropy and index. The expectation classification and the transverse transport formula are inputs from this research series.}
+
+\end{document}

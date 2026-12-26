@@ -1,0 +1,576 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={The arithmetic cost of averaging},pdfsubject={Product formula, local prices and conditional expectations}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}OPERATOR HEIGHT \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{The arithmetic cost of averaging}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\Ql}{\Q_{>0}^{\times}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\widehat{\Z}^{\times}}
+\newcommand{\HT}{h_{\rm op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\operatorname D}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\kb}{k_{\rm met}}
+\newcommand{\Sh}{\operatorname{Ent}}
+\heading{01}{The arithmetic cost of averaging}{NOTE 26 \quad / \quad ARITHMETIC TENSOR GEOMETRY}
+Does the product formula, together with local price monotonicity, force an arithmetic conditional expectation to have zero operator height per tensor copy?
+
+\panel{\topic{No}A fair sign at \(3\) preserves the trace, the arithmetic state and every marked rational arrow. Its residue matrix is a real orthogonal projection of norm one. Its norm at the place \(2\) is two. The cost of independent repetitions is exactly one bit per copy. A single rational input already has a strictly positive total price increase.}
+
+The product formula cancels a common rational scalar. Local monotonicity applies to a contraction in the norm at the place being tested. Averaging even two isometries uses the coefficient \(1/2\), which is large at \(2\). These facts account for the cost.
+
+\subh{Three ways to measure what survives}
+Write \(H\) for the closed group of averaging units and \(d=|H(m)|\) for its image size modulo \(m\). We use the original residue indicators as coordinates. Zero height per copy at every prime \(m=p\) is equivalent to first-field sufficiency. Requiring it at every \(m\) would force the identity.
+
+\topic{A single input}The supremum over rational probability vectors of the sum of the local price changes, divided by the price scale, is \(\log d\). One faithful arithmetic state, tested through its first-field marginals, detects every failure of first-field sufficiency.
+
+\topic{Both approximation errors}At precision \(2^{cn}\), the least projective operator height per copy for approximating the prescribed \(n\)-fold matrix tends to
+\[
+                   \boxed{\min\{\log d,\ c\log 2\}.}
+\]
+This measures the operation itself. The ATG comparison of a particular pair of tensors allows other operations.
+
+\topic{Reversible implementation}The minimum uniform random seed has \(d\) values. Each permutation in the implementation has height zero. On the full profinite space, even a reversible transverse isometry with one Haar seed can lose a first field. Requiring compatibility with every residue modulus gives an exact characterization of sufficiency.
+
+{\small\color{teal}Pages 2--8 cover prices, states and integral coordinates. Pages 9--14 treat approximation, mixtures and the cost of the seed. Pages 15--20 compare congruences with metric balls and give the consequences and checks.}
+
+\newpage
+\heading{02}{Which height is in question?}{THE MEASURED MODEL AND THE FINITE OPERATION}
+Use \(F=\Zh\), \(U=F^\times\), the rational ad\`eles \(\A\) and the window from [19--20],
+\[
+\begin{aligned}
+ W&=\{(e^{-s},y):y\in F,\quad 0\le s\le\inf_p(1+v_p(y_p))\log p\},\\
+ R&=e\big(L^\infty(\A)\rtimes\Q^\times\big)e,\qquad e=\one_W .
+\end{aligned}
+\]
+This is the measured type \(\II_1\) corner for rational multiplication. On the identity Fourier coefficient the normalized trace \(\tau\) and arithmetic state \(\psi\) have densities proportional to \(e^{-s}ds\,dy\) and \(ds\,dy\), with \(dy\) Haar probability.
+
+An arithmetic expectation is a normal conditional expectation preserving both states and fixing every \(w_q=eU_q e\), \(q\in\Ql\). We use the classification from [23--24]. Such maps are precisely \(E_H=\int_H\beta_u\,du\) for closed \(H\le U\), with Haar probability. The symmetry \(\beta_u\) pulls functions back by \(y\mapsto u^{-1}y\) and fixes the arrows.
+
+\panel{\topic{Finite observable}On the first shell \(S=(1/2,1]\times F\), both normalized finite marginals are Haar. For \(m\ge2\) let \(C_m=\Z/m\Z\), \(H(m)\le C_m^\times\) the reduction of \(H\), and \(d_m=|H(m)|\). On the indicators \(e_x\) of the \(m\) residue classes the average has matrix
+\[
+      A_m e_x=\frac1{d_m}\sum_{u\in H(m)}e_{ux}
+             =\frac1{|O_x|}\sum_{z\in O_x}e_z,\qquad O_x=H(m)x .
+\]
+It is symmetric and acts by the same matrix on probability columns.}
+
+\subh{Tensor copies versus repeated application}
+For a nonzero rational matrix \(B\) put \(\HT(B)=\sum_v\log\norm{B}_v\), using the Euclidean operator norm at infinity and the maximum entry norm at finite places. We ask for
+\[
+          \gamma_m(E_H)=\lim_{n\to\infty} n^{-1}\HT(A_m^{\otimes n}).
+\]
+Copies have independent multipliers. Under composition, \(A_m^n=A_m\) instead, so dividing that height by \(n\) always gives zero in the limit. No norm on the infinite factor itself is needed for the finite tests.
+
+\newpage
+\heading{03}{What local monotonicity actually says}{THE COUNTEREXAMPLE INSIDE THE ADELIC COMPARISON THEOREM}
+In [B, Theorem A.1] the geometric functional \(\mathcal G\) cannot increase under a tensor restriction. A local price \(P_v\) of scale \(\lambda>0\) is monotone under a map of operator norm at most one at that place. The scalar law is \(\lambda\log|c|_v\). For a map \(B\) on one site and identity elsewhere these rules give
+\[
+       P_v((B\otimes I)T)-P_v(T)\le\lambda\log\norm B_v.              \tag{1}
+\]
+The theorem uses a totally imaginary field. For rational coefficients one can take \(\Q(i)\). The norms above a rational place agree on our matrices, and the local degree weights above it add to one. We write the resulting sums over rational places.
+
+\panel{\topic{The sign at three}Let \(H=\{1,u\}\) with \(u_3=-1\) and \(u_\ell=1\) otherwise. In residue order \(0,1,2\),
+\[
+ A_3=\begin{pmatrix}
+  1&0&0\\
+  0&1/2&1/2\\
+  0&1/2&1/2
+ \end{pmatrix},\qquad
+ \norm{A_3}_v=\begin{cases}2&v=2,\\1&v\ne2.\end{cases}
+\]
+Its normalized tensor powers have dyadic entry height at most \(n\) bits. They implement a one-site restriction with one copy and zero error. Their operator height is \(n\log 2\).}
+
+The two permutations in this average are isometries at every place. The ultrametric triangle inequality bounds their sum by one at \(2\). Multiplying the sum by \(1/2\) costs a factor of two there. The real convexity argument giving a contraction uses a different absolute value.
+
+\subh{Which product formula applies?}
+For a scalar \(c\in\Q^\times\), \(\sum_v\log|c|_v=0\). For a nonzero placed tensor \(T\), the product statement of [B] is
+\[
+     \sum_v n_v\big(\mathbb E P_v(T)-\mathcal G(T)\big)\ge0
+\]
+in full place notation. This lower bound on each tensor gives no upper bound of zero on a change of local prices. Pages 5--7 evaluate the relevant terms directly.
+
+\newpage
+\heading{04}{The exact price at every resolution}{AN ARITHMETIC IDENTITY FOR INDEPENDENT COPIES}
+Fix \(m\), write \(A=A_m\), \(d=d_m\), and let \(J_b\) denote the \(b\times b\) all-ones matrix. In orbit order,
+\[
+                  A=\bigoplus_{O} J_{|O|}/|O|.
+\]
+Every orbit size divides \(d\), the orbit of \(1\) has size \(d\), and \(0\) is fixed. These three facts will also control approximation and reversible implementation.
+
+\panel{\topic{Exact formula}For all \(n\ge1\) and \(c_n\in\Q^\times\),
+\[
+ \begin{aligned}
+      \norm A_\infty&=1,\qquad \norm A_\ell=\ell^{v_\ell(d)},\\
+      \HT(c_n A^{\otimes n})&=n\log d,\qquad
+      \gamma_m(E_H)=\log d .
+ \end{aligned}                                                      \tag{2}
+\]
+Every positive rate is at least one bit per copy.}
+
+Indeed \(A\) is a real orthogonal projection, and the block at \(1\) realizes the largest possible denominator at every finite prime. Both local norms multiply under tensor products, by singular values and maximum entries respectively. The product formula removes \(c_n\) from the sum. In particular, clearing denominators moves the entire gain to infinity. \markend
+
+\subh{Uniform gain in the ATG prices}
+Inequality (1) is exact here as a supremum, for every choice of the local prices. At infinity \(e_0\) is fixed. At a finite place use \(e_1\) and project the output onto its coordinate at \(1\). The contraction gives \(e_1/d\), attaining the bound. Thus the sum of the separate suprema, divided by \(\lambda\), is \(\log d\). The next page asks whether the same input can work at all places.
+
+\subh{Which vanishing condition?}
+At the first field \(m=p\), zero rate means the original field is recoverable. If \(d_p>1\), states conditioned on different members of the orbit of \(1\) agree on the fixed algebra. If \(d_p=1\), precomposition with \(E_H\) recovers all those conditional states. At \emph{every} modulus, zero rate is equivalent to \(H=\{1\}\) since the finite reductions separate units.
+
+\newpage
+\heading{05}{One rational input at all places}{OPTIMIZING THE SUM INSTEAD OF SUMMING THE OPTIMA}
+For a nonzero rational column \(x\) at one site set \(h(x)=\sum_v\log\norm{x}_v\). Here the vector norm is Euclidean at infinity and the maximum norm elsewhere. The single-site direct sum rule of [B] gives \(P_v(x)=\lambda\log\norm{x}_v\). Indeed the width of a single site is zero. At infinity the rule is a soft maximum at scale \(\lambda/2\), giving the Euclidean norm, and at a finite place it is the maximum. Equivalently rotate the vector or use integral row operations to keep just one coefficient. The geometric price is zero.
+
+\panel{\topic{A common input theorem}For \(A=A_m\) and rational probability vectors \(x\),
+\[
+ \sup_x \big(h(Ax)-h(x)\big)
+   =\sup_x\frac1\lambda\sum_v n_v
+        \big(\mathbb E P_v(Ax)-\mathbb E P_v(x)\big)
+   =\HT(A)=\log d .                                                \tag{3}
+\]
+If \(d>1\), no single vector attains the supremum. Two fixed labels suffice to approach it.}
+
+The upper bound follows by summing (1). Use \(x=(b e_0+e_1)/(b+1)\) with \(b\) a positive integer. The denominator cancels from the change. Before normalization the finite input norm is one everywhere and the output norm is \(|1/d|_v\) at finite places. The real squared norms are \(b^2+1\) and \(b^2+1/d\). Hence
+\[
+            h(Ax)-h(x)=\log d+
+                  \tfrac12\log\frac{b^2+1/d}{b^2+1}.
+\]
+Let \(b\) tend to infinity. Equality in the upper bound would require equality at infinity, which for this projection implies \(Ax=x\). That gives zero change. \markend
+
+\subh{The simplest witness}
+Already \(x=e_1\) gives a net gain \(\tfrac12\log d\). At three, the sign costs one bit at \(2\) and saves half a bit at infinity. Both the input and output saturate the local upper bounds \(P_v=\mathcal G+\lambda\log F_v\) of [B]. Every local comparison gap is zero.
+
+For a bounded alphabet use \(x_n=(e_0^{\otimes n}+e_1^{\otimes n})/2\). This probability vector on words has height \(\tfrac12\log2\). The change divided by \(n\) is \(\log d+(2n)^{-1}\log((1+d^{-n})/2)\). Thus the rate is attained in the limit with two equally likely words.
+
+\newpage
+\heading{06}{One faithful state tests every first field}{AN EXPLICIT NORMAL STATE ON THE ADELIC WINDOW}
+Coordinate columns with many zeros are legitimate ATG inputs. A stronger test uses one faithful state on the full factor. We choose this auxiliary state for the test.
+
+With \(\one\) the constant function define on the shell
+\[
+       f(y)=1+\sum_p p^{-3}\big(p\,\one_{\{y_p=1\bmod p\}}-1\big).
+\]
+The series converges uniformly since \(\sum_p p^{-2}<\infty\). Its mean is one and \(f\ge1-\sum_{k\ge2} k^{-3}>0\). Extend the shell perturbation to \(W\) by \(g=1+\one_S(f-1)\). Then
+\[
+                     \omega(x)=\psi(g^{1/2}xg^{1/2})
+\]
+is faithful and normal, with the original shell mass. Each \(E_H\) preserves the shell. The normalized shell marginals of \(\omega\circ E_H\) are obtained by applying the corresponding \(A_p\) to those of \(\omega\).
+
+\panel{\topic{One test family}Let \(x_p\) be the probability column modulo \(p\) of the shell restriction of \(\omega\). Write \(b=p^3-1\), \(d=d_p\). Then
+\[
+ h(A_p x_p)-h(x_p)=
+   \log d+\tfrac12\log\frac{p b^2+2bp+p^2/d}{p b^2+2bp+p^2}.        \tag{4}
+\]
+This is zero exactly when \(d=1\), and is at least \(\tfrac12\log d\).}
+
+All other terms of the series integrate to zero in this marginal. Up to scalar, \(x_p=b\one+p e_1\), a primitive integral vector since \(\gcd(b,p)=1\). Its output multiplied by \(d\) has entries \(db\) and \(db+p\). These too are coprime since \(d\mid p-1\). Primitive integral vectors have height equal to the logarithm of their real norm. The two norms give (4). The ratio inside the logarithm is at least \(1/d\). \markend
+
+Consequently the single sum \(\sum_p p^{-2}(h(A_p x_p)-h(x_p))\) converges, is nonnegative and vanishes exactly under sufficiency at every first field. The upper bound is \(\sum_p p^{-2}\log p\). The sum uses heights of the rational marginals. It does not price the entire infinite state as a rational tensor.
+
+\newpage
+\heading{07}{The matrix viewed as a tensor}{THE FULL TWO-SITE PRICE AND THE PRODUCT INEQUALITY}
+There is a second use of the matrix \(A=A_m\). Put its row and column at two sites a distance \(w>0\) apart. This is the output of acting on one leg of the identity wire. Let \(s_1,\ldots,s_r\) be the orbit sizes. Here \(r=\rank A\), and \(\mathcal G(A)=w\log r\).
+
+\panel{\topic{Exact tensor prices}For every choice of the local functionals in [B],
+\[
+ \begin{aligned}
+  P_\infty(A)&=(w+\lambda/2)\log r,\\
+  P_\ell(A)&= w\log\sum_{j=1}^r
+                          \ell^{\lambda v_\ell(s_j)/w},\\
+  h_{\rm coeff}(A)&=\sum_v\log F_v(A)=\log d+\tfrac12\log r .
+ \end{aligned}                                                      \tag{5}
+\]
+The coefficient height includes the real Frobenius norm. The operator height in (2) uses the largest singular value.}
+
+At infinity all \(r\) nonzero singular values are one. Each finite block \(J_s/s\) reduces to the single entry \(1/s\) by subtracting the first row and column from the others. These changes and their inverses are integral. Orthogonal changes at infinity and integral unimodular changes at finite places preserve the local price in both directions. The direct sum rule of [B] gives (5).
+
+\subh{The two sides of the product inequality}
+The total excess of the local prices over \(\mathcal G\) is
+\[
+       \tfrac{\lambda}{2}\log r+
+       \sum_{\ell\mid d}w\log\left(
+            \frac1r\sum_{j=1}^r \ell^{\lambda v_\ell(s_j)/w}\right).
+\]
+Each finite average lies between \(1\) and \(\ell^{\lambda v_\ell(d)/w}\). Hence the expression is nonnegative and at most \(\lambda h_{\rm coeff}(A)\), as required. This is a direct check of the complete scalar and direct sum formulas on the matrix.
+
+For the sign at three, \((s_1,s_2)=(1,2)\). At \(w=\lambda=1\), the price at \(2\) is \(\log 3\), the geometric price is \(\log 2\), and the infinite price is \(\tfrac32\log 2\). Positive operator height is consistent with all of these values.
+
+\newpage
+\heading{08}{What the integral coordinates remember}{AN ALGEBRAIC DESCRIPTION OF THE OBSTRUCTION}
+Let \(\Lambda=\Z^{C_m}\) be the lattice of integer-valued functions. It is intrinsic to the finite rational function algebra with its original points. Indeed the integral closure of \(\Z\) inside \(\Q^{C_m}\) is \(\Lambda\). A root of a monic integral polynomial has integral rational coordinates, and an integral function satisfies the product of its coordinate linear factors.
+
+\panel{\topic{The denominator group}For the orbit sizes \(s_j\), let \(\Lambda^+=\Lambda+A\Lambda\). Then
+\[
+      \Lambda^+/\Lambda\simeq\bigoplus_{j=1}^r \Z/s_j\Z,
+          \qquad
+      \HT(A)=\log\big(\text{exponent of }\Lambda^+/\Lambda\big).
+                                                                    \tag{6}
+\]
+The exponent is the least positive integer annihilating the group.}
+
+In each orbit, averaging one indicator gives the constant \(1/s_j\) there. Its class has exact order \(s_j\). Disjoint supports give the direct sum. Its exponent is \(\lcm_j s_j=d\) since the unit orbit has size \(d\). This proves (6). In particular the exponent can be much smaller than the group order.
+
+\subh{Can the lattice be changed?}
+As an additive lattice \(\Lambda^+\) is stable under \(A\) by idempotence. Taking it as the integral unit ball at every finite place would make the average contractive there. For \(d>1\) this loses the original ring of integral observables. In the orbit of \(1\), repeated pointwise powers of the new function \(\one_{O_1}/d\) would require arbitrarily large denominators.
+
+More generally no full \(\Z_\ell\)-lattice that contains every original event and is closed under multiplication can be stable under \(A\) for \(\ell\mid d\). Every element in such a lattice must have integral coordinates, since its powers stay bounded. The indicator of \(1\) would be sent outside it.
+
+\subh{A zero-height classification}
+For an arbitrary nonzero rational matrix \(B\), clear denominators and divide out the common divisor of the entries to obtain a primitive integer matrix \(B_0\). Then \(\HT(B)=\log\norm{B_0}_\infty\). It is zero exactly for a signed partial permutation up to scale. Norm at most one forces each integral row and column to have at most one nonzero, equal to \(1\) or \(-1\), and the converse is immediate.
+
+\newpage
+\heading{09}{The exact cost with both errors}{A MATRIX APPROXIMATION QUESTION AT FIXED PRECISION}
+The asymptotic comparison in [A, Definition 5.1] allows an error at each coordinate that is a sum of a large divisible integer and a small real number. We apply those error bounds to the task of implementing the \emph{specified linear operation} on every column at once.
+
+Write \(T=A_m^{\otimes n}\), \(d=d_m\). Let \(M=2^k\), \(k\ge1\). A nonzero dyadic matrix \(D\) of the same size is eligible if
+\[
+      T=D+M G+L,\quad G\text{ integral},\qquad
+                      |L_{ij}|\le M^{-1}.                           \tag{7}
+\]
+Let \(\alpha_n(M)\) be the infimum of \(\HT(D)\) over these matrices. We allow arbitrary dyadic heights for the lower bound. Our upper bounds have entry height \(O(n+k)\) in bits.
+
+\panel{\topic{Two-error theorem}At every precision,
+\[
+ \min\{n\log d,\ \log M-\log(2(d+1))\}
+       \ \le\ \alpha_n(M)\ \le\ \min\{n\log d,\ \log M\}.            \tag{8}
+\]
+In particular, for \(k=\ceil{cn}\) and any real \(c>0\),
+\[
+              \lim_{n\to\infty}\frac{\alpha_n(2^{\ceil{cn}})}n
+                          =\min\{\log d,c\log 2\}.                  \tag{9}
+\]
+For \(M>2(d+1)d^n\) the exact minimum is \(n\log d\). Every minimizer at that precision is a scalar multiple of \(T\).}
+
+\subh{Why projective height needs its own argument}
+A small dyadic coefficient may have a large denominator shared by the whole matrix. That scalar disappears from the operator height. An entry denominator lower bound such as [25, p.~22] need not by itself give a lower bound on \(\HT(D)\). The next page uses short integer relations between different entries to remove this freedom.
+
+\subh{Scope of the statement}
+ATG uses positive integer \(c\) and requires all such accuracies. Equation (9) includes intermediate slopes for this approximation problem. A comparison between two fixed tensors allows the maps to depend on those tensors, may use extra direct copies and does not require an approximation to \(A_m^{\otimes n}\) on every column.
+
+\newpage
+\heading{10}{Why very large errors cannot help}{RIGIDITY BELOW THE PRECISION BOUND}
+Write \(D=\beta B\) with \(B\) a primitive integral matrix and \(\beta\in\Q^\times\), using page 8. Flatten the lists of entries temporarily, using the index \(o\) for the entry at the all-zero row and all-zero column. Here \(T_o=1\). Set \(K=\norm{B}_\infty=\exp\HT(D)\), which bounds the absolute value of each entry of \(B\).
+
+\panel{\topic{Rigidity lemma}If (7) holds and \(K<M/(2(d+1))\), then \(B=B_o T\). Thus an approximate operation at this height is exactly proportional to the target. The proof also works for a rational \(D\).}
+
+\subh{Step one. Transfer short relations}
+Let \(r\) be an integral row acting on the flattened list with \(rT=0\) and \(\norm r_1\le d+1\). Equation (7) at \(o\) and after applying \(r\) reads
+\[
+       \beta B_o=1-MG_o-L_o,\qquad \beta rB=-M rG-rL .
+\]
+Eliminate \(\beta\) to obtain
+\[
+            rB=M(G_o\,rB-B_o\,rG)+L_o\,rB-B_o\,rL .                \tag{10}
+\]
+The last two terms have combined absolute value at most \(2(d+1)K/M<1\). They sum to an integer because \(rB\) and the first term on the right are integers. They therefore cancel. Now \(rB\) is divisible by \(M\), and \(|rB|\le(d+1)K<M/2\). Hence \(rB=0\).
+
+\subh{Step two. Connect every entry to one}
+Each zero entry of \(T\) gives a relation of length one. Any nonzero entry \(T_i\) is a product of \(n\) reciprocals of orbit sizes. Replace one factor \(1/s\) by the entry at \((0,0)\), producing index \(j\). Then \(sT_i-T_j=0\), a relation of length at most \(d+1\). Replacing one factor at a time connects \(i\) to \(o\). All these relations transfer, proving \(B_i=B_o T_i\) for the entire matrix. The anchor \(B_o\) cannot vanish since \(B\ne0\). \markend
+
+In this case \(\HT(D)=n\log d\) by (2). Otherwise \(\HT(D)\ge\log M-\log(2(d+1))\). This proves the lower bound in (8) independently of the sizes of the integers \(G_i\).
+
+\newpage
+\heading{11}{Two matching constructions}{TRUNCATING BLOCKS OR APPROXIMATING A COMMON SCALAR}
+The tensor power \(T\) is again an orbit average. Its blocks are \(J_b/b\), where \(b\) is a product of \(n\) orbit sizes and divides \(d^n\). Its largest block has size \(d^n\).
+
+\subh{For a budget of \(\log M\)}
+Replace each block by
+\[
+                      D_b=\frac{\floor{M/b}}{M}\,J_b .
+\]
+The error is less than \(1/M\) in every entry. The integer matrix \(MD\) has Euclidean operator norm \(\max_b b\floor{M/b}\le M\). Its finite norms are at most one. Therefore \(\HT(D)\le\log M\). The anchor at zero is present, so the construction is nonzero.
+
+\subh{For a budget of \(n\log d\)}
+Put \(N=d^n\), \(D=\beta N T\) and choose a positive dyadic \(\beta\) satisfying
+\[
+                 |\beta-1/N|\le1/(MN).
+\]
+For example round up to \(k+\ceil{\log_2 N}\) binary places. Since \(NT\) is integral with entries at most \(N\), the low error suffices and \(\HT(D)=n\log d\). Both constructions have dyadic denominator and entry magnitude bounded by \(2^{O_m(n+k)}\). This proves the upper bound in (8), hence (9) and the assertion about minimizers. \markend
+
+\begin{center}
+{\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Group size \(d\) & \(c=1\) & \(c=2\) & \(c=3\)& Exact matrix\\
+\midrule
+\(1\)&0&0&0&0\\
+\(2\)&1&1&1&1\\
+\(3\)&1&1.585&1.585&1.585\\
+\(6\)&1&2&2.585&2.585\\
+\bottomrule
+\end{tabular}}
+\end{center}
+{\small\color{teal}Limiting operator height in bits per copy. All four group sizes occur already at \(p=7\). The last column uses exact rational powers.}
+
+\panel{\topic{Taking all ATG precisions}The supremum over integer \(c\ge1\) of the rates in (9) is \(\log d\). Even a single fixed positive \(c\) rules out sublinear operator height for a nontrivial average.}
+
+\newpage
+\heading{12}{Can randomization pay for the map?}{AN ENTROPY BOUND FOR EXACT STOCHASTIC MIXTURES}
+Every group average is a mixture of permutation matrices of height zero. There is a precise accounting for the randomness this requires. Let \(T=A_m^{\otimes n}\) and \(d=d_m\).
+
+\panel{\topic{Entropy and height}Suppose \(T=\sum_j\pi_j B_j\) is a finite convex mixture of rational doubly stochastic matrices. Write \(\Sh(\pi)=-\sum_j\pi_j\log\pi_j\) for the Shannon entropy of the choice. Then
+\[
+                 \Sh(\pi)+\sum_j\pi_j\HT(B_j)\ \ge\ n\log d .       \tag{11}
+\]
+For every \(0\le b\le n\) there is equality with random seed entropy \(b\log d\) and each branch of height \((n-b)\log d\).}
+
+For a branch \(B_j\), its primitive nonnegative integer representative has a common row and column sum \(q_j\ge1\). Its Euclidean operator norm is \(q_j\), since it fixes the constant vector up to this factor and the normalized stochastic average contracts the Euclidean norm by Jensen's inequality. Hence \(\HT(B_j)=\log q_j\). Each column has at most \(q_j\) positive entries.
+
+Use the all-one word as input. The output \(Y\) under \(T\) is uniform on \(d^n\) words. Given the chosen branch \(J=j\), its entropy is at most \(\log q_j\). The chain rule gives
+\[
+         n\log d=\Sh(Y)\le \Sh(J)+\Sh(Y\mid J),
+\]
+which proves (11). For equality, draw independent uniform multipliers on \(b\) coordinates and use the average \(A_m\) on the remaining \(n-b\) coordinates in every branch. Each chosen multiplier acts by a permutation. Apply (2). \markend
+
+\subh{Two different ways to repeat a choice}
+Using one common multiplier on a whole word has constant entropy \(\log d\) and gives a different operation. The all-one input then has only \(d\) possible outputs. Independent repetitions have \(d^n\) possible outputs.
+
+A randomized implementation with freely available external choices can run each permutation at height zero. The operation after forgetting the choices has the positive height (2). The equality in (11) identifies where the cost goes.
+
+\newpage
+\heading{13}{How many maps are needed with errors?}{A SUPPORT BOUND WITH A MATCHING POSITIVE CONSTRUCTION}
+Suppose an eligible \(D\) in (7) is a linear combination of at most \(R_n\) nonzero rational matrices \(B_j\) with nonnegative entries. Put \(h_n=\max_j\HT(B_j)\). The scalar coefficients in the combination can have either sign. Each branch acts on the entire specified register.
+
+\panel{\topic{Branch count}For \(d>1\), let \(b\) be the largest integer in \([0,n]\) with \(d^b<M\). Then
+\[
+                     \log R_n+h_n\ \ge\ b\log d .                 \tag{12}
+\]
+For \(M=2^{\ceil{cn}}\), the optimal limiting sum of these rates per copy is \(\min(\log d,c\log 2)\). The two terms can share this rate in any proportion.}
+
+The target contains a square block of size \(N=d^b\) with entries \(1/N\). Take \(b\) unit orbits and \(n-b\) zero orbits. Every entry there must be present in \(D\), since \(1/N>1/M\) and its distance to \(M\Z\) is \(1/N\). Each primitive nonnegative representative covers at most \(N\exp(h_n)\) entries in that block. Indeed its entry sum there is bounded by applying its operator norm to the two indicator vectors of norm \(\sqrt N\). Covering \(N^2\) entries gives (12).
+
+\subh{Achieving the rate}
+Use the cheaper construction on page 11. Up to scalar, it is a nonnegative integer matrix with each block a multiple of \(J_s\), and row sums bounded by \(L=\min(M,d^n)\). Write \(J_s\) as the sum of its \(s\) cyclic shifts. Across disjoint blocks pad the shorter lists by zeros, giving a sum of \(L\) partial permutation matrices, allowing empty terms.
+
+Group this list into \(R\le L\) batches of size at most \(\ceil{L/R}\). Each nonempty sum has operator height at most \(\log\ceil{L/R}\). Vary the exponential growth rate of \(R\) between zero and that of \(L\). As \(b\log d\ge\log L-\log d\), the rates match. \markend
+
+\subh{If signs are allowed inside a branch}
+A primitive integer column has at most \(e^{2h_n}\) nonzero entries by its squared Euclidean norm. One target column gives \(\log R_n+2h_n\ge b\log d\) even for signed branches. Thus subexponentially many maps of sublinear height still cannot implement the prescribed average. We make no sharp signed tradeoff claim.
+
+\newpage
+\heading{14}{The cost of a reversible implementation}{FRESH UNIFORM RANDOMNESS AND FORGETTING THE SEED}
+Take a finite auxiliary register of \(N\) equiprobable labels, run a permutation of the data and register together, and forget the register. On probability columns use the maps
+\[
+   J:x\longmapsto x\otimes\one_N,\qquad
+   A_m=J^{\mathsf T}\Pi J/N ,
+\]
+where \(\Pi\) denotes the permutation matrix. This formula is for an implementation of \(A_m\). The column \(e_x\) now gives an output distribution whose probabilities are counts divided by \(N\).
+
+\panel{\topic{Exact implementation}A permutation with this output exists exactly when \(d_m\mid N\). For \(n\) independent copies the criterion is \(d_m^n\mid N\). Thus the minimum logarithmic seed size is precisely the operator height.}
+
+Necessity follows from the output at \(1\), uniform on \(d_m\) labels. For sufficiency assign the \(N\) seed labels evenly to the elements of \(H(m)\), and send
+\[
+                       (x,z)\longmapsto (u(z)x,z).
+\]
+This is invertible by applying \(u(z)^{-1}\) to the data. Use \(H(m)^n\) and the all-one word for the tensor statement. \markend
+
+\subh{Where the product formula enters}
+Both \(J\) and \(J^{\mathsf T}\) have real norm \(\sqrt N\) and finite norm one. The permutation has norm one everywhere. By the scalar product formula,
+\[
+              \HT(J/N)=\HT(J^{\mathsf T})=\tfrac12\log N .
+\]
+Submultiplicativity at each place bounds the height of a nonzero composition by the sum of the heights of its factors. The minimal register attains this bound exactly. Normalizing instead at the final summation gives the same total.
+
+\subh{What is being priced}
+A reversible permutation of labels alone has zero operator height. A uniform input and a forgotten register enter as rectangular maps. Treating them as freely available changes the accounting. The computation also applies with identities on auxiliary spaces, since tensoring by an identity costs zero. It concerns a single specified linear implementation, with the ancillary maps included.
+
+\newpage
+\heading{15}{Which primes may supply randomness?}{A CHARACTERIZATION USING THE ORIGINAL RESIDUE RINGS}
+For a resolution \(m\), the normalized Haar mass of each label is \(1/m\). The subring of \(\Q\) generated by these masses is \(B_m=\Z[1/m]\). Consider asking whether the observation maps the \(B_m\)-valued functions on \(C_m\) into themselves.
+
+\panel{\topic{Equivalent conditions}For arithmetic expectations the following are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Every first field is sufficient, equivalently \(\gamma_p(E_H)=0\) for every prime.
+\item At every modulus \(m\), \(\norm{A_m}_\ell\le1\) whenever \(\ell\nmid m\).
+\item For every \(m\), \(A_m\) preserves \(B_m^{C_m}\).
+\item For every \(m\), \(d_m\mid m\).
+\item One independent seed \(z\) with Haar law on \(F\) suffices for a reversible implementation on \(F\times F\) respecting every congruence in both directions.
+\end{enumerate}}
+
+In the last condition the observed finite data law at input \(y\) must be the distribution of \(uy\), \(u\) Haar on \(H\). Respecting a congruence means congruent input pairs give congruent output pairs. The same is required of the inverse.
+
+\subh{Proof}
+The column at \(1\) makes conditions 2 and 3 equivalent to the prime factors of \(d_m\) all dividing \(m\). At \(m=p\), \(d_p\mid p-1\), so this forces \(d_p=1\). Conversely if all \(d_p=1\), then \(H(p^j)\) lies in the kernel of reduction modulo \(p\), of size \(p^{j-1}\). The joint order divides the product of the local orders, which divides \(m\). This proves 4, implying 2.
+
+The local orders are now pairwise coprime across distinct primes, so \(H(m)\) equals the full product of its projections. Indeed each local order divides \(d_m\), and their product bounds \(d_m\) above. Closedness gives \(H=\prod_p H_p\) with \(H_p\) the projection to \(\Z_p^\times\).
+
+To implement 5, choose the unit at each prime independently from the digits of \(z_p\). Start with \(1\bmod p\). At each next level each element has either one or \(p\) lifts in the local image. In the latter case enumerate the lifts and use the next seed digit. This gives compatible uniform laws and a continuous unit \(u(z)\). The map \((y,z)\mapsto(u(z)y,z)\) and its inverse respect every congruence. Conversely 5 reduces to a permutation at every \(m\), and page 14 gives 4. \markend
+
+\newpage
+\heading{16}{What the transverse metric requires}{A DIFFERENT CRITERION FOR REVERSIBLE ISOMETRIES}
+Let \(L_j=\lcm(1,\ldots,j)\). In the finite-coordinate transverse metric,
+\[
+ d_f(y,y')=\sup_p\frac{1}{1+(1+v_p(y_p-y'_p))\log p},
+ \qquad d_f(y,y')<\frac1{1+\log j}\iff y\equiv y'\pmod{L_j}.
+\]
+Use the maximum metric on products of \(F\). The equivalence follows by testing all prime powers at most \(j\). Thus the metric tests a nested list of congruences. Page 15 tests \emph{every} modulus.
+
+\panel{\topic{Minimum number of Haar seeds}There exists a surjective isometry of \(F^{1+k}\) implementing the observed law on the first component with \(k\) independent Haar seeds exactly when
+\[
+                   d_{L_j}\mid L_j^k\quad\text{for all }j\ge2.       \tag{13}
+\]
+We allow \(k=0\). For some groups no finite \(k\) works.}
+
+\subh{Necessity}
+The strict balls at each level must be permuted. At first input \(1\), a uniform choice of the \(L_j^k\) seed labels has to give the \(d_{L_j}\) possible images equally often. If the specified law is assumed only almost everywhere, both probabilities of each cylinder are continuous in the input, so full support extends the equality to every input.
+
+\subh{Sufficiency}
+Construct compatible balanced maps \(u_j:(\Z/L_j\Z)^k\to H(L_j)\), starting at the trivial quotient \(L_1=1\). Each old unit has \(L_j^k/d_{L_{j-1}}\) lifted seed labels above its fiber. Its \(d_{L_j}/d_{L_{j-1}}\) unit lifts can share these labels equally by (13). Choose any such partition. The inverse limit gives a continuous \(u:F^k\to H\) with Haar image. Here closedness identifies the inverse limit of the finite images with \(H\).
+
+Send \((y,z)\) to \((u(z)y,z)\). It and its inverse respect every \(L_j\)-congruence and therefore preserve the metric exactly. This proves the claim. \markend
+
+For finite real depth on the data coordinate, leave the real coordinate unchanged. Units preserve the window and this extends the construction to the maximum of the real and finite distances. The seeds in this argument are classical Haar variables.
+
+\newpage
+\heading{17}{A sign controlled by parity}{AN ISOMETRY CAN STILL ERASE THE FIELD AT THREE}
+Take again the unit \(u\) from page 3. With one independent Haar seed \(z\in F\), put
+\[
+    \epsilon(z)=z_2\bmod2\ \in\{0,1\},\qquad
+             \Phi(y,z)=(u^{\epsilon(z)}y,z).
+\]
+This is its own inverse. For every \(j\ge2\), congruence of the seeds modulo \(L_j\) determines the same parity. Hence the map preserves the joint partition at every metric level in both directions. It is a transverse isometry. Forgetting the seed gives the fair sign.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{seeds.pdf}
+\end{center}
+
+\panel{\topic{Why the two tests disagree}At the metric split \(j=3\) the modulus is \(L_3=6\). Six seed labels permit a fair choice. At the single modulus \(3\), any finite number of independent uniform three-valued seeds gives odd cardinality. A fair sign is impossible there.}
+
+\subh{On the measured corner}
+The same controlled symmetry acts on \(R\ \overline{\otimes}\ L^\infty(F)\) by the identity or \(\beta_u\) in each seed fiber. This is an automorphism preserving both product functionals and fixing \(w_q\otimes1\). Integrating the seed after embedding \(x\) as \(x\otimes1\) gives \(E_H x\). The auxiliary algebra here is commutative. No symmetry of a second crossed product with its own marked arrows is assumed.
+
+The isometry acts on the data and seed jointly. After discarding the seed the observed laws of the original residues \(1\) and \(2\) coincide. This is the distinction between a reversible implementation and a reversible observation.
+
+\newpage
+\heading{18}{How many seeds does the metric need?}{CORRELATED AND INDEPENDENT SIGNS AT GROWING RESOLUTION}
+By (13) the least number of full Haar seeds is
+\[
+   \kb(H)=\sup_{j\ge2}\ \max_{\ell\le j\ {\rm prime}}
+       \left\lceil\frac{v_\ell(d_{L_j})}{\floor{\log_\ell j}}\right\rceil .
+                                                                    \tag{14}
+\]
+All prime factors of \(d_{L_j}\) are at most \(j\), because \(d_{L_j}\) divides the order of the full unit group modulo \(L_j\). In particular every fixed finite cutoff needs only finitely many seeds.
+
+\subh{Two laws with identical first-field marginals}
+Use signs at all odd primes. A common sign has \(d_{L_j}=2\) for \(j\ge3\), so one seed suffices. Independent signs have \(d_{L_j}=2^{\pi(j)-1}\) where \(\pi(j)\) counts primes up to \(j\). The following table gives the required exponent of two in the denominator, and the number of seeds required at that single level.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Level \(j\) & \(v_2(L_j)\)& Common & Independent & Seeds for independent\\
+\midrule
+ \(3\)&1&1&1&1\\
+ \(7\)&2&1&3&2\\
+ \(13\)&3&1&5&2\\
+ \(31\)&4&1&10&3\\
+ \(101\)&6&1&25&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\panel{\topic{No finite uniform bound}If \(k\) seeds worked at every level for independent signs, we would have \(\pi(j)\le1+k\log_2 j\). Grouping primes into intervals \((2^r,2^{r+1}]\) would give \(\sum_p 1/p<\infty\). But then \(\prod_{p\le j}(1-1/p)^{-1}\) would stay bounded while its expansion contains the harmonic sum through \(j\), a contradiction.}
+
+There is no problem implementing the independent signs measurably with one nonatomic seed. For instance use successive binary digits of its \(2\)-adic component. The obstruction is simultaneous preservation of the finite metric partitions. It is compatible with every fixed finite prefix having a reversible implementation with enough seeds.
+
+\newpage
+\heading{19}{The implications for prime independence}{THREE DIFFERENT VANISHING QUESTIONS}
+Write \(P=\prod_p H_p\) for the product of the projections of \(H\). The group \(P\) describes independent random multipliers with the same one-prime laws. Since \(H(m)\le P(m)\), equation (2) gives
+\[
+ \begin{aligned}
+   \gamma_m(E_P)-\gamma_m(E_H)
+       &=\log[P(m):H(m)]\\
+       &=\sum_{p^a\parallel m}\gamma_{p^a}(E_H)-\gamma_m(E_H).
+ \end{aligned}                                                      \tag{15}
+\]
+The supremum over \(m\) is \(\log[P:H]\), with infinity allowed. Any finite set of distinct cosets stays distinct at some common modulus by closedness. Each finite quotient in turn is an image of \(P/H\). This is the loss measured by the index in [24].
+
+\panel{\topic{At fixed local laws}Independent averaging maximizes the joint operator height at each resolution. Attaining the maximum at every resolution is equivalent to independence. A shared sign on \(3\) and \(5\) costs one bit at \(15\), while separate signs cost two. Both laws lose the first fields at those two primes.}
+
+\subh{Which requirement gives which conclusion?}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Requirement} & \textbf{Consequence in this model}\\
+\midrule
+No deficit in (15) for any \(m\) & \(H=P\). Fields may be lost.\\[3pt]
+Zero rate on each first field & \(H\le U^1=\prod_p(1+p\Z_p)\). Independence follows, and higher digits may be lost.\\[3pt]
+Zero rate at every \(m\) & \(H=\{1\}\). The expectation is the identity.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+For example \(H_3=1+3\Z_3\) acting alone has zero rate on every first field and rate \(\log 3\) at nine. Thus the least range selected by first-field vanishing is \(R^{U^1}\) in the rational model, as in [25].
+
+The product formula and local ATG price bounds hold in all the examples. They determine a cost. To conclude first-field sufficiency one must still justify a condition such as preserving the rings of probabilities at each resolution on page 15. Neither a transverse isometry before forgetting nor the ATG order supplies that condition.
+
+\newpage
+\heading{20}{Experiments and references}{REPRODUCING AND INTERPRETING THE RESULTS}
+Open \texttt{averaging.html} locally for three experiments. Compare local price changes on one input, vary the allowed precision or test how many uniform seeds are needed. The Python calculator and finite checks use the standard library.
+
+{\small\begin{verbatim}
+python3 averaging.py prices 3 2 --bias 0
+python3 averaging.py prices 7 6 --bias 4
+python3 averaging.py errors 3 8 12
+python3 averaging.py errors 3 8 20
+python3 averaging.py mixture 6 8 3
+python3 averaging.py seeds 31
+python3 check_averaging.py
+\end{verbatim}}
+
+The price arguments are the prime and the image order. The bias is the integer \(b\) on page 5. The error arguments are \(d,n,k\) with \(M=2^k\), and the mixture uses \(d,n,b\) from (11). The seed calculation distinguishes one metric level from all levels up to the specified cutoff.
+
+\subh{Primary sources}
+{\small
+\textbf{[A]} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}}, December 2026 preprint. See \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L925-L1064}{Definition 5.1 and Lemma 5.2} for the two errors and the scope of the tensor comparison.
+
+\textbf{[B]} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{\emph{Adelic comparison for tensors and Hodge filtrations}}, December 2026 preprint. See \href{https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex\#L326-L446}{the conventions and Theorem A.1, parts 1--4}. The supplied ATG survey introduces the product inequality and the height budget in sections 42--44.}
+
+\subh{Dependencies on earlier notes}
+{\small
+\textbf{[19--20]} \emph{Modular time and the adelic factor} and \emph{The trace, the state and ATG distance} give the measured corner and window. \textbf{[23--24]} \emph{Adelic symmetry and tensor locality}, pp.~21--25, and \emph{Modular sufficiency and prime independence}, pp.~2--5 and 12--14, give the expectation classification and subgroup index.
+
+\textbf{[25]} \emph{Transverse distance and residue fields}, pp.~3--6 and 21--24, gives the first-field height, recovery cost and sharp distinction between operation and comparison. The finite arguments here apply directly to the stated orbit averages. General claims about the measured corner use the classification in those notes. The finite tests do not verify the general proofs. These research arguments have not been independently peer reviewed.}
+\end{document}
