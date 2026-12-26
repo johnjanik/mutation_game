@@ -51,6 +51,8 @@ The twenty-fifth note, [Transverse distance and residue fields](residues/atg-res
 
 The twenty-sixth note, [The arithmetic cost of averaging](averaging/atg-averaging.pdf), shows why the product formula permits positive operator height per copy. It computes the exact cost with both approximation errors, prices the randomness of an implementation and distinguishes metric balls from individual residue moduli. The [interactive experiments](averaging/averaging.html) and [calculator and checks](averaging/) compare local prices, precision and the number of Haar seeds.
 
+The twenty-seventh note, [Haar probabilities and ATG comparison](haar/atg-haar.pdf), shows how local prices detect a new denominator even when ATG permits the averaging map. It computes the optimal cost of simulation with the original uniform labels and characterizes ring preservation by the growth of Lipschitz constants under prime dilations. The [interactive experiments](haar/haar.html) and [calculator and checks](haar/) compare two projections at nine, finite sampling errors and the effect of rescaling one prime.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
