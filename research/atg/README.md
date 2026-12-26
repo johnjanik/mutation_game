@@ -45,6 +45,8 @@ The twenty-second note, [Modular inclusions and local tensor maps](inclusions/at
 
 The twenty-third note, [Adelic symmetry and tensor locality](selection/atg-selection.pdf), identifies the doubling sector by a metric equality and derives independent replica exchanges from the finite adelic ring. It gives the largest algebra supporting those exchanges, classifies channels preserving both states and the trace norms of the rational arrows, and shows where independence across primes remains a choice. The [interactive experiments](selection/selection.html) and [calculator and checks](selection/) compare the metric, the precision of unordered records and two arithmetic sign laws.
 
+The twenty-fourth note, [Modular sufficiency and prime independence](sufficiency/atg-sufficiency.pdf), proves that the smallest algebra sufficient for the clock, rational arrows and one-prime outputs uses independent local averages. Ordinary sufficiency for the original first residue fields forces independence even without minimization. The [interactive examples](sufficiency/sufficiency.html) and [calculator and checks](sufficiency/) measure hidden relations, compare the arithmetic and worst-case losses, and test the limits of both conclusions.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
