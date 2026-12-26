@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tensor comparison and arithmetic dilation · ATG 28</title>
+<style>
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+.chart{margin:8px 0}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.laws{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:17px 0 10px}
+.laws b{font-size:.86rem}
+.bar{display:flex;align-items:stretch;width:100%;height:20px;border-radius:4px;overflow:hidden;gap:2px;background:#e9eeee;margin:6px 0}
+.bar span{display:block;min-width:0;flex-basis:0;background:currentColor}
+.bar span:nth-child(even){opacity:.74}
+.laws small{overflow-wrap:anywhere}
+.error{font-weight:600;color:var(--rust);padding-top:12px}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}.laws{gap:10px}
+}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.laws small{font-size:.78rem}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+
+aside{align-self:start}.tag{margin:0 0 10px}
+small,label,.formula,strong,.note{overflow-wrap:anywhere}
+.note{margin:.4rem 0 .75rem;max-width:none}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.split>div{min-width:0;padding:14px;background:#f2f6f5;border-radius:7px}
+.split>div:last-child{background:var(--mint)}
+.split b{font-size:1.32rem;font-weight:680;display:block;margin:.2rem 0 .55rem;overflow-wrap:anywhere}
+.split .tag{font-size:.75rem;letter-spacing:.05em}
+.panel{min-width:0}.strip strong{color:var(--teal)}
+table{width:100%;table-layout:fixed;font-size:.93rem;border-collapse:collapse;margin:12px auto 16px}
+th,td{padding:.52rem .32rem;text-align:center;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+th{font-weight:620;font-size:.86rem}
+th:first-child,td:first-child{text-align:left}
+td.ok{color:var(--teal);background:var(--mint);font-weight:690}
+td.high{color:var(--rust);background:var(--peach);font-weight:690}
+#arrows{max-width:450px;margin:0 auto}
+.legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:.85rem;font-weight:640;margin:8px auto}
+#line{margin:10px auto;max-width:510px}
+#graph{margin:10px 0}
+#graph table{max-width:360px;font-size:1.15rem}
+#graph td{font-weight:650;color:var(--teal);background:var(--mint);border:2px solid white}
+#graph td:first-child{background:none;color:var(--ink);font-size:.94rem}
+#graph td.live{background:var(--rust);color:white}
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.keys div{background:#edf3f2;text-align:center;border-radius:6px;padding:8px 0;font-size:.9rem}
+.keys b{display:block;font-size:1.1rem;color:var(--teal)}
+.keys .diff{background:var(--peach)}.keys .diff b{color:var(--rust)}
+.big{font:.99rem/1.45 system-ui;color:var(--ink)}
+.actions{display:flex;gap:7px;margin:12px 0;flex-wrap:wrap}
+.actions button{font-size:.84rem;flex-grow:1}
+button[aria-pressed=true]{border-color:var(--teal)}
+#counts{display:flex;margin:16px 0;border-radius:4px;overflow:hidden;gap:2px;height:22px}
+#counts span{height:22px}
+@media(max-width:780px){nav{justify-content:flex-start;gap:5px 15px}nav button{padding:5px 0}.strip{font-size:.94rem}.intro{font-size:.96rem}.tag{margin-bottom:5px}}
+@media(max-width:480px){
+nav{display:grid;grid-template-columns:1fr 1fr}nav button{font-size:.93rem}
+h1{font-size:2.08rem}.split{gap:7px}.split>div{padding:10px}.split b{font-size:1.1rem}.split small{font-size:.8rem}.split .tag{font-size:.68rem}
+th,td,th:first-child{font-size:.81rem}#line text{font-size:14px}
+.keys{grid-template-columns:repeat(4,1fr)}.legend{gap:2px 14px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="over"><span>Arithmetic tensor geometry</span><span>Note 28 &nbsp; / &nbsp; Reversible maps</span></div>
+ <h1>What changes when we keep the seed?</h1>
+ <p class="intro">A fair sign passes ATG’s tensor comparison. With the original Haar seeds, every reversible transverse isometry implementing this sign must amplify some distances when we rescale the prime two.</p>
+</header>
+<nav aria-label="Experiments">
+ <button aria-controls="lift" aria-pressed="true">Fair sign</button>
+ <button aria-controls="error" aria-pressed="false">Approximation</button>
+ <button aria-controls="scales" aria-pressed="false">Two dilations</button>
+ <button aria-controls="digits" aria-pressed="false">Modulo 12</button>
+</nav>
+<section id="lift" aria-labelledby="liftTitle">
+ <div class="grid">
+  <aside class="panel">
+   <div class="tag">01 &nbsp; / &nbsp; Control at two</div>
+   <h2>Read the sign at three</h2>
+   <label for="n">Exponent n <output id="nv" for="n"></output></label>
+   <input id="n" type="range" min="0" max="32" value="8">
+   <small>Multiply both data and seed by 2<sup>n</sup> before measuring distances. Keep the same reversible map.</small>
+   <div class="actions" aria-label="Control display"><button id="keep" aria-pressed="true">Keep parity</button><button id="hide" aria-pressed="false">Average it</button></div>
+   <div id="graph"></div>
+   <p class="note" id="readout"></p>
+  </aside>
+  <div class="panel">
+   <div class="tag">Distance after dilation</div>
+   <h2 id="liftTitle">The exact lower bound</h2>
+   <p class="note">The input digit is 1 at three. Changing parity flips its sign. The two seeds get closer as n grows, while the two outputs at three stay the same distance apart.</p>
+   <div class="legend"><span class="red">━ &nbsp;Best reversible lift</span><span class="green">┄ &nbsp;Observed channel</span></div>
+   <div id="line"></div>
+   <div class="values" aria-live="polite">
+    <div><small>Height n log 2</small><b id="height"></b></div>
+    <div><small>Minimum K</small><b id="lip" class="red"></b></div>
+    <div><small>Limit of K / height</small><b id="slope"></b></div>
+   </div>
+   <div class="formula" id="detail"></div>
+  </div>
+ </div>
+ <div class="strip"><strong>Two comparisons.</strong> The observed matrix is an exact dyadic restriction of an identity wire. With the parity retained, the graph has rank two across prime sites and the identity graph has rank one. Only the latter comparison detects the dependence.</div>
+</section>
+<section id="error" aria-labelledby="errorTitle" hidden>
+ <div class="grid">
+  <aside class="panel">
+   <div class="tag">02 &nbsp; / &nbsp; Fixed seed budget</div>
+   <h2>Simulate the signs</h2>
+   <label for="r">Independent outputs r<output id="rv" for="r"></output></label>
+   <input id="r" type="range" min="1" max="12" value="1">
+   <label for="k">Total Haar seeds k<output id="kv" for="k"></output></label>
+   <input id="k" type="range" min="0" max="16" value="1">
+   <small>Each seed gives a ternary digit and a parity. Each sign word should have probability 1 / 2<sup>r</sup>.</small>
+   <div class="controls"><button id="one">One sign</button><button id="few">Too few seeds</button><button id="exact">Six signs</button></div>
+   <div id="errorNote" class="formula"></div>
+  </aside>
+  <div class="panel">
+   <div class="tag">Minimum worst-case total variation</div>
+   <h2 id="errorTitle">The price of avoiding parity</h2>
+   <p class="note">Below the sharp bound for a positive exponent n, no parity can affect a ternary output. At the bound, all residues modulo six become available.</p>
+   <div class="split">
+    <div><div class="tag">Below the bound</div><small>3<sup>k</sup> seed labels</small><b id="m3"></b><small>Minimum error</small><b class="red" id="e3"></b><small id="approx3"></small></div>
+    <div><div class="tag green">At the bound</div><small>6<sup>k</sup> seed labels</small><b id="m6"></b><small>Minimum error</small><b class="green" id="e6"></b><small id="approx6"></small></div>
+   </div>
+   <p id="words" class="big"></p>
+   <div id="counts" role="img"></div>
+   <p id="allocation" class="note"></p>
+   <div class="formula">For M seed labels and D possible sign words, write R for the remainder of M divided by D. The minimum error is R(D − R) / (MD).</div>
+  </div>
+ </div>
+ <div class="strip"><strong>Exactness has a threshold.</strong> With parity allowed, at least one Haar seed per sign is necessary and sufficient. Ternary digits alone permit arbitrarily small errors as the seed count increases.</div>
+</section>
+<section id="scales" aria-labelledby="scaleTitle" hidden>
+ <div class="grid">
+  <aside class="panel">
+   <div class="tag">03 &nbsp; / &nbsp; One implementation</div>
+   <h2>Assign binary digits</h2>
+   <label for="opt">Control assignment</label>
+   <select id="opt"><option value="0">Digit 1 to five</option><option value="1">Digit 1 to seven</option><option value="2">Two independent parities</option></select>
+   <p class="note">One seed has two successive binary digits. Two seeds supply two first digits. The signs must be independent.</p>
+   <div id="arrows"></div>
+   <small>Each control flips the indicated output sign. Its seed is retained.</small>
+  </aside>
+  <div class="panel">
+   <div class="tag">Simultaneous bounds</div>
+   <h2 id="scaleTitle">Which output needs the first digit?</h2>
+   <p class="note">The targets are the best constants obtainable separately with one seed. A smaller constant is better.</p>
+   <table><thead><tr><th>Dilation</th><th>Target</th><th>Actual K</th><th>Within bound</th></tr></thead><tbody id="costRows"></tbody></table>
+   <p id="scaleText" class="formula" aria-live="polite"></p>
+   <p class="note">At dilation 2, the second binary digit has the weight of 8. A change at five would cost too much. At dilation 10, the first digit at five is measured at 25, while seven remains at 7. The order of priority reverses.</p>
+  </div>
+ </div>
+ <div class="strip"><strong>Why mixing the digits cannot fix this.</strong> Meeting both bounds would force both signs to ignore the second and all later binary digits. Four equally likely pairs require two binary digits. Other primes can supply only odd factors in the denominator.</div>
+</section>
+<section id="digits" aria-labelledby="digitTitle" hidden>
+ <div class="grid">
+  <aside class="panel">
+   <div class="tag">04 &nbsp; / &nbsp; A finite test</div>
+   <h2>Inspect an isometry</h2>
+   <label for="perm">Permutation number <output id="pv" for="perm"></output></label>
+   <input id="perm" type="range" min="1" max="4608" value="2">
+   <div class="controls"><button id="same">Identity</button><button id="forward">2 → 3</button><button id="back">3 → 4</button><button id="both">Both</button></div>
+   <label for="scale">Integer dilation<select id="scale"></select></label>
+   <p class="note">A residue modulo 12 has three digits in order of increasing prime power. These are the first binary digit, the ternary digit and the second binary digit.</p>
+   <p class="formula">There are 4,608 isometries. Exactly 48 factor across the two primes. Use the slider to inspect them all.</p>
+  </aside>
+  <div class="panel">
+   <div class="tag">Comparison against all 66 pairs</div>
+   <h2 id="digitTitle">Do the two methods agree?</h2>
+   <p class="note">The grid lists each input above its output in the original residue order. Rust marks moved labels.</p>
+   <div id="labels" class="keys"></div>
+   <table><thead><tr><th>Change</th><th>Can affect</th><th>Active</th><th>Ratio</th></tr></thead><tbody id="edges"></tbody></table>
+   <div class="values" aria-live="polite">
+    <div><small>From digit tests</small><b id="predict"></b></div>
+    <div><small>From all pairs</small><b id="pairs"></b></div>
+    <div><small>Splits across primes</small><b id="split"></b></div>
+   </div>
+   <div id="why" class="formula"></div>
+  </div>
+ </div>
+ <div class="strip"><strong>Reading the test.</strong> The arrow 3 → 4 means that changing only the ternary input can change the second binary output digit. Such a change is invisible if one inspects only the first output digits.</div>
+</section>
+<footer><span>ATG &nbsp; / &nbsp; Tensor comparison and arithmetic dilation</span><span>Runs offline · Natural logarithms</span></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const num=id=>Number($(id).value);
+const fmt=x=>x.toFixed(5);
+const log=Math.log;
+const range=n=>Array.from({length:n},(_,i)=>i);
+const pretty=n=>n.toLocaleString("en-US");
+const D=(a,p,h)=>{
+ let v=0;
+ while(a%p===0){a/=p;v++;}
+ return 1+(h+v)*log(p);
+};
+document.querySelectorAll('nav button').forEach(btn=>btn.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(other=>{
+  other.setAttribute('aria-pressed',btn===other);
+  $(other.getAttribute('aria-controls')).hidden=other!==btn;
+ });
+});
+let keep=true;
+function lift(){
+ const n=num("n"),R=1+log(3),B=j=>Math.max(1,(1+(j+1)*log(2))/R);
+ $("nv").textContent=n;
+ $("height").textContent=fmt(n*log(2));
+ $("lip").textContent=fmt(B(n));
+ $("slope").textContent=fmt(1/R);
+ $("detail").textContent="Input distance "+fmt(1/(1+(n+1)*log(2)))+". Output distance at three "+fmt(1/R)+". The best constant is the larger of one and the ratio of these distances.";
+ $("keep").setAttribute("aria-pressed",keep);
+ $("hide").setAttribute("aria-pressed",!keep);
+ $("graph").innerHTML='<table aria-label="Conditional output probabilities"><thead><tr><th>Control</th><th>Out 1</th><th>Out 2</th></tr></thead><tbody>'+
+ (keep?'<tr><td>Even</td><td class="live">1</td><td>0</td></tr><tr><td>Odd</td><td>0</td><td class="live">1</td></tr>':'<tr><td>Hidden</td><td>½</td><td>½</td></tr>')+'</tbody></table>';
+ $("readout").textContent=keep?"The two rows form an identity of rank two. No product tensor can supply this table under ATG comparison.":"The single averaged row no longer records which parity produced the output. The full sign average admits an exact ATG restriction.";
+ const X=x=>34+376*x/32,Y=y=>203-174*y/12;
+ let g='<svg role="img" aria-label="Minimum Lipschitz constant of the lift against the contraction bound one" viewBox="0 0 432 247">';
+ for(let i=0;i<=12;i+=3)g+='<path stroke="#c9d9d9" d="M34 '+Y(i)+' H410"/><text x="25" y="'+(Y(i)+4)+'" text-anchor="end" fill="#476270">'+i+'</text>';
+ for(let j=0;j<=32;j+=8)g+='<text fill="#476270" x="'+X(j)+'" y="221" text-anchor="middle">'+j+'</text>';
+ g+='<text x="15" y="15" fill="#476270">Lipschitz constant</text><text x="220" y="241" text-anchor="middle" fill="#476270">Exponent n</text>';
+ g+='<path stroke="#086d66" stroke-width="2.5" stroke-dasharray="6 5" d="M34 '+Y(1)+' H410"/>';
+ g+='<polyline fill="none" stroke="#a74420" stroke-width="3" points="'+range(33).map(i=>X(i)+","+Y(B(i))).join(" ")+'"/>';
+ g+='<path stroke="#a74420" stroke-dasharray="3 3" d="M'+X(n)+' 203 V'+Y(B(n))+'"/><circle cx="'+X(n)+'" cy="'+Y(B(n))+'" r="5.5" fill="#a74420" stroke="white" stroke-width="1.5"/></svg>';
+ $("line").innerHTML=g;
+}
+function gcd(x,y){while(y){const z=x%y;x=y;y=z;}return x;}
+function errors(){
+ const r=num("r"),k=num("k"),d=2n**BigInt(r);
+ $("rv").textContent=r;$("kv").textContent=k;
+ for(const m of [3,6]){
+  const M=BigInt(m)**BigInt(k), rem=M%d,b=M/d;
+  const x=rem*(d-rem),y=M*d,g=gcd(x,y);
+  $("m"+m).textContent=pretty(M);
+  $("e"+m).textContent=x===0n?"0":(x/g)+"/"+(y/g);
+  $("approx"+m).textContent=x===0n?"Exact":"About "+(100*Number(x)/Number(y)).toPrecision(4)+"%";
+  if(m===3){
+   const f=Number(rem)/Number(d);
+   const portion=(count,size)=>pretty(count)+(count===1n?" word receives ":" words receive ")+pretty(size)+(count===1n?"":" each")+".";
+   $("words").textContent="Best allocation of "+pretty(M)+(M===1n?" ternary seed label among ":" ternary seed labels among ")+pretty(d)+" sign words";
+   $("counts").innerHTML='<span style="width:'+100*(1-f)+'%;background:#086d66"></span><span style="width:'+100*f+'%;background:#a74420"></span>';
+   $("allocation").innerHTML='<span class="green">'+portion(d-rem,b)+'</span> <span class="red">'+portion(rem,b+1n)+'</span>';
+   $("counts").setAttribute("aria-label",$("allocation").textContent);
+  }
+ }
+ $("errorNote").textContent=k>=r?"With parity, the labels divide evenly among the sign words. No finite number of ternary labels can do this.":"Even with parity, the seed supply is short by "+(r-k)+" binary digit"+(r-k===1?"":"s")+".";
+}
+function scales(){
+ const o=num("opt"),js=[[1,2],[2,1],[1,1]][o];
+ const constant=(a,s)=>Math.max(1,...[5,7].map((p,i)=>D(a,2,s[i])/D(a,p,1)));
+ $("costRows").innerHTML=[2,10].map(a=>{
+  const target=Math.min(constant(a,[1,2]),constant(a,[2,1])),K=constant(a,js),ok=K<=target;
+  return '<tr><td>'+a+'</td><td>'+fmt(target)+'</td><td>'+fmt(K)+'</td><td class="'+(ok?"ok":"high")+'">'+(ok?"Yes":"No")+'</td></tr>';
+ }).join("");
+ $("scaleText").textContent=[
+ "Digit 1 controls five. This attains the best constant at 2. Digit 2 reaches seven too late to keep the constant at one for dilation 10.",
+ "Digit 1 controls seven. Both signs arrive in time for dilation 10. Using digit 2 at five costs extra at dilation 2.",
+ "Two independent first digits meet both targets. The impossibility result concerns a single Haar seed."][o];
+ let g='<svg viewBox="0 0 300 145" role="img" aria-label="'+$("opt").selectedOptions[0].text+'"><text x="56" y="16" text-anchor="middle" fill="#476270">Control</text><text x="244" y="16" text-anchor="middle" fill="#476270">Sign at</text>';
+ for(let i=0;i<2;i++){
+  const start=50+i*55,end=o===1?155-start:start;
+  const col=i?"#a74420":"#086d66";
+  const left=o===2?"Seed "+(i+1):"Digit "+(i+1);
+  const prime=end===50?5:7;
+  g+='<path d="M96 '+start+' L204 '+end+'" stroke="'+col+'" stroke-width="2.4"/>';
+  for(const [x,y,label] of [[56,start,left],[244,end,prime]]){
+   g+='<rect x="'+(x-46)+'" y="'+(y-17)+'" rx="6" width="92" height="34" fill="'+col+'"/><text x="'+x+'" y="'+(y+5)+'" fill="white" font-weight="bold" text-anchor="middle">'+label+'</text>';
+  }
+ }
+ $("arrows").innerHTML=g+'</svg>';
+}
+const perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+const xs=range(12).map(x=>[x%2,x%3,(x>>1)%2]);
+function apply(i){
+ const flips=i%64,left=(i>>6)%6,right=Math.floor(i/384)%6,first=Math.floor(i/2304);
+ return xs.map(([u,v,w])=>{
+  const y=[u^first,perms[u?right:left][v],w^((flips>>(u*3+v))&1)];
+  return xs.findIndex(t=>t.every((d,j)=>d===y[j]));
+ });
+}
+function digits(){
+ const i=num("perm")-1,a=num("scale"),P=apply(i);
+ $("pv").textContent=pretty(i+1);
+ $("labels").innerHTML=P.map((x,u)=>'<div class="'+(x===u?"":"diff")+'"><small>'+u+'</small><b>'+x+'</b></div>').join("");
+ const C=[D(a,2,1),D(a,3,1),D(a,2,2)];
+ const dist=(x,y)=>Math.max(...xs[x].map((z,t)=>z===xs[y][t]?0:1/C[t]));
+ let forward=false,back=false,K=1;
+ for(let x=0;x<12;x++)for(let y=0;y<x;y++){
+  const u=xs[x],v=xs[y],s=xs[P[x]],t=xs[P[y]];
+  if(u[1]===v[1]&&s[1]!==t[1])forward=true;
+  if(u[0]===v[0]&&u[2]===v[2]&&s[2]!==t[2])back=true;
+  K=Math.max(K,dist(P[x],P[y])/dist(x,y));
+ }
+ const ratios=[C[0]/C[1],C[1]/C[2]],R=Math.max(1,forward?ratios[0]:0,back?ratios[1]:0);
+ $("edges").innerHTML=[forward,back].map((active,x)=>'<tr><td>'+(x?"Ternary":"Parity")+'</td><td>'+(x?"Digit 2 at two":"Ternary")+'</td><td class="'+(active?"high":"ok")+'">'+(active?"Yes":"No")+'</td><td>'+(active?fmt(ratios[x]):"—")+'</td></tr>').join("");
+ $("predict").textContent=fmt(R);$("pairs").textContent=fmt(K);
+ $("split").textContent=forward||back?"No":"Yes";
+ $("why").textContent=forward||back?"Take the largest active distance ratio or one, whichever is greater. A ratio below one can grow after dilating its input prime.":"Every output prime depends only on its own input. The permutation preserves the distance at every dilation.";
+}
+$("n").oninput=lift;
+$("keep").onclick=()=>{keep=true;lift()};$("hide").onclick=()=>{keep=false;lift()};
+$("r").oninput=errors;$("k").oninput=errors;
+for(const [name,r,k] of [["one",1,1],["few",6,4],["exact",6,6]])$(name).onclick=()=>{$("r").value=r;$("k").value=k;errors()};
+$("opt").onchange=scales;
+$("scale").innerHTML=[1,2,3,4,6,9,10,12,18,27].map(a=>'<option>'+a+'</option>').join("");
+$("scale").value=3;
+$("scale").onchange=digits;$("perm").oninput=digits;
+for(const [name,index,a] of [["same",1,1],["forward",65,2],["back",2,3],["both",66,9]])$(name).onclick=()=>{$("perm").value=index;$("scale").value=a;digits()};
+lift();errors();scales();digits();
+</script>
+</body>
+</html>

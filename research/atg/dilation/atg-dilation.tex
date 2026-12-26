@@ -1,0 +1,447 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Tensor comparison and arithmetic dilation},pdfsubject={Can a single reversible implementation have sublinear Lipschitz growth?}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}REVERSIBLE MAPS \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Tensor comparison and arithmetic dilation}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\Ql}{\Q_{>0}^{\times}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\widehat{\Z}^{\times}}
+\newcommand{\HT}{h_{\rm op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\operatorname D}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Sh}{\operatorname{Ent}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\preM}{\preceq_{\rm M}}
+\newcommand{\Ht}{\operatorname{ht}}
+\heading{01}{Tensor comparison and arithmetic dilation}{NOTE 28 \quad / \quad ARITHMETIC TENSOR GEOMETRY}
+Can ATG force a single reversible realization of an arithmetic expectation to have sublinear Lipschitz growth when we rescale one prime at a time?
+
+\panel{\topic{Answer}No for the ordinary comparison of the observed tensors. Yes if the graph of that same reversible implementation is dominated by the identity graph at separate prime sites at every finite level. The second comparison is an additional hypothesis.}
+
+\subh{A counterexample uniform over all implementations}
+Average the identity and negation at three, leaving every other prime alone. Its observed action is an exact dyadic restriction at every tensor power, with zero error. Give the implementation any finite number of independent additive Haar seeds on \(F=\Zh\). For every reversible transverse isometry realizing this law,
+\[
+  \Lip_{d_{2^n}}(\Phi)\ \ge\
+    \max\left\{1,\frac{1+(n+1)\log2}{1+\log3}\right\},
+  \qquad d_a(x,x')=d_f(ax,ax').
+\]
+One involution attains equality for all \(n\). Even choosing a different exact implementation at each scale cannot improve this bound. The conclusion follows already from the sign and slope results of [27]. Here we give a direct proof and examine which tensor comparison detects the obstruction.
+
+\subh{What changes when the seed is visible}
+For a fixed isometry, a collection of finite zero-one matrices determines \emph{every} dilated Lipschitz constant. A change in input digits can affect an output at another prime precisely when the relevant table contains a two-label identity. Its ATG comparison with a product tensor then fails. If all these tests pass, the map is an isometry at every arithmetic scale.
+
+\subh{The cost of a single choice}
+For closed unit groups we also give a divisibility criterion for one map to meet a family of Lipschitz bounds. All separate prime-power minima are attainable together. Requirements at two different dilations can compete for the same random digit, as the example at five and seven shows.
+
+{\small\color{teal}Pages 2--4 prove the negative result. Pages 5--8 give the tensor tests. Pages 9--10 treat approximation. Pages 11--14 solve the simultaneous bounds problem. Page 15 lists sources and checks.}
+
+\newpage
+\heading{02}{Which tensor does ATG compare?}{THE OBSERVED ARITHMETIC EXPECTATION}
+Work with the finite coordinates of the measured window of [19--24]. Put \(F=\prod_p\Z_p\) with probability Haar measure. A closed subgroup \(H\le F^\times\) acts by unit multiplication. Its arithmetic expectation averages these symmetries. Write \(C_m=\Z/m\Z\) and \(H(m)\) for the image of \(H\) on \(C_m\). On the residue indicators it gives
+\[
+ A_me_x=\frac{1}{|H(m)|}\sum_{u\in H(m)}e_{ux}.
+\]
+We use these expectations, which preserve the trace, the arithmetic state and the canonical rational arrows in that model. All statements about implementations below concern the finite coordinates with their original metric.
+
+\subh{Two different exponents}
+Write \(r\) for tensor power and \(n\) for the exponent in \(q^n\). In [A, Definition 5.1] the relation \(X\preM Y\) on fixed dyadic tensors at two or more sites requires, for every \(\eps>0\) and integer \(c\ge1\), all large \(r\) to admit
+\[
+ X^{\otimes r}=P_r+G_r+L_r,\qquad
+ (G_r)_i\in2^{cr}\Z,\qquad |(L_r)_i|\le2^{-cr}.
+\]
+The tensor \(P_r\) is a local restriction of at most \(2^{\eps r}\) direct copies of \(Y^{\otimes r}\). Each local map has dyadic entries with denominator and magnitude at most \(2^{O(r)}\). The constant may depend on \(X,Y,c,\eps\). The comparison does not specify a reversible map of seed spaces or relate \(n\) to \(r\).
+
+\panel{\topic{An exact witness}Take \(u_3=-1,\ u_\ell=1\) for \(\ell\ne3\), and \(H=\{1,u\}\). Then \(A_m=(I+U_m)/2\), with \(U_m\) the permutation by \(u\). On the identity wire \(I_m=\sum_x e_x\otimes e_x\), act at one endpoint by \(A_m^{\otimes r}\). This proves \(A_m\preM I_m\) with one copy, height at most \(r\) bits and \(G_r=L_r=0\), at every fixed \(m\).}
+
+The witness is compatible with all residue reductions and is the identity away from three. It also works with a separate wire for each prime factor, since only the three-primary factor changes. The same maps work at every accuracy.
+
+\subh{Why the price bound is consistent}
+At three the primitive integral matrix \(2A_3\) has nonzero Smith factors \(1,2\) and Frobenius norm \(2\sqrt2\). With the sites a unit apart, the total local loss of [B] at scale \(\lambda>0\) equals
+\[
+ \log\!\frac{2}{1+2^{-\lambda}}\ \le\ \lambda\log 2
+                        \ \le\ \lambda\log(2\sqrt2).
+\]
+The new denominator is detected and lies within the simultaneous bound.
+
+\newpage
+\heading{03}{Why every exact lift pays the same lower bound}{A SINGLE FAIR SIGN AT THREE}
+On a finite power of \(F\), let \(j_p(x,x')\) be the first digit where the tuples at \(p\) differ, numbered from one. Use \(\infty\) if they agree at that prime. Put \(w(t)=(1+\log t)^{-1}\), \(w(\infty)=0\). The transverse metric and its pullbacks are
+\[
+  d_f(x,x')=\sup_p w(p^{j_p(x,x')}),\qquad
+  d_a(x,x')=\sup_p w(p^{j_p(x,x')+v_p(a)})\quad(a\ge1).
+\]
+A lift \(\Phi\) is a bijective \(d_f\)-isometry of \(F^{1+k}\), with data \(y\) and \(k\) independent Haar seeds \(z\). The data output at \(y\) must have the law of \(uy\) with \(u\) Haar on \(H\). Write \(K_\Phi(a)=\Lip_{d_a}\Phi\). The test uses the constant itself divided by \(n\log q\), the arithmetic height of \(q^n\). An almost-everywhere law suffices, since every finite output probability varies continuously in \(y\) and Haar has full support.
+
+\subh{The parity argument}
+At \(y=1\) the first output digit at three is uniform on \(\{1,2\}\). Each seed enters this digit only through its residue modulo six. Indeed, agreement modulo six in every component makes the input distance strictly less than \(w(3)\), and the outputs must be that close too.
+
+If the output ignored all binary seed digits, its probabilities would be multiples of \(3^{-k}\). An odd denominator cannot supply a half. Hence two seed tuples agreeing in their ternary digits but differing in parity give different outputs. Choose representatives agreeing everywhere away from two and with the required parities. The output digit stays different.
+
+\panel{\topic{A bound at every scale}The two inputs now have \(d_{2^n}\)-distance \(w(2^{n+1})\). The outputs are at least \(w(3)\) apart. Surjectivity on a bounded space of positive diameter also gives \(K_\Phi\ge1\). Thus
+\[
+        K_\Phi(2^n)\ge B_n:=
+            \max\{1,w(3)/w(2^{n+1})\}.                       \tag{1}
+\]}
+
+The same dependence argument works for any continuous realization with finitely many such seeds. A finite-valued continuous digit factors through some common modulus by compactness. Dropping its entire two-part would again leave an odd denominator. For an arbitrary continuous map the pair may differ at a deeper binary digit, which only strengthens the ratio.
+
+\newpage
+\heading{04}{Sharpness and the choice of sites}{THE CHANNEL, THE PERMUTATION AND THE GRAPH}
+Take one seed, let \(\epsilon(z)=z_2\bmod2\) and set
+\[
+                      \Phi(y,z)=(u^{\epsilon(z)}y,z).
+\]
+This involution preserves Haar measure. Equal parities give a common isometry on the data. Unequal parities cost \(w(2^{n+1})\) at the input, and the only extra displacement is at three, at most \(w(3)\). Hence \(K_\Phi(2^n)=B_n\), including \(K_\Phi(1)=1\). In particular
+\[
+      \inf_\Phi\liminf_{n\to\infty}
+             \frac{K_\Phi(2^n)}{n\log2}
+             =\frac1{1+\log3}\simeq0.47651.                   \tag{2}
+\]
+Here and below the lift class uses the original Haar seeds. An external two-point coin with an independently chosen metric would change the problem.
+
+\subh{Three distinct comparisons}
+\topic{The observed channel}Couple the two output laws with the same random multiplier. Every unit preserves every \(d_a\), so the Wasserstein distance of the laws is bounded by the input distance at all scales. This holds for every \(H\).
+
+\topic{The joint input versus the joint output}On any finite quotient modulo \(L_J=\lcm(1,\ldots,J)\) the map is a permutation. Its matrix is obtained from an identity wire of the same size by a permutation at one end, with dyadic height zero. The inverse works too. Both preserve the standard coordinate lattices at every place, and all nonzero Smith factors are one. Thus even this reversible comparison and all the local matrix prices of [B] allow (2).
+
+\topic{Paired input and output at each prime}Retain the control parity and the data digit at three. As a graph tensor on these two sites the same operation is
+\[
+     |0,0\rangle\otimes I_3+|1,1\rangle\otimes U_3 ,
+\]
+where the two entries of a pair record the input and output, and \(U_3\) negates the ternary label. The two matrices on the right are linearly independent. Across these sites the rank is two, while the identity graph has rank one.
+
+\panel{The placement of tensor legs determines which comparison is being asked for. A restriction on the observed data does not imply the comparison of the unaveraged graph at prime sites.}
+
+\newpage
+\heading{05}{A two-label obstruction survives both errors}{WHY THE MATRIX RANK TEST APPLIES}
+Let \(E=[1]\) be a two-site product tensor. A zero-one table \(T\) with a nonzero row and all rows identical satisfies \(T\preM E\) by an exact height-zero restriction. If it contains an identity submatrix of size two then \(T\not\preM E\), by flattening rank [A, Lemma 5.2]. Here is a quantitative proof for this obstruction.
+
+\panel{\topic{Finite bound}For a proposed approximation to the \(r\)-th power, restrict to that submatrix on every copy. Put \(N=2^r\). Suppose the resulting \(N\)-square restriction \(P\) has entries bounded by \(2^{Ar}\) with \(A\ge0\), and write \(t=\rank P\). If both ATG errors at rate \(c\ge1\) are allowed, then
+\[
+      \frac{t}{N}\ \ge\
+      \frac{c-\tfrac12-\tfrac1{2r}}{A+c+1/r}.                    \tag{3}
+\]}
+
+Indeed \(I_N=P+G+L\). The matrix \(M=I_N-G=P+L\) is integral and congruent to \(I_N\) modulo two. Its determinant has absolute value at least one. Write its singular values in decreasing order as \(\sigma_i\). The best rank-\(t\) approximation bound in Frobenius norm gives
+\[
+ \sum_{i\le t}\sigma_i^2\le\|M\|_F^2\le N^2 2^{2Ar+2},\qquad
+ \sum_{i>t}\sigma_i^2\le\|L\|_F^2\le N^2 2^{-2cr}.
+\]
+Apply the arithmetic-geometric mean inequality separately to these two lists, omitting empty lists. With \(x=t/N\) and binary entropy \(h_2\), this gives
+\[
+ 0\le\frac{\log_2|\det M|}{N}
+   \le r\big(\tfrac12-c+(A+c)x\big)+x+\tfrac12h_2(x).
+\]
+Use \(h_2(x)\le1\) and rearrange. \markend
+
+A restriction from \(D\) direct copies of the product has rank at most \(D\). At any fixed accuracy the map heights and the copy bound give some finite \(A\), since each entry sums \(D\) products. Taking \(c=1\) and any \(\eps<1\) contradicts (3) for all large \(r\) if \(D\le2^{\eps r}\). Thus even this single accuracy rate detects the obstruction.
+
+\subh{The cost in direct copies}
+For \(A=2\), \(c=1\) and \(r=10\), (3) forces at least \(149\) direct copies. In general the required number grows at least as a positive constant times \(2^r\) for fixed \(A,c\). For the extracted identity itself, \(2^r\) product copies suffice exactly by assigning one copy to each diagonal entry.
+
+\newpage
+\heading{06}{From digits to two-site tensors}{A DIRECTIONAL TEST FOR ONE FIXED ISOMETRY}
+Let \(\Phi\) be any bijective \(d_f\)-isometry of \(F^s\). For an integer \(J\ge2\), the strict balls of radius \(w(J)\) are the congruence classes modulo \(L_J=\lcm(1,\ldots,J)\), since the digits visible at that radius have prime powers at most \(J\). Thus \(\Phi\) induces a permutation \(\Phi_J\) of \((\Z/L_J\Z)^s\).
+
+Choose distinct primes \(q,p\) and positive integers \(b,h\) with \(q^b<p^h\). Work at \(J=p^h\). Write the input as \((u,v)\), using the following digit split in the Chinese remainder coordinates.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \(u\) consists of the digits at \(q\) from position \(b\) through \(v_q(L_J)\), on all \(s\) components.
+\item \(v\) contains the earlier digits at \(q\) and every input digit away from \(q\) at this level.
+\end{itemize}
+Let \(f(u,v)\) be the output tuple modulo \(p^h\). Form a zero-one matrix with rows \(u\) and columns \((v,t)\), where \(t\) ranges over the possible output labels,
+\[
+                 T_{q,b;p,h}[u,(v,t)]=\one_{\{f(u,v)=t\}}.      \tag{4}
+\]
+No probabilities enter (4). The auxiliary outputs count as part of the tuple.
+
+\panel{\topic{Exact test}Declare \((q,b;p,h)\) active when \(T_{q,b;p,h}\not\preM E\). This happens precisely when changing only the \(q\)-inputs after position \(b-1\) can change the output modulo \(p^h\).}
+
+If there is no such change, the rows coincide. If \(f(u,v)\ne f(u',v)\), choose the two rows \(u,u'\) and the columns \((v,f(u,v)),(v,f(u',v))\). These give \(I_2\). Page 5 proves both claims about comparison. Every finite witness extends to a pair of full inputs agreeing everywhere away from \(q\). Conversely, any such pair differing at the output supplies a witness on reduction. \markend
+
+\subh{The first test for the sign}
+Retain just the data digit of the output, with all other inputs fixed. For the explicit parity construction, restricting to the input label \(1\) gives
+\[
+\begin{array}{c|ccc}
+ & \text{output }0&\text{output }1&\text{output }2\\ \hline
+ \text{even}&0&1&0\\
+ \text{odd}&0&0&1
+\end{array}
+\]
+The nonzero columns give the obstruction. In the full table one takes the complete output tuples for those two rows. If \(q^b>p^h\), the original isometry precludes the change and no test is needed.
+
+\newpage
+\heading{07}{The exact constant at every integer dilation}{RECONSTRUCTING A METRIC QUANTITY FROM COMPARISONS}
+For a positive integer \(a\) define
+\[
+              D_a(p,h)=1+(h+v_p(a))\log p .
+\]
+It is the reciprocal distance of a first difference at digit \(h\) of prime \(p\) in \(d_a\). Let \(\mathcal E_\Phi\) be the set of active tuples in (4), with the empty supremum interpreted as zero.
+
+\panel{\topic{Reconstruction theorem}For every fixed bijective transverse isometry,
+\[
+  \boxed{\displaystyle K_\Phi(a)=
+    \max\left\{1,\ \sup_{(q,b;p,h)\in\mathcal E_\Phi}
+                      \frac{D_a(q,b)}{D_a(p,h)}\right\}.}        \tag{5}
+\]
+In particular, for each fixed \(q\),
+\[
+   \lim_{n\to\infty}\frac{K_\Phi(q^n)}{n\log q}
+       =\sup_{(q,b;p,h)\in\mathcal E_\Phi} w(p^h).                \tag{6}
+\]
+Only tuples with input prime \(q\) enter the last supremum.}
+
+\subh{Proof}
+An active tuple gives two inputs differing only at \(q\), agreeing through \(b-1\) digits. Their scaled distance is at most \(1/D_a(q,b)\). The outputs differ by digit \(h\) at \(p\), hence by distance at least \(1/D_a(p,h)\). Surjectivity supplies the lower bound one.
+
+Conversely vary one input prime \(q\) with first difference at \(b\). The output at \(q\) cannot differ earlier than \(b\) by the original isometry. Every other output prime \(p\) with first difference \(h\) has \(p^h>q^b\) and gives an active tuple. Thus the proposed maximum bounds the ratio. Change finitely many primes in succession and use the ultrametric inequality. Approximate arbitrary changes by finite ones using continuity. This proves (5).
+
+For \(a=q^n\), tuples from other inputs have ratio at most one. The remaining ratios are \(D_1(q,b)/D_1(p,h)+n\log q\,w(p^h)\) with intercept at most one. Thus \(K_\Phi(q^n)\) lies between \(n\log q\) times the supremum in (6) and that quantity plus one. \markend
+
+A zero slope at \(q\) already implies \(K_\Phi(q^n)=1\) for every \(n\). There is no intermediate unbounded sublinear regime here. Taking a logarithm of the constant would lose this distinction, since the upper bound gives \(\log K_\Phi(q^n)=O(\log(n+1))\) for every such map.
+
+\newpage
+\heading{08}{One graph comparison at each finite level}{A POSITIVE RESULT WITH THE PRIME SITES SPECIFIED}
+For \(J\ge3\), set \(X_p=(\Z/p^{v_p(L_J)}\Z)^s\) for \(p\le J\). Put the input and output at \(p\) together at one site. Write
+\[
+ \Gamma_J(\Phi)=\sum_{x\in\prod_{p\le J}X_p}
+              \bigotimes_{p\le J}e_{(x_p,(\Phi_Jx)_p)},\qquad
+ \Gamma_J(\id)=\bigotimes_{p\le J}\sum_{u\in X_p}e_{(u,u)}.
+\]
+The right side is a product across primes. In contrast to (4), this graph treats both directions of dependence at once.
+
+\panel{\topic{Equivalence}For a fixed bijective transverse isometry the following are equivalent.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \(K_\Phi(q^n)=o(n\log q)\) for every fixed prime \(q\).
+\item \(\Phi\) is a product of local isometries on \(\Z_p^s\).
+\item \(K_\Phi(a)=1\) for every positive integer \(a\).
+\item \(\Gamma_J(\Phi)\preM\Gamma_J(\id)\) for an unbounded set of levels \(J\).
+\end{enumerate}}
+
+By (6), the first condition says that there are no active tuples. Each output at \(p\) is therefore unchanged by varying any other input prime. Finite changes and continuity show it depends only on \(x_p\). The original isometry and surjectivity give a bijective local isometry at each prime. This proves the second condition. Local isometries preserve the first differing digit at their own prime, giving the third condition, which implies the first.
+
+A product of local permutations takes the identity graph to the graph of \(\Phi_J\) at height zero by relabeling outputs. Conversely the fourth condition forces rank one across every prime cut since flattening ranks are monotone [A]. A nonzero tensor with all singleton flattenings of rank one is a product, by factoring off one site at a time. Its support is a Cartesian product. A permutation graph with this support has exactly one local output for each local input, and the local maps are bijections.
+
+Any fixed active tuple contradicts such factorization at every \(J\ge p^h\) by reduction. This proves the fourth condition implies the first. \markend
+
+\subh{An observed test with the direction reversed}
+For the existence of some such lift of an arithmetic expectation, the equivalent test on first fields is \(I_p\preM A_p\) for all \(p\), using integral representatives as in [A]. The rank of \(A_p\) is the number of orbits. Full rank means \(H(p)=1\). Page 13 gives the converse construction from that condition. The sign satisfies \(A_p\preM I_p\) and fails this reverse test at three.
+
+Existence concerns \emph{some} lift. The identity channel also has a lift leaving data fixed and flipping the second binary seed digit exactly when the first ternary seed digit is \(1\). This is an isometric involution since \(3<4\). Its slope at three is \(w(4)>0\), even though the identity lift has zero slopes.
+
+\newpage
+\heading{09}{Can an approximation escape the bound?}{A SHARP TRADEOFF FOR THE FAIR SIGN}
+Consider \(r\ge1\) independent sign outputs at three and \(k\) independent \(F\)-valued Haar seeds in total. Allow any bijective transverse isometry on \(F^{r+k}\). Require \(K_\Phi(2^n)\le L\) for one fixed \(n\ge0\), where \(L\ge1\). Compare the first ternary data digits with the ideal sign channel in total variation, taking the supremum over input data. Here the lift may approximate the law.
+
+\panel{\topic{Minimum error}With \(D=2^r\), put
+\[
+   M=\begin{cases}3^k& L<B_n,\\ 6^k& L\ge B_n,\end{cases}
+   \qquad R=M\bmod D .
+\]
+The least possible worst-input error is
+\[
+                         \delta=\frac{R(D-R)}{MD}.                \tag{7}
+\]
+The same answer holds for total variation on the full data outputs.}
+
+At the all-one input, the \(D\) sign words give distinct outputs modulo three. By the original metric, these output digits depend only on the \(6^k\) seed labels modulo six. Below \(B_n\), none of the parities can affect them by the pair argument on page 3. This leaves only \(3^k\) equally probable seed labels.
+
+For \(M\) equally likely labels, redistribute any counts outside the \(D\) target words to deficits. Balancing counts differing by at least two cannot increase total absolute error. An optimum thus assigns \(\floor{M/D}+1\) labels to \(R\) words and \(\floor{M/D}\) to the others. Their excess mass above the uniform law gives (7).
+
+Conversely assign the available labels these balanced sign words and apply the resulting signs to the full data, retaining every seed. This is an involution. A changed sign can only affect the data at three. A change in a ternary seed digit costs \(w(3)\) and a change in parity costs \(w(2^{n+1})\). Thus the construction is an original isometry and its scaled constant is at most one in the first case and \(B_n\) in the second. Every data law is a pushforward of the sign law, so total variation cannot increase. \markend
+
+Exactness requires \(L\ge B_n\) and \(k\ge r\). With one output and one seed the best error below \(B_n\) is \(1/6\), at every scale with \(B_n>1\).
+
+\newpage
+\heading{10}{Accuracy and the number of seeds}{THE DIFFERENCE BETWEEN ONE MAP AND MANY APPROXIMATIONS}
+Suppose the dilation exponent \(n=n(r)\) tends to infinity and allow \(L_r=o(n(r)\log2)\), \(L_r\ge1\). This includes taking \(n=r\). Eventually \(L_r<B_{n(r)}\). Formula (7) then uses \(M=3^k\), which is odd, and gives
+\[
+                  \frac1{2\cdot3^k}\le\delta
+                         \le\frac{2^r}{4\cdot3^k}.               \tag{8}
+\]
+Indeed \(1\le R\le D-1\) forces \(R(D-R)\ge D-1\), while the upper bound follows by completing the square.
+
+\subh{Where the quantifiers matter}
+\topic{One linear bound}With \(k\le Cr\), an error at most \(2^{-cr}\) is impossible for all large \(r\) at any rate \(c>C\log_2 3\). This applies to powers of any one finite-seed realization, even if the approximation algorithm is redesigned at each power subject to this bound.
+
+\topic{A bound chosen for each accuracy}For any fixed \(c\), take \(k=\ceil{(1+c)r\log_3 2}\). Balanced ternary assignments meet the target error. They use only digits at three to control the signs at three, so every \(K_\Phi(a)\) is one. These are finite simulations by stochastic matrices with ternary denominators.
+
+\subh{The relation to the actual ATG definition}
+The lower bound \(1/(2M)\) also holds for the maximum entry error. A count outside the target support costs at least \(1/M\). Otherwise, counts above and below the noninteger \(M/D\) force one deviation of at least half a count. For a difference of stochastic matrix entries of magnitude at most one, a nonzero multiple of \(2^{cr}\) cannot be canceled by a residual of size \(2^{-cr}\) when \(cr\ge1\).
+
+\panel{\topic{Dyadic entries}If the ternary simulator's observed probabilities must themselves be dyadic, they are integers since \(\Z[1/3]\cap\Z[1/2]=\Z\). At the all-one input a deterministic output has total variation error at least \(1-2^{-r}\).}
+
+These simulations isolate a possible use of approximation. The actual ATG witness on page 2 is dyadic and exact. Its definition requires no Haar simulation of the restriction maps.
+
+\newpage
+\heading{11}{Can the same lift meet many bounds?}{A DIVISIBILITY CRITERION FOR CLOSED UNIT GROUPS}
+Return to exact implementations of a closed unit group \(H\). Fix \(k\ge1\) Haar seeds. Prescribe constants \(C_a\ge1\) for any set of positive integers \(a\), including \(C_1=1\). We ask for one reversible lift with \(K_\Phi(a)\le C_a\) throughout. Use the reciprocal distances \(D_a(p,h)\) from page 7.
+
+At prime \(q\) suppose we retain only the first \(b\ge0\) seed digits in each component. The next digit changes a scaled input by at most \(1/D_a(q,b+1)\). The first output digit at a different prime \(p\) must already be fixed with respect to this input if one of the bounds forbids such a change. Define
+\[
+ S_{q,b}=
+   \{p\ne q\text{ prime}:\ D_a(q,b+1)>C_a D_a(p,1)
+                                  \text{ for some prescribed }a\}.
+\]
+These sets increase with \(b\). They include every \(p\ne q\) below \(q^{b+1}\) by the original metric.
+
+\panel{\topic{Simultaneous bounds theorem}A single lift exists exactly when, for each prime \(q\), each \(b\ge0\) and each finite \(S\subseteq S_{q,b}\),
+\[
+    \boxed{\displaystyle
+    v_q\left(\left|H\left(q^b\prod_{p\in S}p\right)\right|\right)
+                            \le kb.}                             \tag{9}
+\]
+Use \(|H(1)|=1\). When feasible, one may choose a controlled multiplication \((y,z)\mapsto(u(z)y,z)\) whose inverse satisfies the same bounds.}
+
+\subh{Necessity}
+Fix \(y=1\). By the original isometry, the data output modulo \(q^b\) cannot change when only the \(q\)-seed digits after \(b\) change. By definition of \(S_{q,b}\), the same holds for the output modulo every \(p\in S\). The joint label is continuous, so it factors through finitely many seed congruences. At \(q\) only \(kb\) digits in total are needed.
+
+Each atom's probability therefore has denominator with \(q\)-valuation at most \(kb\), even if digits from any number of other primes enter. The joint label is uniform on the indicated image of \(H\). This proves (9). \markend
+
+\newpage
+\heading{12}{A compatible construction for all scales}{SUFFICIENCY OF THE DIVISIBILITY TEST}
+Each finite image of \(H\) is abelian and canonically the product of its Sylow subgroups. The quotient maps preserve these decompositions and are surjective on each part. Passing to inverse limits gives \(H=\prod_q H^{(q)}\), where \(H^{(q)}\) denotes the pro-\(q\) component, possibly acting at many primes. At \(p\ne q\), reduction of this component modulo \(p\) determines its entire action at \(p\), since the higher reduction kernels are \(p\)-groups.
+
+\subh{Choosing the multiplier from digits}
+For fixed \(q\), let \(G_b\) be the image of \(H^{(q)}\) modulo \(q^b\) and at all the first fields in \(S_{q,b}\) together. This image is finite of order dividing \(q^{kb}\) by (9). Indeed any larger number of distinct tuples could be separated using finitely many coordinates. The maps \(G_{b+1}\to G_b\) are onto, and \(G_0\) is trivial.
+
+Build compatible uniform functions
+\[
+                 (\Z/q^b\Z)^k\longrightarrow G_b.
+\]
+For each old group value, there are \(q^{k(b+1)}/|G_b|\) extended seed words over its fiber. Split them equally among its \(|G_{b+1}|/|G_b|\) possible lifts. Condition (9) permits this at every step. The levels eventually include each first field away from \(q\) and all the digits at \(q\). By compactness and the higher kernel observation they determine an element of \(H^{(q)}\), with its Haar law.
+
+Use the independent \(q\)-coordinates of the seeds for the different components. Their product gives a continuous Haar multiplier \(u(z)\in H\). At any finite modulus only finitely many components act.
+
+\subh{Checking the metric}
+A change after \(b\) seed digits at \(q\) fixes \(u\) modulo \(q^b\) and at every place in \(S_{q,b}\) to full depth. At any remaining \(p\ne q\), its output displacement is at most \(1/D_a(p,1)\le C_a/D_a(q,b+1)\). Taking \(b+1\) to be the first changed digit bounds the ratio. At fixed seed, multiplication is isometric on data. The ultrametric argument of page 7 combines the changes.
+
+The inverse uses \(u(z)^{-1}\), with identical agreement properties. At \(a=1\) both directions are contractions, proving the required isometry. This proves sufficiency. \markend
+
+\newpage
+\heading{13}{All prime-power optima from the group orders}{AN EXPLICIT SOLUTION WITH A FIXED NUMBER OF SEEDS}
+Suppose the original isometry is feasible with \(k\ge1\) seeds. For a prime \(q\) and integer \(b\ge0\) let \(P_{q,b}\) be the first prime \(P\ne q\) for which
+\[
+    v_q\left(\left|H\left(q^b
+               \prod_{\substack{p\le P\\p\ne q}}p\right)\right|\right)>kb.
+\]
+Set \(P_{q,b}=\infty\) if none exists. Feasibility gives \(P_{q,b}>q^{b+1}\) by (9) at scale one. In particular, \(P_{q,0}\) is the least \(p\) with \(q\mid |H(p)|\), since the joint order divides the product of the local orders and is divisible by each.
+
+\panel{\topic{Exact minimum}One lift and its inverse attain, for every prime \(q\) and every \(n\ge0\), the minima
+\[
+   \boxed{\displaystyle\min_\Phi K_\Phi(q^n)=
+    \max\left\{1,\ \sup_{b\ge0}
+       \big(1+(b+1+n)\log q\big)\,w(P_{q,b})\right\}.}            \tag{10}
+\]}
+
+If a bound at \(q^n\) is smaller than a term with finite \(P_{q,b}\), it forces every prime through \(P_{q,b}\) other than \(q\) into \(S_{q,b}\), contradicting (9). Conversely prescribe the right side for all prime powers at once. For input \(q\), other prime dilations force no more than the original bound at one. Each \(q^n\) forces only primes strictly below \(P_{q,b}\). Their union passes (9), so the construction on page 12 applies.
+
+\subh{Recovering the zero-slope case}
+For a fixed \(q\), \(P_{q,b}\) is nondecreasing in \(b\). Passing from \(q^b\) to \(q^{b+1}\) increases the valuation for a fixed list of other primes by at most one, while the budget increases by \(k\ge1\). Thus (10) divided by \(n\log q\) tends to \(w(P_{q,0})\), since every intercept is at most one.
+
+The \(b=0\) term forces positive slope whenever \(q\mid |H(p)|\) for some \(p\). If every \(H(p)\) is trivial, then \(|H(p^j)|\mid p^{j-1}\). The joint images are products by coprimality, and \(H\) is a product of local principal-unit subgroups. With one seed every test (9) passes even with all \(C_a=1\).
+
+Thus a lift with zero slopes exists exactly when all first fields are preserved. Equivalently all the original probability rings \(\Z[1/m]\) are preserved. The orbit of \(1\) has mass per label \(1/|H(m)|\), and all other orbit sizes divide that order. At \(m=p\) this requires \(|H(p)|=1\) since it divides \(p-1\). Conversely the product above gives \(|H(m)|\mid m\) [27].
+
+\newpage
+\heading{14}{Two optimal choices that cannot be combined}{INDEPENDENT SIGNS AT FIVE AND SEVEN}
+Let \(H\) independently negate at \(5\) and \(7\), with no action elsewhere. Use one seed. Its first two binary digits supply both signs. Each assignment below gives a reversible transverse isometry, since both controlling prime powers \(2,4\) occur before \(5,7\).
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{choices.pdf}
+\end{center}
+For an assignment from binary digit \(j\) to prime \(p\), the contribution to the constant under \(a\) is \(D_a(2,j)/D_a(p,1)\) by (5). Take the maximum with one and the contribution of the other digit.
+
+\topic{Dilation by two}The first two overflow primes in (10) are \(5,7\). The least constant, attained by the left assignment, is
+\[
+            C_2=\frac{1+3\log2}{1+\log7}>1 .
+\]
+At this bound a change after the first binary digit cannot affect the first digit at five, since \(1+3\log2>C_2(1+\log5)\).
+
+\topic{Dilation by ten}The digit at five is now measured at \(w(25)\). The right assignment attains \(C_{10}=1\) because \(4<7\) and \(8<25\). Under this bound a change after the first binary digit cannot affect the first digit at seven, since \(8>7\).
+
+\panel{\topic{One map cannot attain both}For the two bounds together \(S_{2,1}\) contains both primes. But \(v_2(|H(2\cdot5\cdot7)|)=2>1\). This rules out every one-seed lift, including nonlinear permutations. Two seeds allow one parity per sign and meet both bounds.}
+
+The prime-power optimum is simultaneous. A composite dilation can change which output has to receive the earlier digit.
+
+\newpage
+\heading{15}{Conclusions and reproducible checks}{SOURCES AND EXPERIMENTS}
+The ordinary ATG restriction of the sign exists at every accuracy. The lower bound (1) excludes a sublinear exact lift, even if the lift is allowed to vary with scale. To force the conclusion through comparison, either retain the graph with the prime sites specified or require the reverse comparison at every first field. Neither requirement follows from the forward restriction.
+
+\subh{Experiments}
+Open \texttt{dilation.html} locally. It compares a visible and a forgotten control, tests the approximation threshold and shows why the two scale bounds can conflict. The calculator and tests use the Python standard library.
+
+{\small\begin{verbatim}
+python3 dilation.py sign 8
+python3 dilation.py error 1 1
+python3 dilation.py error 6 4
+python3 dilation.py rank 10 2 1
+python3 dilation.py signs 1 2 5 7
+python3 dilation.py signs 1 10 5 7
+python3 dilation.py signs 2 10 5 7
+python3 check_dilation.py
+\end{verbatim}}
+
+The sign command takes the exponent of two. Error takes the number of independent outputs and the seed count. Rank takes \(r,A,c\) in (3). Signs takes the seed count, integer dilation and independent odd sign primes. The program evaluates the finite assignment problem in that family. The tests check integer counts, group orders and bounds.
+
+At level \(J=4\), the successive digit counts are \(2,3,2\), so there are \(2!(3!)^2(2!)^6=4608\) isometries modulo 12. The checks compare (5) with pairwise distances for each at ten dilations. Exactly \(48=(2!)^3\,3!\) are products across the two primes. The general arguments have not been independently peer reviewed.
+
+\subh{Comparison sources}
+{\small
+\textbf{[A]} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}}, December 2026 preprint, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L925-L1064}{Definition 5.1 and Lemma 5.2} on the dyadic preorder and flattening ranks. Page 5 gives the special rank obstruction directly.
+
+\textbf{[B]} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}{\emph{Simultaneous adelic comparison and arithmetic tensor geometry}}, December 2026 preprint, \href{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex\#L174-L312}{local functionals and matrix specialization}. See also sections 31 and 46 of the supplied ATG survey.
+
+\textbf{Earlier notes.} [2] gives the finite transverse metric. [19--24] supply the measured window, modular state, exchange tests and arithmetic expectations. [25--26] treat recovery of first fields and the cost of averaging. [27] \emph{Haar probabilities and ATG comparison}, pp.~3, 8--10 and 14--19, proves the exact forward witness, balanced counts, slope identity and Haar isometry criterion used here.}
+\end{document}

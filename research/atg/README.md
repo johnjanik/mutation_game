@@ -53,6 +53,8 @@ The twenty-sixth note, [The arithmetic cost of averaging](averaging/atg-averagin
 
 The twenty-seventh note, [Haar probabilities and ATG comparison](haar/atg-haar.pdf), shows how local prices detect a new denominator even when ATG permits the averaging map. It computes the optimal cost of simulation with the original uniform labels and characterizes ring preservation by the growth of Lipschitz constants under prime dilations. The [interactive experiments](haar/haar.html) and [calculator and checks](haar/) compare two projections at nine, finite sampling errors and the effect of rescaling one prime.
 
+The twenty-eighth note, [Tensor comparison and arithmetic dilation](dilation/atg-dilation.pdf), proves that a fair sign forces linear Lipschitz growth in every exact lift with the original Haar seeds. A comparison on the graph of a fixed isometry recovers every dilated constant. The [interactive experiments](dilation/dilation.html) and [calculator and checks](dilation/) test the approximation threshold, competing dilation bounds and all 4,608 isometries modulo twelve.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
