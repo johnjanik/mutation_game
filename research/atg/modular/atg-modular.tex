@@ -1,0 +1,647 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Modular time and the adelic factor},pdfsubject={An arithmetic corner of the Haar crossed product and coefficient choices in ATG}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}MODULAR TIME \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{The finite factor and the marked product}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.08}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Af}{\A_f}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\La}{\Lambda}
+\newcommand{\DM}{D_{\rm M}}
+\newcommand{\Db}{D_{\rm b}}
+\newcommand{\Ds}{D_{\rm s}}
+\newcommand{\Dg}{D_{\rm g}}
+\newcommand{\DA}{D_{\rm ATG}}
+\newcommand{\Dhaar}{D_{\rm H}}
+\newcommand{\Het}{H_{\rm M}}
+\newcommand{\Hs}{H_{\rm s}}
+\newcommand{\Hh}{H_{\rm H}}
+\newcommand{\Hg}{H_{\rm g}}
+\newcommand{\Gh}{\Gamma_{\rm H}}
+\newcommand{\Gm}{\Gamma_{\rm M}}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\Gt}{\Gamma_{\rm tot}}
+\newcommand{\Th}{T_{\rm H}}
+\newcommand{\Ta}{T_{\A}}
+\newcommand{\ex}{\mathcal E}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\as}{A^\sharp}
+\newcommand{\KK}{\mathbb K}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\ke}{\KK_{\rm ev}}
+\newcommand{\CT}{\mathfrak t}
+\newcommand{\CJ}{\mathcal J}
+\newcommand{\CR}{\mathcal R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\dt}{\delta}
+\newcommand{\sg}{\Sigma}
+\newcommand{\M}{\mathcal M}
+\newcommand{\N}{\mathcal N}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ab}{A_{\min}}
+\newcommand{\pl}{\mathcal P}
+\newcommand{\ap}{A_{\pl}}
+\newcommand{\ip}{I_{\pl}}
+\newcommand{\ia}{I_{\min}}
+\newcommand{\bt}{\mathcal B}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\III}{\mathrm{III}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\vt}{\vartheta}
+\newcommand{\pr}{\varphi}
+\newcommand{\obs}{\mathcal O}
+\newcommand{\T}{\mathcal T}
+\newcommand{\wt}{\widetilde}
+\newcommand{\cut}{\mathcal W}
+\newcommand{\diag}{\operatorname{diag}}
+
+\heading{01}{Modular time and the adelic factor}{NOTE 19 \quad / \quad ARITHMETIC TENSOR GEOMETRY}
+The point of this construction is to obtain time from a state. A finite factor has a canonical trace, but the trace gives trivial modular flow. The arithmetic comparison of real and finite precision gives a finite corner on which a second, nontracial state retains every rational frequency.
+
+\panel{\topic{Main construction}In the Haar crossed product
+\[
+       \M=L^\infty(\A,dx)\rtimes\Q^\times
+\]
+use positive real coordinate \(\lambda\), finite coordinate \(y\in\Zh\), and the ATG finite precision \(k_f(y)=\inf_p(1+v_p(y_p))\log p\). Set
+\[
+ \cut=\{(\lambda,y):0<\lambda\le1,\ -\log\lambda\le k_f(y)\},\qquad
+ p=\one_{\cut},\qquad \F=p\M p .
+\]
+Then \(\F\) is a hyperfinite \(\II_1\) factor. With \(\Tr\) the Haar trace, \(h=1/\lambda\) on the corner and \(Z=\Tr(h)\), the faithful normal state
+\(\psi(x)=Z^{-1}\Tr(h^{1/2}xh^{1/2})\) satisfies
+\[
+       \boxed{\ \sigma_t^\psi(pU_qp)=q^{-it}\,pU_qp
+                         \qquad(q\in\Q_{>0}^{\times}).\ }
+\]
+Every displayed partial isometry is nonzero. Fixing the diagonal pointwise and prescribing these eigenvalues determines the state on this corner.}
+
+\subh{Three consequences for the Dirac operator}
+The full modular action commutes with the self-dual operator of note 6. Additive Fourier duality reverses modular time. The corner state and the marked shifts together recover prime powers. The finite corner can serve as a coefficient algebra in the product of note 18. Replacing all the observables by the factor would erase the winding classes.
+
+We also obtain a smallest concrete extension for the specified Haar insertion. Its compact operators preserve each marked bit sector. The extension of note 18 is the largest in the family considered here. All intermediate choices work, including with the modular action.
+
+Finally the insertion recovers the integer band by a local \(2\)-adic test. For a fixed target the bounded connection determines the marked energy up to bounded error. The exact energy and the full compact ideal remain choices. Requiring the compressed square to generate modular time is incompatible with the connection.
+
+{\small\color{teal}Pages 2--9 treat modular flow and the algebra choices. Pages 10--15 treat the split extension. Pages 16--21 compare time and energy and recover prime powers.}
+
+\newpage
+\heading{02}{Start from a state}{THE FINITE AD\`ELES AND THE SIGN OF MODULAR TIME}
+Write \(\A=\R\times\Af,\ \Zh=\prod_p\Z_p,\ \La=\Q^\times_{>0}\) and \(G=\Q^\times\). Normalize additive Haar measure by \(\mu_f(\Zh)=1\). Use the discrete groups with \(U_qfU_q^*(x)=f(q^{-1}x)\). The rational Bost--Connes algebra is
+\[
+     A=e(C_0(\Af)\rtimes\La)e,\qquad e=\one_{\Zh},\qquad
+     \mu_m=U_m e\quad(m\in\Z_{\ge1}).
+\]
+Use the state \(\pr(a)=\int_{\Zh}\mathbb E(a)(y)\,d\mu_f(y)\), with \(\mathbb E\) the identity coefficient. It is faithful by full support and the faithful expectation. The diagonal measure is the unique additive-translation invariant probability on \(\Zh\). This is a natural normalization using the integral lattice.
+
+\subh{The modular group from a Jacobian}
+We take \(\sigma_t^\pr=\Ad\Delta_\pr^{it}\), with \(\Delta_\pr=S_\pr^* S_\pr\) from the closure of \(S_\pr(a\Omega)=a^*\Omega\). In the measured corner the state is faithful and normal. A finite bisection \(v=U_q\one_Y\) with \(Y,qY\subset\Zh\) has
+\[
+ \frac{\pr(vv^*)}{\pr(v^*v)}
+    =\frac{\mu_f(qY)}{\mu_f(Y)}
+    =\prod_p|q|_p=q^{-1}.
+\]
+The equality holds for every measurable subpiece of positive measure. Distinct arrow labels are orthogonal for the state inner product. On the \(q\)-label, the squared norm of \(S_\pr\) on a vector is \(q^{-1}\) times its squared norm, by the same change of variables with coefficients. Taking the orthogonal sum gives the modular operator.
+\panel{\[
+            \sigma_t^\pr(fU_q)=q^{-it} fU_q,\qquad
+            \sigma_t^\pr(\mu_m)=m^{-it}\mu_m .
+\]
+With our convention the analytic identity is \(\pr(vv^*)=\pr(v^*\sigma_{-i}^\pr(v))\). The positive Bost--Connes convention of note 16 is \(\alpha_t=\sigma_{-t}^\pr\). At inverse temperature \(\beta\) the corresponding relation is \(\sigma_t^{\pr_\beta}=\alpha_{-\beta t}\) on the KMS representation.}
+
+No Hamiltonian was used to define the group. The real gains give the difference \(\log^+q-\log^+(1/q)=\log q\), and the finite Jacobian gives its negative as the frequency. The state is the rational \(\mathrm{KMS}_1\) state. Its von Neumann algebra is of type \(\III_1\) [LNT, Theorem~2.5].
+
+\newpage
+\heading{03}{From the modular group to the core}{WHERE THE TYPE II ALGEBRA ENTERS}
+Let \(B=C_0(\A)\rtimes G\). Its Haar regular representation has weak closure \(\M=L^\infty(\A)\rtimes G\). The product formula makes \(dx=d\lambda\,d\mu_f\) invariant, so the identity coefficient gives a faithful normal semifinite trace
+\[
+             \Tr(x)=\int_{\A}\mathbb E(x)(z)\,dz,\qquad x\ge0.
+\]
+This is the hyperfinite factor of type \(\II_\infty\) in [C, \S III, (3)]. It has infinite trace on its identity. The real-zero locus is null, even though it matters for \(K\)-homology in the continuous algebra [17].
+
+\subh{The continuous core}
+Let \(M_\pr=\pi_\pr(A)''\), \(U=(0,\infty)\times\Zh\), \(e_U=\one_U\). The group measure construction gives
+\[
+       M_\pr\rtimes_{\sigma^\pr}\R \ \simeq\ e_U\M e_U .
+\]
+Indeed use \(\lambda^{-it}\) for the unitary implementing modular time. Fourier transformation of the real parameter identifies the diagonal with functions of \((\lambda,y)\). The finite arrows now send \((\lambda,y)\) to \((q\lambda,qy)\), since conjugation by \(\lambda^{-it}\) contributes \(q^{-it}\). These arrows give exactly the reduction to \(U\). Conversely those diagonal functions and the lifted finite arrows generate the reduction. The Fourier measure \(d\lambda/\lambda\) and \(d\lambda\) have the same null sets. This is the measured version of [CCM, (4.37)--(4.43)] with the time convention of page 2. Under this identification the canonical core trace is the Haar trace up to a constant.
+
+\subh{Two real actions on the core}
+Lift the finite Haar measure using translation-invariant measure in \(\log|\lambda|\). Its density relative to additive Haar measure is \(H(x)=|x_\infty|^{-1}\) almost everywhere on \(\A\). The density relative to \(\Tr\) gives a faithful normal semifinite weight \(\Psi(x)=\Tr(H^{1/2}xH^{1/2})\) on positive elements. Its modular action is inner,
+\[
+       \sigma_t^\Psi=\Ad H^{it},\qquad
+       \sigma_t^\Psi(fU_q)=|q|^{-it} fU_q .
+\]
+This restricts to the clock on page 2 on the lifted copy of \(M_\pr\). It preserves the Haar trace. On the core the dual action instead rescales the variable \(\lambda\), with \(\theta_s f(\lambda,y)=f(e^s\lambda,y)\), fixes the rational arrows and multiplies the trace by \(e^{-s}\).
+
+\panel{The modular parameter \(t\) changes arrow phases. The dual parameter \(s\) moves the real coordinate. The trace by itself has trivial modular flow. Keeping these three statements separate fixes the time and sign conventions for the rest of the construction.}
+
+\newpage
+\heading{04}{A finite corner from ATG precision}{THE SAME CUTOFF MAKES BOTH MEASURES FINITE}
+On \(U\) with \(\lambda\le1\), the ATG precision is the smaller of \(-\log\lambda\) and \(k_f(y)\), where
+\[
+  k_f(y)=\inf_p(1+v_p(y_p))\log p,\qquad v_p(0)=+\infty .
+\]
+These are the escape costs from the integral window [6, p.~4]. Take the locus where the real cost attains the minimum. This is precisely \(\cut\) on page 1. The ordinary strip \((0,1]\times\Zh\) has finite trace but \(\int_0^1d\lambda/\lambda=\infty\). The arithmetic cutoff fixes this second divergence.
+
+\subh{A least common multiple computes the sections}
+Write \(s=-\log\lambda\) and \(L_n=\lcm(1,\ldots,n)\). For \(\log n<s<\log(n+1)\),
+\[
+       k_f(y)\ge s
+       \quad\Longleftrightarrow\quad
+       v_\ell(y_\ell)\ge\lfloor\log_\ell n\rfloor\ \text{for all primes }\ell
+       \quad\Longleftrightarrow\quad y\in L_n\Zh .
+\]
+Indeed an integral power \(\ell^{1+v_\ell(y_\ell)}\) must exceed \(n\). Its least possible exponent is \(1+\lfloor\log_\ell n\rfloor\). The endpoints are null. With \(p=\one_\cut\), \(h=pH\) on the corner, integration first in \(y\) gives
+\panel{\[
+ \begin{aligned}
+ V=\Tr(p)&=\int_{\Zh}\big(1-e^{-k_f(y)}\big)\,d\mu_f
+     =\sum_{n\ge1}\frac{1}{n(n+1)L_n}\simeq0.6024088881,\\
+ Z=\Tr(h)&=\int_{\Zh} k_f(y)\,d\mu_f
+     =\sum_{n\ge1}\frac{\log(1+1/n)}{L_n}\simeq0.9685743910 .
+ \end{aligned}
+\]}
+In particular \(p\ne0\) is finite. The corner \(\F=p\M p\) is a hyperfinite \(\II_1\) factor. It has normalized trace \(\tau=\Tr/V\), and \(\psi\) has density \((V/Z)h\) relative to \(\tau\).
+
+\subh{Certified tails}
+Every \(\binom{n}{j}\) divides \(L_n\). In Legendre's formula for its \(\ell\)-valuation each power of \(\ell\) contributes at most one. Thus \(L_n\ge2^n/(n+1)\) by averaging the binomial coefficients. The omitted positive tails after \(N\) terms are at most \(2^{-N}/(N+1)\) for \(V\) and \((1+1/(N+1))2^{-N}\) for \(Z\).
+
+\newpage
+\heading{05}{What survives compression?}{A FAITHFUL STATE AND THE ENTIRE RATIONAL FREQUENCY GROUP}
+The projection \(p\) is fixed by \(\sigma^\Psi\). Since \(Z<\infty\), the normalized restriction of \(\Psi\) is the faithful normal state \(\psi\). Tomita--Takesaki theory in the finite factor gives
+\[
+      \sigma_t^\psi=\Ad h^{it},\qquad
+      w_q=pU_qp,\qquad \sigma_t^\psi(w_q)=q^{-it}w_q
+                       \quad(q\in\La).
+\]
+Indeed the source of \(w_q\) is \(\cut\cap q^{-1}\cut\), its range is \(q\cut\cap\cut\), and \(h(qx)/h(x)=1/q\) on the arrow. Negative arrows disappear because both endpoints have positive real coordinate.
+
+\subh{No positive rational is lost}
+For \(q=a/b\) choose a closed interval of positive length inside \((0,\min(1,1/q))\). The real depths of \(\lambda\) and \(q\lambda\) are bounded there. Choose \(n\) large enough that \(\log(n+1)\) dominates both. Taking \(y\in bL_n\Zh\) puts both \(y\) and \(qy\) in \(L_n\Zh\), giving a positive-measure set of arrows. Thus \(w_q\ne0\). These partial isometries need not form a group representation.
+
+The vectors \(w_q\Omega_\psi\) are modular eigenvectors with eigenvalue \(q^{-1}\) for \(\Delta_\psi\). Diagonal multiples of them span a dense space. Consequently \(\log\Delta_\psi\) has a complete set of eigenvectors with frequencies \(-\log q\), dense in \(\R\). The centralizer, the fixed algebra of \(\sigma^\psi\), is exactly \(L^\infty(\cut)\), since only label \(1\) has zero frequency. Dense modular frequencies of one state are compatible with type \(\II_1\).
+
+\panel{\topic{Uniqueness on this corner}The diagonal and all \(w_q\) generate \(\F\) weakly. Any faithful normal state with the same diagonal action and these eigenvalues has the same modular automorphisms. For its trace density \(d\), \(d^{it} h^{-it}\) is central for every \(t\), hence scalar. The scalars form a continuous character. Thus \(d\) is proportional to \(h\), and normalization forces \(\psi\).}
+
+On the full \(\M\) this same action can only come from an infinite weight. A faithful normal state with that action would have a trace density \(d\) with \(d^{it}H^{-it}\) central. As above this implies \(d=cH\), impossible since \(\Tr(H)=\infty\). The arithmetic cutoff makes this clock a state clock.
+
+\subh{The scope of the choice}
+The equality of the two precision units motivates this cutoff. For every \(c>0\), the window \(-\log\lambda\le c k_f(y)\) in the same strip gives another finite corner with \(Z_c=cZ\) and all the same frequencies. Modular covariance alone cannot select the window.
+
+Even at fixed \(p\), normalizing \(h^u\) gives faithful states for every \(u\in\R\). The \(n\)-th shell contributes at most \((n+1)^{|u|}/(n(n+1)L_n)\), summable by page 4. The frequency becomes \(-u\log q\). The finite Haar Jacobian selects \(u=1\). For \(u=0\) one gets the trace. Every such flow is inner in \(\F\), so the outer automorphism group sees no time evolution here.
+
+\newpage
+\heading{06}{Trace versus modular probability}{ONE CLOCK, TWO DIFFERENT MEASUREMENTS OF A SHIFT}
+For an integer \(m\ge1\), the source of \(w_m\) inside \(\cut\) is simply \(\lambda\le1/m\). Indeed \(k_f(my)\ge k_f(y)\) and multiplying the real coordinate by \(m\) decreases its depth. This also proves \(w_m w_n=w_{mn}\) for positive integers. Write \(P_m=w_m^*w_m\), \(Q_m=w_m w_m^*\), and \(V_m,Z_m\) for the two sums on page 4 starting at \(n=m\).
+\[
+   \tau(P_m)=\tau(Q_m)=V_m/V,\qquad
+   \psi(P_m)=Z_m/Z,\qquad \psi(Q_m)=Z_m/(mZ).                       \tag{1}
+\]
+The last identity follows either by change of variables in the state or by the modular identity \(\psi(w_m w_m^*)=\psi(w_m^*\sigma^\psi_{-i}(w_m))\).
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{window.pdf}
+\end{center}
+{\small\color{teal}The vertical axis is the fraction of integral finite ad\`eles surviving at a given real depth. Extending the steps to infinite depth gives area \(Z\). The shaded portion starting at \(\log2\) measures the source of the doubling arrow before normalization. The trace uses an extra factor \(e^{-s}\).}
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(m\)&\(\tau(P_m)=\tau(Q_m)\)&\(\psi(P_m)\)&\(\psi(Q_m)\)&frequency\\
+\midrule
+\(2\)&0.169999&0.284364&0.142182&\(-\log2\)\\
+\(3\)&0.031665&0.075053&0.025018&\(-\log3\)\\
+\(5\)&0.001693&0.006352&0.001270&\(-\log5\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\panel{\topic{What the trace misses}In a finite factor a partial isometry has equal source and range trace. The state sees the signed logarithmic ratio exactly. The trace still controls equivalence of projections and hence the dimension used in index theory.}
+
+\newpage
+\heading{07}{Modular flow on the actual operator}{FOURIER DUALITY REVERSES THE MODULAR PARAMETER}
+We now work on the full Haar space before cutting. On \(L^2(\M,\Tr)\) write finite sums as \(\sum_{g\in G}\xi_g U_g\). Their completion is \(L^2(\A)\otimes\ell^2(G)\). Left multiplication by \(U_q\) sends \(\xi_g(x)\) to \(\xi_{q^{-1}g}(q^{-1}x)\) in output slot \(g\). In this standard form the modular unitary for \(\Psi\) acts by left \(H^{it}\) and right \(H^{-it}\). Thus
+\[
+      (\Delta_\Psi^{it}\xi)_g(x)
+          =\left(\frac{H(x)}{H(g^{-1}x)}\right)^{it}\xi_g(x)
+          = |g|^{-it}\xi_g(x).                                     \tag{2}
+\]
+Restricting to arrows with both endpoints in \(\cut\) gives the standard modular unitary of \(\psi\). The scalar normalization cancels.
+
+\subh{Identify the rational label}
+In the eight physical copies of [6, p.~9] pair Fourier labels \(a,a+2\) with the same reflection label. Use these two slots for the signs of \(g\). The rational index label \(n\) is \(|g|\), and in the geometric summand the positive dilation label plays the same role. Positive shifts rescale this label and \(x\) together. The rational sign reverses \(x\) and swaps the slots. This gives an amplification of the standard representation. Write \(W_t\) for (2) on all copies.
+
+Each real multiplier, finite flip, insertion and resolution preserves the positive label. The geometric blocks do also. The additive Fourier unitary \(\CJ\) inverts the label, so the Fourier-conjugated blocks still commute with \(W_t\). The real reflection \(\CR\) preserves the label. Thus, including the unbounded domains,
+\panel{\[
+ \begin{gathered}
+ W_t\DA W_t^*=\DA,\qquad
+ \CJ W_t\CJ^*=W_{-t},\qquad \CR W_t\CR^*=W_t,\\
+ \CJ\DA\CJ^*=\DA,\qquad \CR\DA\CR^*=-\DA .
+ \end{gathered}
+\]
+The spectral seminorm is invariant under \(\sigma_t^\Psi\). Position functions and expectation states are fixed. The linear additive Fourier transform \(\CJ\) is distinct from the antiunitary Tomita conjugation.}
+
+\topic{A limitation of the cut}The positive window loses real reflection. Joining it to its negative gives a two-by-two matrix corner with the same normalized time law. Neither bounded real window is invariant under additive Fourier transform. A nonzero compactly supported real test has an entire Fourier transform that cannot vanish on an open tail.
+
+\subh{An obstruction to reversing time inside the factor}
+In fact no normal complex-linear automorphism \(\rho\) of \(\F\) satisfies \(\rho\sigma_t^\psi\rho^{-1}=\sigma^\psi_{-t}\) for all \(t\). Otherwise \(\rho(h^{it})h^{it}\) would be a scalar character. Uniqueness of the generator gives
+\(\rho(\log h)=c1-\log h\).
+The left side is positive. The right side is unbounded below since every depth shell has positive measure. Thus the reversal above is a spatial symmetry of the full representation. It cannot be imposed as a symmetry of this coefficient algebra with its given state.
+
+\newpage
+\heading{08}{Can a factor replace the algebras?}{THE FINITE TRACE OBSTRUCTION AND THE LOSS OF WINDING}
+The answer depends on the role of the algebra. We keep the unital rational algebra \(A\), its concrete split extensions, and the full adelic algebra \(B\) distinct from the measurable factor \(\F\).
+
+\subh{As a replacement for the marked algebra}
+For \(m>1\), \(\mu_m^*\mu_m=1\) and \(\mu_m\mu_m^*=\one_{m\Zh}<1\). In any homomorphism into a finite factor, even one with a smaller image unit, these projections have equal trace. Faithfulness forces their images to agree. Intersecting the clopen neighborhoods \(m\Zh\) shows that the diagonal factors through evaluation at \(0_f\). The remaining commuting shifts become unitaries on the image corner. The marked index \(3\) on \(1\bmod15\) is already lost.
+
+This also obstructs any faithful inclusion of a split extension containing \(A\). More generally ordinary integral index pairings through a \(\II_1\) middle algebra vanish. The dimension theorem gives \(K_0(\F)\simeq\R\), a divisible group with no nonzero homomorphism to \(\Z\). Also \(K_1(\F)=0\), by bounded Borel logarithms of matrix unitaries. In the parity of [18], a putative factorization would send \(K_1(B)\) through \(K_0(\F)\) and then to \(\Z\).
+
+\subh{As a replacement for the adelic observables}
+If \(\pi:B\to\F\) is a homomorphism, \(\tau\pi|_{C_0(\A)}\) gives a finite dilation-invariant measure. For \(f\ge0\) apply traciality to \(U_q\sqrt f\in B\). At the real place disjoint dyadic shells must have zero measure. At each finite place the same argument using powers of that prime kills every nonzero valuation shell, including the unit shell. There are countably many shells and places, so the measure is supported at the fixed ad\`ele \(0\). Faithfulness of \(\tau\) and approximation by crossed sums show that \(\pi\) factors through \(C^*(G)\) at zero. In particular \(b\mapsto pbp\) in the Haar representation cannot be multiplicative.
+
+\panel{\topic{A winding inside the window}Take positive loops \(u_{15},u_3\) over \(1\bmod15\) and \(1\bmod3\) with deviations supported in \(1/2<\lambda<1\). This entire strip over \(\Zh\) lies in \(\cut\). Their difference pairs to \(2\) for \(\DA\) on \(B\) [17, p.~10]. Both compressed loops have Borel logarithms in \(\F\). Thus simply allowing the full measurable algebra loses this \(K_1\) witness even when its support fits the window.}
+
+\newpage
+\heading{09}{A coefficient role that works}{AN ACTUAL TYPE II VALUED INDEX WITH THE SAME METRIC}
+Let \(A'\) be a middle algebra for which note 18 gives the unbounded product
+\[
+       (B,\xx,D_1)_{A'}\ \widehat\otimes_{A'}\
+                (A',\Het,D_2)_{\C}\quad\leadsto\quad (B,\HH,\DA)_{\C}.
+\]
+Keep the first two algebras. Extend the final scalars by \(\C\to\F\), \(z\mapsto z1\), viewing \(\F\) as a unital \(C^*\)-algebra. The second module becomes \(\Het\otimes\F\) and the product acts on
+\[
+      \xx\otimes_{A'}(\Het\otimes\F)\simeq\HH\otimes\F,
+               \qquad D_{\F}=\DA\otimes1 .
+\]
+This is a right Hilbert \(\F\)-module. No norm-separability of the factor as a source algebra is required. Resolvents and compact operators extend by tensoring with the identity of the rank-one free module. The creation commutators of [18, p.~14] extend in the same way. The original graph bound gives domain inclusion on the tensor core and by closure. Positivity extends as an \(\F\)-valued matrix inequality on finite sums, then by graph convergence.
+
+\subh{The ordinary and measured indices}
+For \(w\in K_1(B)\) the pairing is \(\langle w,[\DA]\rangle[1_\F]\) in \(K_0(\F)\). Applying the normalized dimension \(\tau_*\) gives the old integer. More generally use a coefficient projection \(r\in\F\) and replace the free module by \(r\F\). A Fredholm kernel and cokernel of finite dimensions \(a,b\) give \(a,b\) copies of this projective module.
+\panel{\[
+       \operatorname{Ind}_\tau([u_{15}]-[u_3],r)
+                       =(6-4)\tau(r)=2\tau(r).
+\]
+In particular one obtains \(2\) at \(r=1\), \(1\) at trace \(1/2\), and a continuum of real dimensions. The trace is essential. The nontracial \(\psi\) cannot define this index because (1) assigns different values to equivalent projections.}
+\subh{What is unchanged}
+For \(r\ne0\), the norm of each extended commutator equals the original norm. The point metric, calibration and both symmetries survive. For the free module use \(\mathbb B(\HH)\,\bar\otimes\,\F\) on \(\HH\otimes L^2(\F,\tau)\) with trace \(\operatorname{Tr}_{\HH}\otimes\tau\). For \(r\F\) take its \(1\otimes r\) corner and restrict that trace without renormalizing. The localized resolvents are trace-compact in either case. For full modular covariance choose \(r\) in the centralizer, which has projections of every trace. The modular group on coefficients then preserves \(r\F\) at the von Neumann level.
+
+\topic{An arithmetic family of indices}Let \(E_m=P_m-P_{m+1}\) be the \(m\)-th depth shell from page 6. For \(r=E_m\) the indices \(I_m=2\tau(E_m)\) are all positive. In particular
+\[
+         m(m+1) I_m=\frac{2}{V L_m}.
+\]
+Thus the same winding gives an indexed family of real dimensions whose ratios recover the prime powers (page 20). This uses the marked projections in the coefficient factor.
+
+\newpage
+\heading{10}{Which extension is actually required?}{FIX THE HAAR INSERTION AND THE SEED CORNER OF NOTE 18}
+The middle algebra in note 18 is \(\as=A+\ke(\Het)\). Here \(\ke\) consists of all compact operators preserving the grading. We ask which of these operators the actual insertion requires, keeping the marked Hilbert space and the seed as a specified module summand.
+
+\subh{The sectors}
+Mark a prime \(r\), let \(s_2=4\), \(s_r=r\) for \(r\ne2\), and let \(S\) be a finite set of primes. The marked labels are \(\gamma=(r,a,S)\), \(a\ge1\) integral and \(S\) contained in the prime divisors of \(N=s_ra\). Their parity is \((-1)^{|S|}\). The finite point has coordinates
+\[
+      y_\ell(\gamma)=
+       \begin{cases} a&\ell\notin S,\\
+                    -a&\ell=r\in S,\\
+                    a/\ell&\ell\in S\setminus\{r\}.
+       \end{cases}
+\]
+For \(i=(r,S)\) set \(b_i=\prod_{\ell\in S\setminus\{r\}}\ell\). The allowed \(a\)'s in this sector are \(b_i d\), \(d\ge1\). Thus
+\[
+     \Het=\bigoplus_i H_i,\qquad H_i=\ell^2\{\ket{r,b_i d,S}:d\ge1\}.
+\]
+The algebra \(A\) preserves each \(H_i\). The diagonal evaluates at \(d\,u_i\), \(u_i=y(r,b_i,S)\in\Zh^\times\), and \(\mu_m\) sends \(d\) to \(md\). The empty sets at different marks already give infinitely many copies of a faithful representation, so \(A\cap\KK(\Het)=0\) [18, p.~10].
+
+\panel{\topic{Relative minimality theorem}For the fixed seed compression the least concrete coefficient algebra between \(A\) and \(\as\) is
+\[
+      \boxed{\quad \ab=A+\ia,\qquad
+      \ia=\bigoplus_i^{c_0}\KK(H_i).\quad}                         \tag{3}
+\]
+More precisely, a candidate must let the seed compression of every position test act adjointably on the original scalar-extended seed module, with the tensor identification of [18]. This forces (3). Conversely (3) suffices for the entire product, including the modular action.}
+
+The ideal consists of compact operators on \(\Het\) that preserve each sector. Its block norms tend to zero. The integral labels and bit sets here are part of the fixed representation. The theorem makes no assertion about all possible abstract factorizations.
+
+\newpage
+\heading{11}{A compact error that separates labels}{COMPUTE A SINGLE FAMILY OF MATRIX COEFFICIENTS}
+Set \(B_j=2^{4^j}\), \(M_j=L_{B_j}\), and \(j=\kappa(N)=\min\{k\ge1:N\le B_k\}\) on integral marked labels. We use \(B_j\) for the thresholds called \(L_j\) in [18]. Let \(h_0=\one_{[0,1)}\in L^2(\R)\). For \(\xi=h_0\otimes e\) in the seed module, the creation operator \(T_\xi\) takes \(\ket{\gamma}\) to the same label with real vector \(h_0\). Write \(V_0\) for the isometry into Haar space in [18, p.~9].
+
+\subh{Only one resolution level enters}
+The real vector belongs to every real cutoff. For an integral label, the remaining conditions at level \(k\) are exactly \(s_ra\le B_k\), since every member of \(S\) divides \(s_ra\). Thus the vector enters wholly at level \(j\). Its Haar image is the sum in orthogonal copy slots \(j\le k<2j\), with coefficient \(1/\sqrt j\) times the normalized ball vector over
+\[
+                       y(\gamma)+aM_k^2\Zh .
+\]
+Take \(f(t,y)=h_1(t)g(y)\) with \(h_1\) smooth, compactly supported and equal to one on \([0,1]\), and \(g\) locally constant with compact support. Put
+\[
+       K_g=T_\xi^*\big(V_0^*M_fV_0-\pi_{\rm s}(f)\big)T_\xi .
+\]
+This is compact by the error estimate [18, (6)]. Different labels remain orthogonal. Its diagonal entries are exactly
+\panel{\[
+    K_g(\gamma)=\frac1j\sum_{k=j}^{2j-1}
+       \int_{\Zh}g\big(y(\gamma)+aM_k^2z\big)\,d\mu_f(z)
+                       -g(y(\gamma)).                              \tag{4}
+\]}
+If the stipulated compression acts adjointably on a module over an intermediate algebra \(D\), then \(K_g\in D\). Indeed this sandwich is the represented \(D\)-valued module inner product against the scalar extension of \(\xi\), and the seed symbol already lifts over \(A\).
+
+\subh{What equality for all tests would imply}
+The signed measure in (4) has a single negative atom of mass one at \(y(\gamma)\). Its positive measure is diffuse. Thus every label gives a nonzero functional. Equality at two labels implies the same \(y\), hence the same \(a\) by looking outside the finitely many switched primes. The coordinates differing from \(a\) recover \(S\). A negative coordinate identifies the marked prime whenever \(r\in S\).
+
+\newpage
+\heading{12}{Read off the band at the prime two}{A POSITIVE ARITHMETIC RECONSTRUCTION}
+Suppose the marked bit is off, so different marks can give the same finite point. The positive part of (4) contains additional information. Test it on \(y(\gamma)+2^d\Zh\), \(d\ge0\), and denote the result by \(P_d(\gamma)\). Equivalently add one back to the corresponding diagonal error. Since \(v_2(M_k)=4^k\),
+\[
+      P_d=\frac1j\sum_{k=j}^{2j-1}2^{-(d-d_k)_+},
+                  \qquad d_k=v_2(a)+2\cdot4^k .                     \tag{5}
+\]
+Only the \(2\)-component is restricted beyond integrality. The formula holds also when the marked bit is on.
+
+\subh{An inverse using three successive measurements}
+One component of (5) is constant up to its depth \(d_k\), then halves at each additional digit. Its second difference below is zero except for a unit value at \(d_k\). With \(P_{-1}=1\) we get
+\panel{\[
+       \nu_d=3P_d-P_{d-1}-2P_{d+1}
+             =\frac1j\one_{\{d_j,\ldots,d_{2j-1}\}}(d),\qquad
+        j=\#\supp\nu=\frac1{\sum_d\nu_d^2}.                        \tag{6}
+\]
+In the support set the indices run from \(j\) through \(2j-1\). Its depths are distinct. Once the first nonzero entry is found its reciprocal already gives \(j\).}
+
+Thus, for this particular insertion, the integer band is observable without an energy measurement. For example at \(r=3,a=10\) we have \(N=30,\ j=2,\ v_2(a)=1\). The two masses are \(1/2\) at depths \(33\) and \(129\). If the switched bits are the same and omit both marks, \(r=3,5\) at \(a=1\) are indistinguishable in (4). After dilation by \(4\) their corrected integers are \(12\) and \(20\), with bands \(1\) and \(2\).
+
+\subh{Separating arbitrary distinct marks}
+Suppose \(s_r<s_{r'}\) with the same \(a,S,y\). Choose \(k\) so large that the interval
+\[
+                     \left(\frac{B_k}{s_{r'}a},\,\frac{B_k}{s_ra}\right]
+\]
+contains a positive integer \(m\). Then \(\kappa(s_rma)\le k<\kappa(s_{r'}ma)\). Equation (6) distinguishes the two dilated labels. Hence the diagonal compacts \(\mu_m^*K_g\mu_m\), with all tests and \(m\ge1\), separate every pair of labels.
+
+\newpage
+\heading{13}{Classifying the intermediate choices}{THE MINIMAL IDEAL AND THE FREEDOM TO MIX SECTORS}
+The compact diagonals from page 12 separate points of the discrete label set, vanish at infinity and vanish jointly nowhere. Their self-adjoint generated algebra contains every diagonal rank-one projection by the locally compact Stone--Weierstrass theorem. Within a sector \(i=(r,S)\), let \(p_i^0\) project onto \(\ket{r,b_i,S}\). Then
+\[
+                 \mu_d p_i^0\mu_{d'}^*
+\]
+are its full matrix units. Thus any coefficient algebra satisfying page 10 contains \(\ia\). This proves necessity, using only the specified position compression and the original shifts.
+
+\subh{All the possibilities inside the old extension}
+Let \(\pl\) be any partition of the sectors into parts \(C\), each of a single parity. Define
+\[
+      H_C=\bigoplus_{i\in C}H_i,\qquad
+      \ip=\bigoplus_{C\in\pl}^{c_0}\KK(H_C),\qquad
+      \ap=A+\ip .
+\]
+The sum is a closed split extension, since \(A\) preserves the parts, has zero compact intersection and has closed image in the Calkin algebra. The symbol map \(a+k\mapsto a\) has section the inclusion. The discrete partition gives \(\ab\). Pooling by parity alone gives \(\as\).
+
+\panel{\topic{Classification}Every \(C^*\)-algebra \(D\) with \(\ab\subseteq D\subseteq\as\) is exactly one \(\ap\). To see this, subtract the symbol in \(A\) from each element of \(D\). In the remaining ideal \(D\cap\KK(\Het)\), join two sectors if there is a nonzero matrix entry between them. Compressing by label projections isolates that entry. Multiplication by the matrix units above supplies all entries between those sectors. Adjoints and products make the relation an equivalence relation respecting parity. Compact operators with precisely those allowed entries are limits of finite truncations. This proves the assertion. \markend}
+
+These choices can have different weak closures. In the marked representation
+\[
+                        (\ap)''=\prod_{C\in\pl}\mathbb B(H_C).
+\]
+The compacts on each part already have this strong closure. Thus none of these represented closures is a finite factor. The smallest algebra has countably many central parts in its closure and the largest has two.
+
+\topic{Why it is a proper reduction}A rank-one map between the two empty-bit ground labels at different marks belongs to \(\as\) and cannot belong to \(\ab\). We next check that the full operator works without such a map.
+
+\newpage
+\heading{14}{Sufficiency for the unbounded product}{WHY EVERY PARTITION WORKS, INCLUDING THE SMALLEST}
+Here are the changes to the proof of [18, pp.~10--15]. In its notation \(\ex=L^2(\R)\otimes (C_0(\Af)\rtimes\La)e\). Replace \(\ex^\sharp\) by \(\ex\otimes_A\ap\). Each of the rational seed, the Haar space and the complement \(Z_0=(1-V_0V_0^*)\Hh\) splits as \(Y=\bigoplus_C Y_C\) according to the same mark and bit sectors. Replace the auxiliary columns of [18] by
+\[
+   \yy_\pl(Y)=\bigoplus_C^{c_0}\KK(H_C,Y_C),\qquad
+          \yy_\pl(Y)\otimes_{\ap}\Het\simeq Y,\qquad u\otimes v\mapsto uv .
+\]
+Finite-rank columns give density and the inner product is \(u^*v\). Put the entire geometric space in any one even part, for example the part containing \((2,\varnothing)\). This assignment adds no new mixing and recovers the same geometric Hilbert space on evaluation.
+
+\subh{The compact lifting argument}
+For each sum of these modules, the Hilbert-space compacts preserving the parts lift to module compacts. For input vectors \(v,w\in H_C\) and a unit \(h\in H_C\), a rank-one map \(|T_\xi v\rangle\langle T_\eta w|\) lifts to
+\(\theta_{\xi |v\rangle\langle h|,\eta |w\rangle\langle h|}\).
+Approximate by finite sums and use faithfulness as in [18]. The left position and dilation action, \(V_0\), the resolution operators, all copy permutations and the Fourier and reflection unitaries preserve \(r,S\). So do the correction in [18, (8)], its half-weighted products on either side and the compact changes in the rotation on p.~13 there.
+
+\subh{The unbounded checks}
+The block preserving resolvents on the column modules act by composition, with dense range by finite-column approximation. The weighted compact lifts and the diagonal commutator estimates of [18, p.~12] therefore apply. The same rotation gives first class \(2\Phi\otimes_A[\iota_\pl]\), where \(\iota_\pl:A\to\ap\) is inclusion and \(\Phi\) is the sign induction and inverse Thom correspondence of [17].
+
+\panel{The marked Dirac flips can change parts. They occur in the second operator and the target, where this is allowed. Finite-label matrix units have bounded commutators with the marked operator. The connection on the seed generators is still [18, (4)]. On the other columns choose finite inputs and outputs in the target domain, both in one part. Such outputs are dense there because the squared domain weights preserve the parts. The horizontal domain inclusion and positivity forms are unchanged on the identical tensor Hilbert space. This proves sufficiency.}
+
+\newpage
+\heading{15}{Modular covariance of both factors}{THE CLOCK PASSES THROUGH THE BALANCED TENSOR PRODUCT}
+The dynamics prescribed by page 2 acts on every \(\ap\). A spatial implementation in the marked representation is
+\[
+          L_t\ket{r,a,S}=a^{-it}\ket{r,a,S},\qquad
+          \gamma_t=\Ad L_t .
+\]
+It fixes the diagonal and sends \(\mu_m\) to \(m^{-it}\mu_m\). It preserves each sector and its compacts, giving a point-norm continuous action by finite-rank approximation. All the marked operators \(b(s_ra)C_{s_ra}\) considered below commute with \(L_t\), since the flips preserve \(a\). This implementer was obtained from the modular frequencies. It is not being identified with the standard modular operator of a vector state on \(\Het\).
+
+\subh{Transporting the action}
+Use the tensor coordinates of [18, (7)]. In a position copy the total group \(W_t\) of (2) acts by \(n^{-it}\) on the seed and the Haar complement. In a Fourier copy it acts by \(n^{it}\), because Fourier inversion inverts the rational label. In the geometric summand use its positive dilation label as on page 7. Denote the transported group by \(\wt W_t\). We seek a module action with
+\[
+                   T_{\mathcal U_t\xi}=\wt W_t T_\xi L_t^* .          \tag{7}
+\]
+In the position seed module a generator is \(h_0\otimes fU_qe\), with \(f\) a finite-place function. On input \(a\) the output label is \(n=qa\), so the two factors of (7) leave exactly \(q^{-it}\). Extend with the right action \(\gamma_t\) on \(\ap\). On each auxiliary column use (7) itself. The formula preserves the parts and is norm continuous on columns by finite-rank approximation. This constructs \(\mathcal U_t\) with inner product transformed by \(\gamma_t\).
+
+\panel{The first operator of [18, (9)] and the geometric operator preserve the rational label and commute with the module action. The left action transforms by \(\sigma_t^\Psi\), as follows by applying (7) on the faithful tensor space. Thus \(\mathcal U_t\otimes L_t\) induces exactly (2). The time action is compatible with every split extension of page 13.}
+
+The coefficient version of page 9 also permits \(v\otimes z\mapsto L_t v\otimes\sigma_t^\psi(z)\) at the von Neumann level. If norm continuity on the coefficient module is needed, take the full coefficient with trivial time action, or the norm-continuous subalgebra of the modular action. General von Neumann modular actions are continuous in the weak operator sense.
+
+\topic{If time acts on both Hilbert spaces}On the free module represented using \(L^2(\F,\tau)\), the combined group is \(W_t\otimes\Delta_\psi^{it}\). On this last space reverse arrows by the linear map \((T\xi)_g(x)=\xi_{g^{-1}}(g^{-1}x)\). Both endpoints remain in \(\cut\), and Haar invariance makes \(T\) unitary. Formula (2) shows that \(\CJ\otimes T\) reverses the combined time and still fixes \(\DA\otimes1\). It exchanges left and right coefficient actions, so it is a Hilbert-space symmetry. For a module-linear Fourier symmetry with time reversal use \(W_t\otimes1\) and \(\CJ\otimes1\).
+
+\newpage
+\heading{16}{Where can the clock come from a state?}{THE CRITICAL STATE CANNOT SEE THE ADDED COMPACTS}
+There is a representation issue at inverse temperature one. The state on \(M_\pr\) and the state on the arithmetic corner \(\F\) are faithful and normal in their own representations. One cannot transfer this assertion to the atomic marked representation.
+
+\subh{An elementary obstruction}
+Suppose a state \(\omega\) restricts on \(A\) to the arithmetic state of page 2. This restriction is also necessary for a faithful normal state implementing the prescribed modular action there, by the KMS identity and uniqueness. For a finite set \(S_0\) of primes put
+\[
+       Q_{S_0}=\prod_{\ell\in S_0}(1-\mu_\ell\mu_\ell^*).
+\]
+It tests local units at those primes. For \(d\ge1\), the diagonal Haar state gives
+\[
+ \omega(\mu_d Q_{S_0}\mu_d^*)=\frac1d
+           \prod_{\ell\in S_0}(1-1/\ell)
+          \longrightarrow0
+\]
+as \(S_0\) exhausts the primes, by the divergent Euler product. Yet every rank-one label projection in sector \(i\) with \(a=b_i d\) lies under all these projections for this \(d\), since \(y=d u_i\) with \(u_i\) a unit. Thus all label projections have state value zero. Cauchy--Schwarz and closure kill all of \(\ip\).
+
+\panel{\topic{Two conclusions}On each \(\ap\) the only state extension of \(\pr\) is the state through the quotient by \(\ip\). It is blind to the split ideal. On \((\ap)''\) there is no normal state extending it at all, since the countable sum of the label projections is one.}
+
+\subh{The marked implementation comes from a weight}
+On \(\prod_C\mathbb B(H_C)\) take the sum of ordinary traces with diagonal density \(d_0(r,a,S)=1/a\). This faithful normal semifinite weight implements exactly \(\gamma_t\) of page 15. The sum on each sector contains a harmonic series. Alternatively the density \(1/(s_ra)\) yields the same restriction to \(A\). The two implementations differ on compact entries joining distinct marks. On \(\ab\) their ratio is central.
+
+For \(\beta>1\) the density \((s_ra)^{-\beta}\) can be normalized to a faithful normal state. Its trace is finite by the marked partition function of [16, p.~12]. Its time on \(A\) is rescaled by \(\beta\). Cooling changes the normalization of the clock. These facts are compatible with the faithful critical state in the diffuse corner, where the arrows have different initial projections.
+
+\newpage
+\heading{17}{Does modular time force the energy?}{THE CLOCK AND THE CONNECTION GIVE DIFFERENT EQUATIONS}
+On integral marked blocks write
+\[
+    C_N=\frac1{\sqrt{\log N}}\sum_{\ell\mid N}
+                \sqrt{v_\ell(N)\log\ell}\,c_\ell,\qquad D_b=b(N)C_N,
+\]
+where \(c_\ell\) toggles the bit \(\ell\) with sign \((-1)^{\#\{s\in S:s<\ell\}}\). Then \(C_N^2=1\). A positive \(b\) changes only the magnitude. The uncompressed choice is \(b(N)=\sqrt{\log N}\). The band choice is \(b_0(N)=\delta\sqrt{\kappa(N)}\), \(\delta=2^{-20}\).
+
+\subh{If the square itself is to implement the clock}
+Demanding \(\Ad e^{-itD_b^2}(\mu_m)=m^{-it}\mu_m\) for every \(t\) forces
+\[
+                 b(mN)^2-b(N)^2=\log m .                           \tag{8}
+\]
+Taking common multiples of any two allowed \(N\)'s shows \(b(N)^2=\log N+c\) for one constant. In particular this is the only scalar form of a density \(e^{-D_b^2}\) implementing that action, up to scale. Equation (8) is much stronger than modular invariance of \(D_b\).
+
+\subh{If the square is to fit the existing product}
+For the fixed calibrated target of note 18 the bounded connection is equivalent to
+\[
+             \sup_{N=s_ra}|b(N)-\delta\sqrt{\kappa(N)}|<\infty .      \tag{9}
+\]
+For necessity let \(T_0\) be the creator with a unit real packet in \((0,1)\) in frequency space and the integral corner \(e\). On a \(+1\) eigenvector \(v_N\) of \(C_N\), \(u_N=T_0v_N\) satisfies \(\|(\DA-b_0(N))u_N\|\le1/2\) in the position coordinates. Choose a single bounded-connection creator \(T\) within \(1/2\) of \(T_0\). The overlap with \(u_N\) is at least \(1/2\) in absolute value. Testing \(\DA T-TD_b\) against \(u_N\) proves (9). Sufficiency is bounded perturbation of the second factor. The argument works for every partition on page 13.
+
+\panel{At \(N=2^{4^k}\), available by marking \(2\), (8) has growth \(2^k\sqrt{\log2}\) while (9) requires \(\delta\sqrt k+O(1)\). They cannot hold together. Keeping time as modular flow and the Dirac operator invariant under it resolves the conflict. Under (9), \(\Tr_{\Het}(e^{-\beta D_b^2})=\infty\) for every \(\beta>0\). Along a fixed mark \(b(N)^2=O(\log\log N)\), so even the empty-bit terms dominate a divergent sum of inverse powers of \(\log N\).}
+
+\newpage
+\heading{18}{What arithmetic comparison can select}{A LEAST COEFFICIENT SPACE AND A STRONGER PHASE TEST}
+Use the two-site specialization of ATG [8, p.~2]. A rational matrix of rank \(r>0\) has cost \(\log_2 r\) bits at unit distance, and the modular tensor preorder there compares ranks. The term \emph{modular} in tensor comparison refers to the dyadic error rule. It has no relation to Tomita's modular operator.
+
+\subh{Count the actual matrix units}
+For a finite nonempty label set \(E\) let \(n_i\) count its labels in sector \(i\). Form an identity tensor on the available compact matrix units in the compression of \(\ip\) to \(E\). With the displayed integral basis its rank is
+\[
+         d_\pl(E)=\sum_{C\in\pl}\left(\sum_{i\in C}n_i\right)^2 .
+\]
+Separating all sectors removes exactly the cross terms
+\[
+        d_\pl(E)-d_{\min}(E)
+              =2\sum_{C\in\pl}\sum_{\{i,j\}\subset C,\ i\ne j}n_i n_j .
+\]
+The minimal family embeds by the coordinate inclusions, with integral projections in the other direction onto its image. Any merger has a strict cost on some finite set, already on two labels from the joined sectors, where the ranks are \(2\) and \(4\).
+
+\panel{The insertion itself generates the least algebra (3). ATG certifies it as the unique least choice for these matrix-unit resources over all finite tests. A larger algebra satisfies the same product and time requirements. The comparison gives an order and does not require the representation to exhaust only the least resource.}
+
+\subh{What if the marked phase must normalize the algebra?}
+Write \(F=\bigoplus C_N\) for the marked phase. It is odd and preserves the mark. Requiring \(F\ap F=\ap\) is a further test, stronger than modular covariance. The smallest compatible partition then joins all sectors of the same mark and parity.
+
+Indeed \(F|\gamma\rangle\langle\gamma|F\) has a nonzero matrix entry between any two distinct allowed one-bit changes of \(\gamma\). Isolate it by the label projections. For any desired pair of bit toggles choose \(a\) divisible by all primes involved. Repetition connects all sets of the same parity at that mark. Conversely \(F\) preserves the resulting ideal under conjugation, exchanging the parities. For \(x\in A\), \(FxF-x\) is compact by the Fredholm property of [16], and preserves mark and parity. This proves stability. Even this test leaves cross-mark mixing optional.
+
+\newpage
+\heading{19}{Recovering a band versus pricing it}{SAME INSERTION, SAME MODULAR GROUP, SAME FINAL OPERATOR}
+At any marked label the positive diagonal tensor with the nonzero entries of \(\nu\) from (6) is rational, of rank \(j\). Clearing the common denominator gives \(I_j\). The two-site ATG cost is \(\log_2 j\) bits. Thus the integer entering
+\[
+                            b_0(N)^2=\delta^2 j
+\]
+can be reconstructed from the specified insertion. This uses its normalized balls and their resolution schedule. Neither the definition of the ATG cost nor the modular eigenvalue equation requires squared energy to be this rank times a prescribed scalar.
+
+\subh{An exact dyadic counterexample}
+Keep the first correspondence, the final operator, and all modular actions fixed. Change the magnitude in the even factor alone to
+\[
+ b_1(N)=
+ \begin{cases}
+     b_0(N)/2 & \kappa(N)=1,\\
+     b_0(N)   & \kappa(N)>1 .
+ \end{cases}
+\]
+Only finitely many marked basis vectors are affected. All signs, normalized Clifford coefficients and block eigenspaces stay unchanged. Equation (9) holds and the product connection changes by a bounded term. The positivity condition involves the first operator and the unchanged target, so it is identical. Every state and weight used for time above stays fixed.
+
+For any finite list of labels form the diagonal matrix of squared marked magnitudes. Passing between the two matrices requires one diagonal map on a single leg, with entries \(1,1/4\) in one direction and \(1,4\) in the other. At tensor power \(n\) the entries have magnitude and denominator at most \(4^n\). There is one copy and both errors are zero, uniformly in the list. The two matrices therefore compare both ways under the modular tensor preorder.
+
+\panel{\topic{Beyond a low-level change}For any prefix \(j\le J\) one can instead keep that prefix and take \(\delta\sqrt{j+1}\) for \(j>J\). The difference tends to zero, so the change of the marked operator is compact. The same target is still an unbounded product. Thus a finite calibration of the even levels does not give uniqueness either.}
+
+The simultaneous adelic comparison of labelled integral matrices can detect a changed local loss, for instance for entries \(1\) and \(4\) at \(2\). The example does not identify those losses. It leaves the original arithmetic tensors, Haar data and modular frequencies exactly fixed. To use a measured loss involving the unknown energy, one would have to supply that extra measurement or a law tying it to the band.
+
+\newpage
+\heading{20}{Read prime powers from the state}{AN ARITHMETIC INVERSE FOR THE FINITE CORNER}
+What information can be recovered using just the finite factor, its state and the marked integer shifts? Use \(P_m=w_m^*w_m\) from (1), so \(P_1=p\). The projections decrease and \(E_m=P_m-P_{m+1}\) isolates a single depth interval. Define
+\[
+       d_m=\frac{\psi(E_m)}{\log(1+1/m)},\qquad
+       c_m=m(m+1)\tau(E_m).
+\]
+The two normalization constants cancel when we take ratios. Indeed (1) gives \(d_m=1/(ZL_m)\) and \(c_m=1/(VL_m)\).
+
+\panel{\topic{Reconstruction}The integer shifts in the corner recover the entire least common multiple sequence and the von Mangoldt function. For \(m\ge2\),
+\[
+ L_m=\frac{d_1}{d_m}=\frac{c_1}{c_m},\qquad
+ \log\frac{d_{m-1}}{d_m}=\log\frac{c_{m-1}}{c_m}=
+ \begin{cases}
+    \log \ell & m=\ell^k,\ \ell\text{ prime},\ k\ge1,\\
+    0 & \text{otherwise}.
+ \end{cases}                                                       \tag{10}
+\]
+The proof is that \(L_{m-1}\) gains one additional factor of a prime precisely at a prime power. Also \(Z=\log2/\psi(E_1)\) and \(V=1/(2\tau(E_1))\).}
+
+For example, the ratios at \(m=7,8,9,10,11\) are \(7,2,3,1,11\). Modular time fixes the width \(\log(1+1/m)\) because the two arrow frequencies differ by that amount. The state divided by this width gives the original finite volume up to one common constant. The trace has the same arithmetic after using ordinary real lengths instead.
+
+\subh{A convergent number-theoretic check}
+For \(\operatorname{Re}z>1\), absolute convergence allows regrouping by prime powers. The logarithmic derivative of the Euler product gives
+\[
+       \sum_{m\ge2}m^{-z}\log\frac{d_{m-1}}{d_m}
+           =\sum_{\ell\ \mathrm{prime}}\frac{\log\ell}{\ell^z-1}
+           =-\frac{\zeta'(z)}{\zeta(z)} .
+\]
+This is a weighted series of shell measurements. It is not a Hilbert-space trace of the Dirac operator. The marked shifts and the chosen window are essential inputs. The abstract isomorphism class of the hyperfinite factor alone does not specify them.
+
+\topic{Numerical care}Measure the shell directly when possible. If both positive \(d\)'s have relative error at most \(\epsilon<1\), the absolute ratio error is at most \(2\epsilon(d_{m-1}/d_m)/(1-\epsilon)\). Recovery by nearest integer is exact when this bound is less than \(1/2\).
+
+\newpage
+\heading{21}{What is intrinsic here?}{DECISIONS, LIMITS AND REPRODUCIBILITY}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.31\linewidth}X@{}}
+\toprule
+Question & Conclusion for this construction\\
+\midrule
+Which time? & Haar on the finite diagonal with the expectation gives the modular rates \(-\log q\). The trace alone gives zero.\\
+Which finite factor? & The ATG comparison gives a natural window. Its state is unique for the prescribed diagonal and arrow action. The window itself has alternatives.\\
+Which algebra to change? & Use the factor for final coefficients. Keep the continuous observables for the winding index and the marked algebra for its shifts.\\
+Which split extension? & The fixed insertion generates a least one. All parity-respecting mergers work.\\
+Which magnitude? & The band is recoverable. The product forces (9) for the chosen target. It allows bounded changes.\\
+\bottomrule
+\end{tabularx}
+
+\subh{Finite calculations}
+Run in the \texttt{modular} directory with Python 3.10 or later.
+\begin{quote}\small\ttfamily
+python3 modular.py clock 2 -{}-time 1\\
+python3 modular.py band 3 10\\
+python3 modular.py separate 3 5 1\\
+python3 check\_modular.py
+\end{quote}
+The companion \texttt{clock.html} runs locally. The tests cover the cutoff, volumes, modular ratios, time signs, band inversion, sector costs and changes of energy. The infinite-dimensional results rely on the arguments and the analytic estimates in the series. The new arguments have not been independently peer reviewed.
+
+\subh{Sources and dependencies}
+{\small
+\textbf{[C]} A.~Connes, \href{https://arxiv.org/abs/math/9811068v1}{\emph{Trace formula in noncommutative geometry and the zeros of the Riemann zeta function}}, \S III, p.~9, (3), for the Haar factor.\par
+\textbf{[CCM]} A.~Connes, C.~Consani and M.~Marcolli, \href{https://arxiv.org/abs/math/0512138v2}{\emph{Noncommutative geometry and motives. The thermodynamics of endomotives}}, \S\S4.1, 4.4--4.5, for modular theory and the dual groupoid.\par
+\textbf{[LNT]} M.~Laca, S.~Neshveyev and M.~Trifkovi\'c, \href{https://arxiv.org/abs/1010.4766v2}{\emph{Bost--Connes systems, Hecke algebras, and induction}}, Theorem~2.5 for \(K=\Q\). See also J.-B.~Bost and A.~Connes, \emph{Selecta Math.} \textbf{1} (1995), 411--457.\par
+\textbf{Modular conventions.} M.~Takesaki, \emph{Theory of Operator Algebras II}, chapters on weights and modular automorphisms. We use the density formula in standard form with \(\Delta^{it}\).\par
+\textbf{ATG.} Supplied \emph{Arithmetic Tensor Geometry}, \S\S12--13, 31, 46. Notes [6] pp.~4--13, [8] pp.~2 and 12, [16] pp.~9--12, [17] pp.~3--10 and [18] pp.~4--17 give the earlier operator, tensor comparison, marked triple, winding class and product estimates.}
+\end{document}

@@ -1,0 +1,764 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Reconstructing ground space from local windings},pdfsubject={Local phase commutators, prime flips and the reverse ATG comparison}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}LOCAL WINDINGS \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Reconstruction over \(\mathbb Q\)}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.08}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\UU}{\widehat{\Z}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\D}{D_\Delta}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Af}{\A_f}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\im}{\mathrm i}
+
+\newcommand{\Dopp}{D_{\rm opp}}
+
+\newcommand{\ph}{\mathfrak F}
+\newcommand{\res}{Z}
+\newcommand{\WW}{\mathcal V}
+\newcommand{\proj}{\mathsf P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\br}[1]{\langle #1\rangle}
+
+\heading{01}{Can local windings rebuild ground space?}{AN OPERATOR RECONSTRUCTION AND ITS LIMIT}
+A winding gives an integer index. Its commutator with the phase of the Dirac operator gives a compact operator. How much of the ad\`elic geometry survives in each of these records?
+
+\panel{\topic{From the integers alone, no}Even the collection of all joint winding indices and the represented ad\`elic actions fails to determine the detected dimensions. Opposite copies give a direct obstruction to the reverse arithmetic comparison. Even within a unitary orbit, the integers cannot locate a particular ground projection.
+
+\smallskip
+\topic{One operator suffices in the calibrated family}A single phase commutator at \(3\), together with the represented actions, determines both signed ground projections, even with unknown multiplicities. For the diagonal model of [1] we also construct an explicit unitary from local spaces with ordinary binary factors to each detected denominator space.}
+
+\subh{A concrete reverse map}
+Let \(B\) be a denominator and \(S(B)\) its set of prime divisors. The first separating powers are \(f_2=4\) and \(f_p=p\) for odd \(p\). Local operators recover an eight-dimensional space \(\LL_p\) at \(f_p\). For the finite spaces \(\EE_B\) measured in [2], the map on page 14 is
+\[
+ \boxed{\displaystyle
+       \bigoplus_{p:\,f_p\mid B}
+        \LL_p\otimes\ell^2\big(\{0,1\}^{S(B)\setminus\{p\}}\big)
+                      \ \xrightarrow{\ \simeq\ }\ \EE_B .}
+\]
+The bit at a different prime \(q\) comes from an off-diagonal matrix element of the phase after dilation by \(q\). At \(15\) this recovers all \(32\) directions. Eight would be lost if we kept only the absolute values of the mixed indices.
+
+\subh{What the result assumes}
+The calibration, label rules and Haar lift remain those of the stated model. The input contains neither a ground projector nor a basis of the hidden multiplicity spaces. The operator data contain more information than the integers. The construction makes no claim that the same calibration follows from self-duality. Page 3 gives examples with identical phases. Pages 16--20 prove the single observation theorem, including an alternative probe at \(2/5\) whose diagonal index is zero. Pages 21--23 give a scalar test for extra sectors and show why finite precision matters.
+
+\newpage
+\heading{02}{What counts as input?}{THE REPRESENTED GEOMETRY AND THE PROBE AT THREE}
+Use \(\A=\R\times\Af\), \(\UU=\prod_p\Z_p\) of volume one, and the representation of \(C_0(\A)\rtimes_r\Q^\times\) from [1]. We keep the position multipliers \(M_f\), the positive rational dilations \(U_a\), the stabilized Fourier symmetry \(\JJ\) and real reflection \(\RR\). The phase \(\ph=\sgn D\) commutes with \(\JJ\) and anticommutes with \(\RR\). The gap is \(g=1/2\).
+
+\subh{A specified representative matters}
+For a compact open set \(Y\subset\Af\), define
+\[
+ w(t)=\frac{t-\im}{t+\im},\qquad u_Y=1+(w-1)\one_Y,\qquad
+              C_Y=[\ph,M_{u_Y}].
+\]
+This Cayley winding has degree one for increasing real coordinate. It is injective on \(\R\) and omits \(1\). Its difference from one belongs to the position algebra after localization. The phase commutator is compact by the Fredholm module property. The winding index is the Fredholm index of the compression of \(M_{u_Y}\) to positive energy.
+
+\panel{\topic{Operator input}Take the actual operator \(C_{Y_3}\) on the represented Hilbert space. The local sets for the diagonal construction are
+\[
+                      Y_p=1/f_p+\UU .
+\]
+Pages 6--15 first use one \(C_{Y_p}\) per prime to exhibit the local factors explicitly. Page 18 recovers them all from \(C_{Y_3}\). Negative cosets are redundant because \(\JJ^2\) reverses position and commutes with \(\ph\), while \(w(-t)=\overline{w(t)}\). Every probe avoids zero.}
+
+Multiplication by \(f_p\) carries \(Y_p\) to \(1+f_p\UU\). For the diagonal model its index is the usual local \(+4\) by dilation and orientation. Equality of indices does not identify the two commutators. The representative and support in the box are part of the stronger data.
+
+\subh{The meaning of canonical}
+A unitary intertwining the input actions and operators must intertwine the output projections and the maps between the extracted spaces. The construction never chooses an arbitrary phase in a complex line. It uses exact operators, strong limits and spectral projections. It is an identifiability result for the specified lift. It is not a finite-precision algorithm for an unknown spectral triple.
+
+We use real kernel \(e^{-2\pi\im t\xi}\) and the finite character of [1, p.~2], of conductor \(\UU\). Inner products are linear in the second variable.
+
+\newpage
+\heading{03}{What is impossible to reconstruct?}{THREE DIFFERENT OBSTRUCTIONS}
+\subh{Dimensions can change with every index fixed}
+Let \(X_5\) be the complete calibrated summand marked at \(5\). The operator
+\[
+                    \Dopp=\D\oplus X_5\oplus(-X_5)
+\]
+has the same odd class, including on the ideal away from zero. It retains the spectrum with multiplicities, the primitive crossings and even all matrix commutator norms [2, p.~13]. The countable multiplicity space absorbs the copies without changing the represented ad\`elic actions. Yet \(N(5)\) rises from \(8\) to \(24\). At tensor power \(n\) the reverse conversion from eight labels to twenty-four needs \(3^n\) direct copies for exact restriction. The two-error rank bound of [3, p.~4] protects that exponential rate under ATG modular comparison.
+
+\subh{A dimension does not specify a subspace}
+Even if the model is known up to equivalence, the integer data admit symmetries that move its projection. The ad\`elic representation acts on
+\[
+     L^2(\A)\otimes\ell^2(\Q_{>0}^{\times})\otimes\C^8\otimes\kk ,
+\]
+with the remaining labels in \(\kk\) untouched [2, p.~12]. Swap the multiplicity slots for a mark at \(3\) with bit set \(\{5\}\), for all resolution copies, with a countable collection of geometric slots. This acts trivially on the first three factors. It fixes the primitive crossing labels with empty bit set. Conjugation preserves the integers but moves a nonzero ground vector at rational \(1/3\) into the original geometric space, which has no ground states. Thus even an embedded projector cannot be recovered naturally from this information.
+
+\subh{The phase itself does not fix the energy assignment}
+Set \(P=\one_{\{g\}}(|\D|)\), \(\gamma=2^{-20}(\sqrt2-1)\). For suitable subprojections \(Q\le P\) commuting with phase and both symmetries, [3, pp.~8--11] gives
+\[
+    D_Q=\D+\gamma(\sgn\D)Q,\qquad
+    \sgn D_Q=\sgn\D,\qquad \one_{\{g\}}(|D_Q|)=P-Q .
+\]
+Raising two cancelling labels at \(15\) lowers its count from \(32\) to \(24\). All primitive crossings, expectation-state distances and windings persist. Every \(C_Y\) is literally unchanged. These perturbations change the assignment of energy to labels.
+
+\panel{The positive theorem must use both the local operator information and the fixed calibration. A reconstruction valid for the whole geometric class would contradict these examples.}
+
+\newpage
+\heading{04}{The calibrated model to be recovered}{THE SEED AND ITS PHASE}
+We recall the construction precisely enough to verify the inverse. Seed labels are a marked prime \(p\), a positive reduced rational \(n=a/b\) and a finite set \(E\) of primes. Each label carries a copy of \(L^2(\R)\). With \(E_q=\one_{q\in E}\), the finite position and the corrected numerator are
+\[
+      y_q=\begin{cases}n(-1)^{E_p}&q=p,\\nq^{-E_q}&q\ne p,\end{cases}
+               \qquad A=\num(f_p n)=f_p a/\gcd(f_p,b).
+\]
+The mesh sizes are \(L_j=2^{4^j}\), so \(L_1=16\) and \(L_2=65536\). Let \(j(\xi)\) be the first level with \(|\xi|\le L_j\). Put \(\kappa(1)=0\), \(\kappa(A)=j(A)\) for \(A>1\).
+
+\subh{Two pieces of the phase}
+Write \(w_q=[\ord_q(f_p n)]_+\log q\), \(W=\sum w_q=\log A\), and use the Clifford operators
+\[
+     \Gamma e_E=-(-1)^{|E|}e_E,\qquad
+     c_q e_E=(-1)^{\#\{r\in E:r<q\}} e_{E\triangle\{q\}} .
+\]
+The phase in real frequency coordinates is
+\[
+ \ph_0=
+        \underbrace{\sqrt{\frac{j(\xi)}{j(\xi)+\kappa(A)}}\,
+                    \Gamma\sgn\xi}_{\text{odd in frequency}}
+    +   \underbrace{\sqrt{\frac{\kappa(A)}{j(\xi)+\kappa(A)}}
+                  \sum_{w_q>0}\sqrt{w_q/W}\,c_q}_{\text{even in frequency}} .
+                                                                  \tag{1}
+\]
+The second term vanishes when \(A=1\). The anticommutation relations give \(\ph_0^2=1\) almost everywhere. The calibrated magnitude at level \(m=j(\xi)+\kappa(A)\) is \(g+2^{-20}(\sqrt m-1)\).
+
+\panel{\topic{Ground condition}The absolute ground subspace on the seed consists of the real band \(|\xi|\le16\) at
+\[
+           n=1/b,\qquad f_p\mid b,\qquad E\text{ arbitrary finite}.
+\]
+For \(e=\prod_{q\in E\setminus\{p\}}q\), the exact denominator of the finite position is \(B=be\). Thus at fixed \(B\) each possible label is obtained once by taking \(p\) with \(f_p\mid B\), any \(E\subseteq S(B)\) and \(b=B/e\).}
+
+This is the analytic reason for the ordinary binary factors in the result. The remaining task is to locate these directions on the represented Hilbert space, where the labels are hidden.
+
+\newpage
+\heading{05}{Where the seed sits in Haar space}{RESOLUTION LEVELS AND THE EIGHT SYMMETRY COPIES}
+Let \(R_j\) be the projection on real step functions of mesh \(1/L_j\) on \([-L_j,L_j)\), aligned at zero and zero outside. Write \(R_0=0\), \(H_j=R_j-R_{j-1}\). For \(\lambda=(p,n,E)\) use
+\[
+ M_j=\lcm(1,\ldots,L_j),\qquad
+ \ell(\lambda)=\min\{j:\max(a,b,A,f_p,\max E)\le L_j\},
+\]
+taking \(\max\varnothing=0\). This entry level matters. The first real projection acting at this label is \(R_{\ell}\), including every lower detail.
+
+\subh{Position copies in physical coordinates}
+Before stabilization \(J\) is physical Fourier transform together with inversion of the rational label, and \(R\) is real reflection. In copy \((a',c)\in\Z/4\times\Z/2\) the operator is transported by \(J^{a'}R^c\) with sign \((-1)^c\). The global \(\JJ,\RR\) also shift the respective copy labels. For \(a'=2i\), \(i=0,1\), put \(z=(-1)^i y\) and define
+\[
+  C_k(z,n)=z+nM_k^2\UU,\qquad v_k=(n M_k^2)^{-1},\qquad
+  g_{k,z}=v_k^{-1/2}\one_{C_k(z,n)} .
+\]
+Here \(v_k\) is the volume by the product formula. Denote the factor other than real position by \(\HH'\). For \(j\ge\ell\) define unit vectors in that factor by
+\[
+ b_{j,\lambda}^{ic}=\frac1{\sqrt j}\sum_{k=j}^{2j-1}
+      g_{k,z}\otimes |k,p,n,E,2i,c\rangle .
+\]
+These coordinates are used to prove correctness. They are not observed.
+
+\panel{\topic{Haar insertion}The embedding on this label in physical real coordinates is
+\[
+   V_\lambda^{ic}h=\sum_{m\ge1} H_m h\otimes b_{\max(m,\ell),\lambda}^{ic}.
+                                                               \tag{2}
+\]
+This rewrites [1, p.~7], since real reflection preserves every step projection. Orthogonality of the \(H_m\) proves isometry. Different labels have orthogonal multiplicity slots.}
+
+\subh{Subtracting a scalar on each copy}
+On an even copy the phase is \(\ph=G+\res\) with \(G=(-1)^c I\) and
+\[
+      \res=V(\ph^0_{ic}-G)V^*,\qquad V=\bigoplus_\lambda V_\lambda^{ic}.
+\]
+In \(\ph^0_{ic}\) multiply the odd term of (1) by \((-1)^i\) and the even term by \((-1)^c\). The real reversal contributes \((-1)^{i+c}\) to the odd term. Odd copies are the images under \(\JJ\). On the metric part take \(G=\ph\) and \(\res=0\). Globally \(G\) commutes with positions and \(\JJ\). We will recover columns of \(\res\) without knowing \(G\).
+
+\newpage
+\heading{06}{Recovering a column of the phase}{WHAT ONE LOCAL COMMUTATOR REVEALS}
+Write \(P_Y=M_{\one_Y}\) for a finite position projection. For \(s>0\) let \(W_s=M_{\exp(2\pi\im st)}P_Y\). This is a bounded Borel function of \(M_{u_Y}\) because the outside value \(1\) is omitted on the cylinder and \(w\) is injective.
+
+\subh{A strong limit from the input}
+The commutator \(C_Y\) determines \([\ph,W_s]\). Indeed
+\([\ph,M_{u_Y}^*]=-M_{u_Y}^*C_Y M_{u_Y}^*\), so we can compute commutators with trigonometric polynomials. Cut the function on the circle off near \(1\), keeping value zero at \(1\), then approximate uniformly by such polynomials. Bounded pointwise convergence gives strong convergence by the spectral theorem.
+
+\panel{\topic{Column formula}With the real factor implicit, the input determines
+\[
+             \res P_Y=\mathrm{s}\!-\!\lim_{s\to\infty}[\ph,W_s]W_s^* .
+                                                                  \tag{3}
+\]
+The same formula applies to \(-Y\) from the reflected commutator. In particular \(\JJ^*(\res P_{Y_3})\JJ=\res\Pi\), with
+\(\Pi=\F_f^* P_{1/3+\UU}\F_f\) acting only on the finite physical variable.}
+
+To prove (3), its right side before the limit equals \(\res P_Y-W_s\res W_s^*\). On a fixed input slot \((k,p,n,E,2i,c)\), \(V^*\) has finite rank. It pairs against one finite ball and uses real levels at most \(k\). Hence \(\res\) restricted to that slot has finite rank. This holds on odd copies too, since \(\JJ\) carries slots to slots. The metric part contributes zero.
+
+For fixed \(x\), \(W_s^*x\) converges weakly to zero by the Riemann--Lebesgue lemma and stays in the same slots. Thus \(\res W_s^*x\to0\) in norm for finite slot support, then for all \(x\) by density and \(\norm{\res}\le2\). This proves (3).\markend
+
+\subh{Which other operations are available?}
+Positions and their \(\JJ\)-conjugates generate \(B(L^2(\A))\otimes1\) as a von Neumann algebra. Their commutant consists of operator fields on position space invariant under every translation, hence constant [2, p.~12]. We may therefore take physical matrix elements, use rank-one maps and remove the real dilation from \(U_d\). This leaves the unitary
+\[
+               (\DD_d v)_n(y)=\sqrt d\,v_{n/d}(y/d),\qquad d\in\Q_{>0}.
+\]
+It carries \(b_{j,(p,n,E)}^{ic}\) exactly to \(b_{j,(p,dn,E)}^{ic}\) whenever both labels have entered by \(j\). This last assertion uses ball covariance, including the normalization.
+
+\newpage
+\heading{07}{Two packets isolate the ground labels}{A UNIFORM SPECTRAL GAP FOR THE LOCAL READOUT}
+Take \(I_1=[0,8)\) and \(I_j=[2L_{j-1},2L_{j-1}+8)\) for \(j\ge2\). Put \(u_j=\one_{I_j}/\sqrt8\). Multiply it by \(e^{\pi\im(t-\inf I_j)}\) sampled at the midpoint of each mesh cell of length \(1/L_j\), giving \(h_{j,+}\). Let \(h_{j,-}=\overline{h_{j,+}}\). All three unit vectors are in \(\ran H_j\).
+
+For \(Y=Y_p\) or \(-Y_p\), take real matrix elements as operators on \(\HH'\):
+\[
+    Z_{j,\pm}=\br{h_{j,\pm}|P_Y\res P_Y|h_{j,\pm}},\qquad
+               T_j(Y)=\tfrac12(Z_{j,-}-Z_{j,+}).
+\]
+On position copies the even term of (1) and the subtracted scalar cancel. The frequency densities are reflections. For each input and output label (2) uses just its own single vector at \(\max(j,\ell)\), even when their entry levels differ. Since \(nM_k^2\UU\subset M_k\UU\) on the used slots, every ball is entirely in or out of \(Y\).
+
+\panel{On the even copies \(T_j(Y)\) is diagonal on the orthonormal vectors \(b_{\max(j,\ell),\lambda}^{ic}\) with \(z\in Y\), and zero on their orthogonal complement. The eigenvalues are
+\[
+  (-1)^{i+|E|}\alpha_j(A),\qquad
+  \alpha_j(A)=\int_{\R}|\widehat h_{j,+}(\xi)|^2\,\sgn\xi
+              \sqrt{\frac{j(\xi)}{j(\xi)+\kappa(A)}}\,d\xi .
+\]}
+
+\subh{Position estimates}
+For the unsampled packet \(\psi\), the squared error is
+\(2-2\sinc(\pi/(2L_j))<.057^2\), with \(\sinc(x)=\sin(x)/x\).
+Its density is at most \(1/(8\pi^2|\xi-1/2|^2)\). Thus the sampled masses on \(\xi<0\) and \(|\xi|>16\) are at most, respectively,
+\[
+ \big(1/(2\pi)+.057\big)^2<.047,\qquad
+ \left(\sqrt{(1/15.5+1/16.5)/(8\pi^2)}+.057\right)^2<.01 .
+\]
+Consequently \(\alpha_j(1)>.906\), whereas \(|\alpha_j(A)|\le1/\sqrt2+.01<.718\) for \(A>1\).
+
+\subh{Fourier copies}
+At insertion level \(l\), the Fourier transform of each ball has sup norm \(\sqrt{v_k}\le L_l^{-1/2}\). The window has volume one. Orthogonal slots at fixed level and Cauchy--Schwarz across levels give
+\[
+ \norm{P_Y J^{a'}R^c V_{\rm seed}}^2\le\sum_{l\ge1}L_l^{-1}
+       \le 1/16+1/65535\qquad(a'\text{ odd}),
+\]
+where \(V_{\rm seed}\) is the original insertion. As \(\norm{\ph_0-I}\le2\), the odd-copy part of each slice and of \(T_j(Y)\) has norm below \(.126\). These estimates prove the separation.
+
+\newpage
+\heading{08}{Eight actual lines at each prime}{EXTRACTING THE LOCAL SPACES}
+Let \(j_p=\min\{j:f_p\le L_j\}\) and take \(j\ge j_p\). For each \(\sigma=\pm1\) form
+\[
+               B_{j,\sigma}=\one_{(.8,\infty)}\big(|T_j(\sigma Y_p)|\big).
+\]
+The estimates on page 7 eliminate all odd copies, the entire metric part and every position label with \(A>1\). At \(A=1\), the denominator \(f_p\) forces the mark to be \(p\) by page 4. Indeed no other separating power divides \(f_p\). We must then have
+\[
+       n=1/f_p,\qquad E=E_\beta,\qquad E_0=\varnothing,\quad E_1=\{p\}.
+\]
+The physical center \(z\) in copy \(2i\) has coordinates \((-1)^i/f_p\) away from \(p\) and \((-1)^{i+\beta}/f_p\) at \(p\). Consequently \(\sigma=(-1)^{i+\beta}\) and \(B_{j,\sigma}\) has rank four. Both signs occur on the union of the two cylinders.
+
+\subh{Separating the copies using only physical tests}
+\topic{The Fourier square}For a fixed \(\sigma\), test each of the two possible centers \(z\) with multiplication by \(\one_{C_j(z,1/f_p)}\). All the later balls of that label lie in this ball. The two possibilities are disjoint. At an odd prime different from \(p\) dividing \(M_j\), the difference \(2/f_p\) is a unit and the radius subgroup lies inside the maximal ideal. This separates \(i\) and hence \(\beta\).
+
+\topic{The reflection}On the two remaining lines compress the mean
+\[
+                 \tfrac12\big(Z_{j,+}+Z_{j,-}\big).
+\]
+The odd term cancels. There is no Clifford term since \(A=1\). The compression is exactly \(-(-1)^c\) on copy \(c\), so its two eigenspaces separate the remaining lines.
+
+\panel{\topic{Local output}Write \(L_{p,j}^{i\beta c}\subset\HH'\) for the resulting line, and set
+\[
+      \LL_p^{i\beta c}=L_{p,j_p}^{i\beta c},\qquad
+           \LL_p=\bigoplus_{i,\beta,c\in\{0,1\}}\LL_p^{i\beta c}.
+\]
+In proof coordinates \(L_{p,j}^{i\beta c}=\C b_{j,(p,1/f_p,E_\beta)}^{ic}\). We recovered its projection by functional calculus, with no choice of a generator.}
+
+The two reflection copies have identical winding signs. The mean of the two packet responses distinguishes them even though the difference counts them together. This information is needed to recover the signed ground of the auxiliary operator.
+
+\newpage
+\heading{09}{Aligning phases across the resolution}{WHY LINE PROJECTIONS ALONE WOULD NOT SUFFICE}
+A collection of lines gives their dimensions and locations. To use (2) we need maps from one common line into all of them. Independent choices of unit vector could change interference between levels. In particular the \(k\)-supports at levels 1 and 2 are disjoint, so simply projecting one line onto the other can give zero.
+
+\subh{Use a real matrix element of the same column}
+Fix \(p,i,\beta,c\), abbreviate \(l=j_p\), \(r=(-1)^{i+\beta}\), \(Y=rY_p\), and let \(P_j^L\) project onto \(L_{p,j}^{i\beta c}\). Write \(\sg=\F_\R^*M_{\sgn\xi}\F_\R\). For \(j>l\) form
+\[
+  A_{jl} =
+  \frac{ P_j^L\,\br{u_j|P_Y\res P_Y|u_l}\,P_l^L}
+       {-r\,\br{u_j,\sg u_l}} .
+                                                               \tag{4}
+\]
+Take \(A_{ll}\) to be the identity on the base line. The numerator is available by (3).
+
+\subh{The scalar never vanishes}
+With our real Fourier kernel, the kernel of \(\sg\) away from the diagonal is \(\im/(\pi(t-s))\). For example, damp \(\sgn\xi\) by \(e^{-2\pi\delta|\xi|}\). The inverse transform is \(\im(t-s)/(\pi((t-s)^2+\delta^2))\). On the separated intervals we may pass to the limit in the integral. Thus
+\[
+   \br{u_j,\sg u_l}=\frac{\im}{8\pi}\int_{I_j}\int_{I_l}\frac{ds\,dt}{t-s}
+              \ \in\ \im(0,\infty).
+\]
+Only the order and disjointness of these positive step pulses are used.
+
+\panel{\topic{Exact alignment}For \(\lambda_0=(p,1/f_p,E_\beta)\), formula (4) gives
+\[
+                    A_{jl} b_{l,\lambda_0}^{ic}= b_{j,\lambda_0}^{ic}.
+\]
+Indeed \(V^*(u_l\otimes b_{l,\lambda_0}^{ic})\) is the single seed vector \(u_l\) on \(\lambda_0\), and the same holds with \(j\). Between them the residual phase is \(-r\sg-(-1)^c I\). The scalar term drops out by disjoint support. This proves the claim and shows that \(A_{jl}\) is unitary between the lines.}
+
+Taking \(A_{jl}A_{ml}^*\) now identifies any two levels \(m,j\) with the same composition law as the proof coordinates. Choosing a different nonzero matrix element and dividing by its predicted value would give precisely the same maps.
+
+\newpage
+\heading{10}{A single Fourier column reaches every ball}{THE AD\`ELIC STEP THAT AVOIDS MIXED WINDING INPUT}
+We know \(\res P_{Y_p}\) locally. After a sequence of prime flips the center can have several primes in its denominator. How can we read \(\res\) on a line there? The answer uses \(\res\Pi\) from page 6. This is where the stabilized Fourier symmetry does essential work in this proof.
+
+\subh{A vector in the measured Fourier subspace}
+For any predicted finite center \(z\), write \(\chi_f\) for the finite character. Define
+\[
+             \psi_z(y)=\one_{z+\UU}(y)\overline{\chi_f((y-z)/3)} .
+\]
+This unit vector is the inverse finite Fourier transform of
+\(\one_{1/3+\UU}(\xi)\chi_f(z\xi)\), so \(\Pi\psi_z=\psi_z\). For every eligible \(k\ge j\),
+\[
+  nM_k^2\UU\subset M_k\UU\subset 3\UU,\qquad
+  \psi_z|_{C_k(z,n)}=1,\qquad
+  \br{g_{k,z},\psi_z}=\sqrt{v_k}.
+\]
+The same character works simultaneously at every mark and resolution.
+
+\subh{Correcting the overlap on all slots at once}
+For the vector \(b=b_{j,\lambda}^{ic}\) in (2) let \(k_*=2j-1\), \(C_*=C_{k_*}(z,n)\) and \(v_*=v_{k_*}\). On the physical finite factor use
+\[
+        L_{j,n,z}=\frac{|\psi_z\rangle\langle\one_{C_*}|}{v_*}.
+\]
+Since \(C_*\subset C_k\) for every slot in \(b\), we get \(L_{j,n,z}g_{k,z}=\psi_z/\sqrt{v_k}\). Its inner product against \(g_{k,z}\) is exactly one.
+
+\panel{\topic{Transfer identity}For every \(h\in L^2(\R)\),
+\[
+      \boxed{\quad \res(h\otimes b)=
+              (\res\Pi)\,(1\otimes L_{j,n,z})(h\otimes b).\quad}             \tag{5}
+\]
+Here and below physical operators have identities on all untouched factors. On any one of the even slots used by \(b\), the insertion adjoint reads the finite input solely by its inner product with \(g_{k,z}\). The replacement preserves this inner product and stays in the same slot. Applying \(V(\ph^0_{ic}-G)V^*\) therefore gives the same output.}
+
+This argument does not require projecting onto an unobserved \(k\). It also explains the conditioning problem. The norm \(v_*^{-1/2}=\sqrt n\,M_{2j-1}\) grows extremely fast. The result is exact with full operator data. It supplies no uniform robustness to errors.
+
+\newpage
+\heading{11}{Turning on one ordinary prime}{RATIONAL DILATION AS A WAY TO READ THE CLIFFORD ACTION}
+Suppose we have reached \(b=b_{j,(p,1/f_p,E)}^{ic}\). Let \(q\ne p\) be an ordinary prime with \(q\notin E\), \(q\le L_j\). We seek the line with \(E'=E\cup\{q\}\) at exactly the same rational and resolution.
+
+\subh{Activate, read, return}
+\topic{1}Apply \(\DD_q\). The new rational is \(n'=q/f_p\), so \(f_p n'=q\). The only active Clifford term is \(c_q\), with weight one inside the sum in (1). Both labels at \(n'\) have entered by \(j\).
+
+\topic{2}Insert the real pulse \(u_j\), read \(\res\) using (5) with the new center and rational, then take the real matrix element with \(u_j\). On the finite output keep only the \(q\)-adic units, using \(P(q)=M_{\one_{\{y_q\in\Z_q^\times\}}}\). This erases the scalar and diagonal terms. The original center at \(q\) lies in \(q\Z_q\), while the flipped center is a unit. All inserted balls on both labels are small enough for this distinction.
+
+\topic{3}Apply \(\DD_{1/q}\) to restore the rational. In proof coordinates this gives
+\[
+ \begin{aligned}
+ \DD_{1/q}P(q)\br{u_j|\res|u_j}\DD_q b
+     &=(-1)^{c+\#\{r\in E:r<q\}} a_{qj}\,
+                   b_{j,(p,1/f_p,E')}^{ic},\\
+ a_{qj}&=\int_\R |\widehat u_j(\xi)|^2
+               \sqrt{\frac{\kappa(q)}{j(\xi)+\kappa(q)}}\,d\xi>0 .
+ \end{aligned}                                                    \tag{6}
+\]
+The displayed matrix element is evaluated just on the indicated line. Its full operator on other inputs need not be known.
+
+\panel{\topic{Normalized flip}Divide by the positive \(a_{qj}\), equivalently use the isometric part of the nonzero map between lines. The remaining sign is independent of \(j\). This independence will allow coherent insertion of an arbitrary real vector.}
+
+\subh{Order and the exterior sign}
+Activating distinct ordinary primes separately is essential to this simple formula. If both are absent, adjoining them in the two possible orders gives opposite signs, since exactly one order counts the other new prime as smaller. Increasing order of the rational primes fixes this sign convention. The resulting lines and their orthogonal projections are order independent.
+
+\newpage
+\heading{12}{Reconstructing the inserted ground}{THE PROJECTION AND BOTH ENERGY SIGNS}
+The normalized flips at \(1/f_p\) also reach every label needed to reconstruct the auxiliary complement. We first describe the insertion at any label \(\lambda=(p,n,E)\).
+
+\subh{A coherent map for each label}
+Write \(\beta=\one_{p\in E}\). At each \(j\ge\ell(\lambda)\), start from the common line \(\LL_p^{i\beta c}\), align it with level \(j\) by (4), apply (6) in increasing order to \(E\setminus\{p\}\), then apply \(\DD_{f_p n}\). No intermediate label exceeds the level bound. The numerator and denominator during an ordinary activation are \(q,f_p\), and the corrected numerator is \(q\). The final dilation is unitary on the physical and rational factors together.
+
+Call the resulting isometry \(T_{j,\lambda}^{ic}:\LL_p^{i\beta c}\to\HH'\). On the proof generator at \(j_p\) it gives \(b_{j,\lambda}^{ic}\) times a sign \(\eta_\lambda^{ic}\) independent of \(j\). In particular, all its ingredients are available from pages 6--11.
+
+\panel{\topic{Recovered insertion}Define
+\[
+  \WW_\lambda^{ic}(h\otimes v)=
+          \sum_{m\ge1} H_m h\otimes T_{\max(m,\ell),\lambda}^{ic} v .
+                                                                 \tag{7}
+\]
+The sum converges in norm by orthogonality, with squared norm \(\norm h^2\norm v^2\). On the proof generator it equals \(\eta_\lambda^{ic} V_\lambda^{ic}h\) by (2). The common sign cancels in conjugating any real operator. The ranges for different labels and copies are mutually orthogonal.}
+
+\subh{Apply the calibration once}
+Put \(W=\F_\R^*M_{\one_{[-16,16]}}\F_\R\). Sum the projections
+\[
+         \WW_\lambda^{ic}(W\otimes 1)(\WW_\lambda^{ic})^*
+                  \qquad (A=1,\ i,c\in\{0,1\})
+\]
+in the strong sense. This gives precisely the absolute ground projection of the inserted seed on even copies. For the two signed projections restrict the multiplier of \(W\) further to
+\[
+                       -(-1)^{i+|E|}\sgn\xi=\pm1
+\]
+respectively, since at \(A=1\) only the first term in (1) survives. Add the conjugates by \(\JJ\) to obtain all odd copies with the same energy signs.
+
+The width of this band uses the energy calibration. Formula (3) cannot distinguish a full band from the trimmed or narrowed ground assignments of [3]. Page 3 explains why no argument using only the phase can drop this hypothesis.
+
+\newpage
+\heading{13}{The ground outside the inserted seed}{RECOVERING THE FIRST HAAR LEVEL}
+A reconstruction of the embedded projection must also account for directions orthogonal to all insertions. They affect neither the index nor the standard counting windows. The lift specifies their energy.
+
+\subh{What needs to be recovered}
+On each even copy the complementary absolute ground projection is
+\[
+               P_1^{\rm H}-VP_1 V^*.
+\]
+Here \(P_1\) uses \(R_1\) at \(\ell=1\). The first Haar projection \(P_1^{\rm H}\) uses \(R_1\otimes Q_1\) at the same labels with \(k=1,2\), where \(Q_1\) selects finite functions supported on \(M_2^{-3}\UU\) and constant on cosets of \(M_2^3\UU\). This formula follows from \(P_1^{\rm H}V=VP_1\) and the calibrated auxiliary levels in [1, pp.~7--8, 12]. Both physical cutoffs are invariant under reversal. Include every \(\ell=1\) label, even with \(A>1\).
+
+\subh{Extract the unseen multiplicity lines}
+For each such label (7) has already supplied the two lines of \(b_1,b_2\), suppressing the other indices. Factor \(\HH'=L^2(\Af)\otimes\kk'\) using the physical algebra on page 6. In proof coordinates, for unit multiplicity vectors \(s_k\),
+\[
+      b_1=g_{1,z}\otimes s_1,\qquad
+      b_2=\tfrac1{\sqrt2}(g_{2,z}\otimes s_2+g_{3,z}\otimes s_3).
+\]
+Slice the first line against \(g_{1,z}\). Slice the second against the normalized indicator of \(C_2(z,n)\setminus C_3(z,n)\), a set of positive measure. This annihilates \(g_{3,z}\) while retaining \(g_{2,z}\). Taking the ranges recovers the two multiplicity lines \(S_1,S_2\) without choosing phases.
+
+\panel{\topic{Complement formula}For each first-level label and even copy add
+\[
+ R_1\otimes Q_1\otimes(\proj_{S_1}+\proj_{S_2})
+             - R_1\otimes \proj_{\C b_1},                         \tag{8}
+\]
+where \(\proj_L\) denotes orthogonal projection. The subtracted projection is a subprojection of the first term. The entire difference has energy sign \((-1)^c\). Include its \(\JJ\)-conjugate with the same sign.}
+
+The metric summand has no energy of magnitude \(g\). Equations (7) and (8) now account for all of \(P\), \(\one_{\{g\}}(\D)\) and \(\one_{\{-g\}}(\D)\). This also proves naturality under unitary equivalences of the input, since each recovery step acts on physical factors or uses input operators, spectral projections, limits and ranges.\markend
+
+\newpage
+\heading{14}{An actual reverse comparison}{FROM LOCAL LINES TO THE FINITE ATG TENSORS}
+For \(r\in U_B=(\Z/B\Z)^\times\) put \(I=[32,32+1/128)\),
+\(X_{B,r}=M_{\one_{I\times(r/B+\UU)}}\), and define
+\[
+   \EE_{B,r}=\ran\one_{(1/8,\infty)}(X_{B,r}P X_{B,r}),\qquad
+                        \EE_B=\bigoplus_{r\in U_B}\EE_{B,r}.
+\]
+Take \(U_1=\{0\}\). These are the finite output spaces of [2]. The operators defining them are compact by local compactness. They are distinct from the infinite ground space.
+
+\subh{One real vector works for every denominator}
+Let \(\varphi\) be the normalized positive top eigenfunction of \(\one_I W\one_I\), extended by zero. Its kernel on \(I\) is \(32\sinc(32\pi(t-s))>0\). The constant test gives top eigenvalue at least \(\sinc^2(\pi/8)/4>7/32\), and trace \(1/4\) leaves less than \(1/32\) for the rest. Positivity selects a unique phase, since taking absolute values cannot lower the quadratic form and the kernel is strictly positive.
+
+The interval commutes with the real detail projections by alignment. Finite balls lie in the correct coset. The auxiliary ground misses \(I\), and the odd copies are below threshold [2, pp.~5--7]. Thus each contributing label in (7) gives one line by inserting \(\varphi\). No other directions pass the threshold.
+
+\panel{\topic{Unitary and inverse}For \(p\) with \(f_p\mid B\), choose \(S\subseteq S(B)\setminus\{p\}\), \(e=\prod_{q\in S}q\), \(E=E_\beta\cup S\), and \(v\in\LL_p^{i\beta c}\). The map of page 1 is
+\[
+       \mathcal U_B(v\otimes\delta_S)=
+                       \WW_{(p,e/B,E)}^{ic}(\varphi\otimes v).
+                                                                  \tag{9}
+\]
+The targets are orthogonal and exhaustive by page 4. The reverse map takes the adjoint of each insertion and the real inner product with \(\varphi\). The residue is \(Bz\bmod B\UU\) and the winding sign is \((-1)^{i+\beta+|S|}\) by [2, p.~8]. This last sign labels the corresponding signed count, which uses a separate compression.}
+
+\subh{Arithmetic consequence}
+For \(B>1\) the common dimension is
+\[
+   R(B)=8\,2^{|S(B)|-1}\#\{p:f_p\mid B\}
+       =2^{|S(B)|-1}\sum_{p^k\Vert B}\norm{\mu_{p^k}}_1 .
+\]
+It is zero at \(1,2\). Under (9) and its complex conjugate the canonical identity tensors match. In paired orthonormal coordinates the comparison matrices are identities in both directions at every tensor power [3, pp.~4--5]. This is exact arithmetic comparison of the finite labels, with no bit-cost assertion for the analytic operators (3)--(8).
+
+\newpage
+\heading{15}{Six directions at a single residue}{FOLLOWING THE MAP AT DENOMINATOR FIFTEEN}
+At \(B=15\) there are two sources, \(\LL_3\) and \(\LL_5\), each with one ordinary binary choice. The target residue is calculated prime by prime. Before multiplying by \((-1)^i\), its coordinate at the mark is \((-1)^\beta e\), at an ordinary selected prime \(q\) it is \(e/q\), and elsewhere it is \(e\). Combine the coordinates by the Chinese remainder theorem.
+
+\begin{center}
+  \includegraphics[width=\linewidth]{routes.pdf}
+\end{center}
+
+\topic{Example}In the middle row, start at mark \(3\) with the positive unit and no marked bit. Activate \(5\), keep the unit output and return to \(1/3\). Now \(e=5\), so the final dilation is the identity. The position at \(3\) gives \(5\bmod 3\), at \(5\) it gives \(1\bmod 5\), and the result is \(11\). The new bit reverses the winding sign. Each row includes both reflection copies.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Residue & 1 & 2 & 4 & 7 & 8 & 11 & 13 & 14 & Sum\\
+\midrule
+Positive &6&2&4&2&0&2&0&0&16\\
+Negative &0&0&2&0&2&4&2&6&16\\
+Total &6&2&6&2&2&6&2&6&32\\
+Index &6&2&2&2&\(-2\)&\(-2\)&\(-2\)&\(-6\)&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\panel{At residue \(11\) the index is \(-2\) while the window sees six directions. Four are lost on replacing that count by its absolute index. Reflection gives the other four lost directions at \(4\). The reverse map retains all \(32\), reproducing [2, p.~11] from local lines and prime flips.}
+
+\newpage
+\heading{16}{One prime suffices}{A STRONGER INVERSE THEOREM FOR THE CALIBRATED FAMILY}
+The local construction made the ordinary prime factors explicit. We can now drop both the list of local observations and prior knowledge of the number of sectors. This matters when testing whether the reverse comparison holds for an unknown member of the family.
+
+\subh{Exactly what remains fixed}
+Use the calibrated contrasts of [3, pp.~2--3] and [4, pp.~11--12]. A sector \(C\) has a finite set \(T\) of marked primes, with two distinct integer units \(u_p,v_p\) at each such prime. Put
+\[
+       d_C=\prod_{p\in T}p^{1+\ord_p(u_p-v_p)} .
+\]
+Replace \(f_p\) by \(d_C\) throughout the cutoffs and weights. At marks use \(nu_p,nv_p\) according to the bit. Ordinary primes keep the division rule. Allow a sign on the seed and also a global sign on the complete sector. For each bound, only finitely many sectors have conductor below it. Keep the insertion, all energy functions, eight copies and metric part. The empty mark and repeated sectors are allowed.
+
+\panel{\topic{Single observation theorem}On this family, the represented actions of page 2 and the single compact operator
+\[
+             [\sgn D,M_{u_{1/3+\UU}}]
+\]
+determine both signed ground projections on the original Hilbert space. Neither the list of sectors nor the winding integers are inputs. The reconstruction is natural under unitary equivalence of these data.}
+
+\subh{Strategy}
+Use (3) and Fourier conjugation for \(Y=\pm(1/3+\UU)\). Taking adjoints and applying \(\JJ^2\) supplies the negative coset. We now know
+\[
+     A_\pm=\res\Pi_\pm,\qquad
+       \Pi_\pm=\F_f^* P_{\pm(1/3+\UU)}\F_f .
+\]
+Here \(\JJ^2 C_Y\JJ^{-2}=-C_{-Y}^*\). The symbols \(A_\pm\) denote operators, distinct from the numerator \(A\).
+
+The input spaces of \(A_+\) and \(A_-\) have a special intersection after allowing all physical operations. This separates position copies from Fourier copies. We then invert the measured column on the range of the residual phase. Finally, real packet differences and the known auxiliary cutoffs recover the ground subspaces without enumerating labels.
+
+In this proof the word \emph{eligible} for a position slot means \(k\ge\ell(\lambda)\). The label \(\lambda\) now includes its sector. Signs of the orientation can change the two terms of (1) by constant factors on each copy. The odd term still has an injective coefficient at every nonzero frequency.
+
+\newpage
+\heading{17}{Separating the position copies}{INTERSECTION OF TWO OBSERVABLE MULTIPLICITY SPACES}
+Write the whole Hilbert space as \(L^2(\A)\otimes\kk'\). By page 6 its physical factor is known. For any bounded operator \(A'\), define its input multiplicity space \(S(A')\) by
+\[
+ S(A')^\perp=\{x\in\kk': A'(h\otimes x)=0\ \text{for every }h\in L^2(\A)\}.
+\]
+Equivalently \(1\otimes\proj_{S(A')}\) is the smallest projection in the commutant of the physical algebra with \(A'(1\otimes\proj_{S(A')})=A'\).
+
+\panel{The intersection \(S(A_+)\cap S(A_-)\) is precisely the closed span of the eligible position slots. In particular its projection \(P_{\rm ev}\), amplified by the physical identity, satisfies
+\[
+                 A_+ P_{\rm ev}=\res_{\rm ev}\Pi_+ ,
+\]
+where \(\res_{\rm ev}\) is the even-copy residual extended by zero elsewhere.}
+
+\topic{Disjointness on odd copies}These spaces split across copies since both operators act block diagonally. The metric part and ineligible slots are annihilated. Pull an odd copy back by \(\JJ\). This turns \(\Pi_\pm\) into \(P_{\mp(1/3+\UU)}\), since \(\JJ^2\) reverses position. The inserted ball on any fixed slot meets at most one of the two cosets. The odd input spaces are thus contained in disjoint coordinate subspaces.
+
+\topic{Completeness on even copies}Suppose \(x\in S(A_\pm)^\perp\) on an even copy. Test against a physical vector \(u_j\otimes\psi\), with \(u_j\) from page 7 and \(\psi\in\ran\Pi_\pm\). Applying \(V^*\) gives \(u_j\) times a vector of label coefficients by (2). If the residual kills this vector then the coefficients are zero. Indeed \(\widehat u_j\) is nonzero almost everywhere. Divide it out in the equation \((\ph^0_{ic}-G)V^*(u_j\otimes\psi\otimes x)=0\) and subtract at \(\xi\) and \(-\xi\). The surviving diagonal odd coefficient is injective, including when the sector signs vary.
+
+Fix any label and use its \(\psi_z\) from page 10, conjugating for the negative coset. For \(j\ge\ell\), write \(x_k\) for the coefficient at that label and slot \(k\). Its seed coefficient vanishes. By (2) and \(\br{g_{k,z},\psi_z}=\sqrt{v_k}\) this says
+\[
+                0=\frac{1}{\sqrt j}\sum_{k=j}^{2j-1}\sqrt{v_k}\,x_k=\frac{1}{\sqrt{jn}}\sum_{k=j}^{2j-1} x_k/M_k .
+\]
+The powers of two in the least common multiples give \(M_{k+1}/M_k\ge L_k^3\ge4096\). Moving all terms with \(k>j\) to the right gives
+\[
+     |x_j|\le\left(\sum_{h\ge1}4096^{-h}\right)\sup_{k\ge\ell}|x_k|
+                 =\tfrac1{4095}\sup_{k\ge\ell}|x_k| .
+\]
+Taking the finite supremum over \(j\ge\ell\) gives zero. This holds separately for both signs and proves the intersection claim.\markend
+
+\newpage
+\heading{18}{Inverting the observed Fourier column}{INJECTIVITY ON THE INSERTION RANGE}
+Let \(B_+=A_+P_{\rm ev}=\res_{\rm ev}\Pi_+\). This is an observable operator by page 17. Denote by \(\mathcal V_{\rm ev}\) the closed sum of the even insertion ranges, used only in the proof. The measurement \(\Pi_+\) is injective on this space.
+
+\subh{Why the overlap cannot cancel}
+In a fixed eligible slot of any inserted vector the finite dependence consists of a single normalized ball \(g_{k,z}\) multiplying a real function. By page 10,
+\(\br{g_{k,z},\psi_z}=\sqrt{v_k}>0\). Hence \(\Pi_+g_{k,z}\ne0\). The physical projection leaves different slots orthogonal. A vanishing measurement forces the real function in every slot to vanish.
+
+Since \(\res_{\rm ev}\) is self-adjoint with range in \(\mathcal V_{\rm ev}\), this gives
+\[
+ \ker B_+^*=\ker(\Pi_+\res_{\rm ev})=\ker\res_{\rm ev},
+ \qquad
+ \mathcal M=\overline{\ran B_+}=\overline{\ran\res_{\rm ev}} .
+\]
+In particular the output range needed for inversion is known, even though the insertion has yet to be found.
+
+\panel{\topic{Exact inverse}Let \(P_{\mathcal M}\) project onto this range and \(H=P_{\mathcal M}\Pi_+P_{\mathcal M}\). Then
+\[
+           \res_{\rm ev}=\mathrm{s}\!-\!\lim_{\delta\downarrow0}
+                   (H+\delta I)^{-1}P_{\mathcal M} B_+^* .         \tag{10}
+\]
+Indeed \(P_{\mathcal M}B_+^*=H\res_{\rm ev}\). For \(v\in\mathcal M\), the form of \(H\) equals \(\norm{\Pi_+v}^2\), so it has zero kernel there. The spectral theorem sends \(H/(H+\delta I)\) strongly to \(P_{\mathcal M}\).}
+
+\subh{Consequences}
+The entire residual is now available as \(\res_{\rm ev}+\JJ\res_{\rm ev}\JJ^*\). In particular every local \(C_Y=[\res,M_{u_Y}]\) used on pages 7--15 is recovered from the one measurement. The original diagonal map (9) therefore requires only that single observation. It also remains useful as an explicit decomposition by prime.
+
+\subh{Even a winding with index zero can suffice}
+In fact, replace \(1/3+\UU\) by \(a/d+\UU\) with \(\gcd(a,d)=1,\ d>2,\ d\mid M_1\). The two cosets are disjoint since \(2a/d\notin\Z\). Use \(\chi_f(a(y-z)/d)\) or its conjugate in the overlap calculation. Every relevant radius subgroup lies in \(d\UU\), so the proof is unchanged. In particular the single commutator over \(2/5+\UU\) also suffices, even though its index for \(\D\) is zero by [1, p.~10]. This alternative need not have the singular value criterion on page 21.
+
+The inverse never divides by an assumed uniform lower bound. Tiny Haar balls have arbitrarily small Fourier overlap. The bounded operators in (10) applied to exact data converge strongly even in this case. The claim is about recovery from exact operators, and does not guarantee stable inversion on noisy input.
+
+\newpage
+\heading{19}{Recovering the ground without labels}{THE ENTIRE CALIBRATED INSERTION AT ENERGY ONE HALF}
+Use the real slices of page 7 with \(\res_{\rm ev}\) in place of \(P_Y\res P_Y\), without any finite position restriction. Denote the resulting half-difference by \(T_m^{\rm ev}\). Set
+\[
+       B_{m,r}=\one_{(.8,\infty)}(rT_m^{\rm ev}),\qquad r\in\{1,-1\}.
+\]
+These are projections on \(\HH'\). The packet proof now has no odd-copy error. Its conclusion holds simultaneously for every sector in the family. On \(A=1\) let \(r\) denote the actual sign for which the physical seed phase is \(-r\sg\). Then \(B_{m,r}\) selects exactly the orthogonal sum of the lines \(\C b_{\max(m,\ell),\lambda}^{ic}\) with \(A=1\) and that sign. This includes arbitrary multiplicities.
+
+\subh{Aligning the spaces instead of their individual lines}
+For \(m>1\) define
+\[
+      U_{m,r}=
+        \frac{B_{m,r}\br{u_m|\res_{\rm ev}|u_1}B_{1,r}}
+             {-r\br{u_m,\sg u_1}},\qquad U_{1,r}=B_{1,r}.
+\]
+The same separated real intervals as on page 9 make the denominator nonzero. Every selected label has zero finite term. The scalar term vanishes by disjoint support. Consequently the map takes its vector \(b_{\ell,\lambda}^{ic}\) at detail 1 exactly to \(b_{\max(m,\ell),\lambda}^{ic}\) at detail \(m\). This also works when both details use the same insertion level. We obtain a unitary between the two ranges even in infinite multiplicity.
+
+\panel{On \(L^2(\R)\otimes\ran B_{1,r}\) put
+\[
+      V_r(h\otimes v)=\sum_{m\ge1} H_m h\otimes U_{m,r}v.
+\]
+For energy sign \(\delta=\pm1\) let \(W_{r,\delta}\) be the real Fourier projection onto \(|\xi|\le16,\ -r\sgn\xi=\delta\). The inserted even ground projection of that sign is
+\[
+                      \sum_{r=\pm1} V_r(W_{r,\delta}\otimes1)V_r^* .
+                                                                  \tag{11}
+\]}
+
+Indeed, under the orthogonal decomposition used for verification, \(V_r\) is exactly (2) on every corresponding label. Its isometry also follows directly from orthogonality of the real details. Equation (11) reconstructs both signs simultaneously, without assigning names to equal copies. The auxiliary complement still has to be added.
+
+\newpage
+\heading{20}{Recovering the auxiliary cutoffs}{HOW THE FIRST TWO LEVELS REVEAL THE MISSING SLOTS}
+We need the first Haar level even at labels with \(A>1\). Use a real pulse instead of its modulations and let
+\[
+       K_j=\br{u_j|\res_{\rm ev}|u_j},\qquad
+       B_j^\delta=\one_{(0,\infty)}(-\delta K_j),\qquad \delta=\pm1 .
+\]
+These are separate from the threshold projections on page 19. They detect \emph{every} insertion at detail \(j\) with auxiliary sign \(G=\delta\).
+
+Indeed the odd term vanishes since \(u_j\) is real. At fixed sector, rational and copy, the remaining matrix on the lines \(b_{\max(j,\ell),\lambda}^{ic}\) is \(-G\) plus a self-adjoint matrix of norm strictly less than one. The latter is a signed Clifford combination of norm one times
+\[
+       \int |\widehat u_j(\xi)|^2
+                  \sqrt{\kappa(A)/(j(\xi)+\kappa(A))}\,d\xi <1
+\]
+or zero. The identification of the bit basis with these lines is isometric even for different entry levels. Off those lines \(K_j\) vanishes. No uniform lower bound on its nonzero spectrum is needed.
+
+\subh{Removing late entries and high slots}
+Fix \(\delta\), suppress the superscript and form \(D_1=B_1-B_1 B_2,\ D_2=B_2-B_1 B_2\). At \(\ell\ge2\) the lines coincide, while at \(\ell=1\) their slot sets are \(\{1\}\) and \(\{2,3\}\), disjoint. Thus \(B_1,B_2\) commute, and \(D_1,D_2\) retain only the respective first-entry lines.
+
+For a projection \(B\) on \(\HH'=L^2(\Af)\otimes\kk'\), let \(s(B)\) be the closed span of all finite-variable slices of its range in \(\kk'\). For each individual \(b_j\), these slices span all its slots, since normalized indicators of strictly nested balls are linearly independent. Consequently
+\[
+    S^\delta=s(D_1+D_2)\ \ominus\
+       \left(s(D_1+D_2)\cap\overline{\sum_{j\ge3}s(B_j)}\right)
+\]
+retains exactly slots 1 and 2 of the first-entry labels with that auxiliary sign. Only slot 3 needs removing from each such label.
+
+\panel{Add to (11) the projection
+\[
+         R_1\otimes Q_1\otimes\proj_{S^\delta} - R_1\otimes D_1 .
+\]
+This is (8) summed over all applicable labels. Include the \(\JJ\)-image of the total to recover the other four copies. This proves the single observation theorem.\markend}
+
+The projections now give all counts of [2]. In particular the reverse comparison can be tested for each \(B\). The following criterion avoids reconstructing all those projections.
+
+\newpage
+\heading{21}{Testing the reverse comparison directly}{A LOCAL SINGULAR VALUE CRITERION}
+Suppose now that the prime-power tables are \(\mu_P=4([1]-[-1])\). These can be prescribed, or checked from the two signed projections using [2, pp.~3--8]. At \(f_p\) they require at least one sector of conductor \(f_p\). The empty mark contributes zero there and no other conductor can separate there [3, p.~5]. Pick one sector of conductor \(f_p\) per prime for the proof. Refer to the rest as extra sectors.
+
+\subh{A scalar test on the same commutator}
+Take \(Y=1/3+\UU\). The result also holds for \(Y=1+2\UU\), a local test whose winding index is zero since \(Y=-Y\). Write \(K_D=C_Y\) and let
+\(s_D(t)=\rk\one_{(t,\infty)}(|K_D|)\) for \(t>0\). These counts are finite by compactness. The metric sector contributes zero.
+
+\panel{\topic{Excess identity}For either choice of \(Y\),
+\[
+        s_D(t)=s_{\D}(t)+\sum_{C\ {\rm extra}}s_C(t).                 \tag{12}
+\]
+Each extra sector contributes a nonzero function. Equivalently, listing singular values \(\sigma_k\) in decreasing order with zeros appended if needed,
+\[
+   \mathcal I_Y(D)=\sum_{k\ge1}2^{-k}\sigma_k(K_D)
+                    \ \ge\ \mathcal I_Y(\D).
+\]
+Equality holds exactly when the reverse comparison holds at every denominator.}
+
+Indeed \(\mathcal I_Y(D)\le2\). Under (12) no ordered singular value falls and at least one rises if there is an extra sector. By [3, p.~5], an extra sector of conductor \(d\) increases \(N_D(d)\) above \(R(d)\), while absence of extras gives equality everywhere. This proves the criterion given (12).
+
+\subh{Why every sector contributes}
+If its commutator vanished, (3) on that sector would give \(\res P_Y=0\). At \(Y=1/3+\UU\) take \(n=1/3,E=\varnothing\) and choose \(i\) to put the center in \(Y\). Every unit at \(3\) is \(1\) or \(-1\) modulo \(3\), so this always works. For \(Y=1+2\UU\) take \(n=1,E=\varnothing\). Every inserted ball is inside the chosen set since \(6\mid M_1\). If \(A>1\) the Clifford term gives a nonzero component on other bits. If \(A=1\) choose the frequency half-line where the seed phase differs from the auxiliary scalar. Both cases contradict vanishing.
+
+Direct sums add counts. To finish (12) we must show that every chosen sector gives the same singular values as its diagonal counterpart, including when its orientation changes.
+
+\newpage
+\heading{22}{Why the singular counts match}{TRANSLATIONS OF THE CENTERS AND REVERSALS OF ORIENTATION}
+Fix one chosen sector of conductor \(f_p\). Its only mark is \(p\). Its cutoffs, ball volumes and the magnitudes of the coefficients in (1) agree with the diagonal sector. Since the scalar \(G\) commutes with the winding we need compare only residuals.
+
+\subh{Reversing a sign or interchanging the marked bit}
+An overall reversal preserves singular values. A reversal of the seed alone can also be absorbed for this calculation. Apply physical real reflection together with multiplication by \((-1)^{|E|}\) on the bit factor. This reverses both terms of (1), preserves the insertion and auxiliary scalar, and replaces \(u_Y\) by \(u_Y^*\). The commutators with a unitary and its adjoint have equal singular values since
+\[
+       [\ph,M_{u_Y}^*]=-M_{u_Y}^*[\ph,M_{u_Y}]M_{u_Y}^* .
+\]
+Real reflection commutes with the physical Fourier transform, so this also works on odd copies.
+
+To interchange the two units, put \(Z_p e_E=(-1)^{E_p}e_E\). The signed permutation \(c_p Z_p\) anticommutes with \(\Gamma\) and every \(c_q\). It toggles the marked bit and preserves all entry levels since \(p\le f_p\). Between models with the two units interchanged, its lift to slots preserves the physical variable and matches centers exactly, at the cost of the seed reversal already handled.
+
+\subh{Matching two different pairs of units}
+On a position copy with \(Y=1/3+\UU\), if \(p=3\) order the two units to agree with \(1,-1\bmod 3\). Their conductor guarantees distinct reductions. At any \(n\) with denominator dividing \(3\), translation by the difference of the centers on each slot is integral. At \(p=3\) this uses the matched reductions, and at \(p\ne3\) it uses integrality of \(n\) there. Translation carries the insertions into each other and preserves \(Y\). If the denominator does not divide \(3\), all centers miss \(Y\) because the bits can only increase denominators. Both commutators vanish on those blocks, which preserve \(n\).
+
+For \(Y=1+2\UU\) only integer \(n\) matter on position copies. The same translations are integral and have even component at \(2\), as both units there are odd. On odd copies for either test, use the Fourier conjugates of all center translations, including at nonintegral rationals. These are finite modulations and commute with the winding. This proves (12).\markend
+
+At equality, saturation at all depths forces the oriented labels \(1,-1\) by [2, p.~10]. After relabelling the marked bit, the auxiliary signs distinguish the reflection copies in the mean on page 8. Flips can gain signs independent of \(j\), harmless in (7)--(9). Requiring equality of this scalar without measuring it would still add a hypothesis.
+
+\newpage
+\heading{23}{How stable is the reverse test?}{EXACT DETECTION AND FINITE PRECISION}
+A consequence of compactness goes in the opposite direction to the exact criterion. Fix finitely many winding representatives \(u_1,\ldots,u_m\) of the kind on page 2. They may include \(u_{Y_*}\) and any desired joint tests. Let \(X_p\) denote the complete calibrated index sector at prime \(p\).
+
+\panel{\topic{Arbitrarily small local changes}There are calibrated triples \(D^{(p)}\) on the same represented actions with all the original indices and
+\[
+ \max_{1\le j\le m}
+ \norm{[\sgn D^{(p)},M_{u_j}]-[\sgn\D,M_{u_j}]}\ \longrightarrow\ 0,
+ \qquad
+      \frac{N_{D^{(p)}}(p)}{R(p)}=3
+ \quad(p\to\infty,\ p\text{ odd}).
+\]
+In particular no strictly positive fixed margin in \(\mathcal I_Y(D)-\mathcal I_Y(\D)\) separates the two cases on the full calibrated family.}
+
+\subh{Proof}
+Use \(D^{(p)}=\D\oplus X_p\oplus(-X_p)\). As on page 3 the added pair cancels in odd \(K\)-homology. To compare actual operators, keep the original index part pointwise fixed and absorb the two extra copies into the multiplicity slots of the metric part alone. This is possible by [2, p.~12], since those slots are already countably infinite and the remaining actions agree. All original phase commutators on that metric part are zero.
+
+Consequently each difference norm equals the norm of the original commutator restricted to \(X_p\). The latter tends to zero. Otherwise one could select an orthonormal sequence from disjoint sectors whose images under a fixed compact operator have norms bounded below. This proves the assertion for a finite list. At \(p\) the two new sectors add \(16\) directions to \(8\). Finally the ordered singular values of two compact operators differ termwise by at most the operator-norm distance, by the approximation-number formula. Apply this to either probe on page 21 and sum the weights.\markend
+
+\subh{Which limit is being taken?}
+The denominator detecting failure moves with \(p\). At any fixed denominator \(B\), all sufficiently late examples have exactly the original count. A test adapted to the varying prime is outside the fixed list. Thus this is an obstruction to uniform certification over all conductors with fixed finite precision. It does not contradict the exact diagnostic or the uniform gap for extracting lines at a specified prime.
+
+The arithmetic effect is persistent at the affected denominator. At tensor power \(n\) the excess requires \(3^n\) copies of the reference despite the small local operator error. Smallness here refers to the phase commutators on fixed tests. The ground projections can remain far apart.
+
+\newpage
+\heading{24}{What the geometry supplies}{INTERPRETATION, FINITE CHECKS AND SOURCES}
+\topic{The original comparison problem}An integer index is an alternating count. It forgets cancelling sectors. Even the whole collection of phase commutators forgets the energies assigned to the positive and negative subspaces. Page 3 gives two distinct counterexamples.
+
+\topic{The constructive result}When the calibration is retained, the local commutators locate the reflection lines and their relative phases. Finite Fourier duality and the product formula let a local observation act on a new denominator. The arithmetic Clifford coefficients make an ordinary bit individually accessible. Together they give the full ground projection and an inverse to (9), without postulating a minimum.
+
+\topic{The remaining distinction}The inverse is natural for intertwiners of the stated input. It does not make a fixed ground space a representation of all rational dilations. For example, dilating \(1/f_p\) by \(q\) deliberately leaves the ground condition in (6). Nor does a comparison of dimensions pick an integral lattice in a Hilbert space.
+
+\panel{\topic{A question about less data}Can one replace the complex operator matrix elements by singular spectra of local commutators and their polarized combinations? Page 21 tests the profile. The swaps on page 3 preclude locating a projection from invariant scalars alone. Reconstruction up to equivalence remains a separate question.}
+
+\subh{Reproducible finite checks}
+Run the following from this note's directory with Python 3.10 or later.
+\begin{verbatim}
+python3 reconstruction.py 15 --residue 11 --bounds
+python3 reconstruction.py 105 --details
+python3 check_reconstruction.py
+\end{verbatim}
+The calculator separates winding signs from transport signs. Tests check the packet bounds, a finite version of (5), eligibility, Clifford order and counts. With NumPy, \texttt{python3 check\_inverse.py} also tests (10) and the auxiliary slots in hidden bases. These finite checks supplement the analytic proofs.
+
+\subh{Earlier notes in this series}
+{\small
+[1]\enspace \emph{Orientation from the rational diagonal}. Seed, Haar insertion, symmetries, spectrum and calibrated transverse metric, pp.~2--14.\par
+[2]\enspace \emph{Can the representation count the states?} Finite windows, Fourier estimates, saturation and multiplicity swaps, pp.~3--13.\par
+[3]\enspace \emph{Does ATG force the least ground profile?} Comparison of identity tensors and changes of ground energies, pp.~2--11.\par
+[4]\enspace \emph{Correlations between primes}. Arithmetic contrasts and the calibrated family, pp.~9--12.
+}
+\end{document}

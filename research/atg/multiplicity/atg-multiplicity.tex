@@ -1,0 +1,542 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Can the representation count the marked states?},pdfsubject={Ground projections, local graded multiplicity and the winding pairing}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}LOCAL MULTIPLICITY \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Marked states over \(\mathbb Q\)}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.08}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\UU}{\widehat{\Z}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\hgt}{\mathsf h}
+\newcommand{\cost}{\mathfrak c}
+\newcommand{\ind}{\operatorname{Index}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\al}{\mathcal A}
+\newcommand{\D}{D_\Delta}
+\newcommand{\La}{\Lambda}
+\newcommand{\GammaQ}{\Q^\times}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Af}{\A_f}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\HQ}{\mathcal B}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Hh}{\HH_{\rm H}}
+\newcommand{\Hs}{\HH_0}
+\newcommand{\TP}{T_{\rm H}}
+\newcommand{\Pg}{P_{\rm abs}}
+\newcommand{\PPP}{P_{\rm pos}}
+\newcommand{\dg}{D_{\rm geom}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\im}{\mathrm i}
+
+\heading{01}{Can the representation count the states?}{LOCAL GRADED MULTIPLICITY FROM THE GROUND PROJECTION}
+The previous note [1] derived the least-height prime correlations when each marked prime has one even and one odd state. Is that multiplicity visible after the atomic labels have been embedded in Haar space, the Fourier and reflection copies added and the operator calibrated?
+
+\panel{\topic{Yes, for the represented operator}A fixed short interval in the real coordinate and one finite-ad\`ele coset at a time suffice. Compress the absolute ground projection of \(\D\) to each window and count the eigenvalues above \(1/8\). A divisor inversion recovers one marked pair per prime and no other sectors in the contrast family of [2]. The test uses no access to the seed labels and assumes no minimality.
+
+\smallskip
+\topic{No, as a universal consequence of the symmetries}The same representation and symmetries support other operators. Even the full spectrum with multiplicities, all matrix commutator norms and the entire ordinary \(K\)-homology class can remain fixed when the number of marked pairs increases. The local ground projections distinguish them.}
+
+\subh{The count at a glance}
+Let \(N(B)\) be the sum of the window counts at exact finite denominator \(B\). Write \(\omega(B)\) for the number of distinct prime factors and \(m_d\) for the number of sectors of conductor \(d\), counting both orientations positively. We prove
+\[
+ \boxed{\displaystyle
+      \frac{N(B)}{4\cdot 2^{\omega(B)}}=\sum_{d\mid B}m_d .}
+\]
+For the original diagonal operator this gives \(m_4=1\), \(m_p=1\) for every odd prime \(p\), and zero otherwise. The conductor \(4\) occurs because the two signs at \(2\) first separate modulo \(4\).
+
+\subh{A second measurement detects orientation}
+A small translation, implemented using the given Fourier symmetry, splits the count into two signed populations. Their difference recovers the winding index. At denominator \(5\), adding two opposite copies of the marked sector raises the total from \(8\) to \(24\) while the positive-unit winding stays \(4\).
+
+\topic{Scope}The reconstruction theorem concerns the explicit calibrated Haar lifts of [2, 3], including multiple marks and cancelling copies. It does not classify all spectral triples on the ad\`ele class space. The distinction between recovering a property of a given operator and forcing every operator to have it is essential.
+
+\newpage
+\heading{02}{Which multiplicity is at issue?}{THE OPERATOR FAMILY AND THE OBSERVABLE DATA}
+Fix the representation \(\pi\) of \(C_0(\A)\rtimes_r\Q^\times\), where \(\A=\R\times\Af\), and distinguish the position algebra \(C_0(\A)\). Write \(M_f=\pi(f)\), using the spectral measure also for bounded Borel multipliers. The self-dual measure has \(\vol(\UU)=1\) for \(\UU=\prod_p\Z_p\). The real Fourier kernel is \(\exp(-2\pi\im t\xi)\). The unitaries \(\JJ,\RR\) implement the stabilized Fourier transform and real reflection.
+
+\subh{Three counts}
+The odd spectral triple has no specified global even-odd splitting. Here the grading lives on the seed bits before the Fourier and reflection copies. At a single marked prime a sector has one state of each parity, with two different local unit labels. Direct sums add their dimensions. We distinguish
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item the number of actual copies, before any cancellation,
+\item the signed difference of the even and odd multiplicities at each label,
+\item the dimension of an energy eigenspace on the full Hilbert space.
+\end{itemize}
+The last count is already infinite at either ground energy. The second can vanish on a nonempty collection of states. The first is the quantity in the reconstruction theorem. Each marked bit already has the two-state Clifford form in this family. What is unknown is how many such bits and sectors are present.
+
+\subh{Allow additional sectors from the outset}
+A sector \(C\) specifies finitely many marked primes \(T_C\), a pair of distinct integer units \(u_p,v_p\) at each of them, and an orientation \(\epsilon_C=\pm1\). Its conductor records the first depths at which the pairs separate,
+\[
+        d_C=\prod_{p\in T_C}p^{\,1+\ord_p(u_p-v_p)},\qquad
+        m_d=\#\{C:d_C=d\}.
+\]
+The empty sector has conductor \(1\). We allow integral repetitions, with only finitely many sectors of bounded conductor. Orientation can be implemented on the seed or by reversing an entire lifted sector. The operator includes the metric part of [3], and uses the cutoffs, isometry and eight symmetry copies specified on pages 4--6. Its index energies have magnitudes \(1/2+2^{-20}(\sqrt j-1)\), \(j\ge1\).
+
+\panel{\topic{What intrinsic means here}The measurements are invariant under unitary intertwiners of the represented position functions and the relevant spectral projections. The signed measurement also uses the given Fourier transform. No choice of a marked summand, grading basis or atomic embedding is used to perform either measurement. Those objects enter the proof of what the measurements count.}
+
+\newpage
+\heading{03}{Two finite counts in a fixed window}{THE MEASUREMENT AND RECONSTRUCTION THEOREM}
+For \(B\ge1\) write \(U_B=(\Z/B\Z)^\times\), with \(U_1=\{0\}\). A coset of \(\UU\) with exact denominator \(B\) is \(F_{B,r}=r/B+\UU\), \(r\in U_B\). Its denominator is the least positive integer carrying it into \(\UU\). Use
+\[
+ I=[32,32+1/128),\qquad h=1/32,\qquad
+ X=X_{B,r}=M_{\one_{I\times F_{B,r}}}.
+\]
+The multiplier \(S_h=\JJ^* M_{\exp(-2\pi\im h t)}\JJ\) acts by \(v(t,y)\mapsto v(t-h,y)\). Set \(g=1/2\), \(\Pg=\one_{\{g\}}(|D|)\), \(\PPP=\one_{\{g\}}(D)\), and form two compact self-adjoint operators
+\[
+        A=X\Pg X,\qquad
+        K=X\,\frac{\PPP S_h-S_h^*\PPP}{2\im}\,X.                    \tag{1}
+\]
+Indeed \(X\) is supported inside the region where some compactly supported continuous function is one. Local compactness gives \(X\Pg\) and \(X\PPP\) compact by functional calculus. A bounded commutator with the sharp window or the translation is unnecessary.
+
+\panel{\topic{Window theorem}Let \(n_{B,r}\) count eigenvalues of \(A\) above \(1/8\), and \(n^\pm_{B,r}\) count eigenvalues of \(\pm K\) above \(1/32\), always with multiplicity. In the family on page 2,
+\[
+\begin{aligned}
+ n_{B,r}&=n^+_{B,r}+n^-_{B,r},\\
+ \mu_B(r)&=n^+_{B,r}-n^-_{B,r},\\
+ N(B):=\sum_{r\in U_B}n_{B,r}&=4\cdot2^{\omega(B)}\sum_{d\mid B}m_d .
+\end{aligned}                                                       \tag{2}
+\]
+Here \(\mu_B(r)\) is the index of the positive real winding supported over \(r+B\UU\). This is the integral cylinder obtained by dilating \(F_{B,r}\) by \(B\).}
+
+Pages 4--9 prove (2). The thresholds lie strictly inside gaps. The real window has a fixed size and position for every denominator. There is no trace normalization or large-volume limit.
+
+\subh{A convention about signs}
+The superscripts in \(n^\pm\) refer to the spectrum of the compressed operator \(K\). Both populations use the \emph{positive} energy \(g\) in (1). Their signs measure the two real frequency directions relative to the chosen increasing winding.
+
+\newpage
+\heading{04}{What reaches the ground energy?}{THE FINITE LABELS BEFORE THE HAAR EMBEDDING}
+For each sector \(C\), positive reduced rational \(n=a/b\), and finite set \(E\) of prime bits, the seed contains a real line \(L^2(\R)\). With \(E_p=\one_{p\in E}\), the finite position is
+\[
+  y_p(n,E)=
+  \begin{cases}
+     n u_p & p\in T_C,\ E_p=0,\\
+     n v_p & p\in T_C,\ E_p=1,\\
+     n p^{-E_p}&p\notin T_C .
+  \end{cases}                                                       \tag{3}
+\]
+The cost cutoff in [2, pp.~11--12] uses \(A_C=\num(d_C n)\), the numerator in lowest terms. Put \(L_j=2^{4^j}\), \(j(\xi)=\min\{j\ge1:|\xi|\le L_j\}\), \(\kappa(1)=0\), and \(\kappa(A)=j(A)\) for \(A>1\).
+
+\subh{The ground band}
+By Clifford anticommutation the uncalibrated square of the seed multiplier is \(j(\xi)+\kappa(A_C)\). When \(A_C=1\) its finite term vanishes. Calibration changes the magnitude \(\sqrt m\) to \(1/2+2^{-20}(\sqrt m-1)\) and keeps the sign. The absolute ground space thus has precisely
+\[
+        |\xi|\le16,\qquad \num(d_C n)=1.
+\]
+On it the sign of the unrotated operator is \(-\epsilon_C(-1)^{|E|}\sgn(\xi)\) almost everywhere. As \(\gcd(a,b)=1\), the numerator condition is equivalent to \(a=1,\ d_C\mid b\).
+
+\panel{\topic{Exact denominator}On a ground line set \(e=\prod_{q\in E\setminus T_C}q\). The denominator of \(y(1/b,E)\) is \(B=be\). Thus, for any fixed \(B\), a sector occurs precisely if \(d_C\mid B\). Each such sector contributes \(2^{\omega(B)}\) labelled real bands before the symmetry copies.}
+
+Indeed a marked coordinate has unit multiplier and leaves the local denominator exponent unchanged. An unmarked flipped coordinate adds one. This proves \(B=be\), including when \(b\) and \(e\) share a prime. Conversely for \(d_C\mid B\), take any subset \(E\) of the primes of \(B\), form \(e\) as above and set \(b=B/e\). Then \(d_C\mid b\), since every prime dividing \(d_C\) is marked. This is a bijection. The residue at this line is \(r\equiv B\,y(1/b,E)\bmod B\UU\).
+
+In particular there are only finitely many such labels for a fixed denominator. We count frequency bands by a local spectral threshold on page 7, without assigning a finite dimension to a whole band.
+
+\newpage
+\heading{05}{Why the position measurement is exact}{THE ISOMETRY AND THE CHOICE OF REAL INTERVAL}
+We recall enough of the lift [3, pp.~7--9] to track both projections in (1). Let \(R_j\) project onto real step functions on \([-L_j,L_j)\) of mesh \(1/L_j\), aligned at zero and extended by zero. On the seed impose \(R_j\) and the bounds
+\[
+           \max(a,b,d_C,A_C)\le L_j,\qquad p\le L_j\quad(p\in E).
+\]
+Write \(P_j\) for that finite projection and \(\Delta_j=P_j-P_{j-1}\), with \(P_0=0\).
+
+Put \(M_k=\lcm(1,\ldots,L_k)\). The Haar space has components \(L^2(\A)\) labelled by \(k\ge1,C,n,E\). In component \(k\) the isometry \(V\) inserts the normalized indicator of \(y(n,E)+nM_k^2\UU\) in the finite variable, multiplied by the real function
+\[
+              \sum_{j\le k<2j}j^{-1/2}(\Delta_j v)_{C,n,E}.
+\]
+For each \(j\) there are \(j\) orthogonal copies. The real and label projections are preserved. The lift uses the transported seed on \(\ran V\), and the auxiliary resolution operator on its complement. Any complementary ground vector belongs to the first Haar resolution \(P_1^{\rm H}\), which has real part in \(R_1\). This follows from \(P_j^{\rm H}V=VP_j\) in [3]. The separate metric operator has absolute energies greater than one.
+
+\subh{Aligned windows}
+When \(\Delta_j\) is used and \(j\le k\), \(b\mid M_k\). Hence \(nM_k^2\UU\subset\UU\). The inserted ball is entirely inside or entirely outside \(F_{B,r}\), according to its center. The intervals \(I\), \(I+h\) and their real reflections are disjoint from \([-16,16)\). At every higher level their endpoints lie on the mesh, since \(128\mid L_2\) and \(L_2\mid L_j\) for \(j\ge2\).
+
+\panel{Write \(X^0\) for the seed window given by evaluating the finite coordinate at (3), and \(S_h^0\) for real translation on the seed. Then
+\[
+             XV=VX^0,\qquad S_h X V=V S_h^0 X^0 .
+\]
+Both statements hold with the reflected interval and the corresponding reflected translation.}
+
+For the first identity, multiplying by the interval commutes with every \(R_j\). For the second, a function supported on \(I\) is translated by a whole number of mesh cells at levels \(j\ge2\), with both intervals inside the cutoff. At level one both projections vanish. Thus \(S_h^0 X^0\) commutes with each seed projection. The balls are independent of the real variable. Taking adjoints also gives \(V^* S_h X=S_h^0 X^0 V^*\), by applying the reflected shift \(-h\) on \(I+h\).
+
+\newpage
+\heading{06}{Bounding the Fourier copies}{A UNIFORM ESTIMATE INDEPENDENT OF THE DENOMINATOR}
+Let \(J\) be the additive Fourier transform with \(n\mapsto n^{-1}\), and \(R\) real reflection. In the eight copies the uncalibrated index operator is conjugated by \(J^aR^c\) and multiplied by \((-1)^c\), for \(a\in\Z/4,\ c\in\Z/2\). The symmetries \(\JJ,\RR\) also permute these copies. In the four even-\(a\) copies the identities on page 5 apply up to reflections. The complementary ground part vanishes on both real intervals there.
+
+For odd \(a\), pull a window \(Y\) on either \(I\) or \(I+h\) back through the copy. It sees a Fourier transform, possibly reflected. Before conjugation the absolute ground projection is bounded above by the sum of two orthogonal projections
+\[
+       P_1^{\rm H}+V(1-P_1)V^* .
+\]
+The complementary ground states and \(VP_1\) lie in the first term. Every other seed component is covered by the second.
+
+\subh{The first resolution}
+The real part of \(P_1^{\rm H}\) is supported on 512 orthogonal interval indicators of width \(1/16\). Each normalized indicator has Fourier magnitude at most \(4/(\pi|\xi|)\). On our interval of length \(1/128\) at absolute coordinate at least \(32\), the squared operator norm is bounded by the real Hilbert--Schmidt norm squared,
+\[
+            512\cdot\frac{16}{128\,\pi^2\,32^2}=\frac{1}{16\pi^2}.
+\]
+The other factors are contractions. This estimate has no multiplier from the number of auxiliary labels.
+
+\subh{The higher resolutions}
+On \(V\Delta_j\) the Fourier transform of the inserted normalized finite ball has sup norm \(\sqrt{b/a}/M_k\le1/\sqrt{L_j}\). Every finite coset under consideration has volume one. Orthogonality of labels and copy weights gives \(\norm{Y J^a R^c V\Delta_j}\le L_j^{-1/2}\). By Cauchy--Schwarz over \(j\ge2\) the squared bound for their sum is at most \(\sum_{j\ge2}L_j^{-1}\le1/65535\), since \(L_2=65536\) and \(L_{j+1}=L_j^4\).
+
+\panel{In each odd-\(a\) copy,
+\[
+      \norm{Y\Pg}^2\le\frac{1}{16\pi^2}+\frac{1}{65535}
+                     <0.00635<\frac{1}{128}.
+\]
+The same bound holds for \(\PPP\). Thus \(\norm{A}<1/128\). For \(K\), factor \(X\PPP S_hX=(X\PPP)(\PPP S_h X)\) and use the two interval bounds. Its adjoint has the same norm, giving \(\norm K<1/128\) as well.}
+
+\newpage
+\heading{07}{One eigenvalue per real band}{THE TWO THRESHOLDS}
+Write \(\ell=1/128\). For a nonnegative integrable bounded weight \(w\) on a finite band centered at \(\xi_0\), consider the real-variable compression
+\[
+ H(w)=\one_I\F^{-1} M_w\F\one_I
+      =\int w(\xi)\,|v_\xi\rangle\langle v_\xi|\,d\xi,\qquad
+ v_\xi(t)=\one_I(t)\exp(2\pi\im t\xi).
+\]
+The integral converges in trace norm, with \(\tr H(w)=\ell\int w\). A test against \(v_{\xi_0}/\sqrt{\ell}\) bounds its largest eigenvalue below by
+\[
+        \ell\int w(\xi)\sinc^2\!\big(\pi\ell(\xi-\xi_0)\big)\,d\xi,
+        \qquad \sinc x=\sin(x)/x,\quad \sinc 0=1.
+\]
+On our bands the squared sinc decreases with distance from the center. The remainder of the trace controls every other eigenvalue.
+
+\subh{Absolute ground projection}
+Use weight one on \([-16,16]\). The trace is \(1/4\), and the largest eigenvalue is at least \(\sinc^2(\pi/8)/4>7/32\). All remaining eigenvalues sum to less than \(1/32\).
+
+\subh{Positive projection with translation}
+The relevant band is one half of \([-16,16]\). On that half the weight in the signed measurement has constant sign with magnitude \(|\sin(2\pi h\xi)|\), as shown on page 8. The positive compression of this magnitude has trace \(1/(4\pi)\) and top eigenvalue at least \(\sinc^2(\pi/16)/(4\pi)>1/16\). The remaining trace is less than \(1/128\). For both estimates the inequality \(\sin x\ge x-x^3/6\) on \(0\le x\le\pi/8\) suffices.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{windows.pdf}
+\end{center}
+{\small The bars show rigorous enclosures, with separate scales for the two operators. The upper endpoint of the second scale is rounded. The small eigenvalues include all possible contributions from page 6.}
+
+\panel{\topic{Numerical check}At 128 midpoint samples in each variable the two largest eigenvalues are \(0.245784,0.004205\) for the full band and \(0.079386,0.000193\) in magnitude for a half band. The inequalities above give the exact counts independently of this discretization.}
+
+\newpage
+\heading{08}{How the signs become the index}{THE FOUR POSITION COPIES}
+Fix a ground label from page 4. Put \(s=\epsilon_C(-1)^{|E|}\) and let \(r_0\) be its residue. In a position copy \(a=2j\), \(j=0,1\), pull (1) back by \(J^{2j}R^c\). The real interval acquires the sign \(\rho=(-1)^{j+c}\), and the finite residue acquires the sign \((-1)^j\). Translation becomes \(S_{\rho h}\). The positive projection selects
+\[
+                    \sgn\xi=-(-1)^c s,\qquad |\xi|\le16.
+\]
+Here \((-1)^c\) accounts for the overall sign on the copy. The endpoint at zero is immaterial.
+
+\subh{Passing the compression to the seed}
+Write \(X\) for the pulled-back window, \(X^0\) for its seed version, and \(Q\) for the selected seed projection. Page 5 and the adjoint identities there give
+\[
+ X V Q V^* S_{\rho h} X
+       = V X^0 Q S_{\rho h}^0 X^0 V^* .
+\]
+The complementary ground part contributes zero. The same calculation works for the absolute projection without translation. The nonzero spectra are therefore precisely those of the corresponding seed compressions, including multiplicity.
+
+Real translation commutes with the seed frequency projection. Taking the imaginary part in (1) gives weight \(-\sin(2\pi\rho h\xi)\) on the selected half band. Its sign is \(-\rho\sgn\xi=(-1)^j s\). The two values of \(c\) make equal contributions.
+
+\panel{Each label contributes twice with sign \(s\) at \(r_0\), and twice with sign \(-s\) at \(-r_0\). All four contribute positively to the absolute count. This rule still applies when \(r_0=-r_0\). Thus \(n=n^++n^-\) window by window.}
+
+\subh{Comparison with the winding formula}
+Let \(h_B=\sum s[r_0]\) sum over the ground labels before taking symmetry copies. Write \(\tau[r]=[-r]\). Then \(n^+-n^-=2(1-\tau)h_B\) as a vector on \(U_B\).
+
+For the winding calculation [2, pp.~11--12] only sectors with \(d_C\mid B\) survive. The allowed numerators are squarefree products \(e\) of unmarked primes of \(B\), each divided out at its own coordinate. The marked bits vary freely. These are exactly our labels, since \(B\,y(1/b,E)=y(e,E)\) and the sign is \(s\). Thus \(h_B\) is the same signed sum, and the four position contributions give the winding \(\mu_B\). The other four contribute zero to both threshold counts by page 6, and zero to the winding by [3, p.~9].\markend
+
+\newpage
+\heading{09}{Recovering each conductor}{DIVISOR INVERSION AND CONSISTENCY CHECKS}
+Summing over \(U_B\) counts four contributions from every ground label, even when different labels give the same residue. These are orthogonal summands on the seed. Page 4 gives \(2^{\omega(B)}\) labels per sector dividing \(B\), completing the proof of (2).
+
+\panel{\topic{Inversion}For the ordinary M\"obius function \(\mu_{\rm ar}\), put
+\[
+       C(B)=\frac{N(B)}{4\cdot2^{\omega(B)}},\qquad
+       m_d=\sum_{B\mid d}\mu_{\rm ar}(d/B)\,C(B).                      \tag{4}
+\]
+This follows by interchanging divisor sums and using \(\sum_{a\mid k}\mu_{\rm ar}(a)=\one_{k=1}\). The recovered numbers must be nonnegative integers. A negative answer excludes the entire family on page 2.}
+
+The denominator is exact, so \(C(B)\) counts sectors that have appeared by \(B\) in divisibility order. In particular \(m_1=C(1)\) tests for an empty mark. The original diagonal operator gives the following values.
+
+\begin{center}
+\begin{tabular}{r r r r @{\hspace{32pt}}r r r r}
+\toprule
+\(B\)&\(N(B)\)&\(C(B)\)&\(m_B\)&\(B\)&\(N(B)\)&\(C(B)\)&\(m_B\)\\
+\midrule
+1&0&0&0&9&8&1&0\\
+2&0&0&0&10&16&1&0\\
+3&8&1&1&12&32&2&0\\
+4&8&1&1&15&32&2&0\\
+5&8&1&1&25&8&1&0\\
+6&16&1&0&30&64&2&0\\
+7&8&1&1&60&96&3&0\\
+8&8&1&0&105&96&3&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{Examples of what the inversion removes}
+At \(2\) every unit is odd. A contrast can separate first at \(4\), never at \(2\). We read \(m_4=C(4)-C(2)=1\). At \(15\) the apparent two contributions are inherited from the two proper prime divisors,
+\[
+             m_{15}=C(15)-C(5)-C(3)+C(1)=2-1-1+0=0 .
+\]
+Add instead the triple sign sector at \(3,5,7\) from [2, p.~13]. No proper divisor of \(105\) changes. The absolute count at \(105\) rises from \(96\) to \(128\), so \(m_{105}\) becomes one. The winding at the unit rises from \(6\) to \(10\). This example shows why tests confined to prime powers cannot exclude every extra sector.
+
+\newpage
+\heading{10}{A sharp lower bound and its equality case}{WHAT THE DIAGONAL OPERATOR FORCES}
+Put \(f_p=p^{1+\ord_p(2)}\), so \(f_2=4\) and \(f_p=p\) otherwise. In the original construction [3] we can evaluate our observable once using its known labels. There is one contrast \(1,-1\) at each prime, so
+\[
+     C_\Delta(B)=\sum_p\one_{f_p\mid B}
+       =\omega(B)-\one_{2\parallel B},\qquad
+     N_\Delta(B)=4\cdot 2^{\omega(B)} C_\Delta(B).                     \tag{5}
+\]
+Here \(2\parallel B\) means \(2\mid B\) and \(4\nmid B\). Equation (4) now forces exactly these multiplicities in \emph{every} presentation of the same represented absolute ground projection within our family.
+
+\panel{\topic{Sharp bound}Assume the one-prime indices of [3], namely \(\mu_P=4s_P\) for every \(P=p^k\), with \(s_P=[1]-[-1]\) on \(U_P\). Then \(N(B)\ge N_\Delta(B)\) for every \(B\). Equality for every \(B\) forces precisely one even and one odd marked state per prime, no extra depths, no mixed sectors and no empty mark.}
+
+Indeed at \(f_p\) the winding at \(1\) is four. The empty sector contributes zero, since its two unmarked choices have the same residue at a single prime and opposite signs. Every nonempty sector contributing there must have conductor \(f_p\). Thus \(m_{f_p}\ge1\). Nonnegativity and (2) give the bound. Every surplus first appears by its own conductor, so equality is equivalent to the stated multiplicities.\markend
+
+\subh{Recovering the least-height table}
+In the equality case, absorb the sector orientation into the order of the labels. For \(P>2\) the unique local signed coefficient \(t_P=[u]-[v]\) satisfies
+\[
+                  4=2\big(t_P(1)-t_P(-1)\big).
+\]
+Both states saturate their individual bound of one, forcing \(u=1\), \(v=-1\bmod P\). At \(2\) the labels coincide. Applying this at every depth fixes the two local units. With ordinary division as in (3), [1, pp.~3--5] now gives, for \(P=p^k,Q=q^l\) at distinct primes,
+\[
+     \mu_{PQ}=4(1-[q])s_P\otimes\eta_Q+
+                         \eta_P\otimes4(1-[p])s_Q,\qquad
+     \eta_M=([1]+[-1])/2.
+\]
+Products of point masses multiply their labels. Each even coordinate is supported on the signs, precisely the zero-height units. The given marginals force these two even distributions at zero height [2, p.~6]. Thus the minimum follows from the measured equality and the local indices. Imposing equality on a new operator would still be a choice.
+
+\newpage
+\heading{11}{What cancels at modulus fifteen?}{A WORKED EXAMPLE WITH TWO PRIMES}
+The absolute count at \(15\) is \(32\). With four position copies, four subsets of \(\{3,5\}\), and two possible marked primes, the sixteen contributions of each prime can be followed separately. Before the symmetry copies, page 4 gives the signed list below.
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Marked prime & \(E=\varnothing\)& \(E=\{3\}\)& \(E=\{5\}\)& \(E=\{3,5\}\)\\
+\midrule
+\(3\) & \(+[1]\) & \(-[11]\) & \(-[11]\)& \(+[1]\)\\
+\(5\) & \(+[1]\) & \(-[13]\) & \(-[4]\)& \(+[7]\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, when \(5\) is marked and only \(3\) is flipped, \(e=3,\ b=5\). The residue of \(15y\) is \(1\bmod 3\) and \(3\bmod5\), hence \(13\). The sign is negative. Its two reflected partners contribute at \(2\) with the opposite sign.
+
+\begin{center}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+\(r\) & 1 & 2 & 4 & 7 & 8 & 11 & 13 & 14 & Sum\\
+\midrule
+\(n^+_{15,r}\)&6&2&4&2&0&2&0&0&16\\
+\(n^-_{15,r}\)&0&0&2&0&2&4&2&6&16\\
+\midrule
+\(n_{15,r}\)&6&2&6&2&2&6&2&6&32\\
+\(\mu_{15}(r)\)&6&2&2&2&\(-2\)&\(-2\)&\(-2\)&\(-6\)&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{Cancellation already occurs at the minimum}
+For any denominator, the excess of total counts over total absolute index is
+\[
+      N(B)-\sum_{r\in U_B}|\mu_B(r)|
+               =2\sum_{r\in U_B}\min\{n^+_{B,r},n^-_{B,r}\}.
+\]
+At \(15\) this is \(32-24=8\), from residues \(4\) and \(11\). Thus asking that every window have a single sign would discard the original operator. At \(5\) the excess vanishes, as it does at each single prime power for this operator.
+
+\panel{\topic{What a measurement tells us}The value \(6\) at \(1\bmod 15\) is a difference. The value \(32\) summed over the absolute windows counts all the bands. Its normalization gives two sectors in total. Subtracting the one already visible at each of \(3\) and \(5\) leaves no room for an additional sector first separating at \(15\).}
+
+\newpage
+\heading{12}{Forgetting the Dirac operator}{WHY THE SYMMETRIES LEAVE ROOM FOR MORE COPIES}
+Consider the crossed-product representation together with \(\JJ,\RR\), but for now omit the operator. In the construction of [3], both the index part and the metric part have the form
+\[
+     L^2(\A)\otimes\ell^2(\La)\otimes\C^8\otimes\mathcal K,
+       \qquad \La=\Q_{>0}^{\times}.
+\]
+The multiplicity space \(\mathcal K\) collects the remaining labels. In the index part these are the resolution copy \(k\), sector \(C\) and bits \(E\). In the metric part they are the approximation level, displacement label and two matrix entries. Each space here is separable, and the remaining labels in the full representation are countably infinite.
+
+The position algebra multiplies on \(L^2(\A)\). Positive rationals act by \(v_n(x)\mapsto v_{n/q}(x/q)\). The product formula cancels the Haar Jacobian. The Fourier symmetry transforms \(x\), inverts \(n\) and shifts the Fourier copy. Real reflection reverses \(t\) and shifts the reflection copy. Finally \(U_{-1}=\JJ^2\). All these actions are trivial on \(\mathcal K\).
+
+\panel{A bijection of orthonormal bases of the remaining multiplicity spaces absorbs any finite number of additional copies of a complete index sector. The intertwiner preserves the position algebra, all rational dilations, Fourier symmetry and reflection. We can consequently compare the examples on a single fixed representation.}
+
+\subh{There is no smallest reducing subspace here}
+In fact the joint commutant of these actions has no minimal nonzero projection. Commuting with position and its Fourier conjugate forces any member to be the identity on \(L^2(\A)\) tensored with an operator on the other factors. Indeed, position gives a measurable operator field, and the Fourier conjugates of characters give all additive translations. Invariance under these translations makes each scalar matrix coefficient essentially constant.
+
+It follows by commuting with dilations that every member commutes with the shifts \(\lambda_q\) on \(\ell^2(\La)\). The self-adjoint operator
+\[
+                         Z=(\lambda_2+\lambda_{1/2})/2
+\]
+with identities elsewhere is itself in this commutant, since the shifts commute and inversion exchanges these two. Hence it is central there. On cosets of \(2^\Z\) it becomes multiplication by cosine after Fourier series, so it has no eigenvectors.
+
+Any nonzero projection in the commutant therefore splits into two nonzero projections by a spectral cut of \(Z\). Otherwise its range would lie in an eigenspace at a single value. This argument uses only the indicated actions. The ground projections supply the extra information on pages 3--10.
+
+\newpage
+\heading{13}{Extra pairs invisible to the metric}{A COUNTEREXAMPLE WITH THE SAME ODD CLASS}
+Take \(X_5\) to be the entire calibrated index summand for the mark at \(5\), including its Haar complement and eight symmetry copies. Here \(X_5\) denotes an operator, distinct from the position windows \(X_{B,r}\). Its subspace reduces the representation, both symmetries and \(\D\), since the construction preserves the mark. Form
+\[
+                 D_{\rm extra}=\D\oplus X_5\oplus(-X_5).
+\]
+We allow reversal of a whole sector, including its complement. Pages 5--8 apply since the complement is absent from every position count and its absolute Fourier bound is unchanged. Reversing the sector changes the winding sign.
+
+\subh{What stays fixed}
+The finite sum preserves local compactness, Fourier self-duality and oddness under real reflection. The original primitive crossing is still present. Both signs of every energy added already have infinite multiplicity in \(\D\), by the seed at \(n=1/5\) [3, p.~13]. Page 12 identifies the underlying represented actions.
+
+For any matrix \(a\) over the bounded commutator algebra, the norm of the commutator with \(D_{\rm extra}\) is the maximum of the old norm and two norms of a restriction of the old commutator. This holds at every matrix size, and the old operator remains a summand, so the domains of these seminorms coincide. In particular every spectral distance obtained with them is unchanged.
+
+The ordinary odd \(K\)-homology class is unchanged as well. For \(F=\sgn X_5\), the additional phase is homotopic through Fredholm modules to a degenerate one by
+\[
+          \cos t\begin{pmatrix}F&0\\0&-F\end{pmatrix}
+            +\sin t\begin{pmatrix}0&1\\1&0\end{pmatrix},
+                  \quad 0\le t\le\pi/2 .
+\]
+The involutions anticommute. The swap commutes with the identical representations and the first involution has compact commutators. The phase represents the bounded transform class by local compactness and the gap.
+
+\panel{\topic{What changes}At \(5\), \(m_5\) goes from \(1\) to \(3\) and \(N(5)\) from \(8\) to \(24\). At residue \(1\) the signed populations change from \((4,0)\) to \((8,4)\). The difference stays four. At \(15\) the total rises from \(32\) to \(64\) and every winding stays fixed.
+
+\smallskip
+Thus even the entire collection of invariants just listed fails to determine raw multiplicity. The enlarged operator cannot intertwine with the original one while retaining both position and the absolute ground projection.}
+
+\newpage
+\heading{14}{What survives cancellation?}{SAME ABSOLUTE OPERATOR, DIFFERENT SIGNED MULTIPLICITIES}
+Perhaps only the local coefficient after cancellation should matter. For a zero-sum signed vector \(t\) the fewest possible pairs realizing it at that depth is \(\norm t_1/2\), by matching positive and negative masses. This number discounts opposite states at the same residue.
+
+Let \(Y\) be the sum of the calibrated contrasts \(2,1\) and \(-2,-1\) at \(5\), with positive orientation in both. Their combined coefficient at \(P=5^k\) is
+\[
+                   e_P=[2]+[-2]-[1]-[-1].
+\]
+It is invariant under negation and has total zero. Hence \(2(1-[-1])e_P=0\) at every depth. No other prime sees the mark on its own. The single-prime nonunit tests also agree by dilation [2, p.~3]. On identical copies take
+\[
+       D_{\rm bal}=\D\oplus Y\oplus(-Y),\qquad
+       D_{\rm same}=\D\oplus Y\oplus Y.
+\]
+These two have the same represented \(|D|\), all absolute window counts and all matrix commutator norms as each other. They have the original ATG distances on expectation states, since the extra summands satisfy the cone bound \(278920\delta+(1/2-\delta)\sqrt2<1\) for \(\delta=2^{-20}\) [2, p.~12]. They have the same spectrum and symmetries as \(\D\).
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Observable & \(\D\)&\(D_{\rm bal}\)&\(D_{\rm same}\)\\
+\midrule
+Raw pairs at \(5\) & 1 & 5 & 5\\
+Pairs after cancellation at \(5\)& 1 & 1 & 4\\
+\(N(5)\)& 8 & 40 & 40\\
+\(N(15)\)&32&96&96\\
+\((n^+_{15,1},n^-_{15,1})\) & \((6,0)\)&\((10,4)\)&\((6,8)\)\\
+Index at \(1\bmod 15\) & 6 & 6 & \(-2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In residue order \(1,2,3,4\), the last coefficient is \(s_5+2e_5=(-1,2,2,-3)\). At \(15\), multiplication by \(3\) takes \(e_5\) to \(-e_5\). The change from a single \(Y\) is \(2s_3\otimes(1-[3])e_5=4s_3\otimes e_5\) by [1, p.~5]. Two copies give \(-8\) at the unit and cost \(32\log 2\), because the two nonsign units at \(5\) have height \(\log 2\).
+
+\panel{The difference at \(15\) separates the odd classes on the ideal away from zero. Both operators still have the prescribed one-prime indices and the same ordinary division factors. They satisfy the same first-derivative rule with different local coefficients. The signed measurement distinguishes them.}
+
+\newpage
+\heading{15}{How stable is the measurement?}{THE STEP MESH AND COMPACT ERRORS}
+With position fixed, the counts remain unchanged under compact differences of ground projections. To see why, move the window out along the real coordinate.
+
+\subh{Moving the interval}
+Replace \(I\) by \(I_T=[T,T+1/128)\) for any integer \(T\ge32\). At every real resolution the two intervals \(I_T,I_T+h\) are either both outside or both inside the cutoff, up to null sets. Indeed both lie in \([T,T+1)\) and all cutoff boundaries are integers. From level two onward they stay aligned with the mesh. The same facts hold after reflection. The first-level Fourier estimate can only improve and the higher-level estimate is uniform.
+
+The time-band calculations are unchanged by translation, since only the length enters the trace and the sinc bound. Consequently (2) holds for every such \(T\). Pages 6--7 give the following uniform distances to the indicated thresholds,
+\[
+ \operatorname{dist}(1/8,\spec A)>3/32,\qquad
+ \operatorname{dist}(\pm 1/32,\spec K)>3/128.
+\]
+
+
+\panel{\topic{Stability}Suppose two models on page 2 have been identified by a position intertwiner. If their absolute ground projections differ by a compact operator then every \(n_{B,r}\) agrees, hence so does every \(m_d\). If instead their positive ground projections differ by a compact operator and the intertwiner preserves \(S_h\), both signed counts agree.}
+
+Indeed for fixed \(B,r\), let \(X_T\) be the moving window. It converges strongly to zero. For compact \(L\), finite-rank approximation gives \(\norm{X_T L}\to0\). The difference of the two compressions of \(A\) is bounded by this quantity for \(L\) the difference of absolute projections. For \(K\), take the difference of positive projections and use the same estimate for \(X_T L S_h X_T\) and its adjoint. By the variational principle a perturbation smaller than the gap cannot change the finite threshold rank. The counts are independent of \(T\), giving the result.\markend
+
+There is also quantitative separation. If a raw rank differs, the larger high spectral subspace meets the other low subspace nontrivially by dimension. A unit vector there witnesses a difference of at least \(7/32-1/32=3/16\) in the compressed quadratic forms for every \(T\). Compact errors disappear as above, so
+\[
+                 \norm{\Pg-{\Pg}'}_{\rm ess}\ge 3/16 .
+\]
+Here the essential norm is the distance to compact operators. The same argument for either sign of \(K\), with the same translation in both models, gives \(\norm{\PPP-{\PPP}'}_{\rm ess}\ge 1/16-1/128=7/128\) when a signed count differs.
+
+\subh{Limits of the conclusion}
+The constants use the band widths, Haar resolutions and copy action of [2, 3]. The position spectral measure already supplies the Borel windows. Extending this conclusion to arbitrary triples, or requiring them to attain (5), would need a separate argument.
+
+\newpage
+\heading{16}{What the representation determines}{CONCLUSIONS AND REPRODUCTION}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.4\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Data retained}&\textbf{Conclusion within the calibrated family}\\
+\midrule
+Position, dilations, Fourier symmetry and reflection
+& The same representation supports different numbers of local pairs (page 12).\\[3pt]
+Also the spectrum, all commutator norms at every matrix size and the ordinary odd class
+& Opposite copies can still increase the multiplicities (page 13).\\[3pt]
+Position and the absolute ground projection
+& Every conductor multiplicity is determined by finite counts (pages 3--9).\\[3pt]
+The original absolute counts and all one-prime indices
+& The marked pairs and their signed coefficients are forced. With the ordinary division factors this gives the least-height correlations (page 10).\\[3pt]
+Position, positive ground projection and the Fourier translation
+& The two populations recover both raw counts and the winding, including the mixed tests (pages 8 and 14).\\
+\bottomrule
+\end{tabularx}
+
+\subh{Reproduce the finite examples}
+Run the standalone calculator in this directory with Python 3.10 or later.
+\begin{quote}\small\ttfamily
+python3 multiplicity.py 15 -{}-table\\
+python3 multiplicity.py 5 -{}-model cancel -{}-table\\
+python3 multiplicity.py 15 -{}-model balanced\\
+python3 multiplicity.py 15 -{}-model aligned\\
+python3 multiplicity.py 105 -{}-model triple
+\end{quote}
+The calculator evaluates the exact arithmetic formulas for the threshold ranks. The tests in \texttt{check\_multiplicity.py} enumerate denominators independently and compare the signed counts with the earlier winding calculations. The optional \texttt{windows.py} uses NumPy and ReportLab to check the real-variable quadrature and draw the figure. The offline experiment \texttt{ground-windows.html} compares six models. These finite checks complement the proofs. The results are proposed for review.
+
+\subh{Earlier notes in this series}
+{\small
+[1] \emph{Does the product rule select the index?} Pages 3--8 and 13. Local grading, first derivatives, the even ambiguity and saturation.
+
+[2] \emph{Correlations between primes.} Pages 3--6 and 9--13. Winding distribution, least height and the contrast realization used throughout.
+
+[3] \emph{Orientation from the rational diagonal.} Pages 4--13. The original diagonal model, Haar isometry, calibration, symmetries and spectral levels.
+
+[4] \emph{An explicit self-dual spectrum.} Pages 8--15. Analytic estimates for the common embedding and metric construction used by [2, 3].
+}
+\end{document}

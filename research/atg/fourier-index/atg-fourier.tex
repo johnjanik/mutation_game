@@ -1,0 +1,530 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Fourier duality and an index on adele classes},pdfsubject={A signed prime operator, an explicit odd index and an exact transverse metric}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}FOURIER DUALITY \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{An odd index over \(\mathbb Q\)}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.11}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathrm F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\Qx}{\mathbb Q^\times}
+\newcommand{\Kx}{K^\times}
+\newcommand{\B}{\mathcal B}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Zhat}{\widehat{\Z}}
+\newcommand{\Gr}{\Gamma}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Aunit}{\mathbb A^\times}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\La}{\Lambda}
+\newcommand{\Aoff}{\A_f\setminus\{0_f\}}
+\newcommand{\g}{\mathrm g}
+\heading{01}{Fourier duality and an odd index}{AD\`ELE CLASSES OVER THE RATIONALS}
+The positive Haar operator of the preceding note measures the cost of distinguishing two ad\`eles. Its bounded transform is the identity modulo compact operators, so its odd \(K\)-homology class vanishes. Where could an orientation come from?
+
+\panel{\topic{A constructive answer}At each prime, additive Fourier transformation interchanges small and large balls. Delete their common reference vector and take the polar part of dilation. The resulting shift crosses the unit scale once. The product formula sets its signed energy step to \(\log p\) when we orient the real logarithm positively. This gives a class with index \(-1\) at every prime.}
+
+\subh{What the construction achieves}
+Let \(\A=\A_\Q\), \(\Gr=\Qx\) discrete and \(\B=C_0(\A)\rtimes_r\Gr\). We use the groupoid model [3] with \(U_q f U_q^*(x)=f(q^{-1}x)\). Write \(E\) for the expectation onto \(C_0(\A)\) and \(\omega_x=\delta_x\circ E\). With the ATG metric \(d\) of page 2, put
+\[
+                \cA=\Lip_c(\A,d)\rtimes_{\rm alg}\Gr .
+\]
+The following construction gives a faithful odd spectral triple \((\cA,\Pi,\cD)\) with compact resolvent. There is a linear unitary \(\cJ\) with
+\[
+ \cJ^2=\Pi(U_{-1}),\qquad
+ \cJ\cD\cJ^*=-\cD,\qquad
+ \cJ\Pi(U_q)\cJ^*=\Pi(U_{q^{-1}}).
+\]
+For each prime \(p\) we construct an actual unitary \(u_p\in I_2+M_2(\B)\). Writing \(P_+=\one_{[0,\infty)}(\cD)\) and suppressing matrix amplifications, we obtain
+\[
+ \boxed{\quad \ind(P_+\Pi(u_p)P_+)=-1,\qquad
+          d_{\cD}(\omega_x,\omega_y)=d(x,y).\quad}
+\]
+The compression acts on the positive subspace. The second identity holds even between two different points of the same rational orbit. It concerns states of the algebra.
+
+\subh{Why a single logarithmic shift fails}
+A tempting identity is \(U_q^*\cD U_q=\cD+\log|q|_\infty I\) for all \(q\). On a nonzero space with compact resolvent this is impossible. Translating one eigenvalue by the distinct numbers \(\log(1+1/n)\) would produce a finite accumulation point. Our balance law sums scalar increments across different prime spaces. No one space carries all those shifts at once.
+
+\subh{How far does canonicity go?}
+Pages 3--4 give uniqueness up to a unitary in a specified one-channel model at each prime. Pages 5--6 certify its index. Pages 7--10 recover the transverse geometry and prove that adding the index leaves the new geometric commutator seminorm unchanged. The class factors through evaluation at the fixed point \(0\). Its restriction off \(0\) is zero. Pages 12--14 show why real-place reflection symmetry forces this limitation at the level of integer pairings, even for other operators.
+
+\newpage
+\heading{02}{The unsigned and signed costs}{WHAT ATG PROVIDES}
+Normalize \(|p|_p=p^{-1}\) and write \(\log^+r=\log\max(1,r)\). In the local comparison principle of [1], a scalar contributes \(\lambda\log|c|_v\), and a contraction at one tensor leg cannot increase price. Hence the largest gain for \(L_z=\diag(1,z)\) is
+\[
+ g_v(z)=\lambda^{-1}\sup_{T\ne0}
+ \big\{P_{v,\lambda}((L_z\otimes I)T)-P_{v,\lambda}(T)\big\}=\log^+|z|_v.
+\]
+Indeed, divide by a diagonal entry of maximal absolute value and test the corresponding coordinate vector for equality. This uses no choice of local loss distribution.
+
+\subh{Reversible cost and transverse distance}
+Set \(H(x)=\sum_v g_v(x_v)\) on ad\`eles and \(L(u)=\max(H(u),H(u^{-1}))\) on id\`eles. The product formula gives \(L(q)=H(q)=\log\max(|m|,n)\) for a reduced nonzero \(q=m/n\), \(n>0\). Put \(\Zhat=\prod_p\Z_p\). The comparison metric of [2] uses
+\[
+ \begin{aligned}
+ k(z)&=\inf\{L(u):u\in\Aunit,\ uz\notin(-1,1)\times\Zhat\}
+      =\inf_v k_v(z_v),\\
+ k_\infty(t)&=[-\log |t|]_+,\qquad
+ k_p(t)=[1+\ord_p t]_+\log p,\qquad k_v(0)=\infty,\\
+ d(x,y)&=(1+k(x-y))^{-1},\qquad b(z)=1+k(z)\quad(z\ne0).
+ \end{aligned}
+\]
+One coordinate must escape, and changing just that coordinate realizes its cost. Subadditivity of \(L\) gives \(|b(uz)-b(z)|\le L(u)\). Set \(b(0)=0\) for Haar multiplication. The metric is the supremum of the finite-place ultrametrics and the real distance \(h(|x-y|)\) with \(h(r)=(1+[-\log r]_+)^{-1}\). The ratio \(h(r)/r\) decreases, giving subadditivity. For \(t>0\) its closed centered balls of radius \(1/(1+t)\) are
+\[
+   B_t=[-e^{-t},e^{-t}]\times\prod_p p^{\lceil t/\log p\rceil-1}\Z_p .
+\]
+They are compact and give the restricted-product topology. Compactly supported Lipschitz functions form a dense self-adjoint algebra, stable under \(q\) by the bound on \(b\).
+
+\panel{\topic{An oriented difference}For \(q\in\Gr\), take the reverse gain minus the forward gain at finite places. Then
+\[
+ c_p(q)=g_p(q^{-1})-g_p(q)=\ord_p(q)\log p,\qquad
+ \sum_p c_p(q)=\log|q|_\infty .
+\]
+The absolute cost controls distances. This signed identity supplies the normalization for the prime operators. Reversing the orientation would reverse all indices.}
+
+\newpage
+\heading{03}{A shift across the unit ball}{ADELIC FOURIER TRANSFORMATION}
+Use the standard additive character trivial on \(\Q\), with real factor \(e^{-2\pi i x}\) and finite conductors \(\Z_p\), and self-dual Haar measure. Write \(\F_\A\) for the associated unitary Fourier transform. Its square is reflection. The unit vector
+\[
+ \Omega=\Omega_\infty\otimes\bigotimes_p\Omega_p,\qquad
+ \Omega_\infty(t)=2^{1/4}e^{-\pi t^2},\qquad \Omega_p=\one_{\Z_p}
+\]
+is fixed by \(\F_\A\). In \(L^2(\A)\) take the mutually orthogonal subspaces
+\[
+ \cW_p=\big(L^2(\Q_p)^{\Z_p^\times}\ominus\C\Omega_p\big)
+                           \otimes\bigotimes_{v\ne p}\C\Omega_v.
+\]
+Deleting the common vector distinguishes a change at \(p\) from the shared reference state. Each \(\cW_p\) reduces \(\F_\A\).
+
+\subh{An orthogonal basis adapted to duality}
+Suppress the other factors. For \(n\in\Z\) put \(e_n=p^{n/2}\one_{p^n\Z_p}\), \(a=p^{-1/2}\). Annihilators of balls give \(\F_p e_n=e_{-n}\) and nesting gives \(\langle e_n,e_m\rangle=a^{|n-m|}\). Thus
+\[
+ w_n=\frac{e_n-a e_{n-\sgn n}}{\sqrt{1-a^2}}\quad(n\ne0),\qquad
+ J_p w_n=w_{-n},\qquad J_p=\F_\A|_{\cW_p}.
+\]
+The Gram formula gives orthonormality and orthogonality to \(e_0\). The triangular relations recover all balls on adjoining \(e_0\), and differences of balls span the shell functions. This proves completeness.
+
+\subh{Dilation and its polar part}
+The product formula makes \(V_q\psi(x)=\psi(q^{-1}x)\) unitary on \(L^2(\A)\). Its local factors are \(|q|_v^{-1/2}\psi_v(q^{-1}x_v)\). For \(q=p\), compression to \(\cW_p\) introduces a positive Gaussian overlap at infinity. All other finite vacua are unchanged. Locally \(e_n\mapsto e_{n+1}\), hence \(w_n\mapsto w_{n+1}\) except for
+\[
+                w_{-1}\longmapsto \sqrt{1-a^2}\,e_0-a w_1 .
+\]
+The projection removes \(e_0\). The polar unitary \(S_p\) of this invertible weighted shift has exactly one negative coefficient.
+
+\panel{\[
+ \cdots\xrightarrow{\ +1\ }w_{-2}\xrightarrow{\ +1\ }w_{-1}
+       \xrightarrow{\ \textcolor{amber}{-1}\ }w_1
+       \xrightarrow{\ +1\ }w_2\xrightarrow{\ +1\ }\cdots
+ \qquad J_p S_p J_p^*=S_p^{-1}.
+\]
+Take powers of this one polar unitary. Compressing arbitrary dilations separately would require a multiplicativity argument.}
+
+\newpage
+\heading{04}{Why the midpoint is forced}{A CONDITIONAL UNIQUENESS THEOREM}
+At the fixed point \(0\) there is a quotient \(\ev_0:\B\to C^*_r\Gr\). The group is abelian and amenable, so every unitary representation of \(\Gr\) works here. On \(\cW_p\) put
+\[
+ \pi_p(f)=f(0)I,\qquad \pi_p(U_q)=S_p^{\ord_p(q)},\qquad
+ D_pw_n=\big(n-\tfrac12\sgn n\big)\log p\,w_n.
+\]
+The diagonal operator on its maximal domain is self-adjoint. Directly,
+\[
+        J_pD_pJ_p^*=-D_p,\qquad
+        \pi_p(U_q)^*D_p\pi_p(U_q)-D_p=c_p(q)I.
+\]
+The step across the deleted vector is exactly \(\log p\), including the step from \(-\tfrac12\log p\) to \(+\tfrac12\log p\).
+
+\panel{\topic{Rigidity}Keep these prime spaces, shifts and Fourier involutions. Suppose self-adjoint \(A_p\) contain \(w_1\) in their domains, reverse under \(J_p\), and satisfy \(S_p^* A_p S_p=A_p+\alpha_p I\) as operators. Impose the oriented balance
+\[
+                 \sum_p\ord_p(q)\alpha_p=\log|q|_\infty \quad(q\in\Gr).
+\]
+Then each \(A_p\) is unitarily conjugate to \(D_p\) by a unitary commuting with \(S_p,J_p\). If \(A_p\) is diagonal in the ball basis \(w_n\), it equals \(D_p\).}
+
+\subh{Proof, including nondiagonal perturbations}
+Taking \(q=p\) forces \(\alpha_p=\log p\). The diagonal case follows by equal steps and antisymmetry. For the general case identify \(S_p^k w_1\) with \(z^k\) in \(L^2(\mathbb T)\), \(z=e^{i\theta}\), with normalized measure. The crossing sign gives
+\[
+ S_p=M_z,\qquad (J_ph)(z)=-z^{-1}h(\bar z),\qquad
+ D_p=(\log p)(-i\partial_\theta+\tfrac12).
+\]
+The shift identity puts every Laurent polynomial in the domain and makes \(A_p-D_p\) multiplication there by \(h=(A_p-D_p)1\in L^2\). Symmetry forces \(h\) real, by Fourier coefficients. Reversal makes \(h(e^{-i\theta})=-h(e^{i\theta})\), so \(h\) has mean zero.
+
+Set \(\phi(\theta)=-(\log p)^{-1}\int_0^\theta h(e^{it})\,dt\). This is even and periodic. Multiplication \(G\) by \(e^{i\phi}\) commutes with \(S_p,J_p\) and \(G D_p G^*=D_p+M_h\) on polynomials. Both \(G,G^*\) act boundedly on \(H^1(\mathbb T)\) by the one-dimensional Sobolev embedding and product rule. Thus the conjugate has domain \(H^1\) with equivalent graph norm, and polynomials are a core. Self-adjointness forces \(A_p=G D_p G^*\).\markend
+
+\subh{Why keep the prime labels?}
+On local Haar space let \(M_v\) multiply by \(\log|x_v|_v\) and \(N_v=\F_v^*M_v\F_v\). On their common domain, \(V_q^*(M_v-N_v)V_q/2\) differs from \((M_v-N_v)/2\) by \(\log|q|_v I\). A formal sum over all places cancels every increment. Any self-adjoint realization on \(L^2(\A)\) retaining this commutation would fail compact resolvent. Each finite-dimensional eigenspace would supply a dilation eigenvector for \(V_2\), impossible since the real annuli \(2^j\le |x_\infty|<2^{j+1}\) would all carry equal squared mass. No convergence of the formal sum is assumed.
+
+\newpage
+\heading{05}{Lifting a prime winding}{A UNITARY IN THE ACTUAL ALGEBRA}
+A shift can show an index over the fixed-point quotient without detecting any class of \(\B\). In particular \(U_p\) is only a multiplier. We now lift a test explicitly, using the reflection in \(\Gr\).
+
+\subh{A projection supported relative to a constant}
+Write \(x=(t,y)\in\R\times\A_f\), \(e_\pm=(1\pm U_{-1})/2\), \(E_0=\diag(1,0)\), and \(\B_0=C_0(\A)\rtimes\{\pm1\}\subset\B\). On \(y\in\Zhat\) let
+\[
+ \theta(t)=\tfrac\pi2[1-|t|]_+,\quad c=\cos\theta,\quad s=\sin\theta,
+ \quad h(t,y)=\sgn t,\quad V=h e_- .
+\]
+Use \(V\) only in products with \(cs\), extended by zero at \(t=0\). Put
+\[
+ P=\begin{pmatrix}
+    e_++c^2e_-&cs V^*\\ cs V&s^2e_+
+ \end{pmatrix}\quad (y\in\Zhat),\qquad P=E_0\quad(y\notin\Zhat).
+\]
+Where \(cs\ne0\), the phase \(h\) is odd under \((t,y)\mapsto(-t,-y)\), so \(V^*V=e_-\), \(VV^*=e_+\). This gives \(P^2=P=P^*\), also at the endpoints by continuity. The nonconstant coefficients have compact support and \(P-E_0\in M_2(\B_0)\). At the origin, \(P(0)=\diag(e_+,e_+)\) in the reflection quotient.
+
+\panel{\topic{The role of reflection}At zero the ranks of \(P\) in the even and odd characters are \(2,0\). The reference \(E_0\) has ranks \(1,1\). The difference \(+1,-1\) supplies one winding in each direction when the path is closed.}
+
+\subh{Closing the projection path}
+Conjugating by \(U_p\) changes the window to \(p\Zhat\) and the real argument to \(t/p\). Join \(U_p P U_p^*\) back to \(P\) by projections relative to \(E_0\), fixed at the origin.
+
+\topic{Inside \(p\Zhat\)}Vary the argument \(t/p\) to \(t\) through positive rescalings. At \(t=0\) the projection stays fixed.
+
+\topic{On \(Y=\Zhat\setminus p\Zhat\)}Choose an odd continuous \(\epsilon:Y\to\{\pm1\}\) by assigning opposite signs to opposite nonzero residues modulo \(p\). For \(p=2\) use residues \(1,3\) modulo 4. Starting at \(E_0\), increase the angle from zero to \(\theta(t)\) with phase \(i\epsilon(y)\). Then take
+\[
+          h_v(t,y)=\cos v\,\sgn t+i\sin v\,\epsilon(y),
+                         \qquad v:\pi/2\longrightarrow 0 .
+\]
+These phases are odd and unimodular wherever needed. During the second stage \(cs=0\) at \(t=0\), so the sign discontinuity disappears. The first stage uses no real sign.
+
+\topic{Outside \(\Zhat\)}Keep \(E_0\). The pieces are clopen in the finite variable, with uniformly compact real support for the differences. These paths are norm-continuous.
+
+\newpage
+\heading{06}{The integer pairing}{WHY THE CLASS SURVIVES THE LIFT}
+Partition the path on page 5 into steps of norm less than one. For successive projections \(P',Q'\), the polar unitary of
+\[
+            Q'P'+(1-Q')(1-P')
+\]
+conjugates \(P'\) to \(Q'\). Indeed this operator intertwines the projections, and its squared modulus is \(1-(Q'-P')^2\). Each polar unitary is the identity modulo \(M_2(\B_0)\) and evaluates to the identity at zero. Their ordered product \(R_p\) satisfies
+\[
+ R_p U_p P U_p^* R_p^*=P,\qquad \ev_0(R_p)=I_2.
+\]
+Here and below \(U_p\) denotes also its scalar matrix amplification. Thus \(W_p=R_p U_p\) commutes with \(P\). Form the product of two corner unitaries
+\[
+              u_p=(W_pP+I_2-P)(U_p^*E_0+I_2-E_0).
+\]
+Modulo \(M_2(\B)\), \(R_p\) becomes \(I_2\) and \(P\) becomes \(E_0\), so the factors cancel. This proves \(u_p\in I_2+M_2(\B)\).
+
+\subh{Only one prime contributes}
+On \(\cH_\partial=\bigoplus_\ell \cW_\ell\) set \(\pi_\partial=\bigoplus_\ell\pi_\ell\), \(D_\partial=\bigoplus_\ell D_\ell\) and \(J_\partial=\bigoplus_\ell J_\ell\). In each \(\pi_\ell\) the reflection acts as \(+1\), so \(P\) becomes \(I_2\). Consequently
+\[
+         \pi_\ell(u_p)=\diag\!\left(I,S_\ell^{\ord_\ell(p)}\right).
+\]
+The opposite reflection character at zero would give \(P=0\) and the inverse winding in the first entry. The two windings explain why reflection is useful in the lift.
+
+\panel{\topic{Index computation}On all summands with \(\ell\ne p\) the compression is the identity. On the second copy at \(p\), the positive subspace has basis \(w_1,w_2,\ldots\). The compression sends \(w_j\) to \(w_{j+1}\). Its kernel is zero and its cokernel is \(\C w_1\). With the convention kernel minus cokernel,
+\[
+                      \langle[u_p],[D_\partial]\rangle=-1 .
+\]}
+
+The smallest absolute level at \(p\) is \(\tfrac12\log p\), so the direct sum has compact resolvent. For each \(q\), \(\|[D_\partial,\pi_\partial(U_q)]\|=\sup_p|c_p(q)|\le H(q)\). Base functions commute. These facts give an odd Fredholm module by bounded transform [4]. In particular the sign commutators are compact on the norm closure, so no smoothness of the lifted \(u_p\) is required. This proves a nonzero class on \(\B\) before introducing a faithful representation.
+
+\newpage
+\heading{07}{The geometric operator}{KEEPING THE TRANSVERSE INFORMATION}
+The prime representation sees only \(f(0)\). We need a faithful part that measures every difference and admits a Fourier partner. The useful coordinates are a point \(x\) and a displacement \(z\). A translation by \(z\) becomes multiplication after Fourier transformation in \(x\). This choice will keep both commutator bounds within the same Lipschitz constant.
+
+\subh{A symmetric penalty in position and frequency}
+Let \(A_t\) be convolution by normalized Haar measure on \(B_t\) from page 2. In one ad\`ele variable define a nonnegative Fourier multiplier \(T\) and a form sum \(W\) by
+\[
+ T=\int_0^\infty(I-A_t)\frac{dt}{1+t}=\F_\A^* M_\Psi\F_\A,
+ \qquad W=T+M_\Psi .
+\]
+Here \(\Psi\) is the even nonnegative symbol computed on page 8. Because \(\F_\A^2\) is reflection, \(\F_\A W\F_\A^*=W\). Position and frequency have equal weight.
+
+\subh{A regular representation with two components}
+On \(\cH_+=\bigoplus_{n\ge1,\,r\in\Gr}L^2(\A_x\times\A_z)\otimes\C^2\) represent \(f\) by \(M_{f(x)}\) on both components. The unitaries
+\[
+ (U_q^+\psi)_{n,r}(x,z)=\psi_{n,q^{-1}r}(q^{-1}x,q^{-1}z)
+\]
+give covariance. The coordinates \(x=rs,\ z=rt\) preserve Haar measure by the product formula. They give the regular representation \(\rho_s\) with diagonal entries \(f(rs)\) and group action by left shift on \(\ell^2(\Gr)\). The independent \(t\) gives multiplicity. This is faithful by full support, or by compressing to the identity group coordinate and using faithfulness of \(E\).
+
+Let \(S\psi(x,z)=\psi(x-z,z)\) and \(C=\left(\begin{smallmatrix}I&S\\ S^*&I\end{smallmatrix}\right)\). The matrix \(C\) is positive of norm two, commutes with \(b(z)\) and is invariant under simultaneous dilation. Define \(K=\bigoplus K_{n,r}\) by positive form sums
+\panel{\[
+ K_{n,r}= n+H(r)+\frac{W_x+W_z}{n}
+                    +\left(1-\frac1n\right)b(z)C .
+\]}
+The last form is \(\int b(z)|\psi_1+S\psi_2|^2\). The common form domain is dense. It contains smooth compactly supported real-variable tests tensored with locally constant compactly supported finite factors, since \(b(z)\le1+\log^+(1/|z_\infty|)\) almost everywhere and \(\Psi\) grows slowly. The forms are closed on this intersection and define a positive self-adjoint operator.
+
+\newpage
+\heading{08}{Control at both ends of the scale}{COMPACTNESS AND DOMAINS}
+Put \(a(\xi)=\sup_p\log^+|\xi_p|_p\) and \(R(\xi)=\max\{a(\xi),\log^+|\xi_\infty|\}\). The annihilators of the finite balls and the real interval integral give, with \(\sinc u=\sin(u)/u\) extended by 1,
+\[
+   \Psi(\xi)=\int_0^\infty
+     \left(1-\one_{\{t>a(\xi)\}}\sinc(2\pi e^{-t}\xi_\infty)\right)\frac{dt}{1+t}.
+\]
+The threshold follows since a finite norm \(p^j>1\) passes exactly for \(t>j\log p\) up to endpoints. Replacing the Fourier factor by \(\one_{\{t>R\}}\) gives \(\log(1+R)\). Before \(R\) the absolute error of the factor is at most \(e^{t-R}/(2\pi)\), and afterwards at most \((2\pi)^2e^{-2(t-R)}/6\). Thus
+\[
+ \big|\Psi-\log(1+R)\big|\le(2\pi)^{-1}+\pi^2/3.
+\]
+Only finitely many finite coordinates can exceed one on any given sublevel of \(R\), and all have bounded norm there. The resulting product of closed balls and a compact real interval is compact. The continuous symbol \(\Psi\) is proper.
+
+\topic{Compactness}On a fixed block the form unit ball has uniformly small tails in position and frequency by the proper penalties. Cutting off to compact frequencies and then compact positions gives a Hilbert--Schmidt operator, since both sets have finite Haar measure. The sum of the two tail errors tends to zero. This proves compactness of the form embedding. Only finitely many blocks have \(n+H(r)\) bounded, giving compact resolvent for \(K\).
+
+\topic{Lipschitz multipliers}The average commutator satisfies
+\[
+ \|[A_t,M_f]\|\le\Lip_d(f)/(1+t),\qquad \|[T,M_f]\|\le\Lip_d(f).
+\]
+Indeed each translation in the average satisfies the first bound, and \(\int_0^\infty(1+t)^{-2}\,dt=1\). The quadratic form of \(I-A_t\) is half the average squared translation difference. The product rule and integrability of \((1+t)^{-3}\) prove form stability under \(f,\bar f\). For \(bC\) use the expression on page 7 and \(\sqrt{b(z)}|f(x-z)-f(x)|\le\Lip_d(f)\). The off-diagonal commutator norm is exactly \(\Lip_d(f)\), by continuity off \(z=0\) and full Haar support.
+
+\topic{From forms to operators}For a closed nonnegative form \(Q\) with operator \(A\), suppose \(B,B^*\) preserve its form domain. If \(Q(u,Bv)-Q(B^*u,v)\) is bounded by \(C\|u\|\|v\|\), taking \(v\in\Dom A\) shows \(Bv\in\Dom A\) and \(\|[A,B]\|\le C\). Apply this to the form limits of the truncated averages and to the difference term. The bounds are uniform in the blocks.
+
+\newpage
+\heading{09}{The Fourier partner}{SYMMETRY OF THE FULL TRIPLE}
+For id\`eles \(u\) one has \(|\Psi(u\xi)-\Psi(\xi)|\le3L(u)\). Moving \(a\) costs at most \(L(u)\). For \(v=\log|\xi_\infty|\) and \(G(t,v)=1-\sinc(2\pi e^{v-t})\), integration by parts gives
+\[
+ \partial_v\int_a^\infty\frac{G(t,v)}{1+t}\,dt
+       =\frac{G(a,v)}{1+a}-\int_a^\infty\frac{G(t,v)}{(1+t)^2}\,dt .
+\]
+Both terms lie in \([0,2]\), with exponential decay of \(G\) at infinity for fixed \(v\). The cost is at most \(2L(u)\), and zero frequency stays zero. Consequently \(U_q^+\) preserves the form domain and
+\[
+ \|[K,U_q^+]\|\le\sup_{n\ge1}\big(1+12/n+2(1-1/n)\big)H(q)=13H(q).
+\]
+The three bounds come from \(H(r)\), the four position and frequency penalties, and \(bC\). In particular \(U_{-1}^+\) commutes with \(K\).
+
+\subh{Why Fourier transformation acts on the point}
+Let \(F=\F_x\) transform just \(x\), leaving \(z,n,r\) and the components fixed. On a second copy put
+\[
+ \pi_-(f)=M_{f(x)},\quad U_q^-=F U_{q^{-1}}^+ F^*,\qquad K_-=-F K F^* .
+\]
+Explicitly \((U_q^-\psi)_{n,r}(x,z)=\psi_{n,qr}(q^{-1}x,qz)\), giving the required covariance. The conjugated translation \(FSF^*\) is multiplication by a character of \(xz\). Thus the difference term on this copy commutes with \(f\). Of the remaining terms only \(T_x/n\) contributes to the base commutator. The same form argument applies, and the dilation estimate follows by conjugation.
+
+\panel{On \(\cH_\g=\cH_+\oplus\cH_+\) put \(\pi_\g=\pi_+\oplus\pi_-\) and
+\[
+ D_\g=K\oplus K_-,\qquad
+ \cJ_\g(\psi,\eta)=(U_{-1}^+ F^*\eta,F\psi).
+\]
+Take \(\Pi=\pi_\g\oplus\pi_\partial\), \(\cD=D_\g\oplus D_\partial\) and \(\cJ=\cJ_\g\oplus J_\partial\).}
+Block multiplication gives the three identities on page 1. On the geometric part, Fourier conjugation takes base multiplication to convolution. It need not preserve the represented algebra. In particular \(\cJ\) is a linear duality, with no assertion of a real structure or a grading. If a unitary reversed \(\cD\) and commuted with the entire representation, it would equate the class to its negative, forcing every integer pairing to vanish. Inversion of the shifts avoids that cancellation. The bounded transforms of the two geometric parts differ from \(I\) and \(-I\) by compact operators. They contribute zero to the pairing on page 6.
+
+\newpage
+\heading{10}{What the metric sees}{TWO EXACT PRESERVATION RESULTS}
+Let \(L_\g(a)=\|[D_\g,\pi_\g(a)]\|\). On the positive copy the upper bound for \(f\) is \((1/n+1-1/n)\Lip_d(f)\), and its off-diagonal entry alone gives \((1-1/n)\Lip_d(f)\). The negative copy costs at most \(\Lip_d(f)/n\). Taking \(n\to\infty\) and compressing to one fixed \(r\) to remove the nonidentity shifts gives
+\[
+ L_\g(f)=\Lip_d(f),\qquad \Lip_d(Ea)\le L_\g(a).
+\]
+
+\subh{All prime velocities are already bounded by the geometry}
+We prove the stronger equality \(\|[\cD,\Pi(a)]\|=L_\g(a)\) for every \(a=\sum_q f_qU_q\in\cA\). Compress the positive commutator to its first component. The contribution from \(W_x+W_z\) is \(O_a(1/n)\) by pages 8--9. In the regular variables \(x=rs,\ z=rt\), the remaining commutator is
+\[
+  [\diag_r\{H(r)+(1-1/n)b(rt)\},\rho_s(a)] .
+\]
+On finite input and output coordinates, set \(s=0\) and take \(|t_\infty|\) large so \(b(rt)=1\) throughout. This is legitimate by continuity of the finite entries there and full Haar support. Let \(n\to\infty\) and exhaust the coordinates. With \(\lambda_q\) the regular shifts on \(\ell^2(\Gr)\),
+\[
+      \left\|\left[M_H,\sum_q f_q(0)\lambda_q\right]\right\|\le L_\g(a).
+\]
+Fix \(p\). Let \(S_0\) be the finite set of primes in the numerator or denominator of each \(q\) occurring. Translate this commutator by \(\lambda_{g_j}^*(\,\cdot\,)\lambda_{g_j}\), where
+\[
+ g_j=p^{-j^2}\prod_{\ell\in S_0\setminus\{p\}}\ell^j,\qquad
+ H(g_j qr)-H(g_jr)\longrightarrow-\ord_p(q)\log p .
+\]
+Indeed for fixed \(r,q\) the reduced denominator dominates. Outside \(p\), the primes of \(q\) are eventually integral in both arguments, and other denominator factors cancel in the difference. The increments are bounded by \(H(q)\), so convergence holds strongly on the finite sum. We obtain
+\[
+        \left\|\sum_q c_p(q) f_q(0)\lambda_q\right\|\le L_\g(a).
+\]
+Passing to the contractive representation \(\lambda_q\mapsto S_p^{\ord_p(q)}\) bounds the \(p\)-commutator. Take the supremum over \(p\).\markend
+
+\panel{\topic{Scope of equality}The full seminorm comparison is between \(D_\g\) and \(\cD\) in this note. The equality with the preceding Haar construction concerns the transverse distances and the seminorm on base functions.}
+
+\newpage
+\heading{11}{Distances and a coupled version}{HOW THE TWO PARTS INTERACT}
+For the Connes distance take the supremum over self-adjoint \(a\in\cA\) with \(\|[\cD,\Pi(a)]\|\le1\). Page 10 bounds the difference of \(\omega_x,\omega_y\) by \(d(x,y)\). For \(0<s<1\), the compactly supported test \(f(w)=[s-d(x,w)]_+\) attains \(\min(s,d(x,y))\). Sending \(s\) to 1 gives equality.
+
+\panel{\topic{A transverse test}Take two ad\`eles identical except for the units \(1\) and \(26\) at 5. The difference has valuation two, so their distance is \(1/(1+3\log5)\). The signed shift at 5 has step \(\log5\) and index \(-1\) on \(u_5\). Its representation sends every base function to a scalar and cannot distinguish these units. The translation term supplies that distinction.}
+
+For any Borel probabilities \(\mu,\nu\) the same argument yields
+\[
+                 d_\cD(\mu\circ E,\nu\circ E)=W_1^d(\mu,\nu).
+\]
+Use Kantorovich--Rubinstein duality [5] on the complete separable metric space \((\A,d)\). Completeness follows from compact subunit balls. A 1-Lipschitz test can be shifted and slightly scaled into \([0,1-\varepsilon]\). For a compact set \(K_0\) carrying almost all of both measures, the function \(\sup_{x\in K_0}[f(x)-d(x,\cdot)]_+\) agrees there and has compact support by page 2. Exhaust both measures and send \(\varepsilon\) to zero.
+
+\topic{Separation of all states}In fact \(\|a\|\le L_\g(a)\). The upper-right geometric commutator on the positive copy, after removing the shear and the factor \(1-1/n\), is
+\[
+          B_t'\rho_{s-t}(a)-\rho_s(a) B_t',\qquad B_t'=\diag_r b(rt).
+\]
+Given \(s\) and a finite vector \(v\), take \(|t_\infty|\) large. Then \(B_t'v=v\) and \(\rho_{s-t}(a)v=0\) by compact support. Continuity on finite coordinates, full support, and \(n\to\infty\) give the bound after taking the supremum over \(s,v\) with \(\|v\|=1\). Thus all states have distance at most two, and density gives separation.
+
+\subh{Can the operator mix the two parts?}
+Yes. Halve \(D_\g\) on \(n=1\) in both copies. Denote by \(V:\bigoplus_p\cW_p\to\cH_+\) the isometry using the inclusion of page 3 in \(x\), the vacuum \(\Omega\) in \(z\), the first component at \(n=1\), and the vector \((\delta_1+\delta_{-1})/\sqrt2\) in \(r\). Then \(U_{-1}^+V=V\). Put
+\[
+      X=2^{-1/2}\binom{V}{-FVJ_\partial},\qquad
+      B=\tfrac12\begin{pmatrix}0&X\\X^*&0\end{pmatrix}
+               \quad\text{on }\cH_\g\oplus\cH_\partial .
+\]
+Add \(B\) to the rescaled operator. The relation \(\cJ_\g X=-XJ_\partial\) preserves Fourier reversal. The commutator of \(B\) with \(f\) has norm at most \(\tfrac12\|f-f(0)\|_\infty\le\tfrac12\Lip_d(f)\), since \(X\) is isometric. This fits the unused half at \(n=1\). The large-\(n\) estimates are intact, so the transverse distances persist. Rescaling keeps the signs and bounded self-adjoint perturbation gives an operator homotopy of bounded transforms [4]. The index is unchanged. No full seminorm equality is claimed for this coupled variant.
+
+\newpage
+\heading{12}{What remains undetermined}{CANONICITY AND LIMITS}
+\topic{Which choices matter?}The ATG gain gives both a symmetric cost and an oriented difference. Requiring a single reduced radial space at each prime, scalar dilation increments and oriented balance picks the prime operator up to the equivalence on page 4. The canonical additive character, the reference balls and the use of polar shifts are inputs to that statement. Neither the choice of representation nor its multiplicity follows from the product formula.
+
+For example, given signs \(\sigma_p=\pm1\), replace \(D_p\) by \(\sigma_p D_p\) in the uncoupled triple. This preserves Fourier reversal, the absolute spectrum and every commutator norm. The index on \(u_p\) becomes \(-\sigma_p\). The oriented balance detects each change by testing \(q=p\). Even with that normalization one can take multiple copies and multiply the index. Geometric growth weights also admit many choices.
+
+\topic{Which symmetry survives?}In the uncoupled construction, an id\`ele \(u\) acts on the positive copy by simultaneous inverse dilation of \(x,z\) with normalization \(|u|_\A^{-1}\), fixing \(n,r\). Call this \(V_u^+\). Use \(F V_{u^{-1}}^+ F^*\) on the negative copy and the identity at zero. These implement the id\`ele action, commute with rational shifts and change \(\cD\) by a bounded operator by pages 2 and 9. Local units, including the real signs, commute with \(\cD\).
+
+\topic{Trace behavior}For real \(s>0\),
+\[
+          \tr(e^{-s|D_\partial|})=2\sum_p\frac{p^{-s/2}}{1-p^{-s}} .
+\]
+This is finite exactly for \(s>2\), by divergence of the sum of reciprocal primes. In particular the prime heat trace is finite at all positive times. The full Haar triple has infinite heat trace at every positive time by [2, p.~9]. Its representation contains a unit vector with normalized Haar distribution on \([0,1]\times\Zhat\), and page 10 supplies exactly the required Lipschitz bound.
+
+\panel{\topic{Where the class lives}Let \(I=C_0(\A\setminus\{0\})\rtimes_r\Gr\). Exactness gives
+\[
+                0\longrightarrow I\longrightarrow\B
+                  \xrightarrow{\ \ev_0\ } C_r^*\Gr\longrightarrow0 .
+\]
+In odd \(K\)-homology, \([\cD]=\ev_0^*[D_\partial^{\,\Gr}]\), where the superscript means the prime cycle over the group algebra. In particular \([\cD]|_I=0\), also after coupling. Could another symmetric operator have a nonzero integer pairing on \(I\)? The next two pages isolate the obstruction. It uses just one local symmetry.}
+
+\newpage
+\heading{13}{A symmetry obstruction}{PART I \quad THE COMPLEMENT OF THE REAL AXIS}
+Let \(\tau\) be reflection at the real place alone. It sends \((t,y)\) to \((-t,y)\) and fixes the group multipliers. It commutes with rational dilation. This local sign is different from the rational element \(-1\), which also sends \(y\) to \(-y\). Put \(\La=\Q_{>0}^{\times}\) and
+\[
+    \kappa:\B\longrightarrow C^*_r\La,\qquad
+             fU_q\longmapsto f(0)\lambda_{|q|}.
+\]
+This is evaluation at zero followed by the trivial character of the sign factor.
+
+\panel{\topic{Proposition}For either parity, every homomorphism \(h:K_i(\B)\to\Z\) with \(h\circ\tau_*=h\) vanishes on \(\ker\kappa_*\). In particular such an index pairs to zero with the image of \(K_i(I)\). This applies whenever the \(K\)-homology class is invariant under \(\tau\), for instance if \(\tau\) is implemented by a unitary commuting with the Dirac operator and preserving any grading.}
+
+\subh{Step 1. The finite component is nonzero}
+Consider \(Y=\Aoff\) and \(N=C_0(\R\times Y)\rtimes_r\Gr\). First cross by the simultaneous sign alone, obtaining \(N_0\). There is a clopen fundamental domain \(Y_+\) for \(y\mapsto-y\) on \(Y\). Indeed every point has a compact open neighborhood disjoint from its negative. Take a countable cover by such sets and their negatives. At each step discard all earlier pairs from the next pair, then choose its positive half. The two resulting disjoint open halves cover \(Y\).
+
+Using representatives \((t,y)\) with \(y\in Y_+\), the free two-point orbits give
+\[
+            N_0\cong M_2(C_0(\R\times Y_+)).
+\]
+The local reflection acts here by reversing \(t\) in each entry. On \(K\)-theory this is \(-1\), by suspension and reversal of the suspension coordinate [6]. Concretely, after identifying \(\R\) with \((0,1)\), suspension loops are traversed in reverse.
+
+\subh{Step 2. Restore positive rational dilations}
+The group \(\La\) is the direct sum of one \(\Z\) per prime. Adjoin one generator at a time. The Pimsner--Voiculescu sequence [7] expresses each new \(K\)-group as an extension of a kernel by a cokernel of \(1-\alpha_*\) on the two old groups, with \(\alpha\) the new action. This sequence is natural for \(\tau\), which commutes with the action. Over \(\Q\) the invariant part of an involution is exact, by averaging. If both old groups have zero invariant part, so do the new groups. Continuity for the increasing union now gives
+\[
+                   (K_i(N)\otimes\Q)^{\tau_*}=0 \qquad(i=0,1).
+\]
+
+\newpage
+\heading{14}{Why the index factors through zero}{PART II \quad RESTRICTION TO THE REAL AXIS}
+Restrict to the closed set with \(y=0_f\). Amenability gives the exact sequence
+\[
+     0\longrightarrow N\longrightarrow\B
+       \longrightarrow B_\R=C_0(\R)\rtimes_r\Gr\longrightarrow0 .
+\]
+On \(B_\R\) the automorphism \(\tau\) is inner, implemented by \(U_{-1}\). It acts trivially on \(K\)-theory. In the six-term sequence tensor with \(\Q\) and take invariants. Page 13 gives
+\[
+             (K_i(\B)\otimes\Q)^{\tau_*}
+                \ \cong\ K_i(B_\R)\otimes\Q .
+\]
+
+\subh{Step 3. A \(K\)-equivalence on the real axis}
+First take \(C=C_0(\R)\rtimes\{\pm1\}\). Evaluation at zero has quotient \(\C\oplus\C\), indexed by the two sign characters, and kernel \(M_2(C_0((0,\infty)))\). In fact \(C\) is the algebra of continuous \(2\times2\) matrix functions vanishing at infinity on \([0,\infty)\) and diagonal at zero in the sign basis. This follows by writing the two-point representations at \(t,-t\) and diagonalizing their flip.
+
+The boundary map \(\Z^2\to\Z\) is addition up to overall sign. Indeed each rank-one diagonal projection at zero lifts to the same scalar cutoff times that projection, whose exponential winds once in the suspension. Hence \(K_1(C)=0\) and \(K_0(C)\) maps onto the kernel \(\Z(1,-1)\) injectively. Evaluation at zero in the even character alone gives an isomorphism \(K_*(C)\to K_*(\C)\).
+
+This evaluation is equivariant for positive dilations acting trivially on \(\C\). Natural Pimsner--Voiculescu sequences give isomorphisms after each additional generator, by the kernel and cokernel description. Passing to the limit proves that \(B_\R\to C^*_r\La\) induces an integral \(K\)-isomorphism.
+
+\subh{Conclusion}
+Thus \(\kappa_*\) identifies the rational invariant part with \(K_i(C^*_r\La)\otimes\Q\). An invariant homomorphism to \(\Z\) kills the anti-invariant part after tensoring with \(\Q\). It therefore kills the kernel of \(\kappa_*\) integrally, since \(\Z\) embeds in \(\Q\). Restriction to \(I\) maps to zero under \(\kappa\). This proves the proposition.\markend
+
+\panel{\topic{Precisely what is excluded}The argument controls ordinary integer index pairings. It does not identify all \(K\)-homology classes from their pairings. Metric invariance alone does not imply invariance of the class. A cycle that changes orientation under \(\tau\) could retain the same distances.}
+
+\newpage
+\heading{15}{An index formula for every class}{FROM ARITHMETIC STEPS TO WINDINGS}
+The algebra \(C^*_r\La\) is \(C(\prod_p\mathbb T)\), since a character of a positive rational is determined freely by its values at the primes. For \(u\in I_m+M_m(\B)\) unitary, restrict the matrix function \(\kappa(u)\) to the \(p\)-th coordinate circle, setting all other coordinates equal to 1. Write
+\[
+   w_p(u)=\operatorname{wind}_{z\in\mathbb T}
+                    \det\big(\kappa(u)(1,\ldots,z_p=z,\ldots)\big).
+\]
+Here \(\kappa\) denotes its unital matrix extension. Only finitely many \(w_p(u)\) are nonzero. Indeed a continuous matrix function on the compact product is uniformly approximable by functions depending on finitely many coordinates. For a sufficiently close approximation take its polar unitary, then use closeness to obtain a homotopy. Outside those coordinates the restricted loops are constant up to homotopy.
+
+\panel{\topic{Odd index formula}With the positive real orientation of page 2, the pairing of either version of the operator is
+\[
+                   \langle [u],[\cD]\rangle=-\sum_p w_p(u).
+\]
+In particular the weights \(\log p\) set the energies. The integer index counts signed steps.}
+
+In the circle model of page 4 the positive projection is the projection onto nonnegative Fourier modes. The prime representation of \(u\) is multiplication by the restricted loop. Its compressed index is minus the determinant winding. This follows from homotopy invariance and \(K_1(C(\mathbb T))=\Z\) with generator \(z\), whose compression is the unilateral shift. The full compression is Fredholm by compactness of the sign commutators, so its kernel and cokernel are finite sums of those on the prime spaces. Page 9 removes the geometric contribution.
+
+\subh{A rational example}
+For \(q>0\), use the \(K_1\)-class \(\sum_p\ord_p(q)[u_p]\). Its image under \(\kappa_*\) is the class of the character function \(\lambda_q\). For \(q=12/5\) the three nonzero exponents are \(2,1,-1\), giving
+\[
+     \sum_p c_p(q)=2\log2+\log3-\log5=\log(12/5),\qquad
+     \langle 2[u_2]+[u_3]-[u_5],[\cD]\rangle=-2.
+\]
+The separate windings detect the individual lifts, so the \([u_p]\) are integrally independent. If one retained only a total logarithmic height without a signed shift at each prime, this winding calculation would have no specified orientation.
+
+\newpage
+\heading{16}{Reading the result}{SCOPE, CHECKS AND SOURCES}
+\subh{The next mathematical choice}
+The construction separates three questions. ATG determines a comparison cost. Additive duality and an oriented product formula select an operator within a specified radial model. An integer index can coexist with exact transverse distances even though its class is supported at zero.
+
+A sharper question is whether a cycle with a nonzero pairing off zero can be made \emph{odd under real reflection} and still have the same Lipschitz seminorm. For such a cycle the sign of the operator, hence the orientation of its class, could reverse under the reflection while commutator norms stay invariant. Pages 13--14 explain why insisting on an invariant class would rule out an off-zero integer pairing extending from \(\B\). This note leaves the orientation-reversing construction open.
+
+\subh{What can be checked finitely}
+The script \texttt{check\_fourier.py} computes the discrete Fourier transform of normalized balls on \(p^{-m}\Z_p/p^m\Z_p\) for five primes \(2,3,5,7,11\). It checks the reduced ball basis, the signed crossing, reflection of levels and the missing lowest positive output. There is no wrap at the cutoff. A finite square matrix would have index zero. The infinite index follows from the shift proof on page 6.
+
+Other checks sample the reflection paths, determinant windings and 210 translated height differences. A finite field model modulo 11 tests dilation covariance, Fourier reversal, inversion and the coupling. The operator domains, \(K\)-theoretic arguments and infinite-dimensional conclusions rest on the proofs here. These are research proposals for review.
+
+\subh{Sources}
+{\small
+[1] The supplied \emph{Arithmetic Tensor Geometry} exposition and OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{\emph{Adelic comparison for tensors and Hodge filtrations}}, Theorem A.1. Page 2 uses only local monotonicity and scalar covariance, with standard normalized absolute values.
+
+[2] \emph{Transverse distance on ad\`ele classes}, companion note in this repository, pp.~2--3 and 5--9. The present note changes variables and uses symmetric position and frequency penalties.
+
+[3] A.~Connes, C.~Consani and M.~Marcolli, \href{https://arxiv.org/abs/math/0703392}{\emph{The Weil proof and the geometry of the adeles class space}}, \S4, for the transformation groupoid.
+
+[4] N.~Higson and J.~Roe, \emph{Analytic K-Homology}, Oxford University Press, 2000, for Fredholm modules, bounded transforms and pairings.
+
+[5] C.~Villani, \emph{Optimal Transport: Old and New}, Springer, 2009, for transport duality.
+
+[6] B.~Blackadar, \emph{K-Theory for Operator Algebras}, 2nd ed., Cambridge University Press, 1998, for suspension, exact sequences and continuity.
+
+[7] M.~Pimsner and D.~Voiculescu, \emph{Exact sequences for K-groups and Ext-groups of certain cross-product \(C^*\)-algebras}, J.~Operator Theory \textbf{4} (1980), 93--118.
+\par}
+\end{document}

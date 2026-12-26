@@ -1,0 +1,646 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Modular inclusions and local tensor maps},pdfsubject={Recovering dyadic height and tensor locality from the arithmetic state}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}MODULAR INCLUSIONS \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Modular inclusions and local tensor maps}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Af}{\A_f}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\La}{\Lambda}
+\newcommand{\pr}{\preceq_{\rm M}}
+\newcommand{\co}{\mathcal C}
+\newcommand{\Rate}{\mathcal R}
+\newcommand{\Gap}{\mathcal G}
+\newcommand{\Spec}{\Delta_{\rm M}}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Dir}{\mathcal D}
+\newcommand{\sg}{\Sigma}
+\newcommand{\wt}{\widetilde}
+\newcommand{\ev}{\mathcal E}
+\newcommand{\nulls}{\mathcal N}
+\newcommand{\Sig}{\operatorname{Spec}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ent}{\operatorname{D}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\matt}{\operatorname{Mat}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\flip}{S}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\loss}{\ell}
+\newcommand{\ip}[1]{\left\lVert #1\right\rVert_{\TT}}
+\newcommand{\eye}{\operatorname{id}}
+\newcommand{\trsp}{\mathsf T}
+
+\heading{01}{Modular inclusions and local tensor maps}{NOTE 22 \quad / \quad ARITHMETIC TENSOR GEOMETRY}
+Can the trace and arithmetic modular state of notes 19--21 tell us which changes of a tensor are allowed? The sharpest answer concerns height. A map whose coefficients grow too fast can turn a discrepancy invisible to every fixed modular experiment into a half-turn of the clock.
+
+\panel{\topic{Automatic height}Build experiments by taking \(n\) copies of any fixed finite invariant algebra in the doubling sector of the arithmetic factor. Call a sequence of arrays invisible if every such experiment has vanishing response, uniformly in the entries and spectral labels.
+
+For arrays of at most exponential dimension, a sequence of real linear maps preserves all invisible errors exactly when, after finitely many terms, its entries are dyadic and its ATG height is \(O(n)\).
+
+Neither the coefficient ring nor a growth threshold is imposed on these real matrices. Both follow from the requirement that the maps act on indistinguishable data.}
+
+\subh{A separate test recovers locality}
+Give each labeled site a finite algebra of coordinate functions. On two copies, exchanging one site defines a canonical state-preserving conditional expectation by averaging with the identity. A global linear map is a product of local maps exactly when its tensor square intertwines these expectations separately. The recovered factors admit the required height bounds. The test also works on the quotient by invisible errors.
+
+\subh{Where the assumptions enter}
+The arithmetic state distinguishes doubling and supplies the finite spectra. The tensor problem supplies its sites and its power parameter. Asking maps to descend through the experiments and respect the two-copy inclusions gives precisely the ATG map class. Ordinary modular invariance alone leaves choices. Even a state-preserving operation respecting the individual site algebras can generate a forbidden correlation.
+
+There is a further obstruction to obtaining the sites from half-sided modular inclusions. The modular flow here is recurrent. An inclusion preserved for one half of time is preserved for both, and a common cyclic vector then forces equality.
+
+{\small\color{teal}Pages 2--7 construct the probes and coefficient space. Pages 8--11 recover height. Pages 12--16 recover locality and test a counterexample. Pages 17--22 examine what is intrinsic, reconstruct comparison and give reproducible checks.}
+
+\newpage
+\heading{02}{The precise reconstruction problem}{KEEP THE POWER PARAMETER AND SITE LABELS VISIBLE}
+Fix \(k\ge2\) labeled sites. At power \(n\) let \(I_{i,n},J_{i,n}\) be finite nonempty input and output coordinate sets at site \(i\). Set \(I_n=\prod_i I_{i,n}\), \(J_n=\prod_i J_{i,n}\). Assume \(\log |I_n|,\log |J_n|=O(n)\). The spaces of real arrays have their canonical coordinate bases. We use base-two logarithms for height and natural logarithms for entropy.
+
+\subh{What ATG allows}
+Put \(\D=\Z[1/2]\). A dyadic matrix \(A\) has height at most the nonnegative integer \(h\) when
+\[
+             2^h A\text{ is integral},\qquad
+             \max_{a,b}|A_{ab}|\le 2^h.                            \tag{1}
+\]
+Write \(h(A)\) for the least such integer, with \(h(0)=0\). The restrictions in [A, Definition 5.1] use local maps \(A_{i,n}\) of height \(O(n)\). These maps may be rectangular, singular, signed and different at each power. They can mix all copies at the same site. There is no positivity or computational efficiency requirement.
+
+\panel{\topic{Reconstruction theorem}For real matrices \(T_n:\R^{I_n}\to\R^{J_n}\), the following are equivalent up to finitely many powers.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item \(T_n=\bigotimes_i A_{i,n}\) with dyadic \(A_{i,n}\) of height \(O(n)\).
+\item The maps send invisible errors to invisible errors (page 8), and the two ways of applying each site exchange average and \(T_n^{\otimes2}\) agree modulo invisible errors on every sequence of basis pairs (page 15).
+\end{enumerate}
+The proof uses no ATG spectral comparison theorem. It constructs the matrix class through its action on the experiments.}
+
+A second formulation starts with continuous maps of the compact phase spaces on page 6 that commute with the shift of scale. Page 7 proves that even linearity follows in that formulation. Continuity and commutation are requirements on that choice of morphism.
+
+\subh{What counts as a local map?}
+The theorem recovers the existence of a controlled factorization of a global action. If a particular list of local matrices is supplied, test height at each site separately. Their product can cancel arbitrarily large inverse scalar factors. No experiment on the product alone measures that choice of factors.
+
+\newpage
+\heading{03}{Half-sided inclusions collapse here}{THE TOMITA--TAKESAKI FLOW IS RECURRENT}
+Use the finite corner \(R=e\mathcal M e\) of the Haar crossed product \(\mathcal M=L^\infty(\A_\Q)\rtimes\Q^\times\) from [19--20]. With \(e=\one_W\), its window is
+\[
+ W=\{(e^{-s},y): y\in\Zh,\ 0\le s\le \inf_p(1+v_p(y_p))\log p\}.
+\]
+The normalized trace \(\tau\) and faithful arithmetic state \(\psi\) integrate the identity coefficient against \(e^{-s}ds\,dy/V\) and \(ds\,dy/Z\), respectively. Here \(dy\) has mass one, and \(V,Z\) normalize the two integrals. Let \(h=d\psi/d\tau=(V/Z)e^s\). For positive rational \(q\) the compressed arrow \(w_q=eU_qe\) satisfies
+\[
+      \sigma_t^\psi=\ad h^{it},\qquad
+      \sigma_t^\psi(fw_q)=q^{-it}fw_q,\qquad f\in L^\infty(W).
+\]
+For the cyclic vector \(\Omega\), the vectors \(fw_q\Omega\) span a dense subspace of the GNS Hilbert space. The negative labels have no arrows within \(W\).
+
+\panel{\topic{Recurrence lemma}If a von Neumann subalgebra \(N\subset R\) with the same unit satisfies \(\sigma_t^\psi(N)\subseteq N\) for all \(t\ge0\), then \(\sigma_t^\psi(N)=N\) for every real \(t\). If \(\Omega\) is also cyclic for \(N\) on this Hilbert space, then \(N=R\). The same holds with the time direction reversed.}
+
+\subh{Proof}
+Enumerate the countable labels. For each finite initial segment, arbitrarily large positive times bring all its phases arbitrarily close to one. Indeed, take a convergent subsequence of the phase vectors at integer times in a compact torus, then take large differences. A diagonal choice gives \(t_\nu\to+\infty\) with \(\Delta_\psi^{it_\nu}\to1\) strongly on a dense span and hence everywhere. The adjoints converge strongly too.
+
+For \(x\in N\) and real \(a\), eventually \(\sigma^\psi_{t_\nu+a}(x)\in N\). Its strong limit is \(\sigma^\psi_a(x)\). Using both signs of \(a\) gives equality. By Takesaki's expectation theorem [T] there is a \(\psi\)-preserving conditional expectation onto \(N\). It implements the orthogonal projection onto \(\overline{N\Omega}\). If that space is the whole Hilbert space then \(E_N(x)\Omega=x\Omega\). Separation gives \(E_N(x)=x\) for every \(x\in R\). \markend
+
+Proper invariant subalgebras remain available. The argument rules out a proper half-sided inclusion with the common cyclic and separating vector required in the usual modular inclusion construction.
+
+\newpage
+\heading{04}{The first full dilation}{SELECT A PERIODIC SUBALGEBRA FROM THE STATE}
+The centralizer contains the depth observable \(K=\log(h/\inf\Sig h)=s\) as an affiliated operator. Write \(E_j=\one_{[\log j,\log(j+1))}(K)\). For \(q>1\) define
+\[
+ R_q=\{x\in R:\sigma_t^\psi(x)=q^{-it}x\ \text{for all }t\},\qquad
+ P_q=\bigvee_{x\in R_q}\supp(x^*x),\qquad B_q=\one_{[\log q,\infty)}(K).
+\]
+The Fourier coefficients of a modular eigenoperator have only the indicated label. Thus \(P_q\) is the source of the partial dilation by \(q\) for rational \(q\), and zero otherwise [20, p.~4]. In particular \(P_q\le B_q\).
+
+\subh{A state-defined choice of frequency}
+The first full dilation of note 21 is
+\[
+              q_*=\min\{q>1: P_q=B_q\ne0\}=2 .
+\]
+Every point in \(B_2\) stays in \(W\) after doubling. Its real depth falls by \(\log2\) and the finite valuations do not decrease. For \(1<q<2\) rational, a denominator prime excludes a positive fraction of \(E_1\cap B_q\), where the finite coordinate is uniform. The equality fails. This gives a specific way to single out a frequency in the given window.
+
+\panel{\topic{Doubling sector}Take the fixed algebra at one period,
+\[
+    R^{(2)}=\{x\in R:\sigma^\psi_{2\pi/\log2}(x)=x\}.
+\]
+It is globally invariant. Its modular eigenlabels lie in \(2^\Z\), since the phase at this period is one exactly for those labels. All the arrows of labels \(2^r\), \(r\in\Z\), belong to it.}
+
+\subh{Which inclusions are tested?}
+Use every unital finite-dimensional von Neumann algebra \(\B\subset R^{(2)}\) invariant under the full modular group. Takesaki's theorem supplies the state-preserving expectation and identifies the restricted group with the modular group of \(\psi|_\B\). Let \(\Lambda(\B)\) denote the spectrum of its modular operator in its own GNS space. It is a finite subset of \(2^\Z\), containing one and closed under inversion by taking adjoints. With our sign convention an eigenoperator labeled \(q\) gives the modular eigenvalue \(q^{-1}\).
+
+This choice can be specified from the arithmetic state and the unique normalized trace. Whether to limit the tests to this periodic algebra is a substantive question. Page 18 compares the choice of all frequencies.
+
+\newpage
+\heading{05}{Why the scale range grows linearly}{EXACT SPECTRA OF FINITE INVARIANT INCLUSIONS}
+An experiment uses one fixed algebra \(\B\) from page 4 and repeats it with the product state at power \(n\). Its spectral labels are
+\[
+    \Lambda_n(\B)=\Sig\Delta_{(\psi|_\B)^{\otimes n}}
+       =\{\lambda_1\cdots\lambda_n:\lambda_i\in\Lambda(\B)\}.
+\]
+This is the spectrum on the finite GNS space. Multiplicities play no role in the uniform tests below. If the largest absolute exponent of a label in \(\Lambda(\B)\) is \(r\), then \(\Lambda_n(\B)\subseteq\{2^j:|j|\le rn\}\).
+
+\panel{\topic{Realization lemma}For every positive integer \(r\), there is a fixed invariant inclusion \(\B_r\subset R^{(2)}\) such that, simultaneously for all \(n\),
+\[
+                     \Lambda_n(\B_r)=\{2^j:-rn\le j\le rn\}.
+\]
+The linear window results from the multiplication of spectra. No bound on the complexity of a proposed matrix has entered.}
+
+\subh{Build an actual matrix block in the corner}
+Put \(P=E_{2^r}\) and \(v_a=w_{2^a}P\) for \(0\le a\le r\). This shell has positive measure. For example the finite coordinates divisible by \(\operatorname{lcm}(1,\ldots,2^r)\) suffice. Every indicated dilation stays in the window. Its image has real coordinate in
+\[
+              \left(\frac{2^a}{2^r+1},\frac{2^a}{2^r}\right] .
+\]
+These intervals are disjoint up to null endpoints. Thus \(v_a^*v_b=\delta_{ab}P\), and \(e_{ab}=v_av_b^*\) form matrix units. Adjoin the scalars on the complementary projection to get a unital algebra \(\B_r\).
+
+The modular action on \(e_{ab}\) is multiplication by \(2^{-it(a-b)}\). The state on this matrix block has diagonal masses \(2^{-a}\psi(P)\), since \(hv_a=2^{-a}v_ah\). These ratios supply every eigenvalue \(2^j\) for \(-r\le j\le r\). Sums of \(n\) integer exponents in this interval fill the whole interval \([-rn,rn]\). \markend
+
+The elements \(v_a\) need not be unique. Only the spectrum of the restricted state was used. In particular the construction is insensitive to diagonal phases on the partial isometries.
+
+\subh{How a spectral number is used}
+The experiment on the next page reads the modular clock at each input \(u\) rescaled to \(\lambda u\), with \(\lambda\in\Lambda_n(\B)\). This is a specified coupling of a number to the clock. The spectrum supplies the available scale factors. Tomita--Takesaki theory alone does not require this encoding of tensor entries.
+
+\newpage
+\heading{06}{The space seen by the clock}{A COMPACT GROUP OF COHERENT PHASES}
+The two-dimensional block of page 5 at \(r=1\) provides a periodic measurement. Write \(P=E_2\), \(v=w_2P\), \(Q=vv^*\). Set
+\[
+ \begin{aligned}
+ B&=1-P-Q+(P-Q+v+v^*)/\sqrt2,\\
+ B_u&=\sigma^\psi_{2\pi u/\log2}(B),\qquad \rho_u(x)=\psi(B_u x B_u).
+ \end{aligned}
+\]
+The states are faithful. For \(z=e^{2\pi i u}\) the unitary on the block is
+\(\left(\begin{smallmatrix}1&z\\\bar z&-1\end{smallmatrix}\right)/\sqrt2\).
+The two diagonal trace densities before conjugation are \(H\) and \(H/2\), with \(H=PhP\) after identifying the two corners by \(v\). Direct multiplication gives
+\[
+ \frac{4\rho_u(v)}{\psi(P)}=e^{2\pi i u},\qquad
+ F(u-w):=\frac{\Ent(\rho_u\Vert\rho_w)}{\psi(P)\log2/2}
+                      =\sin^2\!\big(\pi(u-w)\big).                  \tag{2}
+\]
+For the second equality, the transition probability between the two levels under \(B_uB_w\) is \(\sin^2(\pi(u-w))\). The common \(\log H\) cancels in the relative entropy formula [21, p.~4]. Thus phases as well as distances can be read.
+
+\subh{Record all the finite spectra}
+Write \(\TT=\R/\Z\) additively, with distance \(\|u\|_{\TT}\) to zero. The measurements of a real number \(u\) at the available spectral scales give
+\[
+ \iota(u)_j=2^j u\bmod 1,\qquad
+ \sg=\{x\in\TT^\Z:x_{j+1}=2x_j\ \text{for all }j\}.
+\]
+The closure of \(\iota(\R)\) in the product topology is exactly \(\sg\), the dyadic solenoid. Indeed an arbitrary finite set of coordinates can be matched by lifting the earliest one to a real number and rescaling. The map is injective since a real number divisible by all powers of two in \(\Z\) is zero. The closure is compact and connected.
+
+\panel{\topic{Scale shift}The automorphism \(Sx=(x_{j+1})_j=2x\) has an inverse given by shifting back. It represents doubling the measured number. This is an action on the space of experiments. The modular flow on \(R\) itself still acts by conjugation.}
+
+Using the full phase avoids sign ambiguities. For testing closeness to zero only (2) is needed, since \(4\|u\|_{\TT}^2\le F(u)\le\pi^2\|u\|_{\TT}^2\).
+
+\newpage
+\heading{07}{When linearity follows from symmetry}{CONTINUOUS MAPS ON THE PHASE SPACE}
+We first consider one power and allow arbitrary continuous maps. Use \(S\) on all components of a product of solenoids.
+
+\panel{\topic{Rigidity}Every continuous \(f:\sg^d\to\sg^e\) satisfying \(fS=Sf\) is given by a unique matrix \(A\in\matt_{e\times d}(\D)\). For \(A=2^{-b}B\), \(B\) integral, its action is
+\[
+                   (f(x))_j=B x_{j-b}\quad\text{in }\TT^e.         \tag{3}
+\]
+On the dense real trajectories it sends \(\iota(u)\) to \(\iota(Au)\). No homomorphism hypothesis on \(f\) is required.}
+
+\subh{A continuous circle function splits into two parts}
+Let \(g:\sg^d\to\TT\) be one scalar coordinate of \(f(x)_0\). The unit-circle function \(e^{2\pi i g}\) can be uniformly approximated to within \(1/3\) by a trigonometric polynomial in finitely many coordinates, by Stone--Weierstrass. All these coordinates are integer multiples of a common earlier one \(x_{-b}\), \(b\ge0\). That projection is onto \(\TT^d\). Hence the polynomial on the torus is nowhere zero. Normalize it to modulus one. The quotient of the original function by this normalization avoids \(-1\), so it has a continuous real argument.
+
+The normalized function on \(\TT^d\) itself has an integer winding vector \(m\). To see this, lift it to a real phase on \(\R^d\) using the covering map. Translation by a unit vector changes the lift by a continuous integer, hence by a constant. Subtracting \(m\cdot x\) leaves a periodic lift. Combining both real arguments gives
+\[
+                      g(x)=m\cdot x_{-b}+h(x)\pmod1
+\]
+with \(h\) continuous and real. The phase space is connected by page 6.
+
+\subh{Doubling removes the real remainder}
+Now \(g(Sx)=2g(x)\) forces \(h(Sx)-2h(x)=a\) for a fixed integer \(a\). Thus \(h+a\) doubles under \(S\). A bounded continuous function on a compact space with that property is zero. Only the character remains. Taking all rows with a common \(b\) gives (3), since every other coordinate is determined by commuting with \(S\) and \(S^{-1}\). Uniqueness follows on real trajectories from injectivity of \(\iota\). Conversely every matrix in (3) works. \markend
+
+This argument concerns continuous maps of the completed experiment. On the original real line alone, a continuous function satisfying \(f(2u)=2f(u)\) can have a nonconstant periodic dependence on \(\log_2|u|\) in its slope.
+
+\newpage
+\heading{08}{What an experiment cannot distinguish}{THE QUOTIENT ON SEQUENCES OF ARRAYS}
+For a real array \(x_n=(x_{n,b})_{b\in I_n}\) use the following definition. It involves neither a prescribed entry height nor a choice of numerical error exponent.
+
+\panel{\topic{Invisibility}Write \(x\in\nulls(I)\) if for every fixed finite invariant inclusion \(\B\subset R^{(2)}\) from page 4,
+\[
+      \max_{b\in I_n}\ \max_{\lambda\in\Lambda_n(\B)}
+               F(\lambda x_{n,b})\ \longrightarrow\ 0.              \tag{4}
+\]
+Two sequences are identified if their difference is invisible. A linear map on arrays acts on these classes exactly if it sends \(\nulls(I)\) into \(\nulls(J)\).}
+
+We allow arbitrary real representatives. In particular an invisible high multiple may be arbitrarily large. The condition is uniform over the entries and eigenspaces at each power. An expectation weighted by typical frequencies would ask a different question.
+
+\subh{An exact description}
+By pages 5--6, (4) is equivalent to
+\[
+          \max_{b,\ |j|\le cn}\|2^j x_{n,b}\|_\TT\to0
+                     \qquad\text{for each integer }c\ge1.         \tag{5}
+\]
+It follows at once that \(\nulls(I)\) is an additive subgroup. Write \(U_r(\delta)\) for the box of real arrays satisfying \(\|2^j x_b\|_\TT\le\delta\) for all \(b,|j|\le r\). For \(r\ge0\) integral and \(0<\delta<1/3\),
+\[
+      U_r(\delta)=2^r\Z^{I_n}
+              +[-\delta\,2^{-r},\delta\,2^{-r}]^{I_n}.              \tag{6}
+\]
+Indeed the nearest integers at two consecutive steps satisfy \(|k_{j+1}-2k_j|\le3\delta<1\), so they must double. Use the first and last steps to obtain (6). The reverse implication holds term by term [21, p.~5].
+
+\subh{A single tolerance suffices}
+For any fixed \(0<\delta<1/3\), eventual membership in \(U_{cn}(\delta)\) for every \(c\) implies (5). Membership at \((c+1)n\) leaves errors of size at most \(\delta 2^{-n}\) in all the smaller phase tests. This also shows that at exponential dimension one may sum the normalized responses in (5) instead of taking their maximum. Increasing \(c\) by a fixed integer absorbs the exponential count via the quadratic bound on \(F\).
+
+Thus the comparison errors form an additive equivalence. They do not by themselves form a real vector space. Page 10 determines exactly which scalar sequences can multiply them.
+
+\newpage
+\heading{09}{The sharp loss of resolution}{A FINITE MATRIX TEST WITH AN EXACT CONVERSE}
+For a real \(e\times d\) matrix \(A\) put \(\row(A)=\max_i\sum_b|A_{ib}|\). Fix \(0<\delta<1/3\). The input and output boxes in (6) have the appropriate dimensions. Let \(s,L\) be arbitrary nonnegative integers.
+
+\panel{\topic{Finite theorem}The following equivalence holds for every output resolution \(s\),
+\[
+ A U_{s+L}(\delta)\subseteq U_s(\delta)
+ \quad\Longleftrightarrow\quad
+ 2^L A\ \text{integral}\quad\text{and}\quad\row(A)\le 2^L.           \tag{7}
+\]
+If only inputs supported on one coordinate are tested, replace the row sum by \(\max_{i,b}|A_{ib}|\). The least such \(L\) for single-coordinate tests is precisely the ATG height in (1), with infinite loss outside \(\D\).}
+
+\subh{High inputs detect denominators}
+Insert \(x=2^{s+L}m e_b\) for arbitrary \(m\in\Z\). At output step \(-s\), (7) requires \(\|m2^L A_{ib}\|_\TT\le\delta\) for every \(m\). A nonzero circle element has some multiple at distance at least \(1/3\) from zero. Indeed if its distance \(a\) is smaller, take the first positive multiple of \(a\) reaching \(1/3\). It is less than \(2/3\). Thus \(2^L A_{ib}\) is integral.
+
+\subh{Low inputs detect amplification}
+For a row \(i\), take \(x_b=t\,\delta 2^{-s-L}\operatorname{sgn}(A_{ib})\), \(0\le t\le1\). At output step \(s\) the real phase travels continuously from zero to \(\delta 2^{-L}\sum_b|A_{ib}|\). To stay within distance \(\delta\) of an integer it cannot leave the interval \([-\delta,\delta]\). This proves the row bound. Using just one input coordinate gives the entry bound.
+
+Conversely the integral condition sends the large part of (6) into \(2^s\Z^e\). The row bound sends the small part into the output error box. The same argument with one active column proves the last assertion. \markend
+
+\subh{Two finite costs}
+Let \(\loss(A)\) be the least \(L\) in (7). Since a row has \(d\) entries,
+\[
+          h(A)\le\loss(A)\le h(A)+\lceil\log_2 d\rceil.             \tag{8}
+\]
+The difference matters at fixed dimension. It disappears at the level of the linear growth condition when \(d\le \exp(O(n))\).
+
+\newpage
+\heading{10}{An automatic linear bound}{MAPS ON THE QUOTIENT BY INVISIBLE ERRORS}
+Now take a sequence \(A_n\) of arbitrary real matrices. No arithmetic regularity of the entries or consistency of the matrices across powers is assumed.
+
+\panel{\topic{Preserver theorem}For finite nonempty coordinate sets of any sizes,
+\[
+       A\nulls(I)\subseteq\nulls(J)
+       \quad\Longleftrightarrow\quad
+       \loss(A_n)=O(n)\quad\text{eventually}.                     \tag{9}
+\]
+At most exponential input dimension makes the right side equivalent to eventual dyadic entries of linear ATG height. This includes \(1\times1\) maps.}
+
+\subh{Necessity by a single adversarial sequence}
+Fix \(\delta=1/4\). If there is no eventual linear bound, choose a strictly increasing sequence \(n_k\) such that \(\loss(A_{n_k})>k n_k\), allowing infinite losses. Apply (7) with \(s=0\) and \(L=k n_k\). There exists
+\[
+         x_{n_k}\in U_{k n_k}(\delta),\qquad
+                  A_{n_k}x_{n_k}\notin U_0(\delta).
+\]
+Choose zero arrays at all other powers. For each fixed \(c\), eventually \(x_n\in U_{cn}(\delta)\). Page 8 gives \(x\in\nulls(I)\). But at the output even the scale one response exceeds \(1/2\) on this subsequence. Thus the map cannot act on the quotient.
+
+\subh{Sufficiency}
+If \(\loss(A_n)\le Kn\) eventually for a fixed positive integer \(K\), fix any output probe and choose \(c\) with its scales inside \([-cn,cn]\) in exponent coordinates. Invisibility puts the input in \(U_{(c+K)n}(\delta)\) eventually. By (7) the output belongs to \(U_{cn}(\delta)\). The criterion on page 8 applies for every \(c\). Equation (8) now proves the ATG assertion. \markend
+
+\subh{How large is the testing domain?}
+The same necessity proof works if only dyadic inputs are available. The high witnesses are integers. If the row condition fails, choose the parameter \(t\) dyadic in the open interval on which the output phase lies strictly between \(\delta\) and \(1-\delta\). With \(\delta=1/4\) these are dyadic low witnesses.
+
+Requiring (9) tests \emph{all} invisible changes of representative. Merely checking one proposed tensor conversion would allow arbitrarily large entries on directions that this particular input never uses. The universality of well-definedness on a quotient is essential.
+
+\newpage
+\heading{11}{Which errors expose a bad map?}{EXPLICIT WITNESSES AND CLOSURE PROPERTIES}
+The following scalar tests distinguish real magnitude, divisibility and growth. An entry on a subsequence would suffice. Here the witnesses work at every sufficiently large power.
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Coefficient \(a_n\)& Invisible input \(x_n\)& \(a_nx_n\)& Response at scale one\\
+\midrule
+\(1/3\)& \(2^{n^2}\)& \(2^{n^2}/3\)& \(3/4\)\\
+\(2^{-n^2}\)& \(2^{n^2-1}\)& \(1/2\)& \(1\)\\
+\(2^{n^2}\)& \(2^{-n^2-1}\)& \(1/2\)& \(1\)\\
+\(1+2^{-n^2}\)& \(2^{n^2-1}\)& \(2^{n^2-1}+1/2\)& \(1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last coefficient has a modular frequency in absolute value \(\log(1+2^{-n^2})\to0\) when regarded as a rational dilation. Its loss is \(n^2\). A bound on speed in modular time cannot replace the arithmetic tests.
+
+\panel{\topic{Why \(1/3\) matters}The exact rational restriction \(u\mapsto u/3\) at a fixed power need not descend as that same sequence on the quotient. ATG can still simulate a rational restriction to any demanded exponential accuracy on a specified tensor by dyadic rounding. Page 20 gives the distinction precisely.}
+
+\subh{The resulting maps compose}
+When the losses are finite, (7) gives
+\[
+ \begin{aligned}
+ \loss(AB)&\le\loss(A)+\loss(B),\\
+ \loss(A\otimes B)&\le\loss(A)+\loss(B),\\
+ \loss(A+B)&\le1+\max(\loss(A),\loss(B)).
+ \end{aligned}
+\]
+Composition uses successive inclusions of boxes. Tensor products multiply absolute row norms and multiply the bounds on denominators. Addition uses the larger dyadic denominator and adds the row norms. Direct sums take the larger loss. Transposition preserves height and therefore preserves the class in (9) when both dimensions grow at most exponentially.
+
+A row of \(2^n\) ones has height zero and loss \(n\). A row of \(2^{n^2}\) ones has height zero and loss \(n^2\). Thus the dimension hypothesis in passing from (9) to the entrywise ATG bound is genuine. No such hypothesis is needed for (7).
+
+\newpage
+\heading{12}{Making the sites into inclusions}{USE THE COORDINATE ALGEBRAS OF THE TENSOR}
+A label set \(I_i\) defines a finite commutative algebra \(\Dir_i=\C^{I_i}\) with uniform state. The real tensor entries are the self-adjoint part of
+\[
+                 \Dir(I)=\bigotimes_{i=1}^k\Dir_i=\C^{\prod_i I_i}.
+\]
+The canonical basis consists of the atoms of this algebra. No phases of Hilbert space basis vectors are required. The inclusions \(\Dir_i\hookrightarrow\Dir(I)\) insert constants on the other sites, and the state-preserving expectations average over those sites.
+
+\subh{An explicit realization by the arithmetic state}
+Let \(G(t)=\psi(\one_{[0,t]}(K))\) for the depth \(K\) of page 4. Its distribution is continuous and strictly increasing on \([0,\infty)\) because each finite shell has a positive constant finite-coordinate mass and the real measure is \(ds\). Thus \(G(K)\) is uniform on \([0,1]\). Partitioning it into \(d\) equal intervals realizes \(\C^d\) in \(R^\psi\), the centralizer. These are genuine invariant inclusions with state-preserving expectations.
+
+Use one arithmetic copy for each site, and tensor the realizations. Alternatively use mixed-radix digits of the same uniform variable, with an assigned order. Only the abstract product of finite probability spaces is needed. The dimensions and which coordinates belong together come from the specified tensor. The state can realize any such choice.
+
+\panel{\topic{Two copies}In \(\Dir(I)^{\otimes2}\), let \(S_i^I\) exchange coordinate \(i\) between the two arrays of labels and leave every other coordinate in place. Its fixed algebra is an invariant inclusion. The state-preserving conditional expectation onto it is
+\[
+                    E_i^I=\tfrac12(1+S_i^I).                       \tag{10}
+\]
+The swap preserves the product state, has square one and commutes with the modular action. Averaging implements the expectation. The same construction applies to outputs \(J\).}
+
+These inclusions can also be formed on two full copies of the ambient product of factors by exchanging just the corresponding factors. Restriction to the finite coordinate algebras gives (10). We use the finite inclusions on coordinate functions. A tensor restriction itself need not be a positive map of von Neumann algebras.
+
+The label algebras record locality. The periodic inclusion of page 4 measures numbers carried by the labels. They serve distinct purposes.
+
+\newpage
+\heading{13}{A two-copy criterion for locality}{THE EXPECTATIONS DETECT ALL MIXED MINORS}
+Given a real matrix \(T:\R^I\to\R^J\), apply the same map independently to two arrays. Ask whether doing the exchange average before applying the maps gives the same answer as doing it after.
+
+\panel{\topic{Finite locality theorem}For arbitrary positive input and output sizes, including unequal ones,
+\[
+ \begin{aligned}
+  E_i^J\,T^{\otimes2}&=T^{\otimes2}E_i^I \quad\text{for every }i\\
+  &\Longleftrightarrow\quad T=T_1\otimes\cdots\otimes T_k .
+ \end{aligned}                                                     \tag{11}
+\]
+This is an equality of linear maps on the full two-copy coordinate spaces. No inverses, positivity or normalization of \(T\) are required.}
+
+\subh{Proof}
+Subtracting the identity terms in (10) gives \(S_i^JT^{\otimes2}=T^{\otimes2}S_i^I\). Equivalently \(T^{\otimes2}\) is fixed by simultaneously swapping the \(i\)-th input and the \(i\)-th output indices. Combine the two labels at site \(i\) into \(a_i=(j_i,b_i)\), where \(j_i\in J_i,\ b_i\in I_i\). Write \(t(a_1,\ldots,a_k)=T_{j,b}\). The swap equation says
+\[
+       t(a_i,u)t(a'_i,u')=t(a_i,u')t(a'_i,u)
+\]
+for all pairs of remaining labels \(u,u'\). These are precisely the two-by-two minors of the flattening of the coefficient tensor at site \(i\).
+
+If \(T\ne0\), choose a tuple \(a^0\) at which \(t_0=t(a^0)\ne0\). Use the identity above to move one coordinate at a time into this reference tuple. It yields
+\[
+           t(a)=t_0^{\,1-k}\prod_i t(a_i,a^0_{-i}) .
+\]
+Thus \(T\) factors. The converse follows directly by exchanging matching factors in two identical products. Zero has a factorization with one zero factor. \markend
+
+\subh{Why two copies suffice}
+Independent permutations of each site among any number of replicas are generated by transpositions. Equation (11) implies covariance for all those permutations. The uniform average over one transposition already recovers it, since \(S_i=2E_i-1\).
+
+The exchange of \emph{whole} replicas commutes with \(T^{\otimes2}\) for every linear map. It carries no locality information. The separate inclusions in (10) are crucial.
+
+\newpage
+\heading{14}{Recovering factors without a height loss}{PRIMITIVE INTEGER COLUMNS REMOVE THE SCALAR AMBIGUITY}
+The formula on page 13 may divide by an odd integer. We need a stronger factorization over \(\D\) with a simultaneous bound on the local maps.
+
+\panel{\topic{Arithmetic factorization}Suppose a nonzero dyadic matrix \(T\) satisfies (11). It has dyadic factors \(T_i\) with
+\[
+                      h(T_i)\le h(T)\qquad\text{for every }i.       \tag{12}
+\]
+The same assertion holds for \(\loss\) in place of \(h\), allowing a different distribution of the common scalar. Both statements include singular matrices.}
+
+\subh{Step 1. Factor an integral tensor integrally}
+Let \(D\) be the smallest nonnegative integer such that \(B=2^DT\) is integral. Flatten its coefficients at the first site as on page 13. Choose a nonzero column and divide it by the positive gcd of its entries to get a primitive integral vector \(u\). Every column is a scalar multiple of \(u\), and each scalar is integral. Indeed an integer linear combination of the entries of \(u\) is one by B\'ezout's identity. Use this combination on each column.
+
+The remaining coefficient array is integral and still decomposable over the reals, as is seen by fixing a nonzero coordinate of \(u\). Repeat the argument. Reshaping each vector into a local matrix yields \(B=B_1\otimes\cdots\otimes B_k\) with nonzero integral \(B_i\).
+
+\subh{Step 2. Put the denominator on a largest factor}
+Let \(H=h(T)\) and \(m_i=\max |(B_i)_{ab}|\). Then \(D\le H\), each \(m_i\ge1\), and
+\[
+             \prod_i m_i=2^D \max |T_{ab}|\le 2^{D+H}\le2^{2H}.
+\]
+At most one \(m_i\) can exceed \(2^H\). Divide a largest factor by \(2^D\) and keep the others integral. Its entries now have magnitude at most \(2^H\), since the product of all other maxima is at least one. The dyadic denominators also satisfy (12).
+
+For the second assertion take \(H=\loss(T)\), \(m_i=\row(B_i)\), using exact multiplicativity of the absolute row norm under tensor products. The same argument works by (7). \markend
+
+\subh{A limit to reconstruction}
+Even the identity admits the presentation \(2^{n^2}I\otimes2^{-n^2}I\). Its global action is independent of these scalars. Equation (12) recovers controlled representatives. To reject that specific presentation, require descent on each local space as well.
+
+\newpage
+\heading{15}{Locality survives the quotient}{PROOF OF THE RECONSTRUCTION THEOREM}
+A priori a small failure of (11) might disappear in the modular experiments. Dyadic entries of controlled height prevent that possibility.
+
+\panel{\topic{Separation lemma}Let \(M_n\) be dyadic matrices of height \(O(n)\). If \(M_ne_{b_n}\) is invisible for every sequence of input basis vectors \(e_{b_n}\), then \(M_n=0\) for all sufficiently large \(n\).}
+
+Suppose a nonzero entry \(a_n\) occurs at infinitely many powers. At such a power write \(a_n=2^{v_n}u_n\) with \(u_n\) an odd integer. The height bound gives \(-Kn\le v_n\le Kn\) for some fixed integer \(K\). The coordinate of the corresponding output at scale \(j=-1-v_n\) is an odd half-integer modulo one. Its normalized response is exactly one, and all such exponents occur in a single repeated probe, for example \(\B_{K+1}\). Choose the indicated basis vector on the offending subsequence and any basis vector elsewhere. This contradicts (4). \markend
+
+\subh{Recovering the local maps}
+Assume the second condition of page 2. By (9), \(T_n\) has dyadic entries of height \(O(n)\) eventually. The two-copy defect is
+\[
+        M_{i,n}= E_i^{J_n} T_n^{\otimes2}-T_n^{\otimes2}E_i^{I_n}.
+\]
+Its height is \(O(n)\) as well. In fact, after canceling the common identity term each entry is half a difference of two products. Every column sequence is invisible by hypothesis. The separation lemma forces \(M_{i,n}=0\) eventually, simultaneously at all finitely many sites. Equations (11) and (12) produce the controlled local factors.
+
+Conversely any product of \(k\) local maps of linear height has global height at most the sum of those heights, hence linear. Use (8)--(9) and the assumed dimension bound to obtain descent. Equation (11) holds exactly. This proves both directions of the theorem on page 2. \markend
+
+\subh{What the condition means on classes}
+All the maps in the defect act on the quotient once \(T\) does, by page 11. The basis test means agreement on every varying sequence of basis pairs, including pairs of different inputs. It is weaker in form than asking for all arrays. The lemma upgrades it to exact eventual agreement.
+
+The proof uses only the dyadic nature of the defect and a uniform linear bound. It does not require a lower bound on the singular values of \(T_n\).
+
+\newpage
+\heading{16}{One-copy tests miss a shared random bit}{A STATE-PRESERVING MAP WITH THE WRONG CORRELATIONS}
+Let two sites each carry a uniformly distributed bit. Write \(X\) for the bit flip, and consider the map
+\[
+                 T=\tfrac34\,1\otimes1+\tfrac14 X\otimes X .
+\]
+This is an invertible, unital, completely positive, state-preserving map of the commutative coordinate algebra. It commutes with both single-site conditional expectations. It carries each labeled single-site algebra onto itself since \((3I+X)/4\) is invertible. Its powers \(T^{\otimes n}\) have height \(2n\) and preserve all invisible errors.
+
+Yet \(T e_{00}=(3e_{00}+e_{11})/4\) has matrix rank two. Separate local maps preserve simplicity of a simple tensor, up to a zero output. In fact the rank jump is forbidden even asymptotically by the cut rank bound [A, Lemma 5.2].
+
+\subh{Two replicas expose the violation}
+Take \(x=e_{00}\otimes e_{00}\). Compare \(T^{\otimes2}E_1 x\) and \(E_1 T^{\otimes2} x\), respectively. Averaging first leaves the identical inputs fixed. Applying the map first allows independent random bits in the two replicas. A subsequent exchange at the first site moves mass into the two middle rows.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{exchange.pdf}
+\end{center}
+
+\panel{\topic{A signal at every power}For the two replicas of \(T^{\otimes n}\) use two all-zero inputs. At the ordered output pair consisting of all zeros and all ones, the defect is
+\[
+                    -\tfrac12(3/16)^n=-3^n/2^{4n+1}.
+\]
+At exponent \(j=4n\) this is an odd half-turn. The fixed probe \(\B_4\) repeated \(n\) times detects the failure with normalized response one, even as the original discrepancy decays exponentially.}
+
+This example respects the arithmetic state on the label algebra and all one-site averages. It fails precisely the compatibility of independent copies with the named site exchange.
+
+\newpage
+\heading{17}{Why matrix factors do not mark a basis}{AN OBSTRUCTION FROM STATE-PRESERVING SYMMETRIES}
+Another candidate for the sites is to include full matrix factors in a tracial amplification of \(R\), with state \(\psi\otimes\bigotimes_i\tr_{d_i}\). This has a large group of symmetries. Independent unitary conjugations on each finite factor preserve the state, the modular group and all the named factor inclusions.
+
+\subh{Even the coefficient ring can change}
+On a two-dimensional factor conjugate \(e_{11}\) by
+\[
+                U=\frac15\begin{pmatrix}3&-4\\4&3\end{pmatrix}.
+\]
+The result is \(\frac1{25}\left(\begin{smallmatrix}9&12\\12&16\end{smallmatrix}\right)\), outside the dyadic lattice. This symmetry is real and rational. Its tensor powers act coherently on repeated copies. A functorial selection of the literal dyadic matrices on these Hilbert coordinates would have to be invariant under this symmetry. It cannot be.
+
+\subh{A loss of height even with dyadic rotations}
+At a fixed power there are also dyadic orthogonal changes with arbitrarily large cost. In dimension nine take \(v,w\) to be the indicators of the first eight and last eight coordinates. Their overlap is seven. Write
+\[
+ H_v=I-vv^\mathsf{T}/4,\qquad H_w=I-ww^\mathsf{T}/4,\qquad
+ U_m=(H_vH_w)^m.
+\]
+Both \(H\)'s are orthogonal reflections. The integral matrix \(2^{4m}U_m\) reduces modulo two to \((vw^\mathsf{T})^m=vw^\mathsf{T}\), since \(v^\mathsf{T}w=7\). In particular its \((2,2)\) entry is odd. Conjugating \(e_{22}\) by \(U_m\) gives an orthogonal projection with \((2,2)\) denominator exactly \(2^{8m}\). Its entries have magnitude at most one.
+
+\panel{\topic{Scope}Using \(m=n^2\) independently at each level preserves the state and the unframed matrix inclusions level by level while changing a height-zero sequence to height \(8n^2\). These changes need not respect a fixed tower of tensor frames. A coherent power of a single dyadic unitary would have only linear height.}
+
+The finite commutative label algebras of page 12 avoid the first ambiguity. Their intrinsic vectors are the minimal projections, which any algebra isomorphism can only permute. This is why the choice of what is included at a site matters. It is also why this symmetry argument does not contradict the recovery theorem for labeled arrays.
+
+\newpage
+\heading{18}{What if we use the full modular spectrum?}{THE PERIODIC CHOICE HAS MATHEMATICAL CONTENT}
+Page 4 selects a periodic subalgebra intrinsically from the state. One can also use every finite-dimensional invariant inclusion in \(R\) itself, with exactly the same repetition rule. Write \(\nulls_{\rm all}\) for the resulting invisible sequences. More tests make \(\nulls_{\rm all}\subseteq\nulls\).
+
+\subh{Every finite list of rational scales occurs}
+All modular eigenvalues in a finite invariant inclusion in \(R\) are positive rational by the Fourier expansion on page 3. Conversely, any finite list of positive rational numbers occurs among the spectral labels of a single finite invariant algebra. It suffices to treat \(q>1\) since eigenvalues occur in inverse pairs.
+
+For each label choose a small real interval \(J_q\subset(1/(2q),1/q)\) with \(J_q,qJ_q\) disjoint, and arrange all these intervals to be mutually disjoint. First choose the finitely many centers avoiding all previously chosen points and their appropriate preimages, then shrink the intervals. On \(J_q\) restrict the finite coordinate to multiples of a common integer divisible by the denominator of \(q\) and by all shell requirements there. The source has positive measure and its target lies in the first shell. The restricted arrow and its adjoint give a two-by-two block. Take the direct sum of the blocks and add the scalar complement.
+
+\panel{\topic{An alternative quotient}Multiplication by \(1/3\) preserves \(\nulls_{\rm all}\). For a fixed probe with spectrum \(L\), choose one containing \(L\cup (L/3)\). Every product of \(n\) labels from \(L\), divided by three, occurs among the products for the new probe by changing just one factor. Thus the tests on \(x_n/3\) follow from the tests on \(x_n\). The same proof works for any fixed rational multiplier.}
+
+In particular \(2^{n^2}\) is invisible to the periodic tests but visible to the full ones by the fixed label \(1/3\) and \(n-1\) identity factors. Its response is \(3/4\). The two quotients genuinely differ. This compares permitted \emph{literal maps}. It does not by itself separate the conversion preorders after changing approximants.
+
+\subh{What singles out the slope?}
+Taking \(n\) copies of a fixed probe is the ordinary tensor power of the experiment at the power of the tensor being compared. Replacing \(n\) by an integer function \(b(n)\to\infty\) in that experiment would change the intrinsic loss bound in (9) to \(O(b(n))\), by the identical proof. For example \(b(n)=n^2\) admits \(2^{n^2}\) as a multiplier. The power parameter and how it counts resources are part of the comparison problem.
+
+\newpage
+\heading{19}{Reassembling the ATG comparison}{ONE SEQUENCE OF MAPS PER REQUESTED ACCURACY}
+Take integral demand \(X\) and supply \(Y\) on the same labeled sites. At power \(n\) and copy count \(m_n\), use the full input label space with local sites \(\{1,\ldots,m_n\}\times I_i^n\), where \(I_i\) labels a supply leg. Put
+\[
+          Y[n,m_n]=D_{m_n}\otimes Y^{\otimes n}
+\]
+on that space, with \(D_m=\sum_{b=1}^m e_b^{\otimes k}\). This is the direct sum of \(m_n\) copies. Test the map on the full coordinate spaces, including off-diagonal copy labels, even though \(Y[n,m_n]\) itself uses only the diagonal.
+
+\panel{\topic{Comparison by inclusions}For every fixed finite invariant \(\B\subset R^{(2)}\) and every \(\eta>0\), ask for a sequence of global maps \(T_n\) satisfying condition 2 of page 2 with \(1\le m_n\le 2^{\eta n}\) eventually, such that for \(d_n=X^{\otimes n}-T_nY[n,m_n]\),
+\[
+         \max_{b,\ \lambda\in\Lambda_n(\B)}F(\lambda d_{n,b})\to0. \tag{13}
+\]
+This criterion is equivalent to \(X\pr Y\) in [A, Definition 5.1]. The maps, copy counts and resulting height constants may depend on \(\B,\eta\).}
+
+\subh{Proof}
+The ATG definition demands, for every integer \(c\ge1\) and every \(\eta>0\), local maps of height \(O(n)\) at all large powers with the indicated copy budget and entrywise errors in
+\[
+                     2^{cn}\Z+[-2^{-cn},2^{-cn}] .
+\]
+Given \(\B\), take its maximal absolute exponent \(r\) and request \(c=r+1\). The high term gives integral phases at every tested step. The low term contributes at most \(\pi^2 2^{-2n}\) per response. Condition 2 holds by the reconstruction theorem, since the dimensions are at most exponential.
+
+Conversely choose \(\B_c\) from page 5. By (13) and (2), eventually all the phases in (5) for this \(c\) have distance at most \(1/4\) to an integer. Equation (6) then gives both ATG errors. Pages 10 and 13--15 supply the required local maps and linear heights. Finitely many exceptional powers do not matter. \markend
+
+The result recovers the map class and error test for the original comparison. The separate budget of subexponentially many copies remains part of that question. Its price is the conditional relative entropy \(\log m_n\) in [21, p.~3].
+
+\newpage
+\heading{20}{A tempting stronger statement fails}{THE ORDER OF THE QUANTIFIERS IS ESSENTIAL}
+There are two appearances of experimental accuracy on page 19. For a map to descend, every invisible perturbation of any input must remain invisible. For a conversion, the output need only meet the accuracy currently requested.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Correct conversion test & For each probe, choose a sequence of admissible maps.\\
+Stronger test & Choose one sequence that works for every probe.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{The stronger test would force eventual exactness}
+Suppose a single admissible sequence with at most exponentially many copies served every fixed probe for integral \(X,Y\). Then \(d_n\) in (13) would belong to \(\nulls\). All its entries would have dyadic height \(O(n)\). Indeed, the supply coordinates are exponentially bounded integers, there are at most exponentially many summands per output, and the map entries share a power-of-two denominator of linear exponent. Apply the separation lemma of page 15 to the single column \(d_n\). We would get \(d_n=0\) eventually.
+
+\panel{\topic{One scalar already separates the tests}Use one-dimensional sites and compare \(X=1\) with \(Y=3\). Every output of a dyadic restriction of any number of copies of \(3^n\) belongs to \(3^n\D\). It can never be one. Nevertheless \(1\pr 3\), even using just one copy.}
+
+For the requested exponent \(c\) take \(L=(c+3)n\) and put on one site the dyadic coefficient
+\[
+       a_{n,c}=2^{-L}\operatorname{round}(2^L/3^n).
+\]
+Use identity coefficients on all other sites. The height is at most \(L\) and
+\[
+       |1-3^na_{n,c}|\le \tfrac12 3^n2^{-L}
+                      =\tfrac12(3/8)^n 2^{-cn}.
+\]
+Hence the desired tests pass. The slope of the height bound may increase with the requested accuracy. This is exactly the flexibility allowed by the ATG definition.
+
+\subh{Rational changes of basis}
+The same rounding principle works for tensor powers of a fixed rational restriction. The entries, number of products and intermediate magnitudes are at most exponential. Telescoping over the fixed number of sites bounds the effect of rounding to \(Kn\) fractional bits by \(2^{O(n)-Kn}\). Thus the absence of a literal \(1/3\) multiplier in (9) is fully consistent with rational restriction in the comparison.
+
+\newpage
+\heading{21}{How much is intrinsic?}{A DISTINCT ROLE FOR EACH PART OF THE GEOMETRY}
+\subh{What follows from the state}
+The trace density and modular eigenoperators determine the first full dilation in this window. The resulting periodic subalgebra has finite invariant inclusions of exactly the needed spectral sizes. Their ordinary tensor powers supply linear windows in the exponent. The state also realizes every required finite set of labels by equal-mass projections.
+
+\subh{What follows from asking for a well-defined map}
+Once entries are represented by the clock experiments, maps on their indistinguishability classes must preserve (4). Among arbitrary real linear matrices this is precisely the dyadic linear-height condition. There is no independent height axiom at this step. On the compact phase space one may also recover linearity by asking for continuous maps respecting the scale shift.
+
+The labels at each site determine the partial exchanges. The two-copy expectations are then canonical. If the morphisms are required to respect these inclusions through their expectations, tensor factorization is a theorem. It is enough even to ask for agreement on basis pairs in the quotient.
+
+\panel{\topic{Answer to the intrinsic question}There is an exact reconstruction relative to a specified family of experiments and the labeled two-copy inclusions. The bare state and modular invariance do not force this entire choice. The shared random flip is an explicit counterexample to the sufficiency of the one-copy conditions. The symmetry on page 17 prevents a basis-sensitive reconstruction from unmarked matrix factors.}
+
+\subh{One useful reformulation for further work}
+Take all finite replicas of each labeled site. On the coordinate algebra of those replicas, include the fixed algebras for independent permutations at each site. They are state-preserving inclusions with canonical expectations. If an action is repeated independently on the replicas, its compatibility with the expectations for transpositions is equivalent to product locality by page 13. Compatibility then extends to every subgroup average. There is no need to choose preferred permutations or to assume a decomposition in advance.
+
+This reduces the unresolved point to a precise question. Can a physical or categorical interpretation of the arithmetic state identify the relevant morphisms with maps of this whole diagram, including the choice of periodic probes? Requiring only state preservation would exclude many signed restrictions. Allowing all state-preserving channels on one copy would include the example on page 16.
+
+The construction leaves the Dirac operator unchanged. It does not imply a new energy calibration, a minimal ground multiplicity or a privileged choice of winding table.
+
+\newpage
+\heading{22}{Checks and references}{REPRODUCING THE FINITE TESTS}
+Open \texttt{inclusions.html} locally to change a matrix, inspect a failed finite containment and compare the two orders of the exchange experiment. The Python calculator and checks use only the standard library. From the \texttt{inclusions} directory run
+{\small\begin{verbatim}
+python3 inclusions.py matrix "1,1,1,1" --loss 1
+python3 inclusions.py matrix "3/8,1/2|0,1/3" --loss 4
+python3 inclusions.py exchange 1/4 --power 5
+python3 inclusions.py factor "2,0,1,0|0,2,0,1" --in-dims 2,2 --out-dims 1,2
+python3 inclusions.py round 5 2
+python3 check_inclusions.py
+\end{verbatim}}
+The matrix syntax uses commas between entries and a vertical bar between rows. Dimensions follow the site order, with the last coordinate varying fastest. The calculator uses rational arithmetic for phase reductions, factorization, height and witnesses. Trigonometric response values are numerical. A failed box inclusion comes with an explicit input and output phase.
+
+\subh{Scope of verification}
+The checks exercise finite modular spectra, high and low witnesses, repeated site swaps, arithmetic factorizations, a nonlocal channel and the height obstruction from dyadic orthogonal changes. They also compare the clock to [21]. Finite tests do not prove the universal assertions about all sequences. The proofs are on pages 3--20.
+
+\subh{Sources and dependencies}
+{\small
+\textbf{[A]} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}}, December 2026 research preprint linked in the supplied ATG manuscript. See \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L925-L1064}{Definition 5.1 and Lemma 5.2} for the dyadic comparison, rational restriction and cut ranks. The reconstruction uses the definition directly. The rank remark on page 16 invokes the lemma.
+
+\textbf{[T]} M. Takesaki, \emph{Conditional expectations in von Neumann algebras}, J. Funct. Anal. 9 (1972), 306--321, and \emph{Theory of Operator Algebras II}, Springer, 2003. We use the modular criterion for a state-preserving expectation and the standard implementation of the modular group. The recurrence argument is given on page 3.
+
+\textbf{[19--20]} The Haar factor and window are constructed in \texttt{modular/atg-modular.pdf}, pp.~4--9. The trace, arithmetic state and modular eigenoperators are described in \texttt{measured/atg-measured.pdf}, pp.~2--5.
+
+\textbf{[21]} \texttt{entropy/atg-entropy.pdf}, pp.~3--9 and 24, for the conditional copy price, the modular perturbation, consecutive scales and the first full dilation. The new preserver argument and the two-copy criterion above do not depend on the spectral rate formula of that note.
+}
+\end{document}

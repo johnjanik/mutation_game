@@ -1,0 +1,611 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={A self-dual operator with an index away from zero},pdfsubject={Real reflection, local compactness and the ATG distance on adele classes}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}REAL REFLECTION \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Self-duality over \(\mathbb Q\)}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.08}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathrm F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\Qx}{\mathbb Q^\times}
+\newcommand{\Kx}{K^\times}
+\newcommand{\B}{\mathcal B}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Zhat}{\widehat{\Z}}
+\newcommand{\Gr}{\Gamma}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Aunit}{\mathbb A^\times}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\La}{\Lambda}
+\newcommand{\Aoff}{\A_f\setminus\{0_f\}}
+\newcommand{\g}{\mathrm g}
+\newcommand{\Bp}{B_+}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\ch}{\chi}
+\newcommand{\uC}{u_C}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ess}{\operatorname{ess}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Dop}{D_{\rm pos}}
+\newcommand{\Dp}{D_{\rm a}}
+\newcommand{\FT}{\mathcal F}
+\newcommand{\idp}{\mathbf{1}}
+\heading{01}{An index away from zero}{REAL REFLECTION AND FOURIER SELF-DUALITY}
+Can a Dirac operator on ad\`ele classes reverse orientation under reflection of the real coordinate, commute with additive Fourier duality and still measure the ATG distance? The previous index came entirely from the fixed point \(0\). Here a test supported on the units at 3 detects a different class.
+
+\panel{\topic{Existence result}On \(\B=C_0(\A_\Q)\rtimes_r\Q^\times\) we construct a faithful, locally compact odd spectral triple with a real-place reflection \(\cR\) and a stabilized additive Fourier transform \(\cJ\) satisfying
+\[
+ \cR D\cR^*=-D,\qquad \cJ D\cJ^*=D,\qquad
+ \cJ^2=\Pi(U_{-1}),\qquad
+ \cJ\Pi(U_q)\cJ^*=\Pi(U_{q^{-1}}).
+\]
+For the canonical point states \(\omega_x\) and the explicit winding \(u_C\) of page 2,
+\[
+   d_D(\omega_x,\omega_y)=d_{\rm ATG}(x,y),\qquad
+                     \langle [u_C],[D]\rangle=4 .
+\]
+The test unitary equals the identity near the fixed ad\`ele. The index remains nonzero on the ideal obtained by removing that point.}
+
+\subh{Three versions, with different strengths}
+Each row has real reflection reversing the operator and the same point distances. The middle column asks for equality of commutator norm and ATG Lipschitz constant on \emph{every} compactly supported Lipschitz function.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}
+\toprule
+\textbf{Construction} & \textbf{Fourier fixed} & \textbf{Full equality} & \textbf{Resolvent} & \textbf{Index}\\
+\midrule
+Combined, pp.~9--14 & Yes & No & Local & \(4\)\\
+Full Lipschitz, p.~14 & No & Yes & Local & \(4\)\\
+Geometric, pp.~12--13 & Yes & Yes & Compact & \(0\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Here local compactness means \(\Pi(a)(1+D^2)^{-1/2}\) is compact for every \(a\in\B\), the usual nonunital condition. Pages 15--17 explain why two stronger combinations force all integer odd pairings from the punctured space to vanish.
+
+\topic{Scope}This is an existence argument using \(K\)-theory, absorption and choices of approximations. It gives a formula for assembling the operator from a Fredholm representative. It does not single out a canonical spectrum. The integer four counts the copies in a symmetry construction. No minimality is claimed.
+
+\newpage
+\heading{02}{A winding supported over 3}{METRIC AND TEST CLASS}
+Write \(\A=\R\times\A_f\), \(\Zhat=\prod_p\Z_p\), \(\Gr=\Q^\times\), \(\La=\Q_{>0}^\times\), with discrete acting groups. We use \(U_q f U_q^*(x)=f(q^{-1}x)\) and \(E(\sum f_qU_q)=f_1\). The reflection \(\tau(t,y)=(-t,y)\) fixes \(U_q\) and acts by pullback on functions. It differs from rational multiplication by \(-1\), which changes both signs.
+
+\subh{What it means to preserve the distance}
+Use the reversible cost of [1]. Put \(H(x)=\sum_v\log\max(1,|x_v|_v)\), \(L(u)=\max(H(u),H(u^{-1}))\) for id\`eles, and \(W=(-1,1)\times\Zhat\). For \(z\ne0\) define
+\[
+\begin{aligned}
+ k(z)&=\inf_{u\in\A^\times,\ uz\notin W} L(u)
+   =\min\left\{[-\log|z_\infty|]_+,\inf_p[1+\ord_p z_p]_+\log p\right\},\\
+ d(x,y)&=\frac1{1+k(x-y)},\qquad k(0)=\infty .
+\end{aligned}
+\]
+Zero coordinates contribute infinity. The last formula for \(k\) follows by moving one coordinate at a time. The metric induces the ad\`ele topology. It has diameter one and compact closed balls of radii below one. It obeys \(|k(uz)-k(z)|\le L(u)\), so each rational dilation is Lipschitz. We use \(\cA=\Lip_c(\A,d)\rtimes_{\rm alg}\Gr\).
+
+For the states \(\omega_x=\delta_x\circ E\), the spectral distance is the supremum of \(|Ea(x)-Ea(y)|\) over self-adjoint \(a\in\cA\) with \(\|[D,\Pi(a)]\|\le1\). It suffices to have \(\Lip_d(Ea)\le\|[D,\Pi(a)]\|\) and to admit the cones
+\[
+             f_{x,s}(w)=[s-d(x,w)]_+,\qquad 0<s<1,
+\]
+with cost at most one. Indeed these give \(\min(s,d(x,y))\). Each support lies in \(x+K_0\), with \(K_0=[-1,1]\times\Zhat\).
+
+\panel{\topic{A concrete test}Take \(C=(1+3\Z_3)\times\prod_{\ell\ne3}\Z_\ell\subset\A_f\). Set \(\theta(t)=\max(0,\min(1,(t+1)/2))\) and
+\[
+     u_C(t,y)=1+\one_C(y)\big(e^{2\pi i\theta(t)}-1\big).
+\]
+This unitary winds once as \(t\) runs from \(-1\) to \(1\) over \(C\). The support of \(u_C-1\) lies in \([-1,1]\times C\). Thus \(u_C\) belongs to the unitization of \(I=C_0(\A\setminus\{0\})\rtimes_r\Gr\), and \(\tau(u_C)=u_C^*\).}
+
+\subh{Why this test separates the two constructions}
+The old prime representation acted on every base function by \(f(0)\), so \(u_C\) became the identity. In the new model, real reflection reverses the direction of the loop \emph{and} the orientation of the operator. Those signs are consistent with a nonzero pairing. The first task is to prove that the loop still represents a nonzero class after adjoining the rational dilations.
+
+\newpage
+\heading{03}{A free module of finite tests}{WHERE THE CLASS COMES FROM}
+First allow only positive rational dilations, writing \(\Bp=C_0(\A)\rtimes_r\La\). By suspension and the compact open basis of \(\A_f\),
+\[
+ K_0(C_0(\A))=0,\qquad K_1(C_0(\A))=M=C_c(\A_f,\Z).
+\]
+The class of \(u_C\) corresponds to \(\one_C\), fixing the suspension convention. Positive real scaling preserves orientation. Thus \(\La\) acts on \(M\) by scaling finite sets.
+
+\subh{Local balls and angular functions}
+For a prime \(p\), put \(M_p=C_c(\Q_p,\Z)\) and let \(R_p\) be the span of \(b_{p,n}=\one_{p^n\Z_p}\), \(n\in\Z\). These balls form a free basis of \(R_p\), by differences of consecutive values on shells. With \(A_p=C(\Z_p^\times,\Z)/\Z\), restriction to shells gives
+\[
+           0\longrightarrow R_p\longrightarrow M_p
+                \longrightarrow\bigoplus_{n\in\Z} A_p\longrightarrow0.
+\]
+The map takes \(f\) to the classes of \(v\mapsto f(p^nv)\). Only finitely many are nonconstant by compact support and constancy near zero. Arbitrary such classes lift on individual shells. A radial function is a finite sum of balls by telescoping.
+
+The group \(A_p\) is free abelian. Identify it with functions vanishing at \(-1\) by subtracting that value. At each finite residue level these are free groups, and refinement splits by selecting one subcell per cell, retaining \(-1\) in its cell. The successive complements are free. At \(p=3\) we can therefore start a basis with \(\one_{1+3\Z_3}\) on the unit shell.
+
+\subh{Independence under all rational dilations}
+Choose such a basis at every prime. Form elementary products by taking one lifted basis function on the unit shell at each prime of a finite set \(S\), and \(\one_{\Z_p}\) elsewhere. Include \(S=\varnothing\). We claim that all positive rational translates of these products form a \(\Z\)-basis of \(M\).
+
+Filter by the number of nonradial factors, using the restricted tensor product with reference \(\one_{\Z_p}\). This tensor description follows from compact open rectangles. For fixed \(S\) in the associated graded, use shell classes at \(p\in S\) and balls elsewhere. Each tuple of levels with finite support is reached by exactly one positive rational \(q=\prod_p p^{n_p}\). The remaining local unit factors of \(q\) act by automorphisms of \(A_p\), so the translated basis remains a basis at that tuple. The graded basis lifts to a basis by induction on the finite degree of each relation or element.\markend
+
+\panel{\topic{Consequence}The elementary products freely generate \(M\) over \(\Z[\La]\). One of these generators is precisely \(\one_C\).}
+
+\newpage
+\heading{04}{From a winding to a Fredholm phase}{POSITIVE RATIONAL DILATIONS}
+Adjoin the generators of \(\La\) one prime at a time. In the Pimsner--Voiculescu exact sequence [3], \(1-p_*\) has zero kernel on a free module over the remaining Laurent variables. Its cokernel is obtained by setting the \(p\)-variable to one, again free over the remaining variables. Naturality retains their actions. Starting on page 3 and passing to the increasing union gives
+\[
+        K_0(\Bp)=0,\qquad K_1(\Bp)=M_\La
+                  =M/\langle q f-f:q\in\La,\ f\in M\rangle .
+\]
+Here \(q f\) denotes the translated function. In particular base unitaries generate \(K_1(\Bp)\). Let \(h\) extract the integer coefficient of \(\one_C\) in the coinvariant basis. Since
+\[
+     \one_C+\one_{-C}=\one_{\Zhat}-\one_{3\Zhat},
+       \qquad h([u_C])=1,\qquad h([u_{-C}])=-1 ,
+\]
+real orientation and the finite sign will reinforce each other.
+
+\subh{A normalized representative on a prescribed space}
+The bootstrap class contains \(\Bp\) and its unitization by the same successive crossings by \(\Z\) and countable inductive limits. The universal coefficient theorem [4] realizes \(h\) by an odd Fredholm module. We use the convention that the index is the index of compression to the nonnegative spectral subspace. We give details of the choice of representation because the Fourier construction needs actual Haar space.
+
+On \(\cH_0=L^2(\A)\otimes\ell^2(\La)\otimes\ell^2(\mathbb N)\) let
+\[
+ (\rho(f)v)_r(x)=f(x)v_r(x),\qquad
+ (V_qv)_r(x)=v_{q^{-1}r}(q^{-1}x),\quad q>0.
+\]
+The product formula gives unitarity. The coordinates \(x=rs\) give the regular representation. It is faithful, and infinite amplification makes the unital extension ample, meaning no nonzero algebra element acts compactly.
+
+Apply the theorem to the unitization, which has the same \(K_1\). Use a unital Fredholm representative with self-adjoint phase squaring to one, by compact correction on its essential subspace. Add the degenerate module \((\rho,1)\). Voiculescu absorption [5] identifies the summed representation with \(\rho\) modulo compacts. Replacing it by \(\rho\) preserves compressed indices, since the compressed unitaries change by compact operators.
+
+\panel{We now have a self-adjoint unitary \(G\) on \(\cH_0\) with \([G,\rho(a)]\) compact for every \(a\in\Bp\). Its pairing on \(u_C,u_{-C}\) is \(+1,-1\), respectively. This use of existence theorems is the main nonconstructive step.}
+
+\newpage
+\heading{05}{How the pieces fit together}{PLAN OF THE OPERATOR}
+Write \(M_f\) for position multiplication and \(\widehat M_f=\FT M_f\FT^*\) for the corresponding momentum operator. We take the self-dual Haar measure and standard character on \(\A\) trivial on \(\Q\), with real factor \(e^{-2\pi i t}\). Then \(\FT^2\) is simultaneous sign reversal. We first build an operator on a larger copy of the space on page 4.
+
+\subh{Two different requirements on commutators}
+Fix a compact window \(K\supseteq K_0\). Let
+\[
+ \begin{aligned}
+ \cL&=\{f:\A\to\C:\|f\|_\infty\le1,\ \Lip_d(f)\le1\},\\
+ \cL_K&=\{f\in\cL:\supp f\subset a+K\ \text{for some }a\in\A\}.
+ \end{aligned}
+\]
+We may take \(K=K_0\). The location of the support in \(\cL_K\) is unrestricted. The cone tests of page 2 all belong to this family. So does the normalization by \(\Lip_d(f)\) of any nonzero Lipschitz function supported in such a window, since \(d\le1\).
+
+\panel{\topic{Target for the index part}We seek a self-adjoint \(\Dp\) with locally compact resolvent for both position and momentum functions and with
+\[
+  \sup_{f\in\cL}\|[\Dp,M_f]\|<\infty,\qquad
+  \sup_{f\in\cL_K}\|[\Dp,\widehat M_f]\|<\infty .
+\]
+Every compactly supported Lipschitz function must have bounded commutator on both sides. The two position indices should be \(1,-1\), while both momentum indices should vanish.}
+
+\subh{Three steps}
+\topic{Local growth, pp.~6--8}Turn \(G\) into \(\Dop=GT\). Let \(T\) grow arbitrarily slowly on each compact set. Its growth can also be adjusted to accommodate countably many compact errors specified in advance.
+
+\topic{Dispersion in momentum, pp.~9--10}Insert \(\cH_0\) isometrically into a larger Haar representation by \(V\). Spread each successive finite-dimensional piece across many widely separated frequencies. This makes \(\widehat M_f V\) a norm-precompact family of compact operators as the window moves. We choose \(V\) before finalizing \(T\).
+
+\topic{Symmetries and distance, pp.~11--14}Use a finite orbit under Fourier transformation and real reflection. Reverse the sign of the operator on the reflected copies. Finally add a metric operator that bounds \(\Lip_d(Ea)\) from below and whose cost on the cone tests is at most one. Scaling the index part down preserves its phase.
+
+\newpage
+\heading{06}{Uniform finite-rank approximations}{AN ANALYTIC LEMMA}
+We need a simultaneous estimate for uncountably many functions. Compactness in the strong-star topology means compactness for pointwise convergence on Hilbert space vectors of operators and their adjoints. On bounded subsets of operators on a separable Hilbert space this topology is metrizable.
+
+\panel{\topic{Lemma}Let \(\cX\) be bounded and strong-star compact on a separable Hilbert space, and let \(\cV\) be a norm-compact family of compact operators into that space. For every \(\varepsilon>0\) there is a positive finite-rank contraction \(u\) such that
+\[
+       \sup_{X\in\cX}\|[u,X]\|<\varepsilon,\qquad
+       \sup_{Z\in\cV}\|(1-u)Z\|<\varepsilon.
+\]
+We may require \(u=1\) on any prescribed finite-dimensional subspace. Finite unions of these families are allowed.}
+
+Choose increasing finite-rank projections \(P_m\to1\) strongly, starting with that subspace. The second estimate holds on a tail by compactness and a finite net. Each map \(X\mapsto[P_m,X]\) is norm continuous from \(\cX\) into the compact operators \(\cK\), by finite rank and strong-star convergence. These maps are uniformly bounded.
+
+They converge weakly to zero in \(C(\cX,\cK)\). At each \(X\), bounded strong convergence to zero gives weak convergence against the trace class. For clarity, a continuous functional on this function space is integration against a finite variation \(\cK^*\)-valued measure. Here \(\cK^*\) is the trace class, a separable dual, and has the Radon--Nikodym property [6]. Use its integrable density relative to the variation measure and dominated convergence. The norm-closed convex hull of every tail therefore contains zero. A convex combination of the \(P_m\) gives \(u\).\markend
+
+\subh{Applications to the ad\`eles}
+The family \(\cL\) is compact for uniform convergence on compact sets by Arzel\`a--Ascoli and a diagonal exhaustion. Multiplication is strong-star continuous for this convergence, by boundedness and truncation of vectors in position. The same holds after a fixed Fourier conjugation or compression. The lemma applies to the union of these families and any finite list of additional operators.
+
+We will also use that a bounded strong-star compact family times a norm-compact family of compact operators gives a norm-compact family of products, in either order. Indeed multiplication is jointly norm continuous here by finite-rank approximation of the compact factor. This permits uniform control even though \(\cL\) itself has no finite net in the uniform norm.
+
+\newpage
+\heading{07}{Cutoffs with local compactness}{BUILDING THE POSITIVE WEIGHT}
+Take compactly supported Lipschitz cutoffs \(\eta_m=1\) on increasing compact sets exhausting \(\A\) in their interiors. List \(X=\rho(\eta_m U_q)\), \(q\in\La\), and their adjoints in a sequence. Fix also any countable list of norm-precompact families \(\cV_j\) of compact operators into \(\cH_0\), including rank-one tests for a dense sequence of vectors. Write \(\cX_n\) for all \(M_f,\ f\in\cL\), together with the first \(n\) listed operators.
+
+\panel{For each \(n\) there is a positive contraction \(e_n\) commuting with \(G\), locally compact in the sense that \(M_f e_n\) is compact for \(f\in C_0(\A)\), such that for \(X\in\cX_n\), \(Z\in\bigcup_{j\le n}\cV_j\),
+\[
+   \|[e_n,X]\|,\qquad \|(1-e_n)[G,X]\|,\qquad
+          \|(1-e_n)Z\| \ \le\ 2^{-n}.
+\]
+We include each adjoint test together with the original shift.}
+
+\subh{Proof by a locally finite partition}
+Take real compactly supported continuous multipliers \(\phi_i\) with \(\sum_i\phi_i^2=1\) locally finitely. Set \(e=\sum_i\phi_i u_i\phi_i\) strongly, where each \(u_i\) is a positive finite-rank contraction. This gives \(0\le e\le1\), and multiplication by a compactly supported function on the left gives finite rank. The key local error family is
+\[
+   \phi_i[G,M_f]=[G,\phi_i M_f]-[G,\phi_i]M_f,\qquad f\in\cL.
+\]
+It is norm-precompact in \(\cK\). The first term uses compact support and equicontinuity, and the second uses page 6. The same holds for the finitely many \(\phi_i[G,X]\) with cutoffs, by pseudolocality of \(G\).
+
+Write \(1-e=\sum_i\phi_i(1-u_i)\phi_i\). By page 6 choose errors smaller than \(\delta 2^{-i}\) for each of the following requirements. Approximate the identity on the families \(\phi_i[G,X]\), \(\phi_i Z\) and the compact \([G,\phi_i]\) and its adjoint. Make \(u_i\) quasi-central for \(G\) and \(\cX_n\), meaning its commutators have the same small bound. Expanding \([G,1-e]\) gives three terms per \(i\), two controlled by \([G,\phi_i]\) and the third by \([G,u_i]\). Hence \(\|[G,e]\|\le3\delta\). The errors with \(1-e\) sum to at most \(\delta\) each, as does \(\|[e,M_f]\|\).
+
+For the finite list of shifts, use a common \(u_i=u\) on the finitely many cells meeting any input or output support. Also make its commutators with those \(\phi_i\) small. Then \(eX\) differs from \(uX\) by at most \(\delta\), and \(Xe\) from \(Xu\) by at most \(\delta\), by moving \(u\) through the adjacent \(\phi_i\). All these are finite extra conditions on the common \(u\).
+
+\newpage
+\heading{08}{A locally compact Dirac operator}{DOMAINS AND CONTROL OF ERRORS}
+Finish page 7 by replacing \(e\) with \((e+GeG)/2\). This commutes with \(G\), changes \(e\) by at most \(3\delta/2\), and preserves local compactness since \([G,M_f]\) is compact for \(f\in C_0(\A)\). Taking \(\delta\) small relative to the finite stage bounds proves the estimates.\markend
+
+\subh{A closed form and its commutators}
+Let \(T\ge1\) be given by the closed increasing form limit of
+\[
+          T_N=1+\sum_{n=1}^N(1-e_n),\qquad \Dop=GT .
+\]
+The form domain is dense by the rank-one tests. The form is \(G\)-invariant, hence \(G\) commutes with \(T\) and \(\Dop\) is self-adjoint with sign \(G\). For \(X\) in the preceding families the commutators \([T_N,X]\) converge in norm, uniformly for \(M_f,\ f\in\cL\).
+
+Here are the domain details. With \(c_X=\sup_N\|[T_N,X]\|\), the resolvent integral for \(T_N^{1/2}\) gives
+\[
+ \|[T_N^{1/2},X]\|\le \frac{c_X}{\pi}\int_0^\infty
+                       \frac{t^{1/2}\,dt}{(1+t)^2}=\tfrac12 c_X .
+\]
+Thus \(X,X^*\) preserve the limit form domain. For \(v\in\Dom T\) and \(u\) in the form domain the limit form obeys
+\[
+ Q(u,Xv)=\langle X^*u,Tv\rangle+\langle u,\lim_N[T_N,X]v\rangle .
+\]
+This proves operator-domain invariance by the definition of the associated operator. If \(Z\) is one of the prescribed compact families or \([G,X]\), \(T_N Z\) converges in norm uniformly on that family. Testing against form vectors gives \(\ran Z\subset\Dom T\) and \(TZ=\lim T_N Z\), compact when each \(Z\) is compact. The adjoint bounds now give \([\Dop,X]=G[T,X]+[G,X]T\) bounded, uniformly on \(\cL\).
+
+\subh{Why the resolvent is locally compact}
+For \(\bar e_N=N^{-1}\sum_{n=1}^N e_n\) one has \(0\le1-\bar e_N\le T/N\) as forms. Hence \(\|(1-\bar e_N)T^{-1/2}\|\le N^{-1/2}\). Multiplying by \(M_f\) gives compactness of \(M_fT^{-1/2}\) for \(f\in C_0(\A)\). The bounded transform \(GT(1+T^2)^{-1/2}\) agrees locally with \(G\) modulo compacts by functional calculus. Thus its local Fredholm class has the original pairing. Products \(fU_q=f(\eta_m U_q)\) give the full dense crossed-product algebra.
+
+\topic{Global version}On any separable space, page 6 alone gives positive finite-rank \(e_n\) controlling commutators with countably many strong-star compact families and prescribed compact errors. The same construction then gives \(T\ge1\) with compact resolvent.
+
+\newpage
+\heading{09}{Spreading the index in momentum}{A FOURIER ESTIMATE}
+We need isometries that intertwine position observables up to compact error and whose output is almost invisible in any one bounded frequency window. The extra copies of the representation will be essential.
+
+\subh{A finite-rank partition of the input}
+Use page 6 to choose positive finite-rank contractions \(u_j\to1\) strongly, \(u_0=0\), each equal to one on the range of its predecessor and the first \(j\) vectors of an orthonormal basis. Put \(w_j=(u_j-u_{j-1})^{1/2}\). We can arrange
+\[
+   \sum_j w_j^2=1\ \text{strongly},\qquad
+   \sum_j\sup_{f\in\cL}\|[w_j,M_f]\|^2<\infty ,
+\]
+with square summability also for each fixed cutoff shift on page 7. Indeed make the commutators of \(u_j\) smaller than \(2^{-4j}\) on stage \(j\). For a positive contraction \(A\) and \(\|X\|\le1\), the square-root integral split at \(t=\|[A,X]\|\) gives \(\|[A^{1/2},X]\|\le c\|[A,X]\|^{1/2}\) by bounding the resolvent commutator integrand before weighting by \(\min(2,\|[A,X]\|/t)\).
+
+\subh{Many separated modulations}
+Let \(K_j\) be a compact exhaustion containing \(K\). For \(\xi\in\A\), put
+\((M^\circ_\xi v)_r(x)=\chi(\xi r^{-1}x)v_r(x)\), with \(\chi\) the standard additive character. These unitaries commute with \(M_f,V_q\). Use the isometry
+\[
+ A_j v=m_j^{-1/2}\bigoplus_{k=1}^{m_j} M^\circ_{\xi_{jk}}v,\qquad m_j\longrightarrow\infty .
+\]
+On the finite-dimensional range of \(w_j\), truncation to finitely many \(r\)'s and a compact frequency set \(L_j\) costs at most \(2^{-j}\) in norm on the unit ball. Take the real components of the \(\xi_{jk}\) so far apart that for each retained \(r\), no translate of \(K_j\) meets two of the shifted sets \(L_j\pm\xi_{jk}/r\), using the fixed Fourier sign. This is possible by boundedness of the real projections.
+
+\begin{center}\includegraphics[width=\linewidth]{dispersion.pdf}\end{center}
+For every \(v\in\ran w_j\) and every \(f\in\cL_{K_j}\), at most one copy per retained \(r\) contributes after truncation. Orthogonality gives
+\(\|\widehat M_f A_j v\|\le(m_j^{-1/2}+2^{-j})\|v\|\).
+
+\newpage
+\heading{10}{Inserting the Fredholm phase}{THE TWO REPRESENTATIONS}
+Set \(\cH=\bigoplus_j\cH_0^{\,m_j}\), \(Vv=\bigoplus_j A_j w_jv\). This is an isometry. Use the same letters for amplified position operators on the output. For \(X=M_f\) with \(f\in\cL\), the family of defects
+\[
+         XV-VX=\bigoplus_j A_j[X,w_j]
+\]
+is norm-precompact in the compact operators. The notation on the right means a column. Page 9 bounds its tails uniformly by the square root of the tail sum. Each finite column is norm-precompact by finite rank and strong-star compactness. The same argument gives a compact defect for each \(X=\eta_m U_q\) and its adjoint.
+
+For \(f\in\cL_{K_i}\), the column \(\widehat M_f V\) is likewise norm-precompact in the compacts. Indeed for \(N\ge i\) its tail norm is at most \(\sup_{j>N}(m_j^{-1/2}+2^{-j})\), since \(\sum_j\|w_jv\|^2=\|v\|^2\). Every finite column is handled as before. Also \(V_q V-VV_q\) need not be compact, but \(\widehat M_{\eta_m} V_q V\) is compact by moving the dilation to the left, and so is the analogous adjoint test.
+
+\subh{Choosing the two growth rates}
+Relative to \(\cH=V\cH_0\oplus\cH_c\) with \(\cH_c=(V\cH_0)^\perp\), write
+\[
+ X=\begin{pmatrix}X_0+Z_{11}&Z_{12}\\ Z_{21}&X_{22}\end{pmatrix}.
+\]
+For position tests \(X_0\) is the original input action, and for momentum tests \(X_0=0\). Take the position and momentum families above, including adjoints. The three \(Z\)'s are norm-precompact families of compact operators for each list, by the two column estimates. Each \(X_{22}\) family is relatively strong-star compact.
+
+\panel{Now specify the error families on pages 7--8. For each block row include all the \(Z\)'s landing there and the adjoints of those leaving it. On \(\cH_0\) take the local weight \(T\) and on \(\cH_c\) take the global version \(T_c\) also controlling \(X_{22}\). Set
+\[
+                 \Dp=V GT V^*\big|_{V\cH_0}\ \oplus\ T_c .
+\]}
+
+Multiplication by the relevant weight on either side of each error is bounded uniformly within its family. The block commutator therefore has the bounds of page 5. The resolvent is locally compact for both actions by the same blocks, page 8 and compactness on the complement. The sign is \(VGV^*\oplus1\). For a position winding the first diagonal entry is the original unitary modulo compacts. For a momentum winding it is the identity modulo compacts. In both cases the off-diagonal entries are compact, so the complement entry has index zero by unitarity of the full matrix. Positive compression thus gives the original position indices and zero momentum indices.
+
+\newpage
+\heading{11}{Making the operator self-dual}{ORIENTATION AND THE FOUR COPIES OF THE INDEX}
+On \(\cH\) let \(J\) act by \(\FT_x\) and inversion of the \(r\in\La\) label. Let \(R\) reflect the real coordinate of \(x\) alone. They commute, \(J^4=R^2=1\), \(J V_q J^*=V_{q^{-1}}\) and \(R V_q R^*=V_q\). Write \(g_{ab}=J^aR^b\), \((a,b)\in\Z/4\times\Z/2\). Take eight copies with the same \(M_f,V_q\) and set
+\[
+ D_{\rm ind}=\bigoplus_{a,b}(-1)^b g_{ab}\Dp g_{ab}^*,\qquad
+     \cJ=J\otimes L_{(1,0)},\qquad \cR=R\otimes L_{(0,1)},
+\]
+where \(L\) permutes the labels by addition. Define \(\Pi(U_{-1})=\cJ^2\). This implements simultaneous reflection and commutes with the positive shifts. Thus we have a representation of \(\B\), using amenability of \(\Gr\). In particular \(\cR\) implements \(\tau\) and
+\[
+      \cR D_{\rm ind}\cR^*=-D_{\rm ind},\qquad
+      \cJ D_{\rm ind}\cJ^*=D_{\rm ind}.
+\]
+The conjugations of position tests are position or momentum tests with possible reflections. Use \(K=K_0\), or enlarge any chosen window to contain all its sign images. Page 10 applies to every block, including the cutoff shifts. The rational sign itself commutes with the operator.
+
+\subh{Counting the index}
+Transport \(M_{u_C}\) back through \(g_{ab}\) before doing the compression. The sign of the operator multiplies the index by \((-1)^b\). For odd \(a\) both momentum tests give zero.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}cc>{\centering\arraybackslash}Xccc@{}}
+\toprule
+\(a\)&\(b\)& Pulled-back winding & Input index & Operator sign & Contribution\\
+\midrule
+0&0& \(u_C\) & \(1\)& \(+\)& \(1\)\\
+0&1& \(u_C^*\) & \(-1\)& \(-\)& \(1\)\\
+2&0& \(u_{-C}^*\) & \(1\)& \(+\)& \(1\)\\
+2&1& \(u_{-C}\) & \(-1\)& \(-\)& \(1\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The total is \(4\). More generally, for a compact open \(E'\subset\A_f\), the same four copies give
+\[
+   \langle [u_{E'}],[D_{\rm ind}]\rangle
+             =2\big(h([u_{E'}])-h([u_{-E'}])\big).
+\]
+Here \(u_{E'}\) replaces \(C\) by \(E'\) in the loop on page 2. The choice \(E'=C\) proves that the class restricts nontrivially to \(I\).
+
+\panel{\topic{Meaning of self-duality}The unitary contains the actual additive Fourier transform and a finite permutation of copies. It sends multiplication to convolution. It is linear and fixes the unbounded operator, including its domain. We make no claim of a real structure, Poincar\'e duality, or invariance of the entire crossed product under Fourier conjugation.}
+
+\newpage
+\heading{12}{An explicit metric operator}{THE PART WITH COMPACT RESOLVENT}
+We give the geometric part independently. It adapts [2, pp.~7--10] to a Fourier transform in \emph{both} ad\`ele variables. Let \(B_t=\{z:k(z)\ge t\}\) for \(t>0\). With \(A_t\) normalized convolution by the ball, use
+\[
+ \begin{aligned}
+ B_t&=[-e^{-t},e^{-t}]\times\prod_p p^{\lceil t/\log p\rceil-1}\Z_p,\\
+ T_0&=\int_0^\infty(I-A_t)\frac{dt}{1+t}=\FT^* M_\Psi\FT,\qquad
+ W_0=T_0+M_\Psi,\\
+ \Psi(\xi)&=\int_0^\infty
+ \left(1-\one_{t>a(\xi)}\sinc(2\pi e^{-t}\xi_\infty)\right)\frac{dt}{1+t},
+ \qquad a(\xi)=\sup_p\log^+|\xi_p|_p .
+ \end{aligned}
+\]
+Here \(\sinc(u)=\sin(u)/u\) with value 1 at zero. The symbol follows from the annihilators of the finite balls. It is even and nonnegative, so \(\FT W_0\FT^*=W_0\). With \(l=\max(a(\xi),\log^+|\xi_\infty|)\), replacing the Fourier factor by \(\one_{t>l}\) has absolute error at most \(e^{t-l}/(2\pi)\) before \(l\) and \((2\pi)^2 e^{-2(t-l)}/6\) after \(l\). Therefore \(\Psi=\log(1+l)+O(1)\) is proper.
+
+On \(\bigoplus_{n\ge1,r\in\La} L^2(\A_x\times\A_z)\otimes\C^2\) take \(M_{f(x)}\) on both components. Use the positive rational action
+\[
+        (V_q v)_{n,r}(x,z)=v_{n,q^{-1}r}(q^{-1}x,q^{-1}z).
+\]
+Write \(S v(x,z)=v(x-z,z)\), \(b(z)=1+k(z)\) off zero and \(b(0)=0\). Define the positive form sum
+\panel{\[
+ K_{n,r}=n+H(r)+\frac{W_{0,x}+W_{0,z}}{n}
+       +(1-1/n)b(z)\begin{pmatrix}1&S\\ S^*&1\end{pmatrix}.
+\]}
+The last form is \(\int b(z)|v_1+Sv_2|^2\). Smooth compact real factors times locally constant compact finite factors give a dense form domain since \(b(z)\le1+\log^+(1/|z_\infty|)\) almost everywhere. The finite sum of closed positive forms defines a self-adjoint operator.
+
+On each block the two proper penalties give uniformly small position and frequency tails on the form unit ball. Successive compact frequency and position cutoffs are Hilbert--Schmidt, so that ball is precompact in Hilbert norm. Since \(H(m/j)=\log\max(m,j)\) for a positive reduced fraction, only finitely many blocks have \(n+H(r)\) bounded. Thus \(K_{\rm g}=\bigoplus K_{n,r}\) has compact resolvent.
+
+\newpage
+\heading{13}{Why Fourier duality keeps the metric}{THE TRANSLATION TERM}
+The average commutator satisfies \(\|[A_t,M_f]\|\le\Lip_d(f)/(1+t)\). Integration gives \(\|[T_0,M_f]\|\le\Lip_d(f)\). For form stability, \(I-A_t\) has form half the averaged squared translation difference. Apply the product rule and integrate the error using \(\int_0^\infty(1+t)^{-3}dt<\infty\). For the last form on page 12 use \(\sqrt b\,|f(x-z)-f(x)|\le\Lip_d(f)\). Its off-diagonal commutator has norm
+\[
+       \operatorname*{ess\,sup}_{x\in\A,\,z\ne0} b(z)|f(x-z)-f(x)|=\Lip_d(f),
+\]
+by continuity away from \(z=0\) and full Haar support. The form commutator extends to operator domains as on page 8. The weights give an upper bound of \(\Lip_d(f)\), and compression to this entry gives \((1-1/n)\Lip_d(f)\) from below.
+
+\subh{Fourier conjugation and dilations}
+Here \(J=\FT_x\FT_z\) followed by inversion of \(r\), and \(R\) reflects the real coordinates in both \(x,z\). Use the same eight-copy prescription as on page 11 with \(K_{\rm g}\) in place of \(\Dp\), giving \(D_{\rm g}\). A simultaneous real reflection preserves \(K_{\rm g}\). Full Fourier transformation sends \(S\) to the shear \(v(x,z)\mapsto v(x,z+x)\) and \(b(z)\) to a Fourier multiplier in \(z\). Both commute with \(M_{f(x)}\), also at the form level. Thus the Fourier copies cost at most \(\Lip_d(f)/n\) on each block.
+
+For completeness \(|\Psi(q\xi)-\Psi(\xi)|\le3H(q)\) for \(q\in\Gr\). Moving the threshold \(a\) costs at most \(H(q)\). With \(v=\log|\xi_\infty|\) and \(G_0(t,v)=1-\sinc(2\pi e^{v-t})\), the derivative of the remaining integral at fixed \(a\) is
+\[
+       \frac{G_0(a,v)}{1+a}-\int_a^\infty \frac{G_0(t,v)}{(1+t)^2}\,dt
+\]
+by integration by parts. Both terms are in \([0,2]\). Zero frequency stays zero. The four penalties, \(H(r)\) and the \(b\) term therefore give a bound of \(13H(q)\) for the positive dilation commutator, also after Fourier conjugation. The global sign commutes with \(D_{\rm g}\).
+
+\panel{The sign of \(D_{\rm g}\) is scalar on each copy and commutes with the whole representation, including \(U_{-1}\) which permutes copies of equal sign. The geometric class is zero. Fixing \(r\) and one copy removes every nonidentity rational shift. Since those projections reduce \(D_{\rm g}\), we obtain
+\[
+  \Lip_d(Ea)\le\|[D_{\rm g},\Pi_{\rm g}(a)]\|,\qquad
+  \|[D_{\rm g},M_f]\|=\Lip_d(f).
+\]
+The same compression of the representation, with faithfulness of \(E\), proves faithfulness.}
+
+\newpage
+\heading{14}{Assembling the three operators}{WHICH DISTANCES ARE PRESERVED?}
+Let \(C_K=\sup_{f\in\cL_K}\|[D_{\rm ind},M_f]\|\), finite by pages 9--11. Take the direct sum representations, symmetries and
+\[
+          D=D_{\rm g}\oplus (1+C_K)^{-1}D_{\rm ind}.
+\]
+The summands are locally compact for the full algebra. Indeed local compactness on functions suffices, by factoring a compactly supported crossed-product term with a cutoff on the right of its group shift, then using norm density. Commutators are bounded on \(\cA\). Scaling leaves the phases and the index unchanged.
+
+\panel{\topic{The combined operator}The lower bound of page 13 and the upper bound on \(\cL_K\) give equality with \(\Lip_d\) on each translate of the window, in particular cost at most one for every cone. Page 2 proves the exact point-state metric. The class pairs to \(4\) on \([u_C]\) by page 11. This proves the claimed simultaneous result.}
+
+\subh{A local transport consequence}
+For a prescribed compact set \(P\subset\A\), choose \(K\) to include \(K_0\), \(P+K_0\) and their sign images. Then any two probabilities supported in a common translate \(P'\) of \(P\) satisfy
+\[
+                 d_D(\mu\circ E,\nu\circ E)=W_1^d(\mu,\nu).
+\]
+The upper bound is Kantorovich--Rubinstein duality and page 13. For the lower bound shift and slightly shrink a 1-Lipschitz test into \([0,1-\varepsilon]\). The extension \(\sup_{x\in P'}[f(x)-d(x,\cdot)]_+\) agrees on \(P'\), is 1-Lipschitz and supported in \(P'+K_0\). Let \(\varepsilon\downarrow0\). The scaling of the index part depends on \(K\).
+
+\subh{The full Lipschitz version}
+Use \(\Dop\) from page 8 directly. Take four copies indexed by \(a,b\in\Z/2\), with \(L\) simultaneous reflection and \(R\) real reflection on \(\cH_0\). On copy \((a,b)\) take \((-1)^b L^a R^b\Dop R^b L^a\). Use \(L\) with a flip of \(a\) for \(U_{-1}\), and \(R\) with a flip of \(b\) for \(\cR\). This retains the four nonzero rows of page 11. Rescale by the uniform bound on \(\cL\) and adjoin \(D_{\rm g}\). Now all compactly supported Lipschitz functions have exact cost. The transport formula holds for arbitrary probabilities by exhausting their mass on compact sets. The same full equality holds for \(D_{\rm g}\) alone.
+
+\topic{One example}Changing a single unit at 5 from \(1\) to \(26\) gives the distance \(1/(1+3\log5)\) in all three versions. The winding at 3 is independent of that metric test.
+
+\newpage
+\heading{15}{Which tests detect the puncture?}{A REDUCTION FOR INTEGER PAIRINGS}
+Let \(h':K_1(\B)\to\Z\) be any integer pairing. We show that if it vanishes on all base windings \(u_E\) for compact open \(E\subset\A_f\), it vanishes on the image of \(K_1(I)\). This reduction matters because there could otherwise be additional tests involving shifts.
+
+\subh{First remove the real axis}
+Put \(Y=\Aoff\), \(N=C_0(\R\times Y)\rtimes_r\Gr\), and \(B_\R=C_0(\R)\rtimes_r\Gr\). The sequence \(0\to N\to\B\to B_\R\to0\) is exact by restriction to \(y=0_f\). Evaluation at the real origin followed by the even sign character induces an isomorphism \(K_*(B_\R)\to K_*(C_r^*\La)\).
+
+For the last claim first cross by the sign. The two-point orbit matrices on \([0,\infty)\) are diagonal at zero in the sign basis. The ideal over \((0,\infty)\) is \(M_2(C_0((0,\infty)))\). Each of the two diagonal rank-one projections at zero has the same boundary generator up to a common choice of orientation, by exponentiating a cutoff times the projection. The boundary map is therefore addition up to sign. The even coordinate identifies its kernel \(\Z(1,-1)\) with \(\Z\), and the odd \(K\)-group of the crossed real line is zero. Adjoining positive dilations preserves the isomorphism by naturality of [3] and continuity, as in [2, p.~14].
+
+The composite \(\B\to B_\R\to C_r^*\La\) vanishes on \(I\). Hence the images of \(K_1(I)\) and \(K_1(N)\) inside \(K_1(\B)\) agree.
+
+\subh{Then remove the sign by a transfer}
+Let \(\gamma\) fix \(\Bp\) and negate \(U_{-1}\). On \(K_*(N)\otimes\Q\) it acts trivially. Indeed before crossing by positive dilations it is implemented by an odd continuous sign on \(Y\). Such a sign exists by choosing a clopen half of the free pairs \(y,-y\). Take a countable compact open cover by pairs disjoint from their negatives, subtract all earlier pairs at each step and take one half of each remainder. After each crossing by \(\Z\), the negative eigenspace remains zero by the natural exact sequence and exactness of taking eigenspaces of an involution over \(\Q\).
+
+For \(\B=\Bp\rtimes\{\pm1\}\), let \(r:\B\to M_2(\Bp)\) be the two-copy regular representation and \(i:\Bp\to\B\) the inclusion. Then \(i_*r_*=1+\gamma_*\). Conjugate the two-copy representation inside \(M_2(\B)\) by \(\diag(1,U_{-1})\) and diagonalize the remaining flip. Thus, rationally, twice every class from \(N\) lies in the image of \(i_*\). By page 4 that image is generated by base windings. A homomorphism to \(\Z\) kills torsion, proving the reduction.\markend
+
+\newpage
+\heading{16}{The cost of compact resolvent}{FIRST OBSTRUCTION}
+Suppose a triple on \(\B\) has compact resolvent and all the cones of page 2 have uniformly bounded commutator. We show that every integer odd pairing of this triple coming from \(I\) vanishes. This uses neither Fourier duality nor real reflection symmetry.
+
+\subh{An escaping family cannot carry a persistent index}
+Let \(P=\one_{[0,\infty)}(D)\). Suppose bounded \(A_j\to0\) strongly with \(A_j^*\to0\) strongly and \(\sup_j\|[D,A_j]\|\le c\). Then \(\|[P,A_j]\|\to0\). For fixed \(M>0\), matrix entries touching the finite-rank spectral band \([-M,M]\) tend to zero in norm. For the block \(X\) from energies below \(-M\) to those above \(M\), write \(D_+,D_-\) for the two restrictions. With \(Y=D_+X-XD_-\),
+\[
+             X=\int_0^\infty e^{-tD_+}Y e^{tD_-}\,dt,\qquad
+                         \|X\|\le c/(2M).
+\]
+The formula follows by differentiation on domain vectors. The other block has the same estimate. Let \(M\) tend to infinity.
+
+Take the winding over the finite coset \(a+\Zhat\). Its difference from the identity is the translate of a fixed compactly supported function. For distinct cosets these translates escape to infinity. The algebra generated by all the cones is dense in \(C_0(\A)\) by Stone--Weierstrass. Approximate the fixed difference uniformly by a finite polynomial in cones with no constant term. Its translates have uniformly bounded commutators by the product rule and translation invariance of \(d\). Their images converge strongly-star to zero by nondegeneracy. Passing through the arbitrary uniform approximation gives
+\[
+                 \|[P,\Pi(u_{a+\Zhat})]\|\longrightarrow0 .
+\]
+Once this norm is below one, the compressed unitary is invertible, by bounding both of its unitary defects by the squared commutator norm. Its index is zero.
+
+\subh{One arithmetic relation finishes the argument}
+Let \(m(a)=\langle[u_{a+\Zhat}],[D]\rangle\) on \(\A_f/\Zhat\simeq\Q/\Z\). We just proved finite support. Subdivide a coset modulo \(n\Zhat\) and dilate by \(1/n\) to obtain
+\[
+                m(a)=\sum_{nb=a}m(b).
+\]
+Positive real scaling preserves the winding. Rational dilation acts by inner automorphisms, hence trivially on \(K\)-theory. Choose \(n\) killing the entire finite support. Only \(m(0)\) could survive, and \(m(-a)=-m(a)\) by the rational sign, so \(m(0)=0\). Every compact open subset of \(\A_f\) is a finite union of cosets of a common rational multiple of \(\Zhat\). Apply page 15.\markend
+
+\newpage
+\heading{17}{The cost of full Fourier symmetry}{SECOND OBSTRUCTION}
+Assume an additive Fourier unitary commuting with \(D\) sends multiplication by each character to the corresponding translation on the base, as in our construction. Assume also a uniform bound
+\[
+          \|[D,\Pi(f)]\|\le c\,\Lip_d(f)\qquad(f\in\Lip_c(\A,d)).
+\]
+Even with only local compactness these conditions force all integer odd pairings from \(I\) to vanish.
+
+\subh{Why translations would have bounded commutators}
+For fixed \(s\in\A\) the character \(\chi_s(x)=\chi(sx)\) is \(d\)-Lipschitz. On \(B_t\) the finite factors are trivial once \(t>\sup_p\log^+|s_p|_p\), and the real variation is then at most \(2\pi |s_\infty|e^{-t}\). For smaller \(t\) use the bound two. Outside the unit neighborhood use \(d=1\).
+
+For compact sets \(K_m\) exhausting \(\A\), let \(\eta_m(x)=[1-2d(x,K_m)]_+\). Their supports are compact and their Lipschitz constants are at most two. Thus \(\eta_m\chi_s\) have a uniform bound for fixed \(s\). They converge strongly-star as multipliers to \(\chi_s\) in the representation. The commutator bound passes to the limit by testing on two domain vectors, then using self-adjointness. Conjugate by the Fourier unitary. We get
+\[
+                [D,T_s]\ \text{bounded for every additive translation }T_s .
+\]
+Consequently \(T_s^* D T_s-D\) is bounded. The straight-line path has the same locally compact resolvent property by the resolvent identity and gives a norm-continuous path of bounded transforms [7]. The index of every base winding is therefore unchanged by translating it.
+
+\panel{\topic{Cancellation}For a finite coset \(E=a+r\Zhat\), translation by \(-2a\) takes \(E\) to \(-E\). The indices are equal. Rational multiplication by \(-1\) takes \(u_E\) to \(u_{-E}^*\), so they are opposite. Both are zero. Additivity and page 15 give the assertion for all of \(I\).}
+
+\subh{Which assumption has to change?}
+Each individual compactly supported Lipschitz function still has a bounded commutator in the combined model. The constants cannot be bounded by a single multiple of its Lipschitz cost when supports grow without restriction. A fixed translated window suffices for every point pair. Page 16 similarly needs uniformly bounded cone tests. These obstructions make no claim that equality of a point metric by itself forces either commutator hypothesis.
+
+\newpage
+\heading{18}{What self-duality gives us}{OPERATORS IN BOTH REPRESENTATIONS}
+On the combined model write \(U=\Pi(u_C)\), \(\widehat U=\cJ U\cJ^*\), and \(P=\one_{[0,\infty)}(D)\). In position, the test is multiplication by the real winding on a finite-place cylinder. In momentum, its conjugate is a convolution test. Both are genuinely available on the same Hilbert space. In particular
+\[
+           \|[D,\widehat U]\|=\|[D,U]\|,\qquad
+           \cR U\cR^*=U^*,\qquad \cR\widehat U\cR^*=\widehat U^* .
+\]
+As \(P\) commutes with \(\cJ\), the two compressions are unitarily equivalent. Their commutators with \(P\) are compact. Thus compression is multiplicative modulo compacts on products of the two unitaries.
+
+\panel{\topic{A test of the relative orientation}With each compression taken on \(P\cH_{\rm total}\),
+\[
+\begin{aligned}
+  \ind(PUP)&=\ind(P\widehat U P)=4,\\
+  \ind(PU\widehat U P)&=8,\qquad
+  \ind(PU\widehat U^*P)=0 .
+\end{aligned}
+\]
+The last two are Fredholm indices on the represented space. This calculation does not require the convolution operator to belong to \(\Pi(\B)\).}
+
+\subh{Self-dual filters}
+For \(\lambda>0\), the operators
+\[
+    A_\lambda=(1+\lambda D^2)^{-1},\qquad
+    B_\lambda=\sqrt{\lambda}\,D(1+\lambda D^2)^{-1}
+\]
+are bounded and commute with \(\cJ\). Real reflection fixes \(A_\lambda\) and negates \(B_\lambda\). They are locally compact by functional calculus, with norms at most \(1\) and \(1/2\), respectively. This separates a reflection-invariant response from one recording orientation, without changing Fourier coordinates. The identities make no assumption on heat-trace summability.
+
+\subh{More than one observation window}
+For any fixed integer \(m\ge1\) we may allow supports in a union of \(m\) translates of \(K\). In the estimate on page 9 at most \(m\) of the \(m_j\) copies contribute per retained coordinate. Replace \(m_j^{-1/2}\) by \(\min(1,\sqrt{m/m_j})\). The tail still tends to zero. With the resulting choice of scaling, page 14 gives the transport formula for probabilities supported together in a union of \(m\) translates of the prescribed compact region. For example one can choose the operator to work for every pair of empirical measures having at most \(m\) points between them, regardless of their locations.
+
+\newpage
+\heading{19}{A boundary for transport duality}{DISTINGUISHING POINTS FROM MEASURES}
+Does exact recovery of point distances give the full transport formula automatically? The answer is negative if the dual tests are restricted to base functions in the combined model. This qualification is relevant whenever the goal is to transport distributions of ad\`eles.
+
+\subh{A finite-dimensional separation argument}
+Let \(\mathcal T\) be the real compactly supported Lipschitz functions with commutator cost at most one. By page 13, every \(g\in\mathcal T\) has \(\Lip_d(g)\le1\). Suppose for a moment that the supremum of the differences of integrals over \(\mathcal T\) were \(W_1^d\) for all pairs of finitely supported probabilities. Fix a real 1-Lipschitz \(f\) and a finite set \(E_0\subset\A\). Then
+\[
+ f|_{E_0}\in\overline{\{g|_{E_0}+c\one:g\in\mathcal T,\ c\in\R\}} .
+\]
+Indeed, otherwise a strict separating linear functional for this convex set would vanish on constants. Its positive and negative coefficients, after division by their common mass, give two probabilities. Separation contradicts transport duality for these probabilities.
+
+Take increasing finite sets with dense union, all containing zero, and use successively closer approximations. Subtract the value at zero from each approximant. They are uniformly bounded by the diameter and equicontinuous. Hence they converge pointwise to \(f-f(0)\), and strongly as multipliers. Their commutator bound passes to the limit exactly as on page 17. We get \(\|[D,M_f]\|\le1\). Splitting complex tests into real and imaginary parts would give the uniform bound of page 17 with \(c=2\), contradicting the index \(4\).
+
+\panel{\topic{Consequence}Every fixed combined model misses some finite transport tests if one uses only the diagonal algebra. The point metric is exact. The full crossed product also allows functions of the shifts in the dual optimization. The argument does not rule out additional transport equalities there. It would apply if \(E\) were contractive for the full commutator seminorm, which has not been assumed.}
+
+\subh{The remaining choice}
+For a fixed family of observations, the combined operator can incorporate their windows before its growth rates are chosen. For a global formula over arbitrary probability measures, the full Lipschitz version on page 14 suffices if one drops Fourier invariance. For explicit spectral computations the geometric part on pages 12--13 is available without an abstract Fredholm lift. An explicit, arithmetically preferred representative of the class on page 4 remains a separate problem.
+
+\newpage
+\heading{20}{Checks and dependencies}{GUIDE TO THE ARGUMENT}
+\subh{Finite calculations}
+The included \texttt{check\_reflection.py} tests the following statements in finite models. The argument for the nonzero class is analytic. A square matrix on a finite-dimensional space always has Fredholm index zero.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Calculation} & \textbf{What is checked}\\
+\midrule
+Ball and shell basis & A \(45\times45\) integer matrix for two shell levels at 3 and 5 has an integer inverse. The coefficient on the opposite unit cylinders is \(+1,-1\).\\
+Windings & The two directions of the loop, the boundary defect of an unwrapped shift, and the four signs of page 11. The momentum indices are inputs from page 10.\\
+Separated copies & On 1009 frequency residues, the largest translated window norms for \(4,9,16,25\) copies are \(1/2,1/3,1/4,1/5\).\\
+Eight symmetries & Separate cyclic coordinates model the two signs. The test checks Fourier square, reflection, self-duality and inversion of dilations.\\
+Metric & Transformation of the two-variable shear and recovery of all 81 ordered distances on \(\Z/9\Z\).\\
+\bottomrule
+\end{tabularx}
+\end{center}
+These tests do not verify the existence theorems, infinite sums or domain arguments. This is a research proposal with proofs for review. The construction uses the following sources for its background and standard results.
+
+\subh{Sources}
+{\small
+[1] \emph{Transverse distance on ad\`ele classes}, companion note, pp.~2--3, for the comparison cost and its normalization from Arithmetic Tensor Geometry. No choice of exceptional root system is needed here.
+
+[2] \emph{Fourier duality and an odd index}, companion note, pp.~7--10 and 12--14, for the Haar shear construction and the real-axis restriction. Its Fourier unitary reverses the old operator.
+
+[3] M.~Pimsner and D.~Voiculescu, \emph{Exact sequences for K-groups and Ext-groups of certain cross-product \(C^*\)-algebras}, J.~Operator Theory \textbf{4} (1980), 93--118.
+
+[4] J.~Rosenberg and C.~Schochet, \emph{The K\"unneth theorem and the universal coefficient theorem for Kasparov's generalized K-functor}, Duke Math.~J. \textbf{55} (1987), 431--474.
+
+[5] D.~Voiculescu, \emph{A non-commutative Weyl--von Neumann theorem}, Rev.~Roumaine Math.~Pures Appl. \textbf{21} (1976), 97--113.
+
+[6] J.~Diestel and J.~J.~Uhl, Jr., \emph{Vector Measures}, AMS, 1977, for vector-valued integration and the Radon--Nikodym property.
+
+[7] N.~Higson and J.~Roe, \emph{Analytic K-Homology}, Oxford, 2000. For transport duality see C.~Villani, \emph{Optimal Transport: Old and New}, Springer, 2009.
+\par}
+\end{document}

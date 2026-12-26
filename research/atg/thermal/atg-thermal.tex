@@ -1,0 +1,586 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={A Bost-Connes triple for ATG},pdfsubject={Conditional information, graded exchange and adelic K-homology}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}PRIME MODES \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Bost--Connes thermodynamics}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.08}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+\newcommand{\bits}{\log_2}
+\newcommand{\A}{\mathbb A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\bitsH}{h_2}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sA}{\mathcal S_A}
+\newcommand{\mP}{\mathfrak P}
+\newcommand{\mpq}{\mathfrak p}
+\newcommand{\ma}{\mathfrak a}
+\newcommand{\OK}{\mathcal O}
+\newcommand{\DR}{\mathrm{DR}}
+\newcommand{\Zhat}{\widehat{\Z}}
+\newcommand{\we}{\widetilde}
+\newcommand{\BCH}{H_{\rm B}}
+\newcommand{\HF}{H_{\rm F}}
+\newcommand{\Th}{H_{\rm tot}}
+\newcommand{\QF}{\mathsf Q}
+\newcommand{\DM}{D_{\rm M}}
+\newcommand{\ZM}{Z_{\rm M}}
+\newcommand{\Str}{\operatorname{Str}}
+\newcommand{\BC}{\mathcal A_{\rm BC}}
+\newcommand{\Ga}{\Gamma_{\rm M}}
+
+\heading{01}{A Bost--Connes triple for ATG}{NOTE 16 \quad / \quad ARITHMETIC TENSOR GEOMETRY}
+Our ad\'elic Dirac operator flips prime bits. Conditional on a finite flip at a corrected numerator \(A>1\), it chooses prime \(p\) with probability
+\[
+       \pi_p(A)=\frac{v_p(A)\log p}{\log A}.
+\]
+In the Bost--Connes system the numerator is the energy stored at \(p\) and the denominator is the total energy of \(\ket A\). This leads to a spectral realization and a test of the information rate in the Bekenstein comparison.
+
+\panel{\topic{Main result}Add one fermionic mode per prime. Exchanging a boson with a fermion realizes the ATG Clifford involution \(C_A\). With the sign prime and local coordinates of note 6 we obtain an even spectral triple for the rational Bost--Connes algebra with compact resolvent. On each block
+\[
+        \DM=\sqrt{\log A}\ C_A,\qquad \DM^2=(\log A) I .
+\]
+The square implements Bost--Connes time. For every residue cylinder \(F\), its even index \(h(F)\) recovers the ad\'elic winding index \(2(h(F)-h(-F))\). A finite signed heat trace retains more information than that integer.}
+
+\subh{The difference between capacity and a typical observation}
+Draw an integer from a Gibbs ensemble and measure which prime changed. The observer knows the input block. As the inverse temperature \(\beta\downarrow1\) from above, the mean conditional entropy and the probability that two independent trials in the same block agree have the following limits.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Gibbs ensemble & Mean information per flip & Same prime twice\\
+\midrule
+Original bosons & \(1/\ln 2\simeq 1.443\) bits & \(1/2\)\\
+Graded, with or without mark & \(3/(2\ln 2)\simeq 2.164\) bits & \(1/3\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The maximum one-flip entropy still grows as \(2k-\bits(2k)+o(1)\) at arithmetic level \(k\). Its rate per squared ATG energy unit is \(2^{41}\) for the reference slope. For a typical thermal input the one-flip rate vanishes. Counting the whole graded block instead gives \(2\ln2\) times the earlier maximum one-flip rate.
+
+\subh{What survives on the ad\`ele class space}
+The original self-dual operator retains its metric and index. The new even triple has a different metric, even after rescaling the blocks within the class on page 10. Its logarithmic dynamics cannot fix the slope of the ATG bands. A physical radius and an energy conversion are still missing.
+
+{\small\color{teal}Pages 2--4 give the exchange. Pages 5--8 compare the thermal laws. Pages 9--12 build the triple and compute its index and heat trace. Pages 13--16 connect the six manuscripts.}
+
+\newpage
+\heading{02}{A square root of the total energy}{BOSONIC OCCUPATIONS AND AN EXTERIOR ALGEBRA}
+Bost and Connes [BC, pp.~417--419, 441--442] identify \(\ell^2(\N_{>0})\) with symmetric Fock space on the primes. The occupation at \(p\) of \(\ket n\) is \(v_p(n)\). The Hamiltonian and the prime isometries are
+\[
+    \BCH\ket n=(\log n)\ket n,\quad
+    \mu_p\ket n=\ket{pn},\quad
+    e^{it\BCH}\mu_p e^{-it\BCH}=p^{it}\mu_p .
+\]
+Throughout, \(\log\) means natural logarithm and \(\bits\) gives bits. Write \(a_p\) for the bosonic annihilation operator. It takes \(\ket n\) to \(\sqrt{v_p(n)}\ket{n/p}\) when \(p\mid n\), and to zero otherwise. Its adjoint creates one quantum. The isometry \(\mu_p\) is the polar part of \(a_p^*\).
+
+\subh{Add one bit per prime}
+Tensor with exterior Fock space on the primes. In its orthonormal basis \(\ket S\), \(S\) is a finite set of occupied primes, ordered increasingly. Exterior creation \(b_p^*\) inserts \(p\) with sign \((-1)^{\#\{q\in S:q<p\}}\) if absent and vanishes otherwise. Its adjoint \(b_p\) removes \(p\) with the same sign. On the finite span of the product basis set
+\[
+ \begin{aligned}
+  d&=\sum_p\sqrt{\log p}\ a_p\otimes b_p^*,&
+  \QF&=d+d^*,\\
+  \HF\ket S&=\Big(\sum_{p\in S}\log p\Big)\ket S,&
+  \Th&=\BCH\otimes1+1\otimes\HF .
+ \end{aligned}                                                     \tag{1}
+\]
+Each sum acts finitely on every basis vector. Each exchange preserves the integer
+\[
+                  A=n\prod_{p\in S}p.
+\]
+For fixed \(A\) the block \(\HH_A\) has a basis indexed by the subsets of \(J(A)=\{p:p\mid A\}\), with \(n=A/\prod_{p\in S}p\). Its dimension is \(2^{r}\), \(r=\omega(A)=|J(A)|\).
+
+\panel{\topic{Square identity}The distinct prime terms in \(\QF\) anticommute. At one prime, writing \(N=a^*a,\ F=b^*b\), the square without the logarithmic coefficient is
+\[
+        (N+1)F+N(1-F)=N+F .
+\]
+Thus \(d^2=0\) and \(\QF^2=\Th=\bigoplus_A(\log A)I_{\HH_A}\).}
+
+The direct sum of the finite self-adjoint matrices has domain \(\sum_A(\log A)\|\xi_A\|^2<\infty\). Finite sums give a core. For \(A>1\) parity anticommutes with \(\QF\), so the two eigenvalues \(\pm\sqrt{\log A}\) each have multiplicity \(2^{r-1}\). The vacuum at \(A=1\) is the entire kernel. This auxiliary operator has compact resolvent.
+
+\newpage
+\heading{03}{Recovering the ATG phase}{THE EXACT IDENTIFICATION AND ITS SCOPE}
+Use the unitary identification
+\[
+  e_S\longleftrightarrow
+   \ket{A/\prod_{q\in S}q}\otimes\ket S,\qquad S\subseteq J(A).
+\]
+For \(p\mid A\) put \(k_p=v_p(A)\). If \(p\notin S\) the bosonic occupation is \(k_p\), so annihilation has coefficient \(\sqrt{k_p}\). If \(p\in S\) it is \(k_p-1\), so creation has the very same coefficient. Both terms have the exterior sign. Consequently, for \(A>1\),
+\[
+ \begin{aligned}
+ c_pe_S &= (-1)^{\#\{q\in S:q<p\}}e_{S\triangle\{p\}},\\
+ \QF_A &=\sum_{p\mid A}\sqrt{k_p\log p}\ c_p,&
+ C_A &=\frac{\QF_A}{\sqrt{\log A}}=\sum_{p\mid A}\sqrt{\pi_p(A)}\,c_p .
+ \end{aligned}                                                     \tag{2}
+\]
+Set \(C_1=0\). This includes repeated primes. Using only the polar shifts would lose the factor \(\sqrt{k_p}\).
+
+\subh{The graded tensor rule}
+For coprime \(A,B>1\) put the exterior factors for \(A\) first, with the corresponding permutation signs. The flips for \(B\) pass all \(F_A\) occupied bits of the first factor, so
+\[
+ \sqrt{\log(AB)}\,C_{AB}=\sqrt{\log A}\,C_A\otimes1
+              +\sqrt{\log B}\,(-1)^{F_A}\otimes C_B .
+\]
+When the factors share a prime, add its two occupations before taking a square root. There is only one bit at that prime.
+
+\subh{Insert the original arithmetic resolution}
+In the ATG seed of note 6, pp.~4--5, \(A=\num(f_\ell x)\) with \(x\) a positive rational, \(f_2=4\) and \(f_\ell=\ell\) for odd marked prime \(\ell\). Freeze the inactive bits. For the empty inactive set (2) is the original flip. A fixed nonempty inactive set \(T\) adds the signs \((-1)^{\#\{q\in T:q<p\}}\) to the toggles, absorbed by multiplying \(e_S\) by the product of those signs for \(p\in S\). Keep the original parity and copy orientations.
+
+Write \(L_k=2^{4^k}\), \(\kappa(1)=0\), \(\kappa(A)=\min\{k\ge1:A\le L_k\}\) for \(A>1\), and \(j=\min\{k\ge1:|\xi|\le L_k\}\) at real frequency \(\xi\). The original seed multiplier, in its basic orientation, is
+\[
+  d_0=\gamma\,\sgn(\xi)\sqrt{j}+\sqrt{\kappa(A)}\, C_A,\qquad
+  d_0^2=(j+\kappa(A))I .                                          \tag{3}
+\]
+Here \(\gamma=-(-1)^{|S|+|T|}\) and \(\sgn(0)=1\). Substitution of (2) in (3) leaves the original operator, metric, reflection, Fourier symmetry and winding pairing unchanged.
+
+\panel{\topic{Conditional uniqueness}For prime-local exchanges of the form (1) with coefficients \(\alpha_p\), applying the square identity to the single-boson state at \(p\) forces \(|\alpha_p|^2=\log p\). Basis phases absorb their arguments. This conclusion assumes the fermionic extension and the square identity. The Bost--Connes algebra by itself does not specify those choices.}
+
+\newpage
+\heading{04}{A repeated prime at energy log 12}{ONE EXCHANGE, TWO PATHS AND FOUR STATES}
+Take \(A=12=2^2\cdot 3\). Set \(a=\sqrt{2\log 2}\), \(b=\sqrt{\log 3}\). Each edge below is an entry of \(\QF_{12}\) in both directions. Applying the operator twice, the two paths from the empty set to \(\{2,3\}\) contribute \(-ab\) and \(+ab\). They cancel. Each path back to the start contributes its squared amplitude, totaling \(a^2+b^2=\log12\).
+\begin{center}
+\includegraphics[width=.96\linewidth]{exchange.pdf}
+\end{center}
+Acting once on the empty fermion state with the normalized operator gives
+\[
+ C_{12}(\ket{12}\otimes\ket{\varnothing})
+ =\frac{a\,\ket6\otimes\ket{\{2\}}+b\,\ket4\otimes\ket{\{3\}}}{\sqrt{\log12}}.
+\]
+The joint state is pure. The two bosonic outputs are orthogonal, so tracing out the bosons gives probabilities \(0.557886\) and \(0.442114\). The reduced entropy is \(0.990310\) bits. For general \(A>1\) this same construction gives
+\[
+                 \bitsH(\pi)=-\sum_{p\mid A}\pi_p\bits \pi_p .
+\]
+Thus a specific preparation realizes the ATG flip entropy as an entanglement entropy.
+
+\subh{What equilibrium counts in this block}
+The density \(e^{-\beta\Th}\) is scalar on \(\HH_A\). After conditioning on \(A\), every bit pattern has equal weight. Further conditioning on one occupied bit gives the uniform state on the \(r\)-dimensional one-fermion space. For \(A=12\) its entropy is exactly one bit.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Conditional ensemble at \(A>1\) & Dimension & Entropy in bits\\
+\midrule
+One occupied bit & \(r\) & \(\bits r\)\\
+All even patterns & \(2^{r-1}\) & \(r-1\)\\
+Entire block & \(2^r\) & \(r\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Conditioning on exactly one occupied bit realizes the label count in note 14. The Hamiltonian permits all three ensembles. Selecting one requires a further constraint.
+
+\newpage
+\heading{05}{Which integers occur in equilibrium?}{THE GIBBS LAW AND THE GRADED EXTENSION}
+For \(\beta>1\) the Bost--Connes extremal Gibbs states have the same law on occupations, independent of the cyclotomic embedding [BC, Theorem 25]. Including the fermions changes the multiplicity at \(A\). We treat both experiments at once, using \(\theta=1\) for the bosonic input and \(\theta=2\) when we count the entire graded block.
+\[
+ \PP_{\beta,\theta}(A)=\frac{\theta^{\omega(A)}A^{-\beta}}{Z_\theta(\beta)},
+ \qquad
+ Z_\theta(\beta)=\prod_p\left(1+\frac{\theta p^{-\beta}}{1-p^{-\beta}}\right)
+  =\begin{cases}
+       \zeta(\beta)&\theta=1,\\
+       \zeta(\beta)^2/\zeta(2\beta)&\theta=2.
+    \end{cases}                                                     \tag{4}
+\]
+The second partition function equals \(\Tr(e^{-\beta\QF^2})\). With a parity sign the trace is exactly one, since all nonvacuum blocks cancel. This vacuum supertrace and the ad\'elic winding index on page 14 are different indices.
+
+\subh{Independent inputs, correlated answers}
+Put \(V_p=v_p(A)\), \(x=p^{-\beta}\). The Euler product makes the \(V_p\) independent, with
+\[
+ \PP(V_p=0)=\frac{1-x}{1+(\theta-1)x},\qquad
+ \PP(V_p=m)=\frac{\theta(1-x)x^m}{1+(\theta-1)x}\quad(m\ge1).
+\]
+Conditional on \(A>1\), prepare the same bit basis vector twice, apply \(C_A\) and read which prime changed in each trial. For any input pattern the probabilities are \(\pi_p(A)\). Both trials share the same \(A\). Their conditional agreement probability is \(\sum_p\pi_p^2\). A coherent second application without measurement simply gives \(C_A^2=I\).
+
+\panel{\topic{Critical moment formula}For every real \(s>0\), counting the vacuum contribution as zero,
+\[
+ \lim_{\beta\downarrow1}\E_{\beta,\theta}\sum_{p\mid A}\pi_p^s
+      =\frac{\Gamma(\theta+1)\Gamma(s)}{\Gamma(\theta+s)}
+      =\begin{cases}1/s&\theta=1,\\ 2/[s(s+1)]&\theta=2.\end{cases}   \tag{5}
+\]
+The probability of \(A=1\) tends to zero. Conditioning on a nonempty input gives the same limits.}
+
+Putting \(s=2\) gives the agreement probabilities on page 1. Each moment function is convex in \(s\). The derivative at 1 is squeezed between its left and right secant slopes. Passing first to the limit in (5) and then shrinking the secants gives the derivative of the limit. Multiplying by \(-1/\ln2\) yields the mean conditional entropy. At fixed \(\beta>1\) differentiation is justified by the summability of any power of \(\log A\) in (4).
+
+\topic{Distinct primes}For \(s,t>0\) the corresponding ordered-pair limit is
+\[
+  \lim_{\beta\downarrow1}\E_{\beta,\theta}\sum_{p\ne q}\pi_p^s\pi_q^t
+    =\frac{\theta^2\Gamma(\theta)\Gamma(s)\Gamma(t)}{\Gamma(\theta+s+t)} .
+\]
+In (7) use order \(s+t\) and replace \(M_s\) by \(M_sM_t-\sum_p m_{s,p}m_{t,p}\), with \(m_{s,p}\) the \(p\)-summand of \(M_s\). This follows from independence. The subtracted term is bounded by \(C_{s,t}\sum_p(\log p)^{s+t}/p^2\), so the proof on page 6 applies.
+
+\newpage
+\heading{06}{Proof of the critical moment formula}{FROM PRIME OCCUPATIONS TO A BETA INTEGRAL}
+For \(z>1\) let \(M_s(z)=\E_{z,\theta}\sum_{p\mid A}(V_p\log p)^s\). The local law gives
+\[
+ M_s(z)=\sum_p(\log p)^s\,
+   \frac{\theta(1-p^{-z})}{1+(\theta-1)p^{-z}}
+   \sum_{m\ge1}m^s p^{-mz}.
+\]
+As \(y\downarrow0\) we have
+\[
+ M_s(1+y)=\theta\sum_p(\log p)^s p^{-1-y}+O_s(1)
+         \sim\theta\,\Gamma(s)y^{-s}.                              \tag{6}
+\]
+Indeed the correction to the first power and the terms with \(m\ge2\) are bounded by \(C_s\sum_p(\log p)^s p^{-2}<\infty\). To check the main term put \(B(v)=\sum_{\log p\le v}(\log p)/p\). The prime number theorem and partial summation give \(B(v)\sim v\). The sum in (6) is
+\[
+           \int_0^\infty v^{s-1}e^{-yv}\,dB(v).
+\]
+After multiplying by \(y^s\) and substituting \(u=yv\), integrate by parts against \(yB(u/y)\). This function tends to \(u\) and is bounded by \(Cu\). The derivative of \(u^{s-1}e^{-u}\) times \(u\) is absolutely integrable for every \(s>0\), proving (6).
+
+\subh{Normalize by the random total energy}
+For \(A>1\) use the Laplace integral for \((\log A)^{-s}\). Nonnegativity permits exchanging sums and integrals. The left side of (5) before the limit is
+\[
+ \frac{1}{\Gamma(s) Z_\theta(\beta)}
+    \int_0^\infty u^{s-1} Z_\theta(\beta+u)M_s(\beta+u)\,du.         \tag{7}
+\]
+By (4), \(Z_\theta(1+y)\sim c_\theta y^{-\theta}\), where \(c_1=1\) and \(c_2=1/\zeta(2)\). For \(u\) bounded away from zero, the integral stays bounded as \(\beta\downarrow1\), since \(M_s\) decays exponentially at infinity. This part vanishes after division by the partition function.
+
+Put \(\eps=\beta-1\) and \(u=\eps v\) in the remaining integral. The two asymptotic formulas bound the rescaled integrand by a constant times \(v^{s-1}(1+v)^{-s-\theta}\). Dominated convergence gives
+\[
+       \theta\int_0^\infty\frac{v^{s-1}}{(1+v)^{s+\theta}}\,dv
+          =\frac{\Gamma(\theta+1)\Gamma(s)}{\Gamma(\theta+s)} .
+\]
+This proves (5). \markend
+
+An equivalent description samples a prime using \(\pi(A)\) and records its share of the energy. Its limiting law on \([0,1]\) is uniform for the bosonic input and has density \(2(1-x)\) for the graded input. Indeed (5) gives all its integer moments by taking \(s=1,2,\ldots\), which determine a probability law on this interval.
+
+\newpage
+\heading{07}{Bits per squared ATG energy unit}{A TYPICAL LEVEL AND THE PRIMORIAL MAXIMUM}
+Use the first real band and the reference law \(E_{k+1}=g+t(\sqrt{k+1}-1)\) with \(g=1/2\), \(t>0\). Write \(k=\kappa(A)\), \(Q_k=E_{k+1}^2-g^2\) and let \(L=\log(1/(\beta-1))\). As \(\beta\downarrow1\), under either law in (4),
+\[
+      \frac{k}{L}\ \xrightarrow{\ \PP\ }\ \frac1{\log4},
+      \qquad \frac{\omega(A)}{L}\ \xrightarrow{\ \PP\ }\ \theta .
+                                                                    \tag{8}
+\]
+The arrows mean convergence in probability. For the first, \(\eps=\beta-1\) gives
+\[
+ \E e^{-u\eps\log A}
+   =\frac{Z_\theta(1+(1+u)\eps)}{Z_\theta(1+\eps)}
+   \longrightarrow (1+u)^{-\theta}\qquad(u\ge0).
+\]
+Thus \(\eps\log A\) converges in distribution to a gamma variable of shape \(\theta\) and rate one. This limit is positive and finite almost surely, so \(\log\log A=L+O_{\PP}(1)\) off the vacuum. The formula for \(\kappa\) gives the first limit.
+
+For the second, \(r=\omega(A)\) is a sum of independent presence indicators. Therefore
+\[
+ \E r=\sum_p\frac{\theta p^{-\beta}}{1+(\theta-1)p^{-\beta}}
+    =\theta\log\zeta(\beta)+O(1)=\theta L+O(1),\qquad
+ \operatorname{Var}(r)\le\E r .
+\]
+The bounded error follows from \(\sum_p p^{-2}<\infty\). Apply Chebyshev's inequality.
+
+\panel{\topic{Three rates}Since \(Q_k/k\to t^2\), the following ratios converge in probability, with value zero assigned at the vacuum.
+\[
+  \frac{\bitsH(\pi)}{Q_k}\longrightarrow 0,\qquad
+  \frac{\bits r}{Q_k}\longrightarrow 0,\qquad
+  \frac{r-1}{Q_k}\longrightarrow\frac{\theta\log4}{t^2}.           \tag{9}
+\]
+Indeed \(0\le\bitsH(\pi)\le\bits r\) and \(\bits r=\bits(\theta L)+o_{\PP}(1)\). Counting all patterns instead of even patterns gives the same last limit.}
+
+Note 14 maximizes over \(A\) at each level and obtains \(\gamma_{\rm ATG}=2/t^2\) from a single flip. At \(t=2^{-20}\) this is \(2^{41}\). The last rate in (9) is \(\theta\ln 2\) times that benchmark. At \(\theta=1\) it prices an available even label on a boson-sampled block. At \(\theta=2\) the conditional Gibbs entropy of the entire block really is \(r\) bits.
+
+At the fitted Schwarzschild scale of note 15, the latter ratio to the area coefficient is \(2\ln2\simeq1.3863\). Counting the full block would require increasing the fitted energy unit by a factor \(\sqrt{2\ln2}\) to match the typical rate. This would still fail as a uniform bound on all patterns at primorial inputs. The comparison supplies neither a gravitational system nor a violation of a physical bound.
+
+\newpage
+\heading{08}{Does thermal time fix the slope?}{THREE TESTS OF THE PROPOSED IDENTIFICATION}
+\subh{1. The covariance equation}
+If a diagonal generator \(T\ket n=\tau(n)\ket n\) implements the Bost--Connes dynamics on the prime shifts, then
+\[
+    \tau(pn)-\tau(n)=\log p\quad\text{for all }p,n.
+\]
+Induction gives \(\tau(n)=\tau(1)+\log n\). Rescaling time multiplies the logarithm by a common constant. But \(2\) and \(4\) both lie in the first ATG band. Every function of \(\kappa\) has zero increment between them. Neither the positive first-band energy \(E_{1+\kappa(n)}\) nor its square can implement nontrivial Bost--Connes time on these labels.
+
+\subh{2. The partition function}
+One might keep \(\QF_A\) at its raw magnitude so that its square generates the desired time. This gives size \(\sqrt{\log A}\) in place of \(\sqrt{\kappa(A)}\) in (3). It varies within a level and grows much faster along the level boundaries. Conversely, even keeping just one vector per integer, every admissible scalar ATG law from note 13 satisfies
+\[
+   E_{1+\kappa(n)}^2=O(1+\log\log n),\qquad
+   \sum_{n\ge2}e^{-\beta E_{1+\kappa(n)}^2}=\infty
+               \quad (\beta>0).
+\]
+The summands eventually dominate a positive constant times \((\log n)^{-C\beta}\). The full ATG index levels also have infinite multiplicity. The transition in (4) and the label series of note 14 concern different traces.
+
+\subh{3. The full observable algebra}
+On bosonic shifts tensored with the fermion identity, \(\|[\QF,\mu_p\otimes1]\|=\sqrt{\log p}\). Indeed only the \(p\)-term survives. The ladder commutators have coefficients \(\sqrt{j+1}-\sqrt j\) and \(\sqrt{j+2}-\sqrt{j+1}\) on boson occupation \(j\), with orthogonal fermionic outputs. The first attains one.
+
+In the standard Bost--Connes representation, \(e(1/3)\ket n=e^{2\pi i n/3}\ket n\) [BC, Proposition 23]. Let it act on the bosons alone. On \(\ket{2^j}\otimes\ket\varnothing\), \(j\ge1\), the two phases in the commutator are the distinct nontrivial cube roots of unity. Hence
+\[
+    \big\|[\QF,e(1/3)\otimes1](\ket{2^j}\otimes\ket\varnothing)\big\|
+          =\sqrt{3j\log2}.
+\]
+\panel{\topic{How to resolve this}The obstruction comes from using the same cyclotomic character on every fermion sector. The ATG coordinates on page 9 give a different character for each sector. A flip at \(2\) then leaves every residue modulo \(3\) unchanged.}
+
+\newpage
+\heading{09}{Put the local residues back in}{A FAITHFUL REPRESENTATION OF THE RATIONAL BOST--CONNES ALGEBRA}
+The marked seed of note 6 already contains the needed cyclotomic characters. Take its integral labels. Write \(r\) for the marked prime, \(a\ge1\) for an integer and \(f_r=r\) for odd \(r\), \(f_2=4\). Define
+\[
+  A=f_r a,\qquad J=J(A)=\{r\}\cup J(a),\qquad
+  \HH_{\rm M}=\bigoplus_{r\ {\rm prime},\ a\ge1}\ell^2(2^{J(f_r a)}).
+\]
+Here \(2^J\) is the set of all subsets \(S\subseteq J\). Each basis vector \(\ket{r,a,S}\) has an associated finite ad\`ele \(y=y(r,a,S)\in\Zhat\) with components
+\[
+       y_q=\begin{cases}
+          a & q\notin S,\\
+          -a & q=r,\ q\in S,\\
+          a/q & q\ne r,\ q\in S .
+        \end{cases}                                               \tag{10}
+\]
+At the marked prime the flip changes sign. At any other active prime it divides the local integer by that prime. These are precisely the changes that give the ATG costs. The local precision of a difference \(z_q\ne0\) is \([1+v_q(z_q)]_+\log q\). For the sign change this is \((1+v_r(2a))\log r\). For division it is \(v_q(a)\log q\). In both cases it is \(v_q(A)\log q\).
+
+\subh{The algebra acts without changing any bits}
+Use the presentation of the rational Bost--Connes algebra \(\BC\) in [BC, Propositions 18, 23--24]. The diagonal is \(C(\Zhat)\), generated by the cyclotomic characters. For \(m\ge1\) set
+\[
+ \rho(g)\ket{r,a,S}=g(y)\ket{r,a,S},\qquad
+ \rho(\mu_m)\ket{r,a,S}=\ket{r,ma,S}.
+\]
+To check the relations, fix \(r,S\) and put \(b=\prod_{q\in S\setminus\{r\}}q\). The allowed \(a\)'s are \(bn\) for \(n\ge1\). Equation (10) gives \(y=n u\) where \(u=y(r,b,S)\in\Zhat^\times\). Indeed at each \(q\mid b\) the unique factor of \(q\) has been removed at \(q\). The sign at \(r\) is a unit. Each sector is thus a Bost--Connes representation with cyclotomic embedding indexed by \(u\). In particular the range of \(\rho(\mu_m)\) is exactly the projection onto \(y\in m\Zhat\).
+
+\panel{\topic{Faithfulness}Positive integers already occur on the empty-bit sector and are dense in \(\Zhat\). The representation is faithful on the diagonal. Characters \(\chi\) of \(\Q_{>0}^\times\) act by multiplication by \(\chi(a)\), implementing the gauge action. Averaging over this compact dual is faithful on positive elements. Its range is the diagonal since averaging kills every monomial \(\mu_m g\mu_n^*\) with \(m\ne n\) and the others belong to the diagonal. These monomials span a dense subalgebra by the defining relations. Hence \(\rho\) is faithful.}
+
+\newpage
+\heading{10}{The marked Dirac operator}{A COMPACT EVEN SPECTRAL TRIPLE WITH LOGARITHMIC TIME}
+On the block \((r,a)\) use the Clifford matrices of (2) with the marked coordinates of (10). Give the empty set positive grading. Define
+\[
+  \Ga e_S=(-1)^{|S|}e_S,\qquad
+  \DM\big|_{r,a}=\sum_{q\mid f_ra}\sqrt{v_q(f_ra)\log q}\ c_q
+        =\sqrt{\log(f_ra)}\,C_{f_ra}.                              \tag{11}
+\]
+This is a direct sum of copies of the exchange blocks. Its square is \(\log(f_ra)\) on the block, so \(e^{it\DM^2}\) fixes the diagonal by conjugation and sends \(\rho(\mu_m)\) to \(m^{it}\rho(\mu_m)\). Thus the square implements Bost--Connes time.
+
+The direct sum on its maximal domain is self-adjoint with the finite span as a core. Only finitely many pairs have \(f_ra\le X\) for each \(X\). The resolvent is compact. The grading commutes with \(\rho\) and anticommutes with \(\DM\). The eigenvalues on each block are \(\pm\sqrt{\log(f_ra)}\), each repeated \(2^{\omega(f_ra)-1}\) times. The smallest absolute eigenvalue is \(\sqrt{\log3}\).
+
+\subh{Two commutator estimates}
+Suppress \(\rho\). For \(\mu_m\), include the old bit space in the enlarged one, leaving new bits empty. The difference of the two Clifford sums acts after this inclusion. Its squared norm is at most
+\[
+  \sum_{q\mid m}
+   \left(\sqrt{v_q(A)+v_q(m)}-\sqrt{v_q(A)}\right)^2\log q
+       \ \le\ \log m .
+\]
+The signs agree because absent bits do not count. Taking \(a=1\) and \(r\nmid m\) achieves equality, so \(\|[\DM,\mu_m]\|=\sqrt{\log m}\). Adjoints have the same bound.
+
+For a function \(g\) modulo \(M\), the \(q\)-flip is invisible unless \(v_q(M)\ge v_q(A)\) for an active \(q\). Indeed the two values of (10) differ at \(q\) alone, to valuation \(v_q(A)-1\). The sum of visible terms therefore has norm at most \(\sqrt{\log M}\). This gives
+\[
+     \|[\DM,g]\|\le 2\|g\|_\infty\sqrt{\log M}.
+\]
+For a cylinder projection \(P\) the bound improves to \(\sqrt{\log M}\) by taking the off-diagonal part relative to \(P\). These estimates give bounded commutators on the dense involutive algebra generated by locally constant functions and the shifts. The generators preserve the core, so closure gives domain invariance.
+
+\panel{\topic{Metric obstruction}Take diagonal points agreeing away from \(2\) and differing by \(2^{N-1}\) there. A projection modulo \(2^N\) separates them, so spectral distance is at least \(1/\sqrt{N\log2}\). ATG gives \(1/(1+N\log2)\) by note 6, p.~4. The ratio is unbounded.
+
+Even changing block magnitudes fails here. Let \(D=\sqrt{\lambda_{r,a}}\,C_A\) and require \(D^2\) to generate the same time. Then \(\lambda_{r,a}=\lambda_{r,1}+\log a\). For \(r\ne2\), the new \(2\)-bit component of \([D,\mu_2]\) at \(a=1\) has squared norm \(\lambda_{r,2}\log2/\log(2f_r)\). Boundedness forces \(\lambda_{r,1}=O(\log f_r)\), hence \(\lambda_{r,a}\le C\log A\) uniformly. The projection estimate changes by at most \(\sqrt C\).}
+
+\newpage
+\heading{11}{A signed heat trace for each winding}{COMPUTING THE EVEN PAIRING AND THE AD\`ELIC INDEX}
+Let \(F\subset\Zhat\) be a union of residues modulo \(M\), let \(P_F=\rho(\one_F)\) and write \(A=f_ra\). For real \(\beta>1\) the heat operator is trace class by page 12. Define
+\[
+  H_F(\beta)=\Tr\!\left(\Ga P_F e^{-\beta\DM^2}\right).
+\]
+In each block it is \(A^{-\beta}\) times the signed count of subsets with \(y\in F\). If \(r\nmid M\), the marked bit is invisible and pairs the subsets with opposite parity. If \(a\nmid M\), a prime \(q\) with \(v_q(a)>v_q(M)\) also gives an invisible bit. Consequently
+\[
+  H_F(\beta)=
+    \sum_{\substack{r\mid M\\r\ {\rm prime}}}\ \sum_{a\mid M}(f_ra)^{-\beta}
+       \sum_{S\subseteq J(f_ra)}(-1)^{|S|}\one_F(y(r,a,S)).          \tag{12}
+\]
+This finite Dirichlet polynomial extends to every complex \(\beta\). At zero it gives the even index. To see this, compress the positive-to-negative part of \(\sgn\DM\) by \(P_F\). The result is Fredholm by the spectral triple estimates. It splits into finite blocks, each of index equal to its even dimension minus its odd dimension. Only finitely many kernels or cokernels can occur. This proves the first equality below. The second is the reflection and copy formula of note 6, pp.~9--10 and 16.
+
+\panel{\[
+  h(F)=\langle[P_F],[\DM]\rangle=H_F(0),\qquad
+  \langle[u_F],[D[E]]\rangle=2\big(H_F(0)-H_{-F}(0)\big).
+\]
+Here \(D[E]\) is the original all-prime ad\'elic class with an admissible positive energy law. The value at zero is a continuation of a signed trace. The ordinary heat trace diverges there.}
+
+\subh{Two windings with the same index}
+Write \(F_M=1+M\Zhat\). Direct evaluation of (12) gives
+\begin{center}
+\begin{tabular}{@{}rllr@{}}
+\toprule
+\(M\)& \(H_{F_M}(\beta)\)& \(H_{-F_M}(\beta)\)& Odd index\\
+\midrule
+3& \(3^{-\beta}\)&\(-3^{-\beta}\)&4\\
+15& \(3^{-\beta}+5^{-\beta}+15^{-\beta}\)&0&6\\
+105& \(3^{-\beta}+5^{-\beta}+7^{-\beta}\)&0&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+At \(15\) the mixed term comes from \(r=3,\ a=5,\ S=\{3,5\}\). Its coordinates are \(-5\) at \(3\) and \(1\) at \(5\). At \(105\) the extra condition at \(7\) removes it and a new sign prime contributes. The index forgets the difference. The continued trace detects it at every positive \(\beta\).
+
+\topic{Scope}The continued value is an index. For positive \(\beta\) the signed trace also depends on the Hamiltonian. For instance, replacing \(\DM^2\) by \(\DM^2+cI\) with \(c>0\) and retaining its phase multiplies (12) by \(e^{-\beta c}\). This preserves both time evolution and the index.
+
+\newpage
+\heading{12}{Does the mark change the statistics?}{THE PARTITION FUNCTION AND THE LIMIT AT THE TRANSITION}
+An integer \(A\) occurs once for each possible sign prime \(r\) with \(f_r\mid A\). The number of such marks is
+\[
+      b(A)=\omega(A)-\one_{v_2(A)=1}.
+\]
+Indeed the sign at \(2\) requires divisibility by four. For example \(A=12\) has the two marks \(2,3\), whereas \(A=6\) has only \(3\). For \(A>1\) the total multiplicity of each eigenvalue \(\pm\sqrt{\log A}\) is \(b(A)2^{\omega(A)-1}\). The marked heat trace for \(\beta>1\) is
+\[
+ \begin{aligned}
+   \ZM(\beta)&=\Tr(e^{-\beta\DM^2})
+       =\sum_{A\ge1} b(A)2^{\omega(A)}A^{-\beta}\\
+       &= Z_2(\beta)\,\E_{\beta,2} b(A)
+       =2Z_2(\beta)\sum_{r\ {\rm prime}}\frac{f_r^{-\beta}}{1+r^{-\beta}} .
+ \end{aligned}                                                     \tag{13}
+\]
+The last identity uses the probability of \(f_r\mid A\) in (4). Even a single mark gives divergence at \(\beta\le1\). With \(\eps=\beta-1\) and \(L=\log(1/\eps)\), the prime sum in (13) is \(L+O(1)\) by the Euler product. Thus \(\ZM\sim2L/(\zeta(2)\eps^2)\).
+
+\subh{A mixture of ordinary equilibrium states}
+Fix \(r,S\) as on page 9 and let \(c=\prod_{q\in S\setminus\{r\}}q\). Then \(a=cn\) and the Hamiltonian on that sector is \(\log n+\log(f_rc)\). Hence the normalized Gibbs trace restricted to \(\BC\) is a mixture of the extremal KMS states of [BC, Theorem 25]. Each sector contributes the state with unit \(y(r,c,S)\) and weight \(\zeta(\beta)(f_rc)^{-\beta}/\ZM(\beta)\). The ordinary boson integer \(n\) still has law \(n^{-\beta}/\zeta(\beta)\). The flip reads the larger label \(A=f_rcn\).
+
+\subh{Why the critical limits survive}
+The density of the marked law of \(A\) relative to (4) with \(\theta=2\) is \(B=b/\E b\). The mark indicators \(\one_{f_r\mid A}\) are independent. Therefore
+\[
+       \E(B-1)^2=\frac{\operatorname{Var}(b)}{(\E b)^2}\le\frac1{\E b}=O(1/L).
+\]
+The two laws approach each other in total variation, so (9) and the agreement limit carry over. The entropy has bounded second moment under the unmarked law. By Jensen its square is at most \(\sum_p\pi_p(\bits\pi_p)^2\le C\sum_p\sqrt{\pi_p}\), bounded in mean by (5). Cauchy--Schwarz applied to \(\E[(B-1)\bitsH(\pi)]\) now transfers the mean entropy limit.
+
+\panel{The mark changes the partition function. It preserves the limits \(3/(2\ln2)\) bits and \(1/3\) agreement. If only \(A\) is given, also counting the mark adds \(\bits b(A)\) bits to the block entropy. Since \(b(A)\le\omega(A)\), these extra bits have zero rate in (9).}
+
+\newpage
+\heading{13}{Where the logarithm comes from}{A LOCAL TRACE CALCULATION AT EACH PRIME}
+Connes [C, \S VII, Theorem 4] uses a position cutoff and its Fourier conjugate. For a finite set of places the regularized scaling trace contains local terms with a denominator from the transverse action. The same terms appear in the Weil explicit formula [C, Appendix II, Theorem 6]. We need just the following elementary part of each local term over \(\Q\).
+
+Take a smooth function \(\phi\) compactly supported in \((1,\infty)\) and the radial test \(h(j)=\phi(|j|)\) on id\`ele classes. The multiplicative Haar normalization on \(\Q_p^\times\) gives mass \(\log p\) to each valuation shell [C, pp.~78--79]. Thus
+\[
+ \begin{aligned}
+ T_p(\phi)
+   &=\int_{\Q_p^\times}\frac{\phi(|u|_p^{-1})}{|1-u|_p}\,d^*u
+     =(\log p)\sum_{m\ge1}\phi(p^m).
+ \end{aligned}                                                      \tag{14}
+\]
+Only \(|u|_p<1\) contributes, where \(|1-u|_p=1\). This support avoids principal values. The inverse in (14) matters. The opposite direction would have a different denominator.
+
+\subh{Recover a fixed ATG numerator}
+Choose \(\phi_A\) taking the value one at integers \(d>1\) dividing \(A\), and zero at every other integer greater than one. Disjoint smooth bumps around the finitely many divisors suffice. Equation (14) now gives
+\[
+           T_p(\phi_A)=v_p(A)\log p,\qquad \sum_pT_p(\phi_A)=\log A .
+\]
+The finite answers are independent of the interpolation. The real-place contribution generally depends on it. These formulas concern the finite part alone.
+
+\panel{\topic{A unique divisor weight}If \(b\) is independent of \(A\) and \(\sum_{d\mid A} b(d)=\log A\) for every \(A\), it is determined recursively by the proper divisors. Its solution is the von Mangoldt function \(\Lambda(p^m)=\log p\), \(m\ge1\), zero otherwise. Grouping by prime and dividing by \(\log A\) gives precisely \(\pi_p(A)\).}
+
+For \(\beta>1\) this identity gives a check in the original bosonic Gibbs law,
+\[
+  \E_{\beta,1}\log A
+     =-\frac{\zeta'(\beta)}{\zeta(\beta)}
+     =\sum_{p\ {\rm prime}}\sum_{m\ge1}(\log p)p^{-m\beta},
+\]
+which explains why prime powers all carry the same local weight per traversal. After quotienting by norm-one classes, the finite periodic orbits have periods \(\log p\) [CCM, p.~42]. No hypothesis on zeta zeros enters (14).
+
+\newpage
+\heading{14}{The index on the dual system}{A WINDING THAT AVOIDS THE ENTIRE REAL-ZERO LOCUS}
+Write \(\A=\R\times\A_f\), \(X=\R^\times\times\A_f\), \(U=\R_{>0}\times\Zhat\), and let \(\BB=C_0(\A)\rtimes_r\Q^\times\). In the coordinates of [CCM, pp.~31--32, (4.38)--(4.43)], the dual of the rational Bost--Connes dynamics has groupoid
+\[
+  (\lambda,\rho)\longmapsto(k\lambda,k\rho),\qquad
+   (\lambda,\rho)\in U,\quad k\in\Q_{>0},\quad k\rho\in\Zhat .
+\]
+Indeed Fourier transform in the time variable changes the factor \(k^{it}\) into scaling of \(\lambda\). In the representations of Lemma 4.17 the generator becomes \(\log n+\log\lambda\). This duality in time is different from additive Fourier transformation on \(\A\).
+
+\subh{The corner and the missing boundary}
+The displayed groupoid is exactly the reduction of \(\Q^\times\ltimes X\) to \(U\), since any arrow between positive real coordinates has positive ratio. The set \(U\) is clopen in \(X\) and meets every orbit. Choose the sign to make the real part positive and clear all finite denominators by one integer. Hence the reduced groupoid algebra is the full corner
+\[
+     \one_U (C_0(X)\rtimes_r\Q^\times)\one_U
+           \ \subset\ C_0(\A\setminus\{0\})\rtimes_r\Q^\times
+           \ \subset\ \BB .
+\]
+The projection is a multiplier of the algebra on \(X\). The omitted set before reduction is \(\{0\}\times\A_f\), much larger than the fixed ad\`ele \(0\).
+
+\subh{Carry the winding into the corner}
+Let \(F=1+3\Zhat\). Choose \(v:\R\to\mathbb T\) of degree one, equal to one outside \([-1,1]\). In the unitization put
+\[
+        u_s(t,y)=1+\one_F(y)(v(t-2s)-1),\qquad 0\le s\le1.
+\]
+Since \(0\notin F\), this norm-continuous homotopy stays in the unitization of the punctured ideal. At the endpoint \(u_1-1\) is supported in \([1,3]\times F\subset U\). With the orientation of note 6, pp.~9--10, and the same positive compression,
+\[
+       \boxed{\ \langle[u_1],[D[E]]\rangle
+                      =\langle[u_0],[D[E]]\rangle=4\ } .
+\]
+The homotopy is in the ambient punctured ideal. No translation symmetry of the Dirac operator is required.
+
+More generally the diagonal \(C(\Zhat)\) is fixed by time evolution. Its crossed product with time is \(C_0(\R_{>0})\otimes C(\Zhat)\) inside the dual system. The positive suspension of a cylinder projection is represented by \(u_1\) above with that cylinder in place of \(F\). Thus on these suspended classes the pulled-back odd pairing coincides with twice the difference of the two even pairings in (12). For cylinders containing zero, translate the winding in \(\BB\) before restricting its support to \(U\).
+
+\panel{This comparison is on diagonal classes. Equality of the full \(K\)-homology classes under duality is open here. The original additive Fourier symmetry need not act internally on this corner.}
+
+\newpage
+\heading{15}{What survives field extension?}{A COMPATIBLE MAP ON THE FINITE CLIFFORD BLOCKS}
+For a number field \(K\), the full Bost--Connes system uses nonzero integral ideals \(\ma\) with norm energy \(\log N_K\ma\). Its extremal occupation weights for \(\beta>1\) are \(N_K(\ma)^{-\beta}/\zeta_K(\beta)\) [LLN, Theorem 2.1]. Working with all ideals matters. In the totally positive affine Hecke corner one can encounter partial zeta functions indexed by narrow ideal classes [LNT, Theorems 2.4--2.5].
+
+Replace primes by prime ideals and \(\log p\) by \(\log N_K\mpq\) in (1). For a proper nonzero integral ideal \(\ma\) put
+\[
+  \pi^K_{\mpq}(\ma)=
+  \frac{v_{\mpq}(\ma)\log N_K\mpq}{\log N_K\ma},\qquad
+  w_K=\sum_{\mpq\mid\ma}\sqrt{\pi^K_{\mpq}(\ma)}\,e_{\mpq}.
+\]
+These are the squared components and the unit vector specifying the normalized Clifford action \(C_K=\epsilon(w_K)+\epsilon(w_K)^*\), where \(\epsilon\) means exterior multiplication.
+
+\subh{Split one prime direction coherently}
+Let \(L/K\) have degree \(d\), \(\ma_L=\ma\OK_L\). For \(\mP\mid\mpq\) write \(e_{\mP/\mpq}\) and \(f_{\mP/\mpq}\) for ramification index and residue degree, abbreviated \(e,f\). Since \(v_{\mP}(\ma_L)=e v_{\mpq}(\ma)\), \(N_L\mP=(N_K\mpq)^f\) and \(N_L\ma_L=(N_K\ma)^d\),
+\[
+   \pi^L_{\mP}(\ma_L)=\frac{ef}{d}\,\pi^K_{\mpq}(\ma),\qquad
+   T e_{\mpq}=\sum_{\mP\mid\mpq}\sqrt{\frac{ef}{d}}\,e_{\mP}.
+\]
+The columns of \(T\) have disjoint supports and norm one by \(\sum_{\mP\mid\mpq}ef=d\). In particular merging all primes above \(\mpq\) recovers exactly its old probability. Since \(Tw_K=w_L\),
+\[
+          (\bigwedge T)C_K=C_L(\bigwedge T).
+\]
+Exterior multiplication intertwines by construction. Contraction intertwines because \(T\) preserves inner products. The maps compose in towers since \(e,f,d\) multiply along each chain and each upper prime lies over a unique intermediate prime.
+
+\panel{\topic{Example}For \(30\) in \(\Q(i)\), the prime \(2\) ramifies and \(3\) is inert. Both retain their full shares. The two primes over \(5\) split its share equally. Uniform sampling among the four prime ideals would give the three rational primes probabilities \(1/4,1/4,1/2\), losing the original uniform law.}
+
+Dividing \(\log N_K\) by \([K:\Q]\) also preserves the raw energy of extended ideals, as in [LNT, Theorem 4.4]. The map here is a finite exterior-space construction. A lift to equivariant correspondences of full ATG triples would require additional work.
+
+\newpage
+\heading{16}{A check on finite counting measures}{THE SIX MANUSCRIPTS AND THE LIMITS OF THE COMPARISON}
+Yalkinoglu [Y, \S7] considers recovering the time evolution from counting measures on finite Deligne--Ribet monoids. One needs care with the version supplied. Here is a test of Lemma 7.6 and Corollary 7.7 on pp.~13--14.
+
+\subh{A counterexample in the Gaussian integers}
+The field \(K=\Q(i)\) has no real places. Its ring \(\Z[i]\) is Euclidean and has four units. The congruence defining \(\DR_{(m)}\) in [Y, p.~7] identifies it with the residues of \(\Z[i]/(m)\) modulo units. For ideals \((a),(b)\) the witnessing generator of \((a)/(b)\) is \(ua/b\) for a unit \(u\), so the condition is \(ua\equiv b\bmod m\).
+
+For \(m=3,9\), every nonzero residue has orbit size four. The difference of two distinct units is invertible modulo \(3\) and \(9\). Thus the respective monoids have \(1+8/4=3\) and \(1+80/4=21\) elements. Reduction from \(9\) to \(3\) sends the three orbits of multiples of \(3\) to the zero orbit. Uniform mass upstairs assigns it \(3/21=1/7\), whereas uniform mass downstairs assigns it \(1/3\). Additive Haar probability of divisibility by \(3\) is \(1/9\).
+
+The finite uniform measures in that argument are therefore incompatible here. Page 15 uses the independent ideal-norm construction of [LLN]. This issue is specific to the counting argument in the supplied version. It does not affect uniform counting on \(\Z/m\Z\) over \(\Q\) or imply a failure of the arithmetic-subalgebra uniqueness statement in [Y, Theorem 9.3].
+
+\subh{Reading guide and attribution}
+{\small
+\textbf{[BC]} J.-B. Bost and A. Connes, \emph{Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory}, Selecta Math. 1 (1995), 411--457. Lemma 6 and Propositions 7--8 give the bosonic modes. Theorem 25 gives the low-temperature states.\par
+\textbf{[C]} A. Connes, \href{https://arxiv.org/abs/math/9811068v1}{\emph{Trace formula in noncommutative geometry and the zeros of the Riemann zeta function}}. The factor \(|g|^{1/2}\) on p.~12 converts measures. It supplies no mass gap. The phase-space cutoffs on pp.~46--49 carry no prescribed physical radius.\par
+\textbf{[CCM]} A. Connes, C. Consani and M. Marcolli, \href{https://arxiv.org/abs/math/0512138v2}{\emph{Noncommutative geometry and motives. The thermodynamics of endomotives}}, \S\S4--5. The scaling spectrum on a cyclic cokernel is distinct from the eigenvalues of (1).\par
+\textbf{[LLN]} M. Laca, N. S. Larsen and S. Neshveyev, \href{https://arxiv.org/abs/0710.3452v2}{\emph{On Bost--Connes type systems for number fields}}, pp.~6--8, 11. Ideal scaling, Haar measure and the quotient by archimedean scaling.\par
+\textbf{[LNT]} M. Laca, S. Neshveyev and M. Trifkovi\'c, \href{https://arxiv.org/abs/1010.4766v2}{\emph{Bost--Connes systems, Hecke algebras, and induction}}, pp.~7--9, 13--15. Equivariance uses normalized time. Inducing a state can yield an infinite weight.\par
+\textbf{[Y]} B. Yalkinoglu, \href{https://arxiv.org/abs/1105.5022v3}{\emph{On arithmetic models and functoriality of Bost--Connes systems}}, with appendix by S. Neshveyev, pp.~7, 13--17, 24. Section 13.3 distinguishes normalized time from counting.\par
+\textbf{This series.} Notes 6, 13, 14 and 15 supply the ATG seed, admissible laws, extremal count and gravitational benchmark. The exchange, marked triple, index comparison and thermal estimates here are our application of the sources. Run \texttt{python3 thermal.py 12} and \texttt{python3 check\_thermal.py}.}
+\end{document}

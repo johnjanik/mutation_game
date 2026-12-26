@@ -1,0 +1,621 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={An unbounded product for ATG},pdfsubject={Recovering the adelic Dirac operator from the marked Bost-Connes triple}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}UNBOUNDED PRODUCTS \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{From the marked triple to the adelic operator}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.08}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Af}{\A_f}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\La}{\Lambda}
+\newcommand{\DM}{D_{\rm M}}
+\newcommand{\Db}{D_{\rm b}}
+\newcommand{\Ds}{D_{\rm s}}
+\newcommand{\Dg}{D_{\rm g}}
+\newcommand{\DA}{D_{\rm ATG}}
+\newcommand{\Dhaar}{D_{\rm H}}
+\newcommand{\Het}{H_{\rm M}}
+\newcommand{\Hs}{H_{\rm s}}
+\newcommand{\Hh}{H_{\rm H}}
+\newcommand{\Hg}{H_{\rm g}}
+\newcommand{\Gh}{\Gamma_{\rm H}}
+\newcommand{\Gm}{\Gamma_{\rm M}}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\Gt}{\Gamma_{\rm tot}}
+\newcommand{\Th}{T_{\rm H}}
+\newcommand{\Ta}{T_{\A}}
+\newcommand{\ex}{\mathcal E}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\as}{A^\sharp}
+\newcommand{\KK}{\mathbb K}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\ke}{\KK_{\rm ev}}
+\newcommand{\CT}{\mathfrak t}
+\newcommand{\CJ}{\mathcal J}
+\newcommand{\CR}{\mathcal R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\dt}{\delta}
+\newcommand{\sg}{\Sigma}
+
+\heading{01}{An unbounded product for ATG}{NOTE 18 \quad / \quad WHAT THE MARKED TRIPLE RECONSTRUCTS}
+Can the even Bost--Connes operator produce our odd, self-dual adelic Dirac operator, including its point metric and calibrated spectrum? Note 17 identified the class in \(KK\). An unbounded product asks for much more. Even on a single real frequency band it tests the asymptotic size of the second operator.
+
+\subh{The result in two steps}
+Let \(A\) be the rational Bost--Connes algebra, \(B=C_0(\A)\rtimes\Q^\times\), and \(\Phi\in KK^1(B,A)\) the correspondence of note 17. Let \(\DM\) be the marked operator of note 16. We use increasing real winding and the all-prime model of note 6.
+
+\panel{\topic{Product theorem}Over \(A\) the real correspondence and the original \(\DM\) give an explicit unbounded product on the rational labels. Its squared energy is \(j(\xi)+\log N\), with \(N\) the corrected numerator. Replacing \(\log N\) by the band number \(\kappa(N)\) in the marked square gives exactly the adelic seed, with all signs and coefficients.
+
+\smallskip
+There is a split inclusion \(\iota:A\to\as=A+\ke(\Het)\) and an explicit odd unbounded \(B\)-\(\as\) cycle \((\xx,D_1)\) of class \(2\Phi\otimes_A[\iota]\). With the even cycle
+\[
+ \Db=\dt\,\sgn(\DM)\sqrt{\kappa(\exp(\DM^2))},\qquad \dt=2^{-20},
+\]
+the operator \(\DA\) itself satisfies the unbounded product criterion on \(\xx\otimes_{\as}\Het\), up to the specified unitary change of coordinates. Its ground magnitudes are \(1/2\). It has the ATG transverse distance and stabilized additive Fourier symmetry.}
+
+\subh{Where extra data enter}
+No norm-dense family of creation operators passes the bounded connection test with the original \(\DM\) and this target in our tensor coordinates. Page 7 gives a sharp criterion for changes of the marked energies. The split extension adds compact operators preserving the marked grading. They carry the errors of inserting atoms into Haar space. The first cycle also supplies the geometric summand, the additive Fourier transform and the resolution schedule. The product verifies their compatibility. They remain additional choices.
+
+\subh{What the product does constrain}
+For these modified inputs, the connection forces every positive scalar energy law on the same signed levels to satisfy \(E_m=2^{-20}\sqrt m+O(1)\). Conversely any such law gives an unbounded product, with the metric requiring its own check. Page 18 explains why changing only \(E_m\) cannot make the original Bost--Connes time work.
+
+{\small\color{teal}Pages 2--7 give the product and obstruction on the seed. Pages 8--15 construct and verify the full product. Pages 16--19 check the symmetries, calibration and finite examples.}
+
+\newpage
+\heading{02}{The two inputs}{POSITIVE DILATIONS AND MARKED RESIDUES}
+Write \(\A=\R\times\Af\), \(\Zh=\prod_p\Z_p\), \(\La=\Q_{>0}^\times\) and
+\[
+ C=C_0(\Af)\rtimes\La,\qquad P=C_0(\A)\rtimes\La,\qquad
+ A=eCe,\quad e=\one_{\Zh}.
+\]
+The discrete group acts by \(U_q fU_q^*(x)=f(q^{-1}x)\). The projection \(e\) is full by clearing denominators. The marked representation of \(A\) uses the diagonal and \(\mu_m=U_m e\), \(m\ge1\). Its time evolution sends \(\mu_m\) to \(m^{it}\mu_m\).
+
+\subh{Finite coordinates}
+For a marked prime \(r\) put \(s_2=4\), \(s_r=r\) otherwise. Write \(J(N)\) for the set of prime factors of an integer \(N\ge1\). The orthonormal basis of \(\Het\) has labels
+\[
+       \ket{r,a,S},\qquad a\in\Z_{\ge1},\quad S\subseteq J(s_ra).
+\]
+For a positive rational \(n\) and any finite set \(S\) define
+\[
+ y_q(r,n,S)=
+ \begin{cases}
+    n & q\notin S,\\
+    -n & q=r,\ q\in S,\\
+    n/q & q\ne r,\ q\in S .
+ \end{cases}
+\]
+The diagonal acts by evaluation at \(y(r,a,S)\), and \(\mu_m\) sends \(a\) to \(ma\) with \(r,S\) unchanged. The grading is \(\Gm\ket{r,a,S}=(-1)^{|S|}\ket{r,a,S}\).
+
+\subh{The finite Dirac operator}
+Write \(c_q e_S=(-1)^{\#\{\ell\in S:\ell<q\}}e_{S\triangle\{q\}}\). These self-adjoint flips anticommute at distinct primes and reverse the grading. With \(N=s_ra\),
+\[
+ W_N=\sum_{q\mid N}\sqrt{v_q(N)\log q}\,c_q,\qquad
+ \DM|_{r,a}=W_N,\qquad W_N^2=(\log N)I .
+\]
+For \(N>1\) put \(C_N=W_N/\sqrt{\log N}\), and put \(W_1=C_1=0\). The active flips operate within the allowed subsets. In particular each \(C_N\), \(N>1\), is an involution.
+
+\panel{\topic{What is fixed}The original triple has compact resolvent and \(\exp(it\DM^2)\) implements Bost--Connes time [16, pp.~9--10]. We will preserve the coordinate representation, Clifford directions and grading. The change of magnitude on page 1 loses the original time generator.}
+
+\newpage
+\heading{03}{A real unbounded correspondence}{AN ORIENTED INVERSE THOM CLASS ON THE WHOLE REAL LINE}
+Use the right Hilbert \(A\)-module \(\ex=L^2(\R)\otimes Ce\), with \(\langle z,w\rangle_A=z^*w\) on \(Ce\). The coefficient algebra \(C\) acts by the module compacts on \(Ce\). In the representation of \(P\), a function \(h(t)f(y)\) acts by \(M_h\otimes f\) and
+\[
+               U_q\longmapsto \lambda_q\otimes U_q,\qquad
+                 (\lambda_q u)(t)=q^{-1/2}u(t/q).
+\]
+Let \(L_j=2^{4^j}\), \(j(\xi)=\min\{j\ge1:|\xi|\le L_j\}\) and \(\kappa(N)=j(N)\) for \(N>1\), with \(\kappa(1)=0\). Use the Fourier kernel \(e^{-2\pi i t\xi}\). On the real factor take
+\[
+             R(\xi)=-\sgn(\xi)\sqrt{j(\xi)} .                       \tag{1}
+\]
+The value at zero has no effect. The minus sign chooses the negative-frequency Hardy space as the positive spectral space.
+
+The slow growth in (1) matters for dilation. The ordinary linear frequency multiplier would change by a multiple of itself under every \(q\ne1\), producing an unbounded commutator with the shift. Our symbol changes by a bounded amount.
+
+\subh{The module estimates}
+Use smooth compactly supported real-variable functions tensored with locally constant compactly supported finite functions, and finite crossed sums. The self-adjoint real multiplier extends to a regular self-adjoint operator by tensoring its resolvents. For \(h\) as above, \(M_h(R+i)^{-1}\) is compact by cutting off frequency, using the Hilbert--Schmidt bound on bounded bands and uniform decay on the tail. The finite coefficient acts compactly on \(Ce\). This proves local compactness, also for crossed terms by moving the shift to the left.
+
+For a fixed \(q>0\), \(|j(q\xi)-j(\xi)|\) is bounded, so \([R,\lambda_q]\) is bounded. Also
+\[
+ |R(\xi)-R(\eta)|\le C_0(1+|\xi-\eta|).
+\]
+If the signs agree and the separation is at most one, at most one threshold is crossed. Opposite signs here give a difference of at most two. Partition a longer interval into unit steps. Young's inequality with \((1+|\cdot|)|\widehat h|\) gives the multiplier commutator bound.
+
+\panel{\topic{Class of the first factor}In \(K_1(P)\) the increasing windings \(u_F\) over cylinders \(F\subset\Zh\) generate. Hardy compression has index \(+1\) on the real factor, hence gives \([\one_F Ce]=[\one_F]\) in \(K_0(A)\). The free source groups and the universal coefficient theorem [17, pp.~3--6] identify \([\ex,R]=\mathcal L\), the extension to \(P\) of the inverse Thom class.}
+
+\newpage
+\heading{04}{Why the rational labels appear}{THE BALANCED TENSOR PRODUCT RECOVERS THE SEED REPRESENTATION}
+Let \(H_{\rm rat}\) have basis \(\ket{r,n,S}\) for \(n\in\La\) and every finite set of primes \(S\). On it \(C\) acts by evaluation at \(y(r,n,S)\) and by \(n\mapsto qn\). Let \(\Ga=(-1)^{|S|}\) and use the same symbol for its extension to \(\Hs=L^2(\R)\otimes H_{\rm rat}\).
+
+\subh{The integral corner is exactly the marked space}
+For \(y(r,n,S)\in\Zh\), each \(v_q(n)\ge0\), and \(v_q(n)\ge1\) whenever \(q\in S\setminus\{r\}\). Conversely these conditions suffice. Thus \(n\) is a positive integer \(a\) and \(S\subseteq J(s_ra)\), giving \(eH_{\rm rat}=\Het\). Dilation of this subspace spans \(H_{\rm rat}\), since any label becomes integral after multiplying \(n\) by a suitable integer. Consequently
+\[
+ \begin{aligned}
+ \ex\otimes_A\Het &\ \xrightarrow{\ \simeq\ }\ \Hs,\\
+ (h\otimes ze)\otimes v&\longmapsto h\otimes zv .
+ \end{aligned}                                                       \tag{2}
+\]
+The inner product agrees by \(e z^*z'e\). Under (2) functions multiply by \(f(t,y(r,n,S))\), and \(U_q\) acts by \(\lambda_q\) together with \(n\mapsto qn\). Denote this action by \(\pi_{\rm s}\).
+
+\topic{A denominator can cancel the mark}For \(r=3\), the label \(n=1/3\) is outside the corner, but multiplication by \(3\) carries it back to \(a=1\). Its corrected numerator below is one. This creates the finite zero mode used for the primitive crossing.
+
+\subh{Two vertical operators}
+Now use \(N=\num(s_r n)\) in lowest terms. On each \(r,n\) let
+\[
+    F_{\log}=W_N,\qquad F_{\rm b}=\sqrt{\kappa(N)}\,C_N .
+\]
+The active bits are those of \(J(N)\). Other bits are frozen but still count in the Clifford signs. These are blockwise self-adjoint on the maximal square-sum domains. Their squares are \(\log N\) and \(\kappa(N)\). They agree at the integral corner with \(\DM\) and \(\Db/\dt\), respectively.
+
+\panel{\topic{Two candidates}The real component anticommutes with each vertical component. Hence the two self-adjoint operators on \(\Hs\) have squares
+\[
+\begin{array}{ll}
+ D_{\log}=R\Ga+F_{\log}, & D_{\log}^2=j(\xi)+\log N,\\[2pt]
+ \Ds=R\Ga+F_{\rm b}, & \Ds^2=j(\xi)+\kappa(N).
+\end{array}                                                         \tag{3}
+\]
+The second line is exactly the seed of [6, p.~5]. We next check the unbounded product conditions for both lines.}
+
+\newpage
+\heading{05}{What an unbounded product must pass}{THE ODD TIMES EVEN CONVENTION}
+Here is the sufficient test used throughout, in the convention of [K, Theorem~13]. Let \((X,D_X)\) be an odd ungraded correspondence from \(L\) to a trivially graded algebra \(A_0\). Let \((H,\Gamma_0,D_2)\) be an even \(A_0\)-cycle. On \(X\otimes_{A_0}H\), write
+\[
+  T_\zeta v=\zeta\otimes v,\qquad
+  \Gamma_X=1\otimes\Gamma_0,\qquad
+  \Sigma=(D_X\otimes1)\Gamma_X .
+\]
+Suppose \(D\) is an odd ungraded cycle for \(L\) on this space. The following conditions certify that \(D\) represents the product.
+
+\panel{\topic{Connection}For a norm-dense linear set of \(\zeta\) in \(X\), \(T_\zeta\Dom D_2\subset\Dom D\) and \(D T_\zeta-T_\zeta D_2\) extends boundedly. Taking adjoints gives the reverse domain inclusion for \(T_\zeta^*\) and the adjoint bound.
+
+\smallskip
+\topic{Domain}One has \(\Dom D\subseteq\Dom\Sigma\).
+
+\smallskip
+\topic{Positivity}For \(u\in\Dom D\) one has \(2\operatorname{Re}\langle\Sigma u,Du\rangle\ge-c\|u\|^2\) with a fixed \(c\ge0\). Every product below permits \(c=0\).}
+
+\subh{Checking the signs}
+For clarity, double the odd cycle with the Pauli matrices. Use \(D_X\sigma_1\), grading \(\sigma_3\) and the left Clifford generator \(\sigma_2\). The second operator in an even product appears with \(\sigma_3\). With \(P_\pm=(1\pm\Gamma_X)/2\), conjugate by the unitary
+\[
+                     W=P_+-i\sigma_2P_- .
+\]
+It takes \(\sigma_3\Gamma_X\) to \(\sigma_3\), fixes \(\sigma_2\) and takes \(\sigma_1(D_X\otimes1)\) to \(\sigma_1\Sigma\). For the candidate use \(W^*\sigma_1 D W\) before conjugating. Writing \(p_\pm=(1\pm\Gamma_0)/2\) and \(T=T_\zeta\), the two doubled creation maps after \(W\) are
+\[
+      \binom{T p_+}{T p_-},\qquad \binom{-T p_-}{T p_+}.
+\]
+Since \(D_2p_\pm=p_\mp D_2\), the graded connection expressions are the two columns
+\[
+ \binom{(DT-TD_2)p_-}{(DT-TD_2)p_+},\qquad
+ \binom{(DT-TD_2)p_+}{-(DT-TD_2)p_-} .
+\]
+This gives the stated version of the criterion.
+
+\topic{Scope}Failure of this test rules out this form of bounded connection for the specified tensor identification. It does not preclude equality of bounded \(KK\)-classes or products with different modules.
+
+\newpage
+\heading{06}{Two verified products on the seed}{CONNECTION ESTIMATES AND LOCAL COMPACTNESS}
+Let \(F\) be either vertical operator of (3), and \(D_2\) its restriction to the marked space. Write \(n=a/b\) in lowest terms. On \(y\in h^{-1}\Zh\), \(h\) a positive integer, \(b\mid h\), \(a\le N\), \(s_r\le Nb\), and primes in \(S\setminus\{r\}\) divide \(ha\). A bounded spectral window bounds \(N\) and \(|\xi|\). Hence only finitely many labels contribute locally. The real cutoff argument on page 3 gives local compactness for both products.
+
+\subh{A bound uniform in the lifted labels}
+For \(q=c/d>0\) reduced, let \(N'=\num(s_r qn)\). Write \(w_\ell=v_\ell(N)\log\ell\), and similarly \(w'_\ell\). Taking positive parts of valuations is contractive, so
+\[
+ \frac1d\le\frac{N'}{N}\le c,\qquad
+ \sum_\ell(\sqrt{w'_\ell}-\sqrt{w_\ell})^2\le\log(cd).
+\]
+The Clifford norm of the difference is the Euclidean norm of the coefficient differences. For the band version, normalizing two nonzero vectors changes their directions by at most \(2\sqrt{\log(cd)/\log N}\). Multiply by \(\sqrt{\kappa(N)}\) and add the change of magnitude. This is bounded since \(\kappa(N)/\log N\) is bounded for \(N>1\) and the band jump is bounded for fixed \(q\). If either vector vanishes the other has bounded magnitude.
+
+For an indicator of a coset of \(m\Zh\), \(m\ge1\), an active flip at \(\ell\) changes the coordinate by valuation \(v_\ell(N)-1\). Only \(1\le v_\ell(N)\le v_\ell(m)\) can contribute. The visible raw vector has squared norm at most \(\log m\), and the band multiplier is bounded. Such tests span the locally constant compactly supported functions. The estimates give bounded commutators and domain preservation by closure on finite labels and real Schwartz vectors. These form a graph core by cutting the frequency and label tails, then approximating on bounded bands.
+
+\subh{The three checks}
+For \(\zeta=h\otimes ze\) with \(h\) Schwartz and \(z\in C\) a finite crossed sum with locally constant compactly supported coefficients,
+\[
+       (R\Ga+F)T_\zeta-T_\zeta D_2
+        =(Rh)\otimes ze\Gm + h\otimes [F,z]e .                    \tag{4}
+\]
+Here \(F\) commutes with \(e\), since active flips preserve integrality. The first term of (4) denotes \(v\mapsto (Rh)\otimes ze\Gm v\), and the second is read the same way. First compute on finite vectors, then use the marked graph core and closedness. The right side is bounded and these \(\zeta\)'s span a dense set. The square identity gives domain inclusion and the positivity form is \(2\|Ru\|^2\). Thus both lines of (3) satisfy page 5. On the corner the same estimates give the even band cycle, with compact resolvent since \(s_ra\) is proper. \markend
+
+\newpage
+\heading{07}{A sharp test for the energy law}{WHY THE MARKED OPERATOR NEEDS A CHANGE OF MAGNITUDE}
+Fix \(0<t\le g\) and consider the target
+\[
+ D_{t,g}=t\Ds+(g-t)\sgn\Ds .
+\]
+On the even side allow \(D_b|_{r,a}=b(N)C_N\) with \(N=s_ra\), for a positive magnitude function \(b\). Use the horizontal operator \(tR\) on the module of page 3.
+
+\panel{\topic{Connection theorem}For identification (2), a bounded connection on a dense set exists exactly when
+\[
+           \sup_{N=s_ra}\big|b(N)-t\sqrt{\kappa(N)}\big|<\infty .    \tag{5}
+\]
+The same necessity holds for the completed operator below. A bounded change of the target cannot fix an unbounded discrepancy.}
+
+\subh{Why a different dense set cannot avoid the test}
+Sufficiency follows from (4) by scaling and bounded perturbations. The phase term preserves positivity because \(\{\Ds,R\Ga\}=2R^2\) and \(|\Ds|\) commutes with \(R\Ga\).
+
+Choose a unit vector \(h\) with Fourier support in \((0,1)\). For \(\zeta_0=h\otimes e\), \(T_{\zeta_0}\) is an isometry. In each integral block take a unit \(+1\) eigenvector \(v_N\) of \(C_N\), and put \(u_N=T_{\zeta_0}v_N\). Then
+\[
+           \|(D_{t,g}-t\sqrt{\kappa(N)})u_N\|\le t+(g-t)=g .
+\]
+A dense connection set contains some fixed \(\zeta\) within \(1/2\) of \(\zeta_0\). In particular \(|\langle u_N,T_\zeta v_N\rangle|\ge1/2\). Testing the connection against \(u_N\) and moving \(D_{t,g}\) to the other side gives
+\[
+ \tfrac12 |b(N)-t\sqrt{\kappa(N)}|
+   \le\|D_{t,g}T_\zeta-T_\zeta D_b\|+g\|\zeta\| .
+\]
+This proves (5), even if \(\zeta_0\) itself is excluded. \markend
+
+\subh{A concrete obstruction}
+Mark \(2\) and take \(a=2^{4^k-2}\), \(k\ge1\). Then \(N=2^{4^k}\), \(\kappa(N)=k\) and \(\sqrt{\log N}=2^k\sqrt{\log2}\). No fixed positive rescaling of \(\DM\) passes (5). Even preserving the original time evolution would force \(b(s_ra)^2=b(s_r)^2+\log a\) by the shift \(\mu_a\). The choice \(b(N)=t\sqrt{\kappa(N)}\) gives the same \(K\)-class by equality of phases, but its square no longer generates this time.
+
+\topic{An unbounded homotopy over \(A\)}Interpolate the magnitudes by \((1-u)\sqrt{\log N}+ut\sqrt{\kappa(N)}\), \(0\le u\le1\), keeping \(C_N\). The smaller endpoint tends to infinity, so the resolvents are uniformly approximated by their finite block cutoffs and vary continuously in compact-operator norm. They have dense range on continuous sections by the finite blocks. Page 6 gives affine bounded commutators on a common algebra. This gives an unbounded homotopy, even though (5) distinguishes its endpoints.
+
+\newpage
+\heading{08}{What the bare product misses}{TWO OBSTRUCTIONS BEFORE COMPLETING THE REPRESENTATION}
+The class of either seed, induced from positive to all rational dilations and doubled, is \(2\Phi\otimes_A[\DM]\). The geometric information in an unbounded operator is more restrictive.
+
+\subh{Finite precision is too inexpensive}
+Use the ATG point metric
+\[
+ d(x,y)=\frac1{1+k(x-y)},\qquad
+ k(z)=\min\left\{[-\log|z_\infty|]_+,\ \inf_p[1+v_p(z_p)]_+\log p\right\},
+\]
+where zero coordinates give infinite precision. Let \(f_N(t,y)=h(t)\one_{2^N\Zh}(y)\) with \(N\ge1\) a precision exponent on this page only. Choose a fixed even smooth compactly supported \(h\), equal to one at \(t=1\), of sup norm one. On the finite side only the \(2\)-flip can be visible, with squared raw coefficient at most \(N\log2\). Page 6 therefore gives, also after rational sign induction,
+\[
+       \|[D,\pi(f_N)]\|\le c_0+c_1\sqrt{N\log2}
+\]
+for either bare product, any fixed scaling and a bounded phase shift. The constants are independent of \(N\).
+
+The expectation states of \((1,0_f)\) and \((1,2^{N-1}e_2)\), where \(e_2\) has only its \(2\)-component equal to one, differ by one on \(f_N\). Their ATG distance is \(1/(1+N\log2)\). The commutator bound gives a larger lower bound on spectral distance for large \(N\). Both points lie away from the real-zero locus.
+
+\subh{The finite representation is atomic}
+The finite position coordinates of the seed belong to a countable subset of \(\Af\). A unitary implementing additive Fourier duality would conjugate the finite characters into translations, with the usual covariance on multiplication operators. Translating a single nonzero point spectral subspace gives one at every finite ad\`ele. Such mutually orthogonal subspaces cannot exist on this separable space. Finite or countable repetitions of the seed leave this obstruction intact.
+
+\panel{\topic{Two different repairs}Inserting normalized balls in a Haar representation supplies the translation action. A separate geometric cycle supplies the missing commutator size. We now place both inside the first correspondence and verify the product on its completed tensor space.}
+
+\newpage
+\heading{09}{From atoms to Haar measure}{THE WEIGHTED ESTIMATES USED IN THE PRODUCT}
+We recall the insertion of [6, pp.~7--8] to specify the operator being reconstructed. Put \(M_j=\operatorname{lcm}(1,\ldots,L_j)\). On \(\Hs\) use the cutoff \(P_j\) on real step functions in \([-L_j,L_j)\) of mesh \(1/L_j\) aligned at zero, with
+\[
+ \max(a,b,s_r,N)\le L_j,\qquad \ell\le L_j\quad(\ell\in S),\qquad n=a/b.
+\]
+With \(P_0=0\), set \(\Delta_j=P_j-P_{j-1}\), \(T=\sum_j\sqrt j\,\Delta_j\). Use
+\(\Hh=\bigoplus_{k\ge1,r,n,S}L^2(\A)\) with the same label grading \(\Gh\). For \(\Th\) add \(k\le2j\) and use finite functions supported in \(M_{2j}^{-3}\Zh\) constant modulo \(M_{2j}^3\Zh\). Write \(\Ta\) for the resolution operator using just the real and finite variables. All three have compact resolvent.
+
+\subh{The isometry}
+On the indicated Haar component set
+\[
+ (Vv)_{k,r,n,S}(t,y)=\sqrt n\,M_k\,
+  \one_{y(r,n,S)+nM_k^2\Zh}(y)
+  \sum_{j\le k<2j}j^{-1/2}(\Delta_jv)_{r,n,S}(t).
+\]
+The ball has measure \(1/(nM_k^2)\). Each level has \(j\) copies and lands at Haar level \(j\). Hence \(V^*V=1\), \(\Th V=VT\), and \(\Gh V=V\Ga\). Put \(Q=1-VV^*\), \(Z=Q\Hh\), \(T_Z=\Th|_Z\).
+
+\subh{The analytic input}
+Use position multiplication and the action \(x\mapsto qx,\ n\mapsto qn\) on Haar space, unitary by the product formula. For \(X\) a position test, its Fourier conjugate or a positive shift, use respectively the position test on the seed, zero, or the corresponding seed shift as \(X_0\). With \(Z_X=XV-VX_0\) the bounds needed here are
+\[
+ [\Th,X],\quad [T,X_0],\quad Z_X T,\quad \Ds T^{-1}
+                \quad\text{bounded, also for adjoint tests}.        \tag{6}
+\]
+They hold for the smooth tests on page 3 by [5, pp.~8--12] and [6, pp.~7--8]. They pass to products using \(Z_{XY}=XZ_Y+Z_XY_0\) and the \(T\)-commutator.
+
+\panel{In particular \(Z_X\) is compact, and \(\Th Z_X=[\Th,X]V+Z_X T-V[T,X_0]\) is bounded. Since \(\|Ru\|\le\|\Ds u\|\), \(RT^{-1}\) is bounded too. These two-sided estimates let the compact errors enter an unbounded correspondence.}
+
+\newpage
+\heading{10}{Which compact errors can be lifted?}{A SPLIT EXTENSION OF THE MIDDLE ALGEBRA}
+Write \(\ke(H,H')\) for compact operators preserving the two gradings and \(\ke(H)=\ke(H,H)\). Use the faithful marked representation on \(\Het\) to set
+\[
+   I=\ke(\Het),\qquad \as=A+I\ \subset\mathbb B(\Het),\qquad
+        0\longrightarrow I\longrightarrow\as\longrightarrow A\longrightarrow0 .
+\]
+All coefficient algebras are trivially graded. The inclusion \(\iota\) splits the sequence. Indeed the empty-bit subspace at every mark carries the same faithful representation on positive integers. Faithfulness follows by density on \(\Zh\) and the gauge action by characters on the integer labels, whose average is faithful on positive elements. Infinitely many copies imply \(A\cap\KK(\Het)=0\). The image of \(A\) in the quotient by \(I\) of the even bounded operators is closed, proving the assertion.
+
+\subh{Why the extension matters here}
+For any Hilbert \(A\)-module \(Y\), if \(K\in\LL(Y)\) acts compactly on \(Y\otimes_A\Het\), then every \(T_u^*KT_v\) belongs to \(A\cap\KK(\Het)\), so \(K=0\). Yet \(V^*M_fV-\pi_{\rm s}(f)\) is compact and sometimes nonzero. Indeed a seed vector with one finite atom gives an absolutely continuous finite marginal after insertion. A test vanishing at the atom and supported off it detects the difference. Thus this compression cannot be an adjointable correction on the original seed module over \(A\).
+
+\subh{Two modules over the extended algebra}
+Put \(\ex^\sharp=\ex\otimes_\iota\as\). Its Hilbert space after tensoring with \(\Het\) is still \(\Hs\). For any separable graded space \(Y\), use the right module
+\[
+       \yy(Y)=\ke(\Het,Y),\qquad
+       \langle u,v\rangle=u^*v,\qquad
+       \yy(Y)\otimes_{\as}\Het\simeq Y,\quad u\otimes v\mapsto uv .
+\]
+Both parities in \(\Het\) are nonempty. Even bounded operators on \(Y\) act by left composition and even compacts act by module compacts. The modules are countably generated by separability. More generally, for each such sum \(X\), the submodule \(XI\) is exactly the compact even columns \(\Het\to X\otimes_{\as}\Het\) under \(\zeta\mapsto T_\zeta\). Right multiplication by \(I\) gives compact columns. Rank-one columns with output \(T_\xi v\) and input vector \(h\) of the same parity are \(T_{\xi|v\rangle\langle h|}\) and span densely.
+
+\panel{\topic{Lifting lemma}On a direct sum of these modules every even Hilbert-space compact lifts uniquely to a module compact. For equal-parity \(v,w\in\Het\), choose a unit \(h\) of that parity. The rank-one map from \(T_\eta w\) to \(T_\xi v\), in bra-ket notation, lifts to
+\(\theta_{\xi |v\rangle\langle h|,\ \eta |w\rangle\langle h|}\).
+Such maps span densely. Tensoring with the faithful coefficient representation is isometric on adjointables, proving the assertion.}
+
+\newpage
+\heading{11}{Organizing the eight copies}{THE TENSOR IDENTIFICATION AND THE LEFT ACTION}
+On \(\Hh\) let \(J_0\) be additive Fourier transform together with \(n\mapsto n^{-1}\), and \(R_0\) real reflection. They commute, \(J_0^4=R_0^2=1\), and both preserve the bit grading. Let \(a\in\Z/4\), \(c\in\Z/2\), reusing \(a\) here as a copy index. Write \(g_{ac}=J_0^a R_0^c\). For each pair use
+\[
+       X_a\oplus\yy(Z),\qquad X_a=
+        \begin{cases}\ex^\sharp & a=0,2,\\ \yy(\Hs)&a=1,3.\end{cases}
+\]
+The tensor space is \(\Hs\oplus Z\) in both cases. Its unitary onto the physical Haar copy is
+\[
+             U_{ac}(v,z)=g_{ac}\Gh^c(Vv+z).                         \tag{7}
+\]
+The grading factor corrects the vertical sign on the reflected copies. On the physical side use the same position and positive dilation representation \(\pi_{\rm H}\) throughout. Represent the rational sign by \(J_0^2\) and the permutation \(a\mapsto a+2\). In (7) coordinates this is just the permutation.
+
+\subh{What survives on the seed}
+For \(b\in P\), write \(X=g_{ac}^*\pi_{\rm H}(b)g_{ac}\). It preserves the grading. Write \(\tau\) for real reversal and \(\alpha\) for simultaneous real and finite reversal, both fixing the shifts. Define the symbol \(X_0\) by
+\begin{center}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+\(a\) & \(X_0\) on \(\Hs\) & real horizontal sign & type of test\\
+\midrule
+\(0\)&\(\pi_{\rm s}(\tau^c b)\)&\((-1)^c\)&position\\
+\(2\)&\(\pi_{\rm s}(\alpha\tau^c b)\)&\((-1)^c\)&reflected position\\
+\(1,3\)&\(0\)&\((-1)^c\)&Fourier conjugate\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the odd copies Fourier conjugation inverts the positive dilations. The symbol of each crossed term is zero because it has a function coefficient. Equation (6) holds with this \(X_0\) on the dense algebra, and compactness of \(Z_X\) extends by norm continuity to \(P\).
+
+\panel{In tensor coordinates the representation is
+\[
+ \begin{pmatrix}V^*XV&V^*X|_Z\\ QXV&QX|_Z\end{pmatrix}
+   =\begin{pmatrix}X_0&0\\0&QX|_Z\end{pmatrix}
+      +\begin{pmatrix}V^*Z_X& Z_{X^*}^*|_Z\\ QZ_X&0\end{pmatrix}.     \tag{8}
+\]
+The first matrix lifts by construction. The second lifts by page 10. Faithfulness ensures that the sum and the sign permutation obey all the relations of \(B\).}
+
+The action is nondegenerate. On the compact columns of page 10 this follows from nondegeneracy in Haar space and finite-rank approximation. Modulo those columns only the even \(a\) seed modules remain, with their nondegenerate position actions. Indeed \(\ex^\sharp/\ex^\sharp I\simeq\ex\) by the split quotient. These two facts give density on the whole module.
+
+\newpage
+\heading{12}{The unbounded first factor}{A SLOWER HORIZONTAL OPERATOR MAKES THE ERRORS LIFTABLE}
+Take \(0<t\le g\). Put \(R'=\sgn(R)|R|^{1/2}\). On the eight modules of page 11 let
+\[
+       D_{1,ac}=(-1)^c t\left(R'\ \oplus\ \Gh T_Z^{1/2}\right).        \tag{9}
+\]
+On the column modules use left composition. We add the metric cycle on page 15. The first operator uses no marked Clifford flips. Slowing its growth will allow us to prove adjointability of the weighted errors. The target operator on page 14 keeps the original powers.
+
+\subh{Regularity and local compactness}
+Page 3 works unchanged for \(R'\) on \(\ex^\sharp\). Both column modules use left composition by the corresponding even resolvents in (9). They are adjointable with dense range by approximating with finite columns in the operator domain. The resolvent identities give a regular self-adjoint operator. On \(\yy(Z)\) these resolvents are module compact. On \(\yy(\Hs)\) the symbol vanishes. On \(\ex^\sharp\) the symbol times a resolvent is module compact by page 3. The correction in (8) is module compact. This proves local compactness for both signs of the group.
+
+\subh{Why one may take the commutator on the module}
+Write \(K=V^*Z_X,\ L=QZ_X\). Page 9 gives bounded operators
+\[
+       TK=V^*\Th Z_X,\quad KT,\qquad
+       T_Z L=Q\Th Z_X,\quad LT .
+\]
+The same holds for adjoint tests. In particular \(RK,KR,T_ZL,LR\) are bounded since \(RT^{-1}\) and its adjoint are bounded. These full weights alone would only give Hilbert-space bounds.
+
+\panel{\topic{Half powers}If \(K_0\) is compact and \(S K_0\) bounded for a self-adjoint \(S\), then \(|S|^{1/2}K_0\) is compact. Cut at \(|S|\le m\). The low term is bounded times compact, and the tail has norm at most \(m^{-1/2}\|SK_0\|\). Use adjoints for right weights. Thus (9) times the correction in (8), in either order, extends to an even compact. Both products lift by page 10.}
+
+For example, if the lifted left product is \(Y\) and the lifted correction is \(K_1\), the identity \(K_1=(D_{1,ac}+i)^{-1}(Y+iK_1)\) holds by faithfulness. This gives the module domain inclusion. The right product follows by adjunction. The diagonal \(Z\)-compression has bounded commutator with \(T_Z\) by (6), hence with its square root by the resolvent integral on \(T_Z\ge1\). This even bounded commutator acts by left composition. The symbol estimate is page 3 and the sign permutation commutes with (9).
+
+\newpage
+\heading{13}{Which correspondence did we build?}{A ROTATION PROVES THE CLASS BEFORE TAKING THE PRODUCT}
+We check the first factor independently of the second. This rules out a possible extra class from the ideal \(I\). Since the operators have gaps, their phases represent the same classes as their bounded transforms by local compactness.
+
+\subh{Start with separated representations}
+Temporarily enlarge each summand to \(X_a\oplus\yy(\Hh)\). The representation of \(P\) is \(X_0\oplus X\), with the rational sign swapping \(a\) and \(a+2\). Use the phase
+\[
+       F_{ac}=(-1)^c\big(\sgn R\oplus\Gh\big) .
+\]
+The auxiliary part commutes with its representation and is degenerate. The odd \(a\) seed representations are zero and also degenerate. For each \(c\), the remaining pair has representation \(\pi_{\rm s}\tau^c\) and its simultaneous sign twist, exchanged by the sign. For \(c=1\), conjugation on the real variable removes both \(\tau\) and the minus sign on the phase.
+
+By page 3 each pair realizes the induction of \(\mathcal L\), extended to \(\as\). Explicitly, \(B=P\rtimes_\alpha\{\pm1\}\), and for \(s=U_{-1}\) the induction map used in [17, p.~6] is
+\[
+     \mathcal R(b_0+b_1s)=
+       \begin{pmatrix} b_0 & b_1\\ \alpha(b_1)&\alpha(b_0)\end{pmatrix},
+       \qquad \Phi=[\mathcal R]\otimes_P\mathcal L .
+\]
+
+\subh{Move the insertion into the first module}
+In the Hilbert-space decomposition \(\Hs\oplus V\Hs\oplus Z\), rotate the first two components through angle \(\theta\) using \(V\), leaving \(Z\) fixed. Use the same rotation in every copy. Conjugate the representation and keep \(F_{ac}\) fixed. In these coordinates the representation before rotation differs from
+\[
+                   X_0\oplus X_0\oplus QX|_Z
+\]
+by an even compact, by (8). This diagonal expression commutes with rotation. Thus the change in representation is a norm-continuous path of even compacts. The sign swap is unchanged. The path lifts by page 10 and remains Fredholm since commutators change by module compacts. We need no module lift of the rotation itself.
+
+\panel{At angle \(\pi/2\), choose the rotation sending the second coordinate to the first with positive sign. On \(\Hs\oplus Z\) one gets (8) with the phase of (9). The remaining \(V\Hs\) carries \(X_0\) with phase \((-1)^c\Ga\), hence is degenerate. The first class is exactly \(2\Phi\otimes_A[\iota]\). \markend}
+
+\newpage
+\heading{14}{Verify the full unbounded product}{THE CONNECTION, DOMAIN AND POSITIVITY ON HAAR SPACE}
+Put \(m=j(\xi)+\kappa(N)\), \(f(u)=tu+(g-t)\sgn u\) on the gapped spectrum, and \(\Dhaar=V\Ds V^*|_{V\Hs}\oplus T_Z\). In physical coordinates the target index operator is
+\[
+               D_{\rm i}=\bigoplus_{a,c}(-1)^c g_{ac} f(\Dhaar) g_{ac}^* .
+\]
+This is the Haar construction of [6, pp.~8--12]. It is a cycle by (6), local compactness of the seed, compact resolvent on \(Z\), and bounded perturbation. Indeed the off-diagonal entries of (8) take the full weights \(\Ds,T_Z\) boundedly on the Hilbert space by (6). In (7) coordinates, \(U_{ac}^*D_{\rm i}U_{ac}\) acts as
+\[
+ \begin{aligned}
+ D_c&=\left(t+\frac{g-t}{\sqrt m}\right)
+             \big((-1)^c R\Ga+F_{\rm b}\big)&&\text{on }\Hs,\\
+ D_{Z,c}&=(-1)^c(tT_Z+g-t)&&\text{on }Z .
+ \end{aligned}                                                       \tag{10}
+\]
+Conjugation by \(\Ga^c\) reverses the vertical term when \(c=1\), cancelling its external sign.
+
+\subh{Connection}
+Take \(D_2=t\,\sgn(\DM)\sqrt{\kappa(\exp(\DM^2))}\) on \(\Het\) over \(\as\). The even finite ranks on finite labels have bounded commutators, and together with the algebra on page 6 give a dense involutive algebra. Compact resolvent follows from properness on the integral labels. Equation (4) with horizontal sign \((-1)^c\), scaled by \(t\), gives the connection on the \(\ex^\sharp\) generators. Only \(\Dom D_{\rm i}\subset\Dom\Sigma\) is required, so the half power in (9) is compatible with the full horizontal term of (10). The phase shift costs at most \((g-t)\|T_\zeta\|\). Multiplying generators on the right by this dense algebra preserves the bound by the product rule. On \(\yy(Z)\) and \(\yy(\Hs)\) use even rank-one columns with output in \(\Dom T_Z\) and \(\Dom D_c\), respectively, and input vector in \(\Dom D_2\). Both output domains are invariant under the respective gradings. These span densely and both products are bounded.
+
+\subh{Domain and positivity}
+The horizontal operator \(\Sigma\) of page 5 is \((-1)^ct(R'\Ga\oplus T_Z^{1/2})\). The domain inclusion follows from (10). On the seed the anticommutator as a form is
+\[
+              2t\left(t+\frac{g-t}{\sqrt m}\right)|R|^{3/2}\ \ge0 .
+\]
+The vertical term cancels. On \(Z\) the form is \(2tT_Z^{1/2}(tT_Z+g-t)\ge0\). These calculations extend from the joint cutoff core by graph convergence. Thus the actual index operator passes all three tests. Page 7 still applies in the \(a=c=0\) seed summand because one can test a creation operator with components in other summands against \(u_N\). \markend
+
+\newpage
+\heading{15}{Recovering the point metric}{AN EXPLICIT CLASS-ZERO SUMMAND OF THE FIRST CYCLE}
+Let \(\Hg\) carry the geometric operator \(\Dg\) of [6, p.~12]. Give the entire space auxiliary grading \(+1\). Add \(\yy(\Hg)\) to the first module with \(\Dg\) acting by left composition. Its compact resolvent and bounded commutators lift, just as on page 12. Now \(\Sigma=\Dg\) on this summand. Use \(\Dg\) itself on the tensor space. The connection holds on finite even columns and the positivity form is \(2\|\Dg u\|^2\). Its phase commutes with the representation, so the first class stays unchanged.
+
+\subh{The data carried by this summand}
+For \(i\ge1,\ h\in\La,\ w=(\alpha;\beta,\beta,\ldots)\) with \((\alpha,\beta)\in\Q^2\setminus\{0\}\), set \(z=hw\), \(N_g=i+\ell(h)+\ell(\alpha)+\ell(\beta)\) where \(\ell(a/b)=\lceil\log_2\max(|a|,b)\rceil\) in lowest terms. With \(S_z v(x)=v(x-z)\), \(Y_z=\operatorname{diag}(1,S_z^*)\), use blocks on \(L^2(\A)\otimes\C^2\)
+\[
+ K_{i,h,w}=Y_z\left[N_g+\frac{\Ta}{4096\,i}
+       +\left(1-\frac1i\right)(1+k(z))
+                   \begin{pmatrix}1&1\\1&1\end{pmatrix}\right]Y_z^* .
+\]
+Use positive dilations on \(x,h\) together and the eight physical copies of page 14 with the same signs, now inverting \(h\) under Fourier transform and using the blocks without \(f\). This gives \(\Dg\). Changes of \(\ell(h)\) and \(k(hw)\) under a fixed dilation are uniformly bounded by rational height estimates. The resolution bound (6) without labels controls the remaining term [6, p.~12]. The proper bound \(K_{i,h,w}\ge N_g\) and compact resolution give compact resolvent.
+
+\subh{Taking both distance inequalities}
+Write \(\mathbb E\) for the expectation onto \(C_0(\A)\). Compress at fixed \(h\) and copy to remove nonidentity shifts. In position, the translation term costs
+\((1-1/i)(1+k(z))\|S_z f-f\|_\infty\).
+The resolution cost is at most \(\Lip_d(f)/i\) in either picture, and the translation term commutes with Fourier-side convolution [5, pp.~14--15]. Take \(h=1\), dense \(w\) and \(i\to\infty\) to obtain \(\Lip_d(\mathbb E b)\le\|[\Dg,\pi(b)]\|\).
+
+\panel{Set \(g=1/2,\ t=\dt\). For the cones \(f_{x,s}(y)=[s-d(x,y)]_+\), \(0<s<1\), the geometric cost is at most one. On the index part [6, pp.~8, 12] bounds it by
+\[
+                 278920t+\sqrt2(g-t)=0.973104\ldots<1 .
+\]
+Let \(s\uparrow1\). The distance between \(\delta_x\mathbb E\) and \(\delta_y\mathbb E\) for \(\DA=\Dg\oplus D_{\rm i}\) is exactly \(d(x,y)\). On the index part alone, rescaling the cones gives a strictly larger lower bound at distinct points.}
+
+\topic{The same smooth algebra suffices}Convolve each cone with a nonnegative approximate identity, smooth in the real variable and locally constant at the finite places. Translation invariance preserves the Lipschitz bound and the convergence is uniform. For fixed \(s<1\) its real support has radius strictly below one, so small averaging keeps the support in \(x+[-1,1]\times\Zh\). The same bounds hold on the smooth approximants, which belong to the algebra on page 3 by finite refinement.
+
+\newpage
+\heading{16}{The Fourier and energy checks}{WHAT THE UNITARY IDENTIFICATION PRESERVES}
+Let \(\xx\) be the sum of the eight modules on page 11 and the geometric module on page 15. Use (9) and \(\Dg\) as \(D_1\). The unitary in (7) together with evaluation on the geometric module takes the constructed product to \(\DA\) on its full direct sum domain.
+
+\subh{Additive symmetry}
+Use the character \(\chi(t,y)=e^{-2\pi it}\prod_p e^{2\pi i\{y_p\}_p}\) with the finite negative-power parts and self-dual Haar measure. In physical coordinates let \(\lambda\) translate copy labels and put
+\[
+     \CJ=J_0\otimes\lambda_{(1,0)},\qquad
+     \CR=R_0\otimes\lambda_{(0,1)} .
+\]
+Use the corresponding \(h\) inversion on the geometric space. Since \(g_{ac}=J_0^aR_0^c\), the copy formulas give, including domains,
+\[
+   \CJ^2=U_{-1},\qquad \CJ\DA\CJ^*=\DA,\qquad
+                         \CR\DA\CR^*=-\DA .
+\]
+Conjugation by \(\CJ\) takes multiplication to convolution and \(U_q\) to \(U_{1/q}\) for \(q>0\). This is a symmetry on the represented Hilbert space. We do not assume a Fourier automorphism of \(B\) or of the coefficient algebra.
+
+\subh{Calibrating the lowest level}
+At \(n=1/s_r,\ S=\varnothing\), one has \(N=1\), \(\Ga=1\) and the finite operator vanishes. For \(a=c=0\) the frequency bands \((0,1)\), \((-1,0)\) have energies \(-g,+g\). On this label multiplication by the primitive character is frequency shift by \(-1\) followed by the constant phase \(e^{2\pi i/s_r}\). On the inserted spaces its compression \(W_\chi\) is unitary modulo compacts by the position estimate of [6, pp.~8, 11]. Thus
+\[
+      D_{\rm out}W_\chi-W_\chi D_{\rm in}=2g\,W_\chi .
+\]
+Requiring unit energy transfer fixes \(g=1/2\). Fourier conjugation gives the same equation for translation by the diagonal unit. This is a compressed identity and requires no global bounded commutator with \(\chi\).
+
+\panel{\topic{Class and index}From pages 13--15, associativity and \([\iota]\otimes_{\as}[\Db]=[\DM]\),
+\[
+                    [\DA]=2\Phi\otimes_A[\DM]\quad\text{in }K^1(B).
+\]
+For windings \(w_M\) over \(1\bmod M\) in the positive real half, \(w_{15}-w_3\) still pairs to \(6-4=2\), away from the fixed ad\`ele [17, p.~10].}
+
+\newpage
+\heading{17}{What the connection can calibrate}{A CONVERSE FOR EVERY POSITIVE SCALAR LEVEL LAW}
+Suppose we keep the signed level spaces, geometry and tensor coordinates, but replace \(g+t(\sqrt m-1)\) by an arbitrary positive energy \(E_m\) on the index part, with signs unchanged. Let \(D_b=b(N)C_N\) on the marked blocks. We can test this pair even before proving that a proposed sequence gives a cycle.
+
+\panel{\topic{Necessary comparison}Any dense bounded connection in these coordinates implies
+\[
+            \sup_{N=s_ra}\big|E_{1+\kappa(N)}-b(N)\big|<\infty .       \tag{11}
+\]
+This statement needs no prior growth hypothesis on \(E_m\).}
+
+Use \(v_N,u_N\) of page 7 in copy \(a=c=0\). Project \(u_N\) onto positive energy, writing \(w_N\) for the result. The phase of \(\Ds\) on this band is
+\((-\Ga+\sqrt{\kappa(N)}\,C_N)/\sqrt{1+\kappa(N)}\).
+Since \(C_N v_N=v_N\) and \(C_N\) anticommutes with grading, \(\langle v_N,\Gm v_N\rangle=0\). Hence
+\[
+     \langle w_N,u_N\rangle=\|w_N\|^2
+           =\tfrac12\left(1+\sqrt{\frac{\kappa(N)}{1+\kappa(N)}}\right)
+           \ge\tfrac12 .
+\]
+A single creation operator from the dense family within \(1/4\) of the original one has overlap at least \(1/4\) with \(w_N\) on input \(v_N\). Test its connection against \(w_N\), now an exact eigenvector of energy \(E_{1+\kappa(N)}\). This gives (11). \markend
+
+\subh{A sharp consequence for fixed inputs}
+For \(b(N)=t\sqrt{\kappa(N)}\), the powers of two on page 7 realize every \(\kappa(N)=k\ge1\). Therefore (11) is equivalent to
+\[
+                         E_m=t\sqrt m+O(1).
+\]
+This is also sufficient for the product criterion on the completed module. The change from (10) is bounded and sign preserving, so the domain, local compactness and connection persist. The positivity forms are multiplied pointwise by positive ratios on each level, since \(\Sigma\) preserves the absolute level spaces within the index part. The metric bound must be checked separately.
+
+\panel{For example, with the same two unbounded factors change \(E_4\) alone by \(+\dt/20\). The sequence stays increasing and the cone cost rises by at most \(\dt/10\). The point metric, crossing and Fourier symmetry survive. Thus the banded input forces the leading coefficient within this scalar family. It does not choose \(2^{-20}\) or the exact spacings.}
+
+\newpage
+\heading{18}{Two marked energies, one level}{WHY CHANGING THE FINAL SPECTRUM ALONE CANNOT WORK}
+Can we leave \(\DM\) unchanged and choose a better scalar law \(E_m\)? Mark \(2\). For \(k\ge1\) compare two corrected integers
+\[
+       N_-=2^{4^{k-1}+1},\qquad N_+=2^{4^k}.
+\]
+Both occur with \(a=N_\pm/4\). Both have \(\kappa=k\), so on the first real band both require the same \(E_{k+1}\). Their original marked magnitudes are \(\sqrt{\log N_-}\) and \(\sqrt{\log N_+}\). The best common approximation is their midpoint. The unavoidable maximum error on the pair is
+\[
+       \tfrac12\sqrt{\log2}\left(2^k-\sqrt{4^{k-1}+1}\right)
+                           \ \longrightarrow\ \infty .
+\]
+\begin{center}
+\includegraphics[width=.96\linewidth]{bands.pdf}
+\end{center}
+{\small\color{teal}The dots show the two energies on one linear scale. The vertical ticks mark their midpoints. The right column gives half the separation. At \(k=8\) the error is already \(53.282\) to three decimals.}
+
+This contradicts (11) for every choice of \(E\). Preserving the Bost--Connes time fixes the squared magnitudes along this mark up to one additive constant. Such a constant leaves the divergence intact.
+
+\subh{A block involving three primes}
+With \(r=3,\ n=10,\ \xi=1/2\) we have \(N=30\). The three raw squared coefficients are \(\log2,\log3,\log5\). The band rule rescales all three by the same factor \(2/\log30\), giving \(0.407590,\ 0.646015,\ 0.946395\) to six decimals. The directions and parity of the flips are unchanged. The real term contributes one more unit to the square.
+
+\panel{The original product has magnitude \(\sqrt{1+\log30}\simeq2.097903\). The band product has magnitude \(\sqrt3\). With the primitive normalization the corresponding positive index energy is \(1/2+2^{-20}(\sqrt3-1)\simeq0.500000698138\).}
+
+\newpage
+\heading{19}{Scope and reproducibility}{WHAT HAS BEEN DERIVED AND WHAT HAS BEEN SUPPLIED}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}X@{}}
+\toprule
+Input & Role in the product\\
+\midrule
+Marked triple and corner & Rational labels, signs, local coefficients and the even class.\\
+Real orientation & Hardy index \(+1\) and the inverse Thom direction.\\
+Band rule and \(t\) & Required leading growth for scalar level energies with these modified inputs.\\
+Compact extension & Accommodates the actual errors of the Haar insertion. It splits over \(A\).\\
+Metric blocks & Recover the transverse metric and carry zero class.\\
+Fourier transform and copies & Implement the additive symmetry and real reflection.\\
+Unit energy transfer & Sets \(g=1/2\). The numerical slope is an independent choice.\\
+\bottomrule
+\end{tabularx}
+
+\subh{Limits of the claim}
+This is a sufficient unbounded product construction in the sense of [K]. The negative results concern the indicated identification, its seed compression and the bounded connection condition. They do not classify all possible factorizations. In particular the result leaves open whether a different correspondence over \(A\) could dispense with the compact extension. The calculations assume the analytic lift estimates of the earlier notes. The proof has not been independently peer reviewed.
+
+\subh{Finite checks}
+From the \texttt{unbounded} directory of the archive, use Python 3.10 or later.
+\begin{quote}\small\ttfamily
+python3 unbounded.py block 3 10 -{}-frequency 1/2\\
+python3 unbounded.py block 3 1/3\\
+python3 unbounded.py bands 8\\
+python3 check\_unbounded.py
+\end{quote}
+The tests use the standard library and notes 6, 13, 16 and 17. They compare 21,600 inputs and check labels, Clifford signs, dilation bounds, connection witnesses, rotation, calibration and index. Regularity and compactness require the proofs above.
+
+\subh{Sources}
+{\small
+\textbf{[K]} D.~Kucerovsky, \emph{The KK-product of unbounded modules}, K-Theory \textbf{11} (1997), 17--34, Theorem~13. The convention used here is given on page 5.\par
+\textbf{ATG series.} [5] \emph{An explicit self-dual spectrum}, pp.~8--15. [6] \emph{Orientation from the rational diagonal}, pp.~4--13. [13] \emph{Can arithmetic fix the energy scale?}, pp.~2--3, 19--22. [16] \emph{A Bost--Connes triple for ATG}, pp.~9--11. [17] \emph{The full Connes--Thom comparison}, pp.~3--10, including the free \(K\)-groups, the universal coefficient argument, sign induction and integral pairing.}
+\end{document}

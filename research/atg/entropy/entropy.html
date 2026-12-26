@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relative entropy and ATG comparison · Note 21</title>
+<style>
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+.chart{margin:8px 0}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.laws{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:17px 0 10px}
+.laws b{font-size:.86rem}
+.bar{display:flex;align-items:stretch;width:100%;height:20px;border-radius:4px;overflow:hidden;gap:2px;background:#e9eeee;margin:6px 0}
+.bar span{display:block;min-width:0;flex-basis:0;background:currentColor}
+.bar span:nth-child(even){opacity:.74}
+.laws small{overflow-wrap:anywhere}
+.error{font-weight:600;color:var(--rust);padding-top:12px}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}.laws{gap:10px}
+}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.laws small{font-size:.78rem}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+</style>
+</head>
+<body><main>
+<header><div class="over"><span>Arithmetic tensor geometry</span><span>Research note 21</span></div>
+<h1>Relative entropy and tensor comparison</h1>
+<p class="intro">Can a supply tensor meet a demand at zero exponential copy cost? Explore a case with a sharp answer, then inspect the modular clock that measures approximation errors.</p></header>
+<nav aria-label="Examples">
+<button aria-pressed="true" aria-controls="wires">Parallel wires</button>
+<button aria-pressed="false" aria-controls="clock">Dyadic clock</button>
+<button aria-pressed="false" aria-controls="triangle">Shared label</button>
+</nav>
+<section id="wires">
+<div class="grid">
+<div class="panel">
+<div class="tag">Three sites · Pages 12–17</div>
+<h2>Choose the blocks</h2>
+<p class="note">All three sites know the block. Two sites share an extra label within each block. Enter the number of labels in each block.</p>
+<label class="x" for="xs">Demand X</label>
+<input id="xs" type="text" value="4,4,4,4,4" spellcheck="false" aria-describedby="dims">
+<label class="y" for="ys">Supply Y</label>
+<input id="ys" type="text" value="1,1,1,1,16" spellcheck="false" aria-describedby="dims">
+<small id="dims">Up to 20 positive integers per list, each at most one million.</small>
+<div class="controls"><button id="swap">Swap X and Y</button><button id="reset">Reset pair</button></div>
+<label for="weight">Wire weight t <output id="t"></output></label>
+<input type="range" id="weight" min="0" max="1000" step="1" value="500">
+<div class="controls"><button id="peak">Go to largest sampled gap</button></div>
+<div class="formula">L(t) = log ∑ d<sub>j</sub><sup>t</sup><br>The optimal probability of block j is proportional to d<sub>j</sub><sup>t</sup>.</div>
+<div id="wireError" class="error" role="alert" hidden></div>
+</div>
+<div class="panel" id="wireResults">
+<div class="tag">Signed gap in nats</div>
+<h2 id="direction"></h2>
+<div class="note">Above zero, demand exceeds supply at this weight.</div>
+<div class="chart" id="curve"></div>
+<div class="values" aria-live="polite">
+<div class="x"><small>Demand L<sub>X</sub></small><b id="lx"></b></div>
+<div class="y"><small>Supply L<sub>Y</sub></small><b id="ly"></b></div>
+<div><small>Difference at t</small><b id="gap"></b></div></div>
+<div class="laws"><div class="x"><b>Optimal law for X</b><div class="bar" id="barX"></div><small id="pX"></small></div>
+<div class="y"><b>Optimal law for Y</b><div class="bar" id="barY"></div><small id="pY"></small></div></div>
+<div class="formula" id="bounds"></div>
+<div class="hint" id="wireHint"></div>
+</div></div>
+<div class="strip"><p id="wireText"></p></div>
+</section>
+<section id="clock" hidden>
+<div class="grid"><div class="panel">
+<div class="tag">One entry · Pages 4–7</div>
+<h2>Test the error</h2>
+<p class="note">An integer multiple of 2<sup>N</sup> and a small residual can both occur at the same entry. The states measure phase at every intervening scale.</p>
+<div class="controls"><button id="miss">Error of 1</button><button id="tiny">Large + tiny</button><button id="third">Boundary</button></div>
+<label for="diff">Discrepancy d</label>
+<input type="text" id="diff" value="1" spellcheck="false" aria-describedby="frac">
+<small id="frac">Integer or fraction with up to 80 digits per part.</small>
+<label for="size">Resolution N <output id="nValue"></output></label>
+<input type="range" id="size" min="2" max="20" value="10" step="1">
+<div class="formula">F(2<sup>j</sup>d) = sin²(π 2<sup>j</sup>d)<br>F is the relative entropy divided by its maximum C ≈ 0.07254 nats.</div>
+<div id="clockError" class="error" role="alert" hidden></div>
+</div>
+<div class="panel" id="clockResults">
+<div class="tag">Normalized relative entropy</div>
+<h2 id="decoding"></h2>
+<p class="note" id="clockHint"></p>
+<div class="chart" id="phases"></div>
+<div class="values" aria-live="polite">
+<div><small>Left endpoint</small><b id="left"></b></div>
+<div><small>Right endpoint</small><b id="right"></b></div>
+<div><small>Peak response</small><b id="maxF"></b></div>
+</div>
+<div id="residual" class="formula"></div>
+<p class="hint">The chart uses a fixed vertical scale. Very small positive values may be invisible. The decision uses exact fractions and a phase distance tolerance of 1/4.</p>
+</div></div>
+<div class="strip"><p>At each step, the nearest integer must double. If every phase is within 1/4 of an integer, one correction works throughout. This is a sufficient finite test. Equivalence to ATG uses all accuracy rates.</p></div>
+</section>
+<section id="triangle" hidden>
+<div class="grid"><div class="panel">
+<div class="tag">Three directions · Pages 18–20</div>
+<h2>Extract a common label</h2>
+<p class="note">The supply is a direct sum of three equal wires, one on each edge of a triangle. Each site sees two active wires and one inactive block.</p>
+<label for="k">Wire size k <output id="kValue"></output></label>
+<input type="range" id="k" min="1" max="64" step="1" value="8">
+<label for="d">Demand size d <output id="dValue"></output></label>
+<input type="range" id="d" min="1" max="140" step="1" value="13">
+<div class="controls"><button id="limit">Use exact limit</button><button id="cut">Use cut rank</button><button id="resetTri">Reset</button></div>
+<div class="formula">The shared block law is uniform. Each site receives log 3 + (2/3) log k nats. This gives the sharp threshold d³ ≤ 27k².</div>
+</div>
+<div class="panel">
+<div class="tag">Rank versus shared entropy</div>
+<h2 id="triTitle"></h2>
+<p id="triDesc" class="note"></p>
+<div id="bars" class="chart"></div>
+<div class="values" aria-live="polite">
+<div><small>Each cut rank</small><b id="rank"></b></div>
+<div><small>Largest integer d</small><b id="largest"></b></div>
+<div><small>Rate in nats</small><b id="rate"></b></div></div>
+<div id="triCost" class="formula"></div>
+</div></div>
+<div class="strip"><p>The criterion is directional. It gives the cost of extracting a common label from this supply. Building the entire network from a common label is a different optimization.</p></div>
+</section>
+<footer><span>All logs are natural. Rates are per tensor power.</span><span>ATG · Relative entropy · Offline examples</span></footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const put = (id,v) => {$(id).textContent=v};
+const bind = (id,fn) => {$(id).addEventListener("click",fn)};
+const fmt = (v,k=6) => Math.abs(v)<1e-14 ? "0" : Number(v.toFixed(k)).toString().replace("-","−");
+const small = v => (v && v<.0001) ? v.toExponential(3).replace("e-","e−") : fmt(v);
+const ink="#142d42",teal="#066860",rust="#a74420",line="#c9d9d9",muted="#476270";
+const tabs = [...document.querySelectorAll("nav button")];
+tabs.forEach(b => b.addEventListener("click",()=>{
+  tabs.forEach(c=>{c.setAttribute("aria-pressed",c===b);$(c.getAttribute("aria-controls")).hidden=c!==b});
+  active();
+}));
+function checked(prefix,fn){
+  $(prefix+"Error").hidden=true;$(prefix+"Results").hidden=false;
+  try {fn()} catch(err){
+    $(prefix+"Error").hidden=false;$(prefix+"Results").hidden=true;
+    put(prefix+"Error",err.message);
+  }
+}
+function width(id){return Math.max(260,Math.round($(id).clientWidth))}
+function svg(id,w,h,content,caption){
+  $(id).innerHTML='<svg role="img" aria-label="'+caption+'" viewBox="0 0 '+w+' '+h+'">'+content+'</svg>';
+}
+function txt(x,y,s,c=muted,pos="middle",size=12){
+  return '<text x="'+x+'" y="'+y+'" text-anchor="'+pos+'" fill="'+c+'" font-size="'+size+'">'+s+'</text>';
+}
+function rule(x,y,a,b,c=line,dashed=false){
+  return '<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" '+(dashed?'stroke-dasharray="4 3"':'')+'/>';
+}
+function rect(x,y,w,h,c){
+  return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+c+'"/>';
+}
+function dims(id){
+  let a=$(id).value.trim().split(",");
+  if(a.length>20 || !a.every(s=>/^\s*\d{1,7}\s*$/.test(s) && +s>=1 && +s<=1000000))
+    throw new Error("Use 1 to 20 positive whole numbers, separated by commas, up to 1,000,000 each.");
+  return a.map(Number);
+}
+const sum=a=>a.reduce((s,x)=>s+x,0);
+const L=(ds,t)=>Math.log(sum(ds.map(d=>d**t)));
+function law(ds,t,suffix){
+  let weights=ds.map(d=>d**t), z=sum(weights), p=weights.map(d=>d/z);
+  let bar=$("bar"+suffix);
+  bar.replaceChildren();
+  p.forEach((x,i)=>{
+    const span=document.createElement("span");
+    span.style.flexGrow=x;
+    span.title="Block "+(i+1)+" · "+fmt(100*x,3)+"%";
+    bar.appendChild(span);
+  });
+  put("p"+suffix,p.map(x=>fmt(x*100,2)+"%").join(" · "));
+}
+let peakIndex=500;
+function wires(){
+  checked("wire",()=>{
+    const a=dims("xs"),b=dims("ys"), idx=+$("weight").value, t=idx/1000;
+    const values=Array.from({length:1001},(_,i)=>L(a,i/1000)-L(b,i/1000));
+    const best=Math.max(...values),low=Math.max(0,best);
+    peakIndex=values.indexOf(best);
+    const error=(Math.log(Math.max(...b)/Math.min(...b)))**2/32e6;
+    const hi=Math.max(0,best+error);
+    const v=values[idx], h=215,w=width("curve"), l=63,r=w-15;
+    let min=Math.min(0,...values),max=Math.max(0,best);
+    if(max-min<1e-13){min=-.1;max=.1}
+    const pad=(max-min)*.09;
+    min-=pad;max+=pad;
+    const x=j=>l+(r-l)*j/1000, y=d=>12+157*(max-d)/(max-min);
+    const mark=d=>Math.abs(d)<1e-14?"0":Number(d.toPrecision(3)).toString().replace("-","−");
+    let chart="";
+    let levels=[Math.max(0,best),0,Math.min(0,...values)].filter((v,i,a)=>a.indexOf(v)===i);
+    if(levels.length===1)levels=[.1,0,-.1];
+    for(let d of levels){
+      if(d && Math.abs(y(d)-y(0))<18)continue;
+      chart+=rule(l,y(d),r,y(d),d===0?muted:line)+txt(l-7,y(d)+4,mark(d),muted,"end",11);
+    }
+    for(let j of [0,250,500,750,1000]){
+      chart+=txt(x(j),187,fmt(j/1000));
+    }
+    chart+=txt((l+r)/2,208,"Wire weight t");
+    let points=values.map((d,i)=>x(i).toFixed(2)+","+y(d).toFixed(3)).join(" ");
+    chart+='<polygon points="'+l+','+y(0)+' '+points+' '+r+','+y(0)+'" fill="#0a7d70" opacity=".10"/>';
+    chart+='<polyline points="'+points+'" fill="none" stroke="'+teal+'" stroke-width="2.2"/>';
+    chart+=rule(x(idx),8,x(idx),172,ink,true)+'<circle cx="'+x(idx)+'" cy="'+y(v)+'" r="5" fill="'+rust+'" stroke="white" stroke-width="1.3"/>';
+    svg("curve",w,h,chart,"Signed log demand minus log supply across wire weights");
+    put("t",t.toFixed(3));put("lx",fmt(L(a,t)));put("ly",fmt(L(b,t)));put("gap",fmt(v,8));
+    put("direction",Math.abs(v)<1e-12 ? "Equal at this weight" : v>0 ? "Demand exceeds supply" : "Supply exceeds demand");
+    law(a,t,"X");law(b,t,"Y");
+    let key=a.slice().sort((x,y)=>x-y).join(",")+"|"+b.slice().sort((x,y)=>x-y).join(",");
+    let exact=key==="4,4,4,4,4|1,1,1,1,16", reverse=key==="1,1,1,1,16|4,4,4,4,4";
+    let bound="Rate interval from the grid, before roundoff: ["+fmt(low,10)+", "+fmt(hi,10)+"] nats.";
+    put("bounds",(exact?"Exact rate log(5/4) ≈ 0.223144. ":reverse?"Exact rate 0. ":"")+bound);
+    put("wireHint","The rate is the largest positive gap, or zero. The grid has 1,000 intervals. A curvature bound controls the gaps between samples. Numerical values are rounded.");
+    put("wireText",(exact||reverse) ?
+      "Both tensors have five blocks and twenty labels. Every cut rank agrees. At t = 1/2 the two values before taking logs are 10 and 8. Page 16 proves the maximum exactly." :
+      "At t = 0 compare the number of blocks. At t = 1 compare total labels. The intermediate weights test how those labels are distributed. A positive gap at any weight obstructs zero-cost conversion.");
+  });
+}
+bind("swap",()=>{[$("xs").value,$("ys").value]=[$("ys").value,$("xs").value];wires()});
+bind("reset",()=>{$("xs").value="4,4,4,4,4";$("ys").value="1,1,1,1,16";$("weight").value=500;wires()});
+bind("peak",()=>{$("weight").value=peakIndex;wires()});
+["xs","ys","weight"].forEach(id=>$(id).addEventListener("input",wires));
+function abs(z){return z<0n?-z:z}
+function fraction(a,b){
+  let u=abs(a),v=b;
+  while(v){[u,v]=[v,u%v]}
+  return (a/u).toString()+(b===u?"":"/"+(b/u).toString());
+}
+let preset="miss";
+function clock(){
+  const N=+$("size").value,H=1n<<BigInt(N);
+  put("nValue",N);
+  if(preset)$("diff").value=preset==="miss"?"1":preset==="third"?H+"/3":(H**3n+1n)+"/"+(H*H);
+  ["miss","tiny","third"].forEach(id=>$(id).setAttribute("aria-pressed",id===preset));
+  checked("clock",()=>{
+    const m=$("diff").value.trim().match(/^([+-]?\d{1,80})(?:\/(\d{1,80}))?$/);
+    if(!m || BigInt(m[2]||1)===0n)throw new Error("Enter an integer or a fraction such as −5/7, using an ordinary minus sign and a positive denominator.");
+    const a=BigInt(m[1]),b=BigInt(m[2]||1);
+    const correction=(a<0n?-1n:1n)*((2n*abs(a)+H*b)/(2n*H*b))*H;
+    const rows=[];
+    for(let j=-N;j<=N;j++){
+      const u=abs(a)<<BigInt(Math.max(0,j)), v=b<<BigInt(Math.max(0,-j));
+      let r=u%v;
+      if(2n*r>v)r=v-r;
+      rows.push({j,f:Math.sin(Math.PI*Number(r)/Number(v))**2,ok:4n*r<=v});
+    }
+    const good=rows.every(r=>r.ok),top=Math.max(...rows.map(r=>r.f));
+    put("decoding",good?"One correction works":"Outside the 1/4 tolerance");
+    put("left",small(rows[0].f));put("right",small(rows.at(-1).f));put("maxF",small(top));
+    put("clockHint","Steps −"+N+" through +"+N+". The sum of the normalized responses is "+small(sum(rows.map(r=>r.f)))+".");
+    const info="Nearest multiple of 2^"+N+" = "+correction+". Residual = "+fraction(a-b*correction,b)+". ";
+    put("residual",info+(good?"The residual has magnitude at most 1/"+(4n*H)+".":"Some phase is more than 1/4 turn from an integer."));
+    const w=width("phases"),l=36,dx=(w-l-9)/rows.length, y=f=>15+(1-f)*153;
+    let chart="";
+    for(let z of [0,.5,1])chart+=rule(l,y(z),w-9,y(z),z===.5?rust:line,z===.5)+txt(l-7,y(z)+4,z,muted,"end");
+    rows.forEach((o,i)=>{
+      let x=l+(i+.5)*dx;
+      chart+=rect(x-.37*dx,y(o.f),.74*dx,153*o.f,o.ok?teal:rust);
+      if(o.j===0||Math.abs(o.j)===N||(Math.abs(o.j)===Math.floor(N/2)&&dx*N>112))
+        chart+=txt(x,187,o.j,muted,"middle",11);
+    });
+    chart+=txt((w+l)/2,211,"Scale exponent j");
+    svg("phases",w,218,chart,"Normalized responses. Dashed line at the quarter turn threshold of one half.");
+  });
+}
+["miss","tiny","third"].forEach(id=>bind(id,()=>{preset=id;clock()}));
+$("diff").addEventListener("input",()=>{preset="";clock()});
+$("size").addEventListener("input",clock);
+function threshold(k){
+  let d=1;
+  while((d+1)**3<=27*k*k)d++;
+  return d;
+}
+function triangle(){
+  let k=+$("k").value,d=+$("d").value,cap=Math.cbrt(27*k*k),rank=2*k+1,largest=threshold(k);
+  let rate=d<=largest?0:Math.log(d**3/(27*k*k))/3;
+  put("kValue",k);put("dValue",d);put("largest",largest);put("rank",rank);put("rate",fmt(rate,8));
+  put("triTitle",rate>0?"Extra copies are needed":"Zero exponential overhead");
+  put("triDesc",d>rank?"The demand already exceeds each cut rank.":d>largest?"All cut ranks allow this size, but the joint comparison excludes it at zero rate.":"The demand satisfies the shared entropy threshold.");
+  put("triCost","The infimal exponential factor is "+fmt(Math.exp(rate))+" per power. The exact integer check compares "+d**3+" with "+27*k*k+".");
+  let w=width("bars"),s=Math.max(rank,d),chart="";
+  [["Cut rank",rank,muted],["Shared threshold",cap,teal],["Demand",d,rust]].forEach(([name,v,c],i)=>{
+    const y=22+70*i;
+    chart+=txt(2,y,name,c,"start",14)+txt(w-2,y,fmt(v,4),ink,"end",14)+rect(2,y+9,w-4,17,"#e9eeee")+rect(2,y+9,(w-4)*v/s,17,c);
+  });
+  svg("bars",w,205,chart,"Cut rank, shared threshold and demand, on a common linear scale");
+}
+["k","d"].forEach(id=>$(id).addEventListener("input",triangle));
+bind("limit",()=>{$("d").value=threshold(+$("k").value);triangle()});
+bind("cut",()=>{$("d").value=2*+$("k").value+1;triangle()});
+bind("resetTri",()=>{$("d").value=13;$("k").value=8;triangle()});
+function active(){
+  if(!$("wires").hidden)wires();
+  else if(!$("clock").hidden)clock();
+  else triangle();
+}
+window.addEventListener("resize",active);
+active();
+</script>
+</body>
+</html>

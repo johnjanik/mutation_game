@@ -1,0 +1,334 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={From Dynkin mutations to adele classes},pdfsubject={Arithmetic tensor geometry for split G2}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}LIE GROUPS \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Split \(G_2\) over \(\mathbb Q\)}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.04}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathrm F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\Qx}{\mathbb Q^\times}
+\newcommand{\Kx}{K^\times}
+\newcommand{\B}{\mathcal B}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+\heading{01}{From Dynkin mutations to ad\`ele classes}{THE DISTANCE QUESTION}
+A mutation changes one entry on a Dynkin diagram. How can that move tell us anything about a tensor at a prime? In split \(G_2\), the same integer that controls the move is a weight of a one-parameter subgroup. Use it as an exponent in a tensor coefficient. The arithmetic cost of that tensor now varies from place to place.
+
+\panel{\topic{Main result of this note}The example gives a continuous additive function on arrows of the ad\`ele class groupoid. It defines a flow on its noncommutative algebra. The second variation of the local matrix price also recovers the symmetric-space metric up to scale. These two conclusions use explicit formulas. A separate extension to general tensors on page 6 assumes the cited comparison theorem.}
+
+\subh{Which distance should a wire measure?}
+Use column populations \(p\), the convention \(C_{ij}=\langle\alpha_i^\vee,\alpha_j\rangle\), and a positive diagonal symmetrizer \(D\) with \(B=DC=B^{\mathsf T}\). For finite type, \(B\) is positive definite. Wildberger's mutation and the distance derived from his form are
+\[
+ s_i p=p-(Cp)_i e_i,\qquad
+ d_B(p,r)=\sqrt{(p-r)^{\mathsf T}B(p-r)}.
+\]
+Indeed \(2(Bp)_i/B_{ii}=(Cp)_i\), so \(s_i\) is an orthogonal reflection for \(B\). Quadrance is \(d_B^2\). The square root gives wire length. Sending \(p\) to \(B^{1/2}p\) therefore realizes the root sites in an ordinary Euclidean flat. A shared \(d\)-valued label on sites \(S\) then costs \(W(S)\log d\), where \(W\) is normalized mean width. Throughout, logs are natural. Divide costs by \(\log 2\) to express them in bits.
+
+\subh{A four-point obstruction to counting moves}
+If a wire metric comes from the compatible spectral systems in [2], the four-point inequality for a cyclic list \(a,b,c,d\) requires
+\[
+ d(a,c)^2+d(b,d)^2\le d(a,b)^2+d(b,c)^2+d(c,d)^2+d(d,a)^2.
+\]
+In \(E_6,E_7,E_8\), take the chain \(1\!-\!3\!-\!4\) in Bourbaki numbering. Start at \(e_3\) and apply \(s_1,s_4,s_1,s_4\) in order. Both mutations act nontrivially and commute. Each diagonal needs two moves since two entries change. Unit move costs would give \(8\le4\). In \(F_4\) the same square starts at \(e_2\) with \(s_1,s_3\). In \(G_2\) the two lengths already lie in disjoint mutation orbits.
+
+\subh{A direct construction on a Lie group}
+For any Lie group \(G\) with left Haar measure, choose a continuous compactly supported function \(f\) with a unique strict maximum at the identity. The map \(g\mapsto f(g^{-1}\cdot)\) into real \(L^2(G)\) is injective and gives a left-invariant chordal distance. The Hilbert-space corollary in [3] pulls back to compatible modular prices for rational tensors placed on \(G\). The distance depends on \(f\) and is bounded by \(2\|f\|_2\). Recovering the intrinsic noncompact symmetric-space distance calls for a different argument, given on page 3.
+
+\newpage
+\heading{02}{Seven weights and three exponents}{THE TWO GAMES}
+Write \(\alpha\) for the short simple root and \(\beta\) for the long one. With short squared length \(2\), Wildberger's matrix on p.~71 and the corresponding Cartan matrix are
+\[
+ B=\begin{pmatrix}2&-3\\-3&6\end{pmatrix},\qquad
+ C=\begin{pmatrix}2&-3\\-1&2\end{pmatrix},\qquad
+ Cp=\binom{2u-3v}{-u+2v},\quad p=\binom uv .
+\]
+The mutations are \(s_1(u,v)=(-u+3v,v)\) and \(s_2(u,v)=(u,u-v)\). Starting at \((1,0)\), the short orbit is \(\pm(1,0),\pm(1,1),\pm(2,1)\). Together with the origin these are the seven weights, each once, of the fundamental representation \(\rho\) with highest weight \(2\alpha+\beta\). One check is that the Weyl dimension formula gives seven, the six orbit weights occur, and the remaining weight must be fixed by the Weyl group.
+
+\begin{center}
+\includegraphics[width=.93\linewidth]{hexagon.pdf}
+\end{center}
+{\small\textsf{\textbf{Figure 1.} Positions are \(\sqrt2\,(u/2,\sqrt3(v-u/2))\). The horizontal rows record the shifted second Dynkin label \(1+(Cp)_2\). Each outer edge has length \(\sqrt2\).}\par}
+
+\subh{From a number on the board to a coefficient}
+The long coroot is a homomorphism \(\beta^\vee:\mathbb G_m\to G_2\). On a weight \(p\), its eigenvalue is \(x^{(Cp)_2}\). Multiplying every entry by \(x\) clears the negative powers. In an ordered weight basis the resulting polynomial matrix is
+\[
+ M(x)=\diag(I_2,xI_3,x^2I_2),\qquad M(x)=x\,\rho(\beta^\vee(x))\quad(x\ne0).
+\]
+The polynomial has a rank-two value at zero. For any \(q\ne0\) one has \(M(qx)=M(q)M(x)\), even at zero. This identity will let a multiplicative group act on noninvertible ad\`eles.
+
+\topic{Two placements}The full seven-site set has \(w=W(S)=3\sqrt2\), half the perimeter. Put \(T(x)=\sum_j x^{m_j}\bigotimes_{s\in S} e_j^{(s)}\) there, with exponents \(m=(0,0,1,1,1,2,2)\) and \(x^0=1\). Equivalently for these diagonal prices, place the two legs of \(M(x)\) a distance \(w\) apart. Only the matrix version below uses arbitrary changes of singular-vector bases.
+
+{\footnotesize\textsf{\textbf{Reading the diagram.} The last short label printed as \(12\) on p.~77 of [1] appears transposed. In the paper's matrix convention \(s_1(1,1)=(2,1)\) and \(Q(2,1)=2\), whereas \(Q(1,2)=14\).}\par}
+
+
+\newpage
+\heading{03}{Recovering the Lie metric}{LOCAL MATRIX PRICES}
+Let \(G\) be split \(G_2\) over \(\Q\). Write \(X_\infty=G(\R)/K_\infty\) with \(K_\infty\) maximal compact. At a finite prime, let \(X_p=G(\Q_p)/K_p\) with \(K_p=G(\Z_p)\) in the split Chevalley model. This is a vertex orbit in the Bruhat--Tits building. Use a Chevalley lattice with a weight basis at \(p\), and a Cartan-compatible inner product at infinity.
+
+\subh{The same formula for real and prime-adic matrices}
+Let \(A\) be an invertible \(n\times n\) matrix with two sites at distance \(w>0\). At infinity let \(\sigma_j\) be its singular values. At \(p\) use the absolute values of the diagonal entries in its local Smith decomposition, with \(|p|_p=p^{-1}\). Set
+\[
+ s_p=w,\qquad s_\infty=w+\lambda/2,\qquad
+ P_{v,\lambda}(A)=s_v\log\sum_{j=1}^n\sigma_j^{\lambda/s_v}\quad(\lambda>0).
+\]
+This is the local direct-sum rule in [4]. Orthogonal or integral unimodular changes of basis and their inverses have operator norm one. Thus they preserve the price. Diagonalization leaves a direct sum of scalars. The formula makes sense on its own over \(\Q_v\). For a nonzero singular matrix omit zero singular values.
+
+\subh{A second derivative measures displacement}
+For \(gK_v,hK_v\in X_v\), set \(A=\rho(g^{-1}h)\) and \(z_j=\log\sigma_j\), where \(n=7\). The sum of the \(z_j\) vanishes since the determinant character is trivial. With \(t=\lambda/s_v\), Taylor expansion gives
+\[
+ \log\left(\frac17\sum_j e^{t z_j}\right)
+    =\frac{t^2}{14}\sum_j z_j^2+O(t^3).
+\]
+Write \(g^{-1}h=k_1 b k_2\) by Cartan decomposition. The compact factors preserve the local norms. At infinity take \(b=\exp Y\) in the split torus. At \(p\) take \(b=\nu(p)\) for a cocharacter \(\nu\) and put \(Y=(\log p)\nu\). In the weight basis \(b\) acts diagonally. Thus \(z_j=\mu_j(Y)\) at infinity and \(z_j=-\mu_j(Y)\) at \(p\). With the metric dual to the root metric, the six nonzero weights form a hexagon of radius \(\sqrt2\). Their outer products sum to \(6I_2\) by symmetry and trace. Hence \(\sum_j z_j^2=6\|Y\|^2\).
+
+\panel{\topic{Metric identity}Use the normalization \(d_v(gK_v,hK_v)=\|Y\|\) on each flat. The resulting invariant distance satisfies
+\[
+ \boxed{\displaystyle d_v(gK_v,hK_v)^2=
+ \frac76\lim_{\lambda\downarrow0}\frac{2w}{\lambda^2}
+       \big(P_{v,\lambda}(\rho(g^{-1}h))-s_v\log 7\big).}
+\]
+At infinity the subtraction includes the term \((\lambda/2)\log 7\).}
+
+This recovers intrinsic pair distances from coefficient data. A single compatible system for arbitrary tensor legs spread over different flats is a further problem. On one flat the Hilbert-space result already applies.
+
+\newpage
+\heading{04}{An observable on ad\`ele classes}{THE GROUPOID}
+Consider the ad\`ele ring \(\A=\R\times\prod'_p\Q_p\). An ad\`ele \(a\) satisfies \(a_p\in\Z_p\) for almost every \(p\). It may have zero components or infinitely many nonunits. The class space \(\A/\Qx\) keeps these points. The id\`ele class group \(\A^\times/\Qx\) only involves invertible ad\`eles.
+
+Following [5], keep the arrows \((q,a):a\to qa\) and use the crossed product
+\[
+ \B=C_0(\A)\rtimes_r\Qx .
+\]
+Here \(\Qx\) is discrete. In this algebra the multiplication operators and rational dilations obey \(U_q f U_q^*(a)=f(q^{-1}a)\). A local loss need not be constant on rational orbits. We will measure precisely how it changes along an arrow.
+
+\subh{An explicit local function, including at zero}
+Let \(Z(t)=2+3t+2t^2\), \(r=|x|_v\), and put \(F_p(M(x))=\max(1,r^2)\), \(F_\infty(M(x))=\sqrt{Z(r^2)}\). Define the loss relative to the seven equal labels by
+\[
+ \gamma_v(x)= w\log 7+\lambda\log F_v(M(x))
+                  -s_v\log Z\big(r^{\lambda/s_v}\big).
+\]
+At \(x\ne0\), \(w\log 7\) is the geometric price. At \(x=0\), we deliberately retain that reference price. The matrix then has geometric price \(w\log 2\), so the continuous extension \(\gamma_v(0)=w\log(7/2)\) measures loss relative to the original seven labels. Using the rank at zero instead would introduce a jump.
+
+For \(x\ne0\), put \(t=\min(r,r^{-1})^{\lambda/w}\) at \(p\), and put \(t=0\) at zero. The reciprocal symmetry of \(Z\) gives
+\[
+             \gamma_p(x)=w\log\frac7{2+3t+2t^2}.
+\]
+In particular \(\gamma_p(u x)=\gamma_p(x)\) for every unit \(u\in\Z_p^\times\). All local functions are continuous and vanish at \(1\).
+
+\panel{\topic{Proposition}For each \(w,\lambda>0\), the following is a continuous real groupoid \(1\)-cocycle on the entire ad\`ele class groupoid.
+\[
+  c_\lambda(q,a)=\sum_v\big(\gamma_v(q a_v)-\gamma_v(a_v)\big).
+\]
+It satisfies \(c_\lambda(qr,a)=c_\lambda(q,ra)+c_\lambda(r,a)\).}
+
+\topic{Proof}Only infinity and primes dividing the numerator or denominator of \(q\) can contribute. Continuity follows on each discrete \(q\)-slice. For the identity, expand over the union of the two finite sets of places and cancel the middle terms. This argument never subtracts two divergent series.\markend
+
+\topic{Example}For \(q=2\) and \(\lambda=w\), the only possible changes are at \(2\) and infinity. Fix \(a_\infty=0\). The arrow has value \(w\log(7/4)\) when \(a_2=1\) and zero when \(a_2=0\). Both statements hold for arbitrary remaining components.
+
+\newpage
+\heading{05}{What the quotient remembers}{DYNAMICS AND SCALE}
+For a compactly supported continuous function \(f(q,a)\) on arrows, set
+\[
+              (\sigma_t^\lambda f)(q,a)=e^{it c_\lambda(q,a)}f(q,a).
+\]
+The cocycle identity respects convolution and inversion. In each regular representation based at \(a\), conjugate by the diagonal unitary with entries \(e^{it c_\lambda(r,a)}\) indexed by \(r\in\Qx\). This proves isometry in the reduced norm. Continuity in \(t\) on compact supports and density give a strongly continuous automorphism group of \(\B\).
+
+\subh{Why the noninvertible ad\`eles matter}
+A continuous coboundary has the form \(b(qa)-b(a)\) for a continuous real function \(b\). On the id\`ele group with its restricted-product topology, \(b(a)=\sum_v\gamma_v(a_v)\) works. Only finitely many terms are nonzero locally. On the whole ad\`ele ring no continuous \(b\) can work.
+
+Indeed take \(a_*=(0;1,1,\ldots)\) and let \(q_N\) be the product of the first \(N\) primes. All \(q_Na_*\) lie in the compact set \(\{0\}\times\widehat{\Z}\), but
+\[
+ c_\lambda(q_N,a_*)=\sum_{p\mid q_N}w\log\frac7{Z(p^{-\lambda/w})}
+          \ \longrightarrow\ +\infty .
+\]
+Each summand tends to the positive number \(w\log(7/2)\), whereas a continuous \(b\) is bounded on that compact set. This proves nontriviality in continuous real groupoid cohomology. It does not classify the flows up to arbitrary conjugacy.
+
+\subh{A sharp comparison of two scales}
+\panel{Fix \(w\) and write \(r=\lambda/w\). For distinct \(0<r<r'\), the cocycles at scales \(wr,wr'\) differ by a continuous coboundary exactly when \(r>1\).}
+\topic{Proof}At a \(p\)-adic unit the two losses agree. At a nonzero nonunit, the two values of \(t\) are bounded above by \(p^{-r}\), and at zero both are zero. The derivative of \(\log Z\) is bounded on \([0,1]\), so the difference of the local losses is \(O_w(p^{-r})\) uniformly in the coordinate. For \(r>1\) these differences sum uniformly to a continuous potential, with the real term added separately.
+
+If \(r\le1\), evaluate the difference \(c_{wr'}-c_{wr}\) at \((q_N,a_*)\). Each prime contributes
+\[
+ w\big(\log Z(p^{-r})-\log Z(p^{-r'})\big)\sim \tfrac32 w p^{-r}.
+\]
+The sum diverges by divergence of the prime harmonic series. The compact-set argument again rules out a continuous potential.\markend
+
+\topic{Id\`ele symmetry}For an id\`ele \(u\), the difference \(c_\lambda(q,ua)-c_\lambda(q,a)\) is the coboundary of \(\sum_v(\gamma_v(u_va_v)-\gamma_v(a_v))\), a finite sum. Thus id\`ele multiplication preserves the class of the cocycle.
+
+
+\newpage
+\heading{06}{An extension to general tensors}{CONDITIONAL ON COMPARISON}
+The preceding cocycle used a diagonal tensor. Here is a way of preserving the product rule of ATG for tensors with arbitrary coefficients. This page assumes the planar adelic comparison theorem [4, Theorem A.1], including its probability laws on local functionals. Fix a totally imaginary number field \(K\), a positive scale \(\lambda\) and a finite planar placement. For rational examples one can extend scalars to \(\Q(i)\).
+
+\subh{Let groups act on the tensor coefficients}
+Group all legs at each site \(s\) together. Put \(V=\bigotimes_s V_s\) and let a linear algebraic group \(G/K\) act through a representation into \(\prod_s\GL(V_s)\). The acting group below is the discrete group \(G(K)\). Write \(n_v=[K_v:\Q_{v_0}]/[K:\Q]\), and take \(F_v\) to be the coefficient maximum norm at finite places and the Euclidean norm at infinity. On local projective tensor spaces, set
+\[
+ \phi_v([T])=\lambda\log F_v(T)-\E P_{v,\lambda}(T),
+ \qquad \mathcal X=\prod_v \PP(V\otimes_K K_v).
+\]
+Scalar covariance cancels the change of representative. Projective space is useful because it discards a common scale and still retains rank drops.
+
+\panel{\topic{Proposition}For \(g\in G(K)\) and \(z\in\mathcal X\), the sum
+\[
+ C_\lambda(g,z)=\sum_v n_v\big(\phi_v(g z_v)-\phi_v(z_v)\big)
+\]
+is a continuous real cocycle. It adds for independent tensor products with the corresponding actions. At a diagonal global point \([T]\) with \(T\ne0\),
+\[
+ -\lambda h(T)\le C_\lambda(g,[T])\le\lambda h(gT),\qquad
+ h(T)=\sum_v n_v\log F_v(T).
+\]}
+
+\topic{Proof}Local continuity survives expectation. Indeed, if \(N=\dim V\), coordinate projection bounds \(P_v(T)\) below by \(\lambda\log\max_i|T_i|_v\). An upper bound is \(W(S)\log N+\lambda\log F_v(T)\), since a global tensor is a restriction of the \(N\)-label tensor. Apply [4] on a countable dense set of global tensors first and use continuity of \(e^{P_v}\). The bounds give local domination away from zero.
+
+At almost every finite place the site matrices of \(g\) and their inverses are integral. They preserve both \(F_v\) and every local price. Thus only finitely many terms contribute, and telescoping gives the cocycle law. The norm is multiplicative on pure tensor products and the same local law evaluates both factors, proving additivity.
+
+For the global bound set \(L(T)=\sum_v n_v(H(T)+\phi_v([T]))\). By [4] this lies in \([0,\lambda h(T)]\). Since \(H(gT)=H(T)\), the difference \(L(gT)-L(T)\) equals \(C_\lambda(g,[T])\).\markend
+
+\topic{Back to the class space}Let \(G_2\) act on the first leg of a matrix by \(\rho\). The maps \(a\mapsto([M(a_v)])_v\) and \(q\mapsto\beta^\vee(q)\) intertwine the two actions because the factor \(q\) in \(M(q)\) disappears in projective space. Their pullback of \(C_\lambda\) is \(c_\lambda\) from page 4. Over \(\Q(i)\) restrict to rational ad\`eles and sum the weights above each rational place. The diagonal formula is unchanged and those weights sum to one.
+
+\newpage
+\heading{07}{An operator from the prime losses}{THE INFINITE PLACE}
+For the \(G_2\) example fix \(w\) and use \(a_*=(0;1,1,\ldots)\), whose real component is zero. This lies on the invariant subset of [5, Definition 8.2] for the infinite place. At fixed \(\lambda\), the values \(c_\lambda(p,a_*)\) stay bounded as \(p\) runs through primes. A diagonal operator with these entries on that orbit cannot have compact resolvent. The first derivative in the scale has a different behavior.
+
+\subh{A proper length on the rational multiplicative group}
+Write \(q=m/n\) in lowest terms with \(n>0\). At a prime \(p\) set \(u_p=|\ord_p q|\log p\). The real component stays zero. Since \(Z(1)=Z'(1)=7\),
+\[
+ \begin{aligned}
+ \ell(q)&=\lim_{\lambda\downarrow0}\frac{c_\lambda(q,a_*)}{\lambda}
+   =\sum_{p\mid mn}\lim_{\lambda\downarrow0}
+       \frac{w}{\lambda}\log\frac7{Z(e^{-\lambda u_p/w})}\\
+   &=\sum_p|\ord_p q|\log p=\log(|m|n).
+ \end{aligned}
+\]
+The triangle inequality follows from the valuations. Only finitely many reduced fractions satisfy \(|m|n\le e^R\). The sign is invisible, so the kernel is \(\{\pm1\}\). The limit is taken separately for each \(q\). We make no assertion of a continuous derivative on the whole groupoid.
+
+\subh{An orbit spectral triple}
+On \(\mathcal H=\ell^2(\Qx)\), define
+\[
+ \pi(f)\delta_r=f(r a_*)\delta_r,\qquad
+ U_q\delta_r=\delta_{qr},\qquad D\delta_r=\ell(r)\delta_r.
+\]
+Here \(f\) is a continuous function vanishing at infinity on the finite ad\`ele ring \(\A_f\), identified with the subset \(a_\infty=0\). Use finite sums of \(fU_q\) as the dense algebra in \(C_0(\A_f)\rtimes_r\Qx\). With its maximal diagonal domain \(D\) is self-adjoint, has compact resolvent and commutes with \(\pi(f)\). The bound
+\[
+ \|[D,U_q]\|=\sup_r|\ell(qr)-\ell(r)|\le\ell(q)
+\]
+proves bounded commutators. The orbit is dense in \(\A_f\) by strong approximation. Faithfulness follows by evaluating the canonical conditional expectation of \(b^*b\) on this dense orbit if \(\pi(b)=0\).
+
+\panel{\topic{Trace check}For real \(s>1\), separating coprime numerator and denominator gives
+\[
+ \tr(e^{-sD})=2\!\!\sum_{\substack{m,n\ge1\\(m,n)=1}}\!(mn)^{-s}
+   =2\prod_p\frac{1+p^{-s}}{1-p^{-s}}=\frac{2\zeta(s)^2}{\zeta(2s)} .
+\]
+This trace counts rational dilations. It gives no spectral identification of zeta zeros.}
+
+The triple sees motion along arrows. Since it commutes with all base functions, it cannot give a finite Connes distance between states that differ on those functions. It represents the indicated boundary algebra, while the flow on page 5 acts on the full class algebra.
+
+\newpage
+\heading{08}{A triple on the full class algebra}{EXTENSION AND CHOICES}
+The flow is already defined on all of \(\mathcal B=C_0(\A)\rtimes_r\Qx\). To represent the full algebra by an operator with compact resolvent, we can use two pieces of information. The boundary derivative \(\ell\) controls large rational dilations, while \(c_\lambda\) records what the same dilations do at each ad\`ele. Here is one explicit construction.
+
+\subh{Taking enough orbits}
+Choose a countable dense sequence \(a_1,a_2,\ldots\) in \(\A\), which is second countable. Represent \(\mathcal B\) on
+\[
+ \mathcal H=\bigoplus_{j\ge1}\ell^2(\Qx)\otimes\mathbb C^2,\qquad
+ f\delta_{j,r}=f(ra_j)\delta_{j,r},\qquad U_q\delta_{j,r}=\delta_{j,qr},
+\]
+with the identity on the two-dimensional factor understood. This is a direct sum of regular representations. If an element \(b\) acts by zero, the conditional expectation of \(b^*b\) vanishes at every \(a_j\) by taking its diagonal entry at \(r=1\). Density and faithfulness of the reduced conditional expectation give \(b=0\).
+
+Let \(\sigma_1=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\) and
+\(\sigma_2=\left(\begin{smallmatrix}0&-i\\i&0\end{smallmatrix}\right)\). Define a self-adjoint direct sum of matrices on its maximal domain by
+\[
+ \mathcal D_\lambda(j,r)=(j+\ell(r))\sigma_1+c_\lambda(r,a_j)\sigma_2 .
+\]
+The two matrices anticommute and square to the identity. Hence
+\[
+ \mathcal D_\lambda(j,r)^2=
+ \big((j+\ell(r))^2+c_\lambda(r,a_j)^2\big) I_2 .
+\]
+Only finitely many pairs \((j,r)\) have \(|\mathcal D_\lambda(j,r)|\) below a fixed bound. This proves compact resolvent. Moreover \(\tr(e^{-t\mathcal D_\lambda^2})<\infty\) for all \(t>0\) by the trace calculation on page 7 and Gaussian decay.
+
+\subh{Where the tensor calculation enters the operator}
+On the block at \((j,r)\), the commutator with \(U_q\) shifts to \((j,qr)\) with matrix
+\[
+    \big(\ell(qr)-\ell(r)\big)\sigma_1+c_\lambda(q,ra_j)\sigma_2 .
+\]
+The first coefficient is bounded in modulus by \(\ell(q)\). The second is uniformly bounded for fixed \(q\), since it involves finitely many bounded local losses. Boundedness at infinity follows from the symmetry \(r\mapsto r^{-1}\) of the loss as a function of \(r=|x|_\infty>0\) and continuity at zero. Thus the commutators with finite sums of \(fU_q\), \(f\in C_c(\A)\), are bounded. This proves the spectral triple axioms on a dense algebra.
+
+\panel{\topic{What depends on choices}The sequence and the term \(j\) are auxiliary. They make this realization noncanonical. The second coefficient of each commutator comes directly from ATG. All base functions still commute with the operator, so the triple measures the rational action and leaves directions transverse to that action unresolved.}
+
+\newpage
+\heading{09}{What to test next}{CHECKS AND RESEARCH QUESTIONS}
+\subh{One global arithmetic check}
+Let \(q\in\Qx\) and \(\mathbf1=(1;1,1,\ldots)\). Write \(y_v=\log|q|_v\) and \(h(M(q))=\sum_v\log F_v(M(q))\). The identity \(Z(e^t)=e^t(3+4\cosh t)\), together with \(\sum_v y_v=0\), yields
+\[
+ c_\lambda(q,\mathbf1)=
+ \lambda\left(h(M(q))-\tfrac12\log7\right)
+  -\sum_v s_v\log\frac{3+4\cosh(\lambda y_v/s_v)}7 .
+\]
+In particular the first term is an upper bound. Every local loss is nonnegative. At finite places this follows from \(Z(t)\le7\) for \(0\le t\le1\). At infinity apply concavity of \(u^{\lambda/(2s_\infty)}\) to the seven squared coefficients. For \(q=2\) and \(w=\lambda=3\sqrt2\), the two active places give
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+\(\gamma_2(2)\)&\(\gamma_\infty(2)\)&\(c_\lambda(2,\mathbf1)\)&Upper bound\\
+\midrule
+\(w\log(7/4)\)&\(0.669665\)&\(3.043914\)&\(\tfrac{\lambda}{2}\log(46/7)=3.993876\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\subh{Two experiments that distinguish the extensions}
+\topic{Change the coroot}In the same hexagon, the short coroot gives exponents \(2+(Cp)_1\) and polynomial \(1+2t+t^2+2t^3+t^4\). The zero fiber now has rank one and the limiting prime loss is \(w\log 7\). On \(a_*\) the derivative doubles. Thus the cocharacter matters even when the representation stays fixed. For a higher exceptional group one can still test its weight distribution on a two-site matrix without assuming higher-dimensional adelic comparison.
+
+\topic{Leave a single flat}A natural next test for intrinsic placements is a branching configuration. Take three distinct neighboring vertices around one center in the tree of a rank-one root subgroup, then add a second direction from a rank-two apartment. Seek compatible prices on the union that agree on overlaps, obey direct sums and restrictions, and recover the prescribed distances. The CAT(0) test is necessary. It alone supplies no such system.
+
+\subh{Sources and status}
+{\small
+[1] N.~J. Wildberger, \href{https://doi.org/10.1142/S1005386720000061}{\emph{The Mutation Game, Coxeter--Dynkin Graphs, and Generalized Root Systems}}, Algebra Colloquium 27 (2020), 55--78, \S\S5, 7--9. The supplied ATG exposition motivates the question, especially \S\S7--9, 14--15, 42--46 and 60.
+
+[2] OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}, curvature theorem and its four-point consequence, and the flat diagonal law.
+
+[3] OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}}, \S5, corollary on invariant Hilbert-space functionals.
+
+[4] OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{\emph{Adelic comparison for tensors and Hodge filtrations}}, Theorem A.1. The preprint results [2--4] are used as stated. No independent formal verification is claimed here.
+
+[5] A.~Connes, C.~Consani and M.~Marcolli, \href{https://arxiv.org/abs/math/0703392}{\emph{The Weil proof and the geometry of the adeles class space}}, \S\S4 and 8. See also A.~Connes, \href{https://arxiv.org/abs/math/9811068}{\emph{Trace formula in noncommutative geometry and the zeros of the Riemann zeta function}}. The cocycle, scale comparison and operator above are constructions in this note, with no claim of priority.
+\par}
+\end{document}

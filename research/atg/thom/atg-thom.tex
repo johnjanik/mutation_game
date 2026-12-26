@@ -1,0 +1,410 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={The full Connes-Thom comparison},pdfsubject={An integral K-homology identity for the self-dual adelic Dirac operator}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}CONNES--THOM \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Duality and the full adelic class}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.08}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Af}{\A_f}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\GM}{\Lambda}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\DM}{D_{\rm M}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\CT}{\mathfrak t}
+\newcommand{\mos}{\mathcal M}
+\newcommand{\lift}{\mathcal L}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\xM}{[\DM]}
+\newcommand{\dd}{[D[E]]}
+
+\heading{01}{The full Connes--Thom comparison}{NOTE 17 \quad / \quad ARITHMETIC TENSOR GEOMETRY}
+Does the even Bost--Connes triple of note 16 determine the entire odd class of our self-dual adelic Dirac operator? The cylinder indices suggested a match. Two issues remained. Crossed products can have classes involving the group shifts, and the dual system omits every ad\`ele whose real coordinate is zero.
+
+\subh{Two integral identities}
+Let \(A\) be the rational Bost--Connes algebra with time evolution \(\sigma\), \(T=A\rtimes_\sigma\R\) its dual system, and \(B=C_0(\A)\rtimes\Q^\times\) the full ad\`ele class algebra. Write
+\[
+ x=\xM\in K^0(A),\qquad d=\dd\in K^1(B).
+\]
+Here \(x\) uses the marked prime, and \(d\) is the all-prime self-dual model of note 6 with any admissible positive energy law of note 13. The involution \(\rho\) negates the finite coordinate and fixes the Bost--Connes isometries.
+
+\panel{\topic{Theorem}Let \(j:T\to B\) be the positive-real corner inclusion and \(\CT\in KK^1(A,T)\) the Thom element with increasing real winding. Then
+\[
+       \boxed{\ \CT\otimes_T j^*d=2(x-\rho^*x)\quad\text{in }K^0(A).\ }     \tag{1}
+\]
+There is an explicit correspondence \(\Phi\in KK^1(B,A)\) built from the positive rational subgroup, the inverse Thom element and the two rational signs. On the entire ad\`ele class algebra,
+\[
+       \boxed{\ d=2\,\Phi\otimes_A x\quad\text{in }K^1(B).\ }               \tag{2}
+\]
+Both formulas hold over the integers. The class \(\Phi\otimes_A x\) pairs to one with a difference of windings supported away from zero.}
+
+\subh{What distinguishes the two statements}
+Connes--Thom by itself gives the comparison on \(T\). A class on \(B\) can be invisible there. We construct such a class on page 9. For our operator the specific sign action on the eight copies gives the global lift in (2). Equivalently there is a unique lift of the prescribed restriction among differences of a class and its real reflection.
+
+The identities are in ordinary complex analytic \(K\)-homology. They leave the metric, the energy calibration and the implementation of additive Fourier duality as additional operator data.
+
+{\small\color{teal}Pages 2--5 establish (1). Pages 6--7 prove (2). Pages 8--9 treat the missing boundary. Pages 10--12 give the primitive pairing, integral coordinates, tests and references.}
+
+\newpage
+\heading{02}{Which space does duality see?}{POSITIVE DILATIONS, A FULL CORNER AND THE REAL-ZERO LOCUS}
+Write \(\A=\R\times\Af\), \(\Zh=\prod_p\Z_p\), \(\GM=\Q_{>0}^\times\) and \(G=\Q^\times=\GM\times\{\pm1\}\). Dilation acts by \(U_q f U_q^*(z)=f(q^{-1}z)\). The rational groups are discrete. All the groups being crossed are amenable, so full and reduced crossed products agree. Put
+\[
+ C=C_0(\Af)\rtimes\GM,\qquad P=C_0(\A)\rtimes\GM,\qquad
+ B=P\rtimes_\delta\{\pm1\}.
+\]
+On \(P\), let \(\tau\) reverse the real variable, \(\eta\) reverse the finite variable and \(\delta=\tau\eta\). All fix the positive shifts. We also use \(\eta\) for finite reversal on \(C\). On \(B\), \(\tau,\eta\) also fix the rational sign multiplier \(s=U_{-1}\), and \(\delta=\Ad_s\) is inner in the multiplier sense.
+
+\subh{Two corners}
+The Bost--Connes system has \(A=eCe\), \(e=\one_{\Zh}\), with \(\sigma_t(fU_q)=q^{it}fU_q\) restricted to the corner. In particular \(\mu_m=U_m e\), \(m\ge1\), and \(\rho=\eta|_A\). The corner is full since every finite ad\`ele can be made integral by an integer dilation.
+
+Fourier transform in time, with kernel \(\lambda^{it}\), gives the groupoid model of [CCM, pp.~31--32]. Its units are \(U=(0,\infty)\times\Zh\). Its arrows are
+\[
+          (\lambda,y)\longmapsto(q\lambda,qy),\quad
+              q\in\GM,\quad qy\in\Zh .
+\]
+Indeed the time factor \(q^{it}\) changes \(\lambda^{it}\) to \((q\lambda)^{it}\). This is the reduction to \(U\) for positive dilations on the positive half, and also for all rational dilations on the two open halves. A negative arrow cannot join two positive points.
+
+\panel{\[
+ \begin{aligned}
+ P_>&= C_0((0,\infty)\times\Af)\rtimes\GM,&
+ J&=C_0(\R^\times\times\Af)\rtimes G,\\
+ T&=\one_U P_>\one_U=\one_U J\one_U,&
+ T&\xrightarrow{\ k\ }P\xrightarrow{\ i\ }B,\quad j=i k .
+ \end{aligned}
+\]
+Here \(k\) extends the positive corner by zero, \(i\) includes the positive subgroup, and \(\one_U\) is a multiplier projection of \(P_>\) and \(J\). It is full in both. The set \(U\) is clopen there and meets every orbit by clearing denominators and choosing the sign.}
+
+The ideal \(J\) omits all of \(\{0\}\times\Af\). It is strictly smaller than the ideal obtained by deleting only the fixed ad\`ele. We will show that \(k\) is a \(KK\)-equivalence, while restriction along \(j\) has a nonzero kernel.
+
+\newpage
+\heading{03}{An integral basis of finite tests}{FREENESS BEFORE ADJOINING DILATIONS}
+Let \(\mos=C_c(\Af,\Z)\) with the action by translated functions. We recall and expand the argument of note 4, p.~3. Its key point is freeness over the whole group ring, including all the unit factors introduced by rational scaling.
+
+\subh{Separate shell levels from unit residues}
+At \(p\), let \(\mos_p=C_c(\Q_p,\Z)\), \(b_{p,n}=\one_{p^n\Z_p}\), \(n\in\Z\), and \(V_p=C(\Z_p^\times,\Z)/\Z\), the quotient by constant functions. There is an exact sequence of abelian groups
+\[
+  0\longrightarrow \bigoplus_{n\in\Z}\Z b_{p,n}
+    \longrightarrow \mos_p\longrightarrow\bigoplus_{n\in\Z}V_p
+    \longrightarrow0 .
+\]
+The last map records the class of \(u\mapsto f(p^nu)\) on the unit group for each \(n\). There are finitely many nonconstant levels by compact support and local constancy near zero. Classes lift on individual shells. In the kernel, differences of successive radial values give the unique finite expansion in the balls \(b_{p,n}\).
+
+The group \(V_p\) is free. At depth one retain all unit residue indicators except the last. At each further depth retain all children except the last in every parent cell. A parent and the retained children recover the missing child by subtraction. This is an integral change of basis at every refinement. Taking the union gives a basis, lifted to functions on the unit shell extended by zero. Page 11 gives the resulting algorithm.
+
+\subh{One positive rational sets all the local levels}
+The group \(\mos\) is the restricted tensor product of the \(\mos_p\) with reference vectors \(b_{p,0}\). Compact open rectangles give this description by common finite refinement. Filter by the number of factors outside the radial spans. Multiplication by local units preserves the radial spaces. A lift of an angular class can acquire a radial term, so it is important to work first on the associated graded group.
+
+For a finite set \(S\) of angular factors, its graded piece is the direct sum over tuples \((n_p)_p\in\bigoplus_p\Z\) of copies of \(\bigotimes_{p\in S}V_p\). At \(p\in S\) the level is a shell, elsewhere a ball. The unique \(q=\prod p^{n_p}>0\) takes the zero levels to the tuple. Its unit parts \(q p^{-n_p}\) act by integral automorphisms on the corresponding local quotients. Thus it transports a basis onto a basis at that tuple.
+
+\panel{\topic{Free generators}Take products of the chosen angular lifts at \(p\in S\) and \(\one_{\Z_p}\) elsewhere, including the empty product. Their positive rational translates form a \(\Z\)-basis of \(\mos\). Indeed the graded argument gives spanning by subtracting the top degree, and independence by taking the top degree of any finite relation. Hence \(\mos\) is free over \(\Z[\GM]\).}
+
+\newpage
+\heading{04}{Why the cylinder tests are complete}{PIMSNER--VOICULESCU AND THE UNIVERSAL COEFFICIENT THEOREM}
+Write \(H=\mos_\GM=\mos/\langle qf-f\rangle\) for the coinvariants. By page 3 this is a free abelian group with one generator per elementary product. Each generator is the indicator of a cylinder in \(\Zh\), since its unit restrictions are simultaneous congruences.
+
+\subh{Cross one prime at a time}
+The \(K\)-groups of \(C_0(\Af)\) are \((\mos,0)\) in degrees \(0,1\), by the compact open basis. For the whole real line or the positive half times \(\Af\) they are \((0,\mos)\) by suspension. Use the positive winding on each real interval. All positive scalings preserve that orientation.
+
+Adjoin the primes in order. At each step \(1-p_*\) is injective on the nonzero group, a free module over the Laurent variables still to be adjoined. Indeed the \(p\)-variable has no invariant finitely supported sequences. The cokernel evaluates that variable at one and is again free over the other variables. The Pimsner--Voiculescu sequence [PV] therefore preserves the single nonzero parity and takes exactly these coinvariants. Naturality tracks the remaining primes. Continuity over the increasing union and the full corners on page 2 give
+\begin{center}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Algebra & \(K_0\) & \(K_1\) & Generators from cylinders \(F\subset\Zh\)\\
+\midrule
+\(C,\ A\) & \(H\) & \(0\) & projections \(P_F=\one_F\)\\
+\(P_>,\ T,\ J\) & \(0\) & \(H\) & positive-half windings \(u_F^+\)\\
+\(P\) & \(0\) & \(H\) & whole-line windings \(u_F\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+A degree-one function equal to one outside \([1,3]\) has degree one both on the positive half and after extension to the real line. Thus \(k_*:K_1(T)\to K_1(P)\) is the identity in these coordinates. In particular a class involving group shifts in \(T\) can still be expressed as a finite sum of these windings.
+
+\subh{No hidden extension term on these algebras}
+These separable algebras lie in the bootstrap class by the commutative starting points, crossings by \(\Z\), inductive limits and Morita equivalence. The universal coefficient theorem [RS] has zero \(\Ext^1\) term for any of these as source, since their \(K\)-groups are free. In particular \(k\) has an inverse in \(KK\). Lift the inverse group map and use injectivity of the same theorem on both compositions.
+
+\panel{\[
+ K^0(A)\ \cong\ K^1(T)\ \cong\ K^1(P)\ \cong\ \Hom(H,\Z),
+ \qquad K^0(J)=0 .
+\]
+Here \(K^j(L)=KK^j(L,\C)\). Integer pairings determine each indicated class. We have made no such assumption for \(B\).}
+
+\newpage
+\heading{05}{The Thom image on the dual system}{THE MARKED EVEN CLASS AND THE SIGN OF THE WINDING}
+Choose the orientation of the invertible Connes--Thom element \(\CT\in KK^1(A,T)\) [CT, FS] so that the trivial action on \(\C\) gives the increasing winding in \(\log\lambda\), with Fourier kernel \(\lambda^{it}\). Write
+\[
+     \Tt(z)=\CT^{-1}\otimes_A z\in K^1(T)\qquad (z\in K^0(A)).
+\]
+On the fixed diagonal \(C(\Zh)\) the action is trivial. Naturality gives
+\[
+  [P_F]\otimes_A\CT=[u_F^+],\qquad
+  u_F^+(\lambda,y)=1+\one_F(y)(v(\lambda)-1),
+\]
+where \(v\) winds once and equals one outside \([1,3]\). The support of \(u_F^+-1\) avoids the entire real-zero locus. In \(P\) or \(B\), translation of this loop to \([-1,1]\) is a homotopy to \(u_F\). When \(0_f\in F\) take this homotopy in the full algebra.
+
+\subh{The index data from the two constructions}
+For a union \(F\) of residues modulo \(M\), write \(h(F)=\langle [P_F],x\rangle\). To recall its sign, the marked triple has blocks labelled by a prime \(r\) and a positive integer \(a\). Its bits are subsets \(S\subseteq\{r\}\cup\{p:p\mid a\}\). A switched bit replaces \(a\) by \(-a\) at \(r\) or by \(a/p\) at an ordinary prime \(p\), leaving the other coordinates unchanged. Denote the resulting finite point by \(y(r,a,S)\). With the empty set even,
+\[
+  h(F)=\sum_{\substack{r\mid M\\ r\ {\rm prime}}}\ \sum_{a\mid M}\
+       \sum_{S}(-1)^{|S|}\one_F(y(r,a,S)).
+\]
+Indeed the compressed phase maps even to odd, so each finite block contributes its dimension difference. Terms with \(r\nmid M\) or \(a\nmid M\) have an invisible bit and cancel [16, p.~11]. The adelic construction uses the same count, with positive energy compression [6, pp.~9--10]. It gives
+\[
+             \langle [u_F],d\rangle=2\big(h(F)-h(-F)\big).
+\]
+
+\panel{\topic{Proof of (1)}By associativity of Kasparov products,
+\[
+ \langle[P_F],\CT\otimes_T j^*d\rangle
+ =\langle j_*[u_F^+],d\rangle
+ =\langle [P_F],2(x-\rho^*x)\rangle .
+\]
+The projections generate \(K_0(A)\) and the pairing map is injective by page 4. This is equality in the full group \(K^0(A)\). \markend}
+
+\newpage
+\heading{06}{An explicit global correspondence}{THE TWO-COPY REPRESENTATION AND THE ORIENTATION SIGN}
+There is no map from odd classes on an ideal to odd classes on the containing algebra by mere extension of functions. We use the positive subgroup and the regular representation of the two signs. Under \(B=P\rtimes_\delta\{\pm1\}\) put
+\[
+     R:B\longrightarrow M_2(P),\qquad
+     b_0+b_1s\longmapsto
+        \begin{pmatrix}
+          b_0 & b_1\\ \delta(b_1)&\delta(b_0)
+        \end{pmatrix} .
+\]
+Let \([R]\in KK(B,P)\) include matrix Morita equivalence. On a \(P\)-cycle this gives a direct sum of the original representation and its \(\delta\)-twist with the two copies exchanged by \(s\). We call this operation induction. Define
+\[
+ \lift=[k]^{-1}\otimes_T\CT^{-1}\in KK^1(P,A),\qquad
+ \boxed{\ \Phi=[R]\otimes_P\lift\in KK^1(B,A).\ }                    \tag{3}
+\]
+For any even class \(z\) the unique \(P\)-class restricting to \(\Tt(z)\) on \(T\) is \(\lift\otimes_A z\). Its induction to \(B\) is \(\Phi\otimes_A z\).
+
+\subh{How a negative rational moves a winding}
+In \(K_1(P)=H\), real reflection \(\tau\) is multiplication by \(-1\) and \(\eta\) sends \([u_F]\) to \([u_{-F}]\). Consequently
+\[
+  \delta_*[u_F]=-[u_{-F}],\qquad
+  R_* i_*[u_F]=[u_F]-[u_{-F}] .
+\]
+This is why finite reflection enters by subtraction. In fact the transfer law holds before evaluating on any Dirac operator.
+\panel{\[
+          [j]\otimes_B\Phi=\CT^{-1}\otimes_A(1_A-[\rho])
+                      \quad\text{in }KK^1(T,A).                   \tag{4}
+\]
+Here \(1_A\) denotes the \(KK\) identity. Both sides send \([u_F^+]\) to \([P_F]-[P_{-F}]\). The universal coefficient theorem with source \(T\) and target \(A\) proves equality, since \(K_*(T)\) is free.}
+
+There is also a useful sign identity on \(B\). Conjugation by the two-by-two swap implements the entrywise \(\delta\) on \(R(B)\). Thus \([R]\otimes_P[\delta]=[R]\). On \(P\), the winding calculation and the universal coefficient theorem give \([\delta]\otimes_P\lift=-\lift\otimes_A[\rho]\). It follows that
+\[
+                       \Phi\otimes_A[\rho]=-\Phi .                 \tag{5}
+\]
+In particular \(\Phi\otimes_A(x-\rho^*x)=2\,\Phi\otimes_A x\). We still need to identify the actual class on \(B\), including any part lost by \(j^*\).
+
+\newpage
+\heading{07}{Identify the eight copies}{A PROOF ON THE WHOLE AD\`ELE CLASS ALGEBRA}
+Pass to the phase of \(D[E]\). The gap and local compactness make its difference from the bounded transform locally compact, so both give the same class. The metric summand has a scalar sign on each copy commuting with the representation, including the sign permutation. Its phase gives a degenerate cycle. The other phase is independent of \(E\).
+
+Use \(J_0\) for additive Fourier transform with label inversion, \(R_0\) for real reflection and \(G_{\rm H}\) for the Haar lift phase, as in [6, pp.~7--9]. With the same positive-subgroup representation on each copy the phases are
+\[
+    G_{a,c}=(-1)^c J_0^a R_0^c\,G_{\rm H}\,R_0^{-c}J_0^{-a},
+       \qquad a\in\Z/4,\quad c\in\Z/2 .
+\]
+The adelic sign acts by \(J_0^2\) and \(a\mapsto a+2\). The following entries give the winding pairings of the individual \(P\)-cycles.
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{copies.pdf}
+\end{center}
+
+\topic{Single copies}The Haar lift has position pairing \(h(F)\). In the Fourier picture the multiplier of \(u_F\) acts as the identity modulo compacts on the embedded seed, with compact off-diagonal blocks [6, p.~9]. On the complementary subspace the phase is positive. The full multiplier is unitary, so its complementary compression has index zero. Positive phase compression thus gives zero momentum pairing.
+
+Real reflection reverses the winding and the phase sign together. Hence at either \(c\) the \(a=0\) cycle is \(\lift\otimes_A x\), and the \(a=1\) cycle is zero in \(K^1(P)\). This uses completeness on \(P\), proved on page 4.
+
+\topic{Pairs}Identify the second member \(a+2\) of each pair with the first by \(J_0^2\). This unitary implements \(\delta\) on \(P\), takes \(G_{a,c}\) to \(G_{a+2,c}\), and squares to one. In these coordinates the phases agree, the second representation is twisted by \(\delta\), and the sign simply swaps the copies. This is exactly the cycle for \([R]\) on page 6.
+
+\panel{There are two induced position cycles and two induced zero classes. Therefore \(d=2\,\Phi\otimes_A x\) in \(KK^1(B,\C)\). This proves (2) without any assumption that integer pairings detect every class on \(B\). \markend}
+
+\newpage
+\heading{08}{Why the reflected lift is unique}{EXACTNESS AT THE MISSING BOUNDARY}
+The real-zero locus has its own crossed product \(W=C_0(\Af)\rtimes G\), with both signs included. Restriction of functions at real coordinate zero gives
+\[
+      0\longrightarrow J\longrightarrow B\xrightarrow{\ q_0\ }W
+            \longrightarrow0 .
+\]
+The extension is semisplit since \(W\) is separable and nuclear. The \(K\)-homology exact sequence, \(K^0(J)=0\), and the full corner \(T\subset J\) give
+\[
+      0\longrightarrow K^1(W)\xrightarrow{\ q_0^*\ }K^1(B)
+             \xrightarrow{\ j^*\ }K^1(T)\longrightarrow K^0(W).
+                                                                    \tag{6}
+\]
+Thus every class lost under restriction is fixed by \(\tau^*\), since \(q_0\tau=q_0\). Conversely \(j^*\tau^*=-j^*\) because \(j=ik\), real reflection preserves \(P\) and acts by \(-1\) on \(K^1(P)\). The target \(K^1(T)=\Hom(H,\Z)\) is torsion-free, so every fixed class is lost.
+
+\panel{\topic{Integral uniqueness}The map \(j^*\) is injective on
+\((1-\tau^*)K^1(B)\). If \(w=z-\tau^*z\) restricts to zero, then \(2j^*z=0\), hence \(j^*z=0\). Exactness makes \(z\) fixed by \(\tau^*\), so \(w=0\). No division in \(K^1(B)\) is involved.}
+
+\subh{A second description of the global result}
+The \(c=0\) copies on page 7 already form a \(B\)-cycle \(z\). The \(c=1\) copies give \(-\tau^*z\), so \(d\) belongs to the subgroup in the panel. Moreover \(j^*z=\Tt(x-\rho^*x)\). Choose \emph{any} lift \(z'\in K^1(B)\) of this last class. Existence follows from (4). Then
+\[
+                    \boxed{\ d=z'-\tau^*z'.\ }                    \tag{7}
+\]
+Indeed \(z'-z\) is a boundary class, fixed by real reflection. This reconstructs the full class using the reflected half and a single lifting operation.
+
+\subh{The exact qualification on uniqueness}
+For a general class satisfying only \(\tau^*w=-w\), an invisible difference is killed by two. Requiring an actual difference \(w=(1-\tau^*)z\) resolves this issue integrally. Our operator has that stronger property. The argument does not require a computation of possible torsion in \(K^1(W)\).
+
+There is also a necessary condition for any lift. On \(B\) the two local reflections differ by the inner simultaneous sign, and \(\eta\) preserves the corner. Thus the Thom image of any restriction is anti-invariant under \(\rho^*\). The example at \(15\) on page 10 rules out lifting \(x\) itself through this route.
+
+\newpage
+\heading{09}{A class the dual system cannot see}{AN EXPLICIT BOUNDARY UNITARY}
+The kernel in (6) is nonzero. We give a test using the finite ad\`eles alone. In \(W=C_0(\Af)\rtimes G\) fix a prime \(p\), write \(s=U_{-1}\) and put
+\[
+ e=\one_{\Zh},\quad V=U_pe,\quad e'=VV^*=\one_{p\Zh},\quad
+ b=e-e',\quad b_\pm=b(1\pm s)/2 .
+\]
+Here \(V^*V=e\) and \(s\) commutes with \(e,e'\) and \(V\). The support of \(b\) consists of integral points whose \(p\)-component is a unit. Choose a continuous odd function \(\epsilon\) with values \(\pm1\) there, extended by zero elsewhere. Use opposite signs for opposite nonzero residues modulo \(p\) for odd \(p\), or modulo four for the two odd residues at \(2\).
+
+\subh{Join the two shift defects}
+Write \(e_\pm=e(1\pm s)/2\) and \(e'_\pm=e'(1\pm s)/2\). Since \(s\epsilon=-\epsilon s\) and \(\epsilon^2=b\), \(L=b_+\epsilon b_-\) is a partial isometry from \(b_-\) to \(b_+\). In the unitization of \(W\) set
+\[
+             \nu_p=(1-e)+Ve_+ + V^*e_- + L .
+\]
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Term & Initial projection & Final projection\\
+\midrule
+\(1-e\) & \(1-e\) & \(1-e\)\\
+\(Ve_+\) & \(e_+\) & \(e'_+\)\\
+\(V^*e_-\) & \(e'_-\) & \(e_-\)\\
+\(L\) & \(b_-\) & \(b_+\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The initial and final projections separately sum orthogonally to one. Thus \(\nu_p\) is unitary.
+
+\subh{Detect its winding}
+Evaluate at the finite origin, choose the trivial sign character, then restrict to the circle on which \(U_p\) has value \(z\) and every other prime has value one. This defines a homomorphism \(W\to C(\mathbb T)\). The image of \(\nu_p\) is \(z\). The odd circle cycle, oriented for pairing \(+1\), pulls back to a nonzero class \(\beta_p\in K^1(W)\). For a different prime \(\ell\), \(\nu_\ell\) evaluates to one on this circle.
+
+\panel{By (6), the classes \(q_0^*\beta_p\) are integrally independent in \(K^1(B)\) and all restrict to zero on \(T\). In particular \(d\) and \(d+q_0^*\beta_p\) have the same Thom comparison. The second class fails the reflection requirement because the added class is fixed and has infinite order. These examples already factor through the fixed ad\`ele.}
+
+\newpage
+\heading{10}{The doubling is exact}{A PRIMITIVE HALF AND AN INDEX FORMULA FOR EVERY UNITARY}
+Put \(y=\Phi\otimes_A x\in K^1(B)\). Given an arbitrary class \(w\in K_1(B)\), including a matrix unitary involving group shifts, apply \(R_*\) and use \(K_1(P)=H\). Write the result as a finite sum of whole-line windings. Equations (2)--(3) give
+\[
+      R_*w=\sum_F n_F[u_F]\quad\Longrightarrow\quad
+      \langle w,d\rangle=2\langle w,y\rangle=2\sum_F n_F h(F).
+                                                                    \tag{8}
+\]
+Every integer pairing of \(d\) is therefore even. For \(F_M=1+M\Zh\), let \(w_M=j_*[u^+_{F_M}]\). The transfer sends \(w_M\) to \([u_{F_M}]-[u_{-F_M}]\).
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Test & \(h(F)\) & \(h(-F)\) & Pairing with \(y\) & Pairing with \(d\)\\
+\midrule
+\(w_3\) & \(1\) & \(-1\) & \(2\) & \(4\)\\
+\(w_{15}\) & \(3\) & \(0\) & \(3\) & \(6\)\\
+\(w_{105}\) & \(3\) & \(0\) & \(3\) & \(6\)\\
+\(w_{15}-w_3\) & \(2\) & \(1\) & \(1\) & \(2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row uses linearity. For \(F_{15}\) the three contributing triples \((r,a,S)\) are \((3,1,\varnothing)\), \((5,1,\varnothing)\) and \((3,5,\{3,5\})\). Since \(h(-F_{15})\ne-h(F_{15})\), the original \(x\) cannot be the Thom image of the restriction of any \(B\)-class, by page 8.
+
+\panel{\topic{Exact divisibility}The last row proves that \(y\) is primitive and \(d\) is exactly twice a primitive class. Its index image is \(2\Z\). Both witness loops can be supported in \([1,3]\times\Zh\), so the same divisibility holds on the real-nonzero ideal and on the ideal away from the fixed ad\`ele.}
+
+\subh{What information passes through the comparison?}
+On the even side \(x+\rho^*x\) is nonzero, since it gives \(3\) on \(F_{15}\). Equation (5) kills this sum. Thus two distinct even classes, \(x\) and \(-\rho^*x\), give the same global answer.
+
+There is another loss before taking any reflection. For the signed heat polynomial \(H_F(\beta)\) of note 16, \(\mu_m\) maps the subspace over \(F\) onto that over \(mF\), preserving grading and adding \(\log m\) to the squared energy. Hence
+\[
+      [P_{mF}]=[P_F],\qquad H_{mF}(\beta)=m^{-\beta} H_F(\beta).
+\]
+The trace identity first holds for \(\beta>1\), then by continuation everywhere. At \(F=F_3,\ m=2\), the same projection class gives \(3^{-\beta}\) and \(6^{-\beta}\). The correspondence alone cannot recover the signed heat trace or the metric.
+
+\newpage
+\heading{11}{Compute the integral coordinates}{AN EXACT REDUCTION FOR ARBITRARY RESIDUE CYLINDERS}
+Write \(c(M,r)\in H\) for the class of \(r+M\Zh\). Use the basis from page 3 with the largest child omitted at each parent. Its labels are \(c(1,0)\) and
+\[
+    c(M,r),\qquad (M,r)=1,\qquad
+    r\bmod p^k < (p-1)p^{k-1}\quad\text{for every }p^k\Vert M ,
+\]
+using least nonnegative residues. The inequalities mean that every specified local indicator is a retained child at its final depth. Different labels can now be compared as elements of \(H\), independently of their pairing with \(x\).
+
+\subh{Three operations suffice}
+\topic{Remove a common divisor}If \(g=\gcd(M,r)\), then \(c(M,r)=c(M/g,r/g)\), since the first cylinder is the positive \(g\)-dilation of the second.
+
+\topic{Resolve a deeper child}At an omitted child of depth \(k>1\) replace the indicator by the parent modulo \(M/p\) minus the other \(p-1\) children. Keep all residues at the other primes fixed using the Chinese remainder theorem.
+
+\topic{Resolve a first-level unit}Suppose \(M=pN\) with \(p\nmid N\). The sum of all unit children with other residue \(r\bmod N\) is
+\[
+            c(N,r)-c(N,p^{-1}r) .
+\]
+Indeed the missing nonunit child is the \(p\)-dilate of the second term. For \(N=1\) both terms are \(c(1,0)\). Subtract the retained unit children to obtain the omitted one. Ignoring the inverse of \(p\) would erase the action on the other coordinates.
+
+Each step reduces the modulus or keeps it fixed and removes one omitted digit. For example the unit shell at \(5\) over \(1\bmod3\) has class
+\[
+      \sum_{r\in\{1,4,7,13\}} c(15,r)
+       =c(3,1)-c(3,2)=2c(3,1).
+\]
+
+\panel{\topic{An index can miss a nonzero class}The labels \(c(15,1)\) and \(c(105,1)\) are distinct basis elements. Even after applying \(1-\rho_*\), their difference is nonzero. At top angular degree three the term for \(105\) has nonzero coefficient \(2\) on \(c(105,1)\) in \((1-\rho_*)c(105,1)\). Indeed each of the three omitted opposite residues contributes a minus sign. The term for \(15\) cannot reach that degree. Thus \(R_*(w_{105}-w_{15})\ne0\), although (8) gives index zero.}
+
+\newpage
+\heading{12}{Scope and verification}{HOW TO REPRODUCE THE FINITE CALCULATIONS}
+The results concern the specific all-prime class and the rational Bost--Connes system. The construction of \(\Phi\) uses the positive ordering of the real place and the suspension convention on page 5. With the opposite Thom convention one must reverse the corresponding signs. Doubling comes from the two real-reflection sectors of the self-dual construction.
+
+\subh{What remains at the operator level}
+Equality in \(KK\) does not identify Dirac operators up to unitary equivalence. The marked triple has compact resolvent. The adelic triple has local compactness with infinite level multiplicities. The extra metric summand is invisible in \(K\)-homology. An explicit unbounded representative of (3) that also reconstructs the ATG seminorm and the stabilized Fourier symmetry would require additional analysis.
+
+\subh{Reproduce the examples}
+Run the following inside the \texttt{thom} directory of the research series with Python 3.10 or later. The calculator stands alone. The checks also use the independent programs from notes 6 and 16.
+\begin{quote}\small\ttfamily
+python3 thom.py 15 1 -{}-subtract 3 1\\
+python3 thom.py 15 1 -{}-subtract 105 1\\
+python3 thom.py 6 2 -{}-scale 5\\
+python3 check\_thom.py
+\end{quote}
+The tests compare the coordinate algorithm with the older marked index on \(15{,}581\) residue classes. They also check refinement, the action of dilation on the other primes, reflection, transfer, the copy signs, shift defects and heat scaling. The computation of \(R_*w\) for a general operator-valued unitary is outside the calculator. The infinite-dimensional steps rely on the proofs and standard results cited here.
+
+\subh{Sources and dependencies}
+{\small
+\textbf{[CT]} A. Connes, \emph{An analogue of the Thom isomorphism for crossed products of a \(C^*\) algebra by an action of \(\R\)}, Adv. Math. \textbf{39} (1981), 31--55.\par
+\textbf{[FS]} T. Fack and G. Skandalis, \emph{Connes' analogue of the Thom isomorphism for the Kasparov groups}, Invent. Math. \textbf{64} (1981), 7--14.\par
+\textbf{[PV]} M. Pimsner and D. Voiculescu, \emph{Exact sequences for \(K\)-groups and Ext-groups of certain cross-product \(C^*\)-algebras}, J. Operator Theory \textbf{4} (1980), 93--118.\par
+\textbf{[RS]} J. Rosenberg and C. Schochet, \emph{The K\"unneth theorem and the universal coefficient theorem for Kasparov's generalized \(K\)-functor}, Duke Math. J. \textbf{55} (1987), 431--474.\par
+\textbf{[CCM]} A. Connes, C. Consani and M. Marcolli, \href{https://arxiv.org/abs/math/0512138v2}{\emph{Noncommutative geometry and motives. The thermodynamics of endomotives}}, (4.37)--(4.43), for the dual rational groupoid.\par
+\textbf{ATG series.} [4] \emph{An index away from zero}, pp.~3--4. [6] \emph{Orientation from the rational diagonal}, pp.~7--12. [13] \emph{Can arithmetic fix the energy scale?}, pp.~2, 19--22. [16] \emph{A Bost--Connes triple for ATG}, pp.~9--11, 14. The present comparison uses the phases and finite counts established there.}
+\end{document}

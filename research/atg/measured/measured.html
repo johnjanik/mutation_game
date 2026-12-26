@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The trace, the state and ATG distance · Note 20</title>
+<style>
+:root{color-scheme:light;--ink:#122e43;--dim:#496170;--teal:#006d66;--rust:#984121;--muted:#dee9e8;--paper:#fffefb;--pale:#eaf4f1;--bg:#f4f5f0;--rule:#c6d6d4;--gold:#dba753}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:26px 34px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.big,.serif{font-family:Georgia,serif;font-weight:400;line-height:1.12}
+h1{font-size:clamp(34px,5vw,54px);letter-spacing:-1.25px;margin:26px 0 10px}
+h2{font-size:29px;letter-spacing:-.45px;margin:8px 0 15px}
+h3{font-size:23px;margin:0 0 9px}
+p{color:var(--dim);max-width:850px}
+.top,.row,nav,.buttons,.cards,.twocol,.local{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top,.eyebrow{font-weight:750;text-transform:uppercase;color:var(--teal);font-size:11px;letter-spacing:1.5px}
+.top{padding-bottom:12px;border-bottom:1px solid #adc4c3}
+.top span:last-child{color:var(--dim)}
+nav{margin:22px 0 18px;justify-content:start;gap:4px;background:var(--muted);width:fit-content;border-radius:10px;padding:4px}
+button,input{padding:9px 13px;border-radius:7px;border:1px solid var(--rule);background:white;color:var(--ink);font:inherit;font-size:14px;font-weight:620}
+button{cursor:pointer}
+nav button{border:0;background:none;padding:9px 22px}
+button:hover{background:var(--pale)}
+button[aria-pressed=true]{color:white;background:var(--teal)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.buttons{justify-content:flex-start;flex-wrap:wrap;gap:7px;margin-top:13px}
+.buttons button{padding:6px 12px}
+input{width:100%;min-width:0;font:17px/1.45 ui-monospace,monospace}
+label{display:block;flex:1;min-width:0;font-size:13px;font-weight:650}
+label input{margin-top:5px}
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:25px}
+.twocol,.cards{align-items:stretch;gap:16px}
+.twocol>*{flex:1;min-width:0}
+.twocol>*:last-child{flex:1.21}
+.cards{margin-top:16px}
+.cards>*{flex:1;min-width:0;padding:20px 22px}
+.panel p,.small,footer{font-size:14px;color:var(--dim)}
+hr{border:0;border-top:1px solid var(--rule);margin:20px 0}
+.big{font-size:clamp(27px,3.3vw,38px);display:block;margin:6px 0 11px;overflow-wrap:anywhere}
+.teal{color:var(--teal)}
+.rust,.error{color:var(--rust)}
+.local{display:grid;grid-template-columns:72px 1fr 96px;gap:9px;font-size:14px;padding:8px 0}
+.local span:last-child{text-align:right;font:14px ui-monospace,monospace}
+.bar{position:relative;height:10px;border-radius:3px;background:#e8efee}
+.bar::before{content:"";width:1px;background:#68888b;position:absolute;left:50%;height:20px;top:-5px}
+.bar i{display:block;position:absolute;border-radius:3px;background:var(--teal);height:100%}
+.bar .neg{background:var(--rust)}
+.hint{margin-top:15px;color:var(--teal);background:var(--pale);border-radius:8px;padding:13px 14px;font-size:14px}
+.controls{margin:9px 0}
+.error{font-weight:600;font-size:13px}
+.error:not(:empty){margin:9px 0}
+.formula{font:21px/1.45 Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
+.seg{margin:18px 0 14px;display:flex;border-radius:5px;overflow:hidden;height:20px}
+table{width:100%;border-collapse:collapse;color:var(--ink);font-size:14px;margin:6px 0}
+td,th{padding:7px 1px;text-align:right;border-bottom:1px solid var(--muted)}
+td:first-child,th:first-child{text-align:left}
+.dot{width:10px;height:10px;display:inline-block;border-radius:2px;margin-right:7px}
+input[type=range]{padding:0;display:block;accent-color:var(--teal)}
+#law{width:100%;display:block;max-height:212px}
+footer{border-top:1px solid var(--rule);padding:15px 0;margin-top:23px;font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:800px){
+main{padding:17px 16px}.twocol,.cards{display:grid;grid-template-columns:1fr;gap:12px}.cards{margin-top:12px}
+.panel{padding:19px}.top,.eyebrow{font-size:10px}h1{margin-top:20px}h2{font-size:26px}
+nav{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;align-items:stretch}nav button{padding:8px 5px;font-size:13px}
+.local{grid-template-columns:57px 1fr 82px;font-size:13px;gap:6px}.local span:last-child{font-size:12px}
+.big{font-size:30px}.top{gap:6px;letter-spacing:1px}.row{flex-wrap:wrap;gap:9px}.buttons button{padding:6px 9px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><span>Arithmetic tensor geometry</span><span>Note 20</span></div>
+<h1>The trace, the state and ATG distance</h1>
+<p>Compare the speed of a rational dilation with its arithmetic height, measure the distance between residue classes, or see how the state changes the weight of a region.</p>
+<nav aria-label="Experiment">
+<button aria-controls="arrow" aria-pressed="true">Rational height</button>
+<button aria-controls="residue" aria-pressed="false">Residue distance</button>
+<button aria-controls="density" aria-pressed="false">Trace &amp; state</button>
+</nav>
+<section id="arrow" aria-label="Rational height">
+<div class="twocol">
+<div class="panel">
+<div class="eyebrow">01 &nbsp; / &nbsp; Rational dilation</div>
+<h2>Change the shift <i>q</i> = <i>a</i>/<i>b</i></h2>
+<div class="row"><label>Numerator <i>a</i><input type="number" id="a" value="101" min="1" max="1000000"></label><label>Denominator <i>b</i><input type="number" id="b" value="100" min="1" max="1000000"></label></div>
+<div class="buttons" id="aq"></div>
+<div class="error" id="badq" role="alert"></div>
+<hr>
+<div class="row"><label for="time">Modular time <i>t</i></label><output id="t"></output></div>
+<input type="range" step=".01" min="-10" max="10" value="1" id="time">
+<div class="formula" id="phase"></div>
+<p>Only the phase changes with time. The trace dimensions and arithmetic height stay fixed.</p>
+</div>
+<div class="panel">
+<div class="row"><span class="eyebrow">Signed changes</span><span class="small" id="reduced"></span></div>
+<h2>Each place contributes</h2>
+<div class="row small"><span class="rust">← Negative</span><span class="teal">Positive →</span></div>
+<div id="places"></div>
+<div class="hint" id="balance"></div>
+</div>
+</div>
+<div class="cards">
+<div class="panel"><div class="eyebrow">Modular frequency</div><output class="big rust" id="frequency"></output><p>−log <i>q</i> is the signed rate of the state’s modular flow.</p></div>
+<div class="panel"><div class="eyebrow">Dirac commutator norm</div><output class="big teal" id="height"></output><p id="heightRule"></p></div>
+<div class="panel"><div class="eyebrow">Relative winding indices</div><output class="big" id="indices"></output><p>Divide each index by the first shell index. Minus the log of the smaller ratio gives the height.</p></div>
+</div>
+</section>
+<section id="residue" aria-label="Residue distance" hidden>
+<div class="twocol">
+<div class="panel">
+<div class="eyebrow">02 &nbsp; / &nbsp; First shell</div>
+<h2>Compare two cylinders</h2>
+<p>Choose a residue and modulus for each. Both coordinate measures give the same answer when conditioned separately on this shell.</p>
+<div class="row controls"><label>Residue <i>r</i><input id="r" type="number" value="0"></label><label>Modulus <i>b</i><input id="b1" type="number" min="1" value="2"></label></div>
+<div class="row controls"><label>Residue <i>s</i><input id="s" type="number" value="0"></label><label>Modulus <i>c</i><input id="c" type="number" min="1" value="3"></label></div>
+<div class="buttons" id="ac"></div>
+<div class="error" id="badc" role="alert"></div>
+</div>
+<div class="panel">
+<div class="eyebrow">Spectral distance</div>
+<output class="big teal" id="dist"></output>
+<div class="seg" id="segments"></div>
+<table><thead><tr><th>First difference</th><th>Mass</th><th>Cost paid</th></tr></thead><tbody id="matches"></tbody></table>
+<p class="hint">Match as much mass as possible at every resolution. A first difference at prime power <i>n</i> costs 1/(1 + log <i>n</i>) per unit mass.</p>
+</div></div>
+</section>
+<section id="density" aria-label="Trace and state" hidden>
+<div class="twocol">
+<div class="panel">
+<div class="eyebrow">03 &nbsp; / &nbsp; Whole window</div>
+<h2>Depth and distance</h2>
+<p>The trace measures ordinary real length. The state measures logarithmic length. Each weights the same set of surviving finite coordinates.</p>
+<hr>
+<div class="row"><label for="depth">Real depth <i>s</i> = −log λ</label><output id="dep"></output></div>
+<input type="range" min="0" max="2" step=".001" value=".85" id="depth">
+<div class="buttons" id="ad"></div>
+<div class="hint" id="densText"></div>
+</div>
+<div class="panel">
+<div class="eyebrow">Probability per unit depth</div>
+<svg viewBox="0 0 440 210" role="img" id="law" aria-label="Probability densities of the trace and modular state by depth"></svg>
+<div class="row small"><span><i class="dot" style="background:#006d66"></i>Trace</span><span><i class="dot" style="background:#984121"></i>State</span><span>Depth 0 to 2</span></div>
+</div></div>
+<div class="cards">
+<div class="panel"><div class="eyebrow">Distance to zero</div><output class="big" id="radial"></output><p>1/(1 + <i>s</i>) on the arithmetic window.</p></div>
+<div class="panel"><div class="eyebrow">Trace density</div><output class="big teal" id="tauD"></output><p>The trace density decays between prime powers.</p></div>
+<div class="panel"><div class="eyebrow">State density</div><output class="big rust" id="psiD"></output><p>The state density stays constant within a shell.</p></div>
+</div>
+<div class="panel" style="margin-top:16px">
+<h3>Two distances between the trace and state</h3>
+<p id="bounds"></p>
+<p class="hint" id="coeff"></p>
+</div>
+</section>
+<footer>All calculations run locally. Logarithms are natural. Inputs are integers up to one million in absolute value. Density sums use 100 shells. Values at boundaries use the shell to the right.</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), put=(id,val)=>{$(id).textContent=val;};
+const inputs=ids=>ids.map(id=>$(id).valueAsNumber);
+const valid=xs=>xs.every(x=>Number.isInteger(x)&&Math.abs(x)<=1e6);
+const fixed=(x,k=7)=>Number(x).toFixed(k).replace(/^-/,"−");
+const signed=x=>(x>0?"+":"")+fixed(x,6);
+const gcd=(a,b)=>b?gcd(b,a%b):a, lcm=(a,b)=>a/gcd(a,b)*b;
+const frac=(a,b)=>a===0?"0":a===b?"1":(a/gcd(a,b))+"/"+(b/gcd(a,b));
+const factors=n=>{
+ const out=[];
+ for(let p=2;p*p<=n;p++)if(n%p===0){
+  let k=0;while(n%p===0){n/=p;k++;}
+  out.push([p,k]);
+ }
+ if(n>1)out.push([n,1]);
+ return out;
+};
+function presets(id,fields,rows,update){
+ for(const [title,...values] of rows){
+  const btn=document.createElement("button");
+  btn.textContent=title;
+  btn.onclick=()=>{fields.forEach((f,i)=>{$(f).value=values[i];});update();};
+  $(id).append(btn);
+ }
+ fields.forEach(f=>$(f).addEventListener("input",update));
+}
+const tabs=Array.from(document.querySelectorAll("nav button"));
+tabs.forEach(b=>b.onclick=()=>tabs.forEach(x=>{
+  x.setAttribute("aria-pressed",String(x===b));
+  $(x.getAttribute("aria-controls")).hidden=x!==b;
+}));
+function arrow(){
+ let [a,b,t]=inputs(["a","b","time"]);
+ put("t","t = "+fixed(t,2));
+ const bad=!valid([a,b]) || a<=0 || b<=0;
+ put("badq",bad?"Use positive integers from 1 to 1,000,000.":"");
+ $("places").replaceChildren();
+ if(bad){
+  for(const key of ["frequency","indices","height","phase","balance","reduced","heightRule"])put(key,"—");
+  return;
+ }
+ const g=gcd(a,b);a/=g;b/=g;
+ const f=-Math.log(a/b), h=Math.log(Math.max(a,b));
+ const rows=[["Real",f]];
+ for(const [n,sign] of [[a,1],[b,-1]]) for(const [p,k] of factors(n))
+   rows.push([String(p),sign*k*Math.log(p)]);
+ const sin=Math.sin(t*f);
+ put("phase","q⁻ⁱᵗ = "+fixed(Math.cos(t*f),5)+(sin<-.000005?" − ":" + ")+fixed(Math.abs(sin),5)+" i");
+ put("reduced","q = "+a+"/"+b);
+ put("frequency",fixed(f));
+ put("height",fixed(h));
+ put("heightRule","For a shift of norm one, the cost is log "+Math.max(a,b)+", from the larger reduced term.");
+ put("indices",frac(1,a)+", "+frac(1,b));
+ for(const [key,v] of rows){
+  const row=document.createElement("div");row.className="local";
+  const label=document.createElement("span"),bar=document.createElement("span"),part=document.createElement("i");
+  const value=document.createElement("span");
+  label.textContent=key;value.textContent=signed(v);bar.className="bar";
+  part.style.width=(h===0?0:Math.abs(v)*50/h)+"%";
+  if(v<0){part.style.right="50%";part.className="neg";}else part.style.left="50%";
+  bar.append(part);row.append(label,bar,value);$("places").append(row);
+ }
+ const sum=rows.reduce((acc,[_,v])=>acc+Math.max(0,v),0);
+ put("balance","The positive changes sum to "+fixed(sum)+". The negative changes balance them exactly.");
+}
+presets("aq",["a","b"],[["101/100",101,100],["3/2",3,2],["1/5",1,5],["12/18",12,18],["1",1,1]],arrow);
+$("time").oninput=arrow;
+function distance(){
+ const [r,b,s,c]=inputs(["r","b1","s","c"]);
+ const bad=!valid([r,b,s,c])||b<1||c<1;
+ put("badc",bad?"Use integer residues and positive moduli up to 1,000,000.":"");
+ $("matches").replaceChildren();$("segments").replaceChildren();
+ if(bad){put("dist","—");return;}
+ // Each overlap is a reciprocal integer. Differences stay within safe integers.
+ const events=new Map();
+ for(const [n,side] of [[b,0],[c,1]]){
+   for(const [p,e] of factors(n))for(let k=1;k<=e;k++){
+    const power=p**k;
+    const d=events.get(power)||[1,1];d[side]=p;events.set(power,d);
+   }
+ }
+ let B=1,C=1,old=1,cost=0,index=0;
+ function add(name,num,den,weight){
+   const color=name==="Identical"?"#006d66":["#984121","#dba753","#536e80","#77538b","#42628a"][index++%5];
+   const piece=document.createElement("div");piece.style.background=color;piece.style.width=100*num/den+"%";
+   $("segments").append(piece);
+   const tr=document.createElement("tr");
+   for(const val of [name,frac(num,den),fixed(weight)]){
+     const td=document.createElement("td");
+     if(val===name){
+        const dot=document.createElement("i");dot.className="dot";dot.style.background=color;td.append(dot);
+     }
+     td.append(document.createTextNode(val));tr.append(td);
+   }
+   $("matches").append(tr);
+ }
+ for(const [n,[x,y]] of [...events].sort((a,b)=>a[0]-b[0])){
+   B*=x;C*=y;
+   const common=gcd(B,C);
+   const next=(r-s)%common===0 ? Math.max(B,C)/common : 0;
+   if(next===old) continue;
+   const num=next?next-old:1,den=next?old*next:old;
+   const weight=(num/den)/(1+Math.log(n));cost+=weight;
+   add(String(n),num,den,weight);old=next;
+   if(!next) break;
+ }
+ if(old) add("Identical",1,old,0);
+ put("dist",fixed(cost,9));
+}
+presets("ac",["r","b1","s","c"],[["2 and 3",0,2,0,3],["All and 12",0,1,0,12],["1 and 4 mod 15",1,15,4,15]],distance);
+let V=0,Z=0,L=1n;
+const divisors=[null];
+for(let i=1;i<=100;i++){
+ // The chart uses only L_1 through L_7. Use BigInt for the longer sums.
+ const k=BigInt(i);L=L/gcd(L,k)*k;
+ const d=Number(L);divisors.push(d);V+=1/(i*(i+1)*d);Z+=Math.log1p(1/i)/d;
+}
+const X=s=>33+194*s,Y=v=>180-99*v;
+function density(){
+ const d=$("depth").valueAsNumber;
+ const coeff=V/Z,ratio=coeff*Math.exp(d),n=Math.floor(Math.exp(d)),count=divisors[n];
+ put("dep","s = "+fixed(d,3));
+ put("tauD",fixed(Math.exp(-d)/(count*V)));put("psiD",fixed(1/(count*Z)));put("radial",fixed(1/(1+d)));
+ put("densText","Shell "+n+" admits "+frac(1,count)+" of the integral finite coordinates. Here the state density is "+fixed(ratio,4)+" times the trace density.");
+ const svg=$("law");svg.replaceChildren();
+ function tag(name,attrs,content=""){
+  const el=document.createElementNS("http://www.w3.org/2000/svg",name);
+  for(const [key,v] of Object.entries(attrs))el.setAttribute(key,v);
+  el.textContent=content;svg.append(el);
+ }
+ for(const y of [0,.5,1,1.5]){
+  tag("path",{d:"M33 "+Y(y)+"H421",stroke:"#c6d6d4"});
+  tag("text",{x:25,y:Y(y)+4,"text-anchor":"end",fill:"#496170","font-size":12},y);
+ }
+ for(const s of [0,.5,1,1.5,2])tag("text",{x:X(s),y:201,"text-anchor":"middle",fill:"#496170","font-size":12},s);
+ for(const [kind,color] of [[0,"#006d66"],[1,"#984121"]]){
+   let path="";
+   for(let j=1;j<=7;j++){
+    const lo=Math.log(j),hi=Math.min(2,Math.log(j+1));
+    for(let k=0;k<=32;k++){
+      const s=lo+(hi-lo)*k/32;
+      const v=(kind?1/Z:Math.exp(-s)/V)/divisors[j];
+      path+=(path?"L":"M")+X(s)+" "+Y(v);
+    }
+   }
+   tag("path",{d:path,stroke:color,fill:"none","stroke-width":2.7});
+ }
+ tag("path",{d:"M"+X(d)+" 7V180",stroke:"#122e43","stroke-dasharray":"3 4"});
+ for(const [v,fill] of [[Math.exp(-d)/(count*V),"#006d66"],[1/(count*Z),"#984121"]])
+  tag("circle",{cx:X(d),cy:Y(v),r:4.8,fill,stroke:"white","stroke-width":1.4});
+}
+const cross=V/Z, tv=(1-cross)/V+Math.log(cross)/Z;
+const mean=divisors.slice(1).reduce((t,L,i)=>t+(2*i+3)/(2*(i+1)**2*(i+2)**2*L*V),0);
+put("bounds","On continuous adelic observables, the transport distance lies between approximately "+fixed(mean-cross)+" and "+fixed(tv)+". The upper bound is the total variation of the coordinate measures.");
+put("coeff","On the coefficient algebra, the exact distance is total variation divided by the comparison scale. At scale (log 2)/2, it is approximately "+fixed(2*tv/Math.log(2))+". These values describe the entire window and stay fixed as you move the depth slider.");
+presets("ad",["depth"],[["Near zero depth",.05],["Crossover ≈ 0.475",-Math.log(V/Z)],["Second shell",.85]],density);
+arrow();distance();density();
+</script>
+</body>
+</html>

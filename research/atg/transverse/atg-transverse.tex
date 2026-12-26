@@ -1,0 +1,394 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Transverse distance on the adele class space},pdfsubject={An arithmetic comparison metric and two spectral triples}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}SPECTRAL TRIPLES \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Transverse geometry over \(\mathbb Q\)}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.04}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{23}{27}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathrm F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\Qx}{\mathbb Q^\times}
+\newcommand{\Kx}{K^\times}
+\newcommand{\B}{\mathcal B}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Zhat}{\widehat{\Z}}
+\newcommand{\Gr}{\Gamma}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Aunit}{\mathbb A^\times}
+\heading{01}{Transverse distance on ad\`ele classes}{THE QUESTION}
+How can a tensor price see the difference between two units at the same prime? Consider the ad\`ele \(a=(0;1,1,\ldots)\). Change just its component at 5 from \(1\) to \(26\), obtaining \(b\). All their absolute values agree. The local losses of the seven-weight \(G_2\) model agree even after multiplying both ad\`eles by any rational number. But the difference \(b-a\) has valuation two at 5. Dividing it by \(5^3\) is the first power of 5 that takes it outside \(\Z_5\).
+
+\panel{\topic{The idea}Measure the least arithmetic cost of making a difference visible outside a fixed neighborhood of zero. Use that cost as a reciprocal distance in a Dirac operator comparing two ad\`eles. For this example both operators constructed here give
+\[
+                 d_D(\omega_a,\omega_b)=\frac{1}{1+3\log 5}=0.171576\ldots .
+\]}
+
+\subh{The space and the theorem}
+Put \(\A=\R\times\prod'_p\Q_p\), \(\Gr=\Qx\) discrete, and \(\B=C_0(\A)\rtimes_r\Gr\). Write \(U_q f U_q^*(x)=f(q^{-1}x)\). For the canonical conditional expectation \(E:\B\to C_0(\A)\), a point \(x\) defines the state \(\omega_x=\delta_x\circ E\). This retains the units of the transformation groupoid, including ad\`eles with zero coordinates. Throughout, \emph{transverse} means that the operator detects variation in the ad\`ele coordinates themselves, including changes between distinct rational orbits.
+
+\topic{Result}The comparison cost on page 2 defines a translation-invariant metric \(d\) inducing the restricted-product topology. Two explicit faithful spectral triples on \(\B\) have compact resolvent and, on the stated dense algebras, satisfy
+\[
+   \|[D,\pi(f)]\|=\Lip_d(f),\qquad d_D(\omega_x,\omega_y)=d(x,y).
+\]
+Both have bounded commutators with rational dilation multipliers. Their different trace behavior is intrinsic to the choice of representation under this Lipschitz condition.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & \textbf{Rational pairs, p.~4} & \textbf{Haar pairs, pp.~5--7}\\
+\midrule
+Symmetry & Rational shifts have bounded commutators & All id\`eles act with bounded change, units by isometries\\
+Heat trace & Finite for every positive time & Infinite at every positive time, by p.~9\\
+Additional data & Split rational subspace & Normalized averaging over metric balls\\
+\bottomrule
+\end{tabularx}\end{center}
+\topic{What is canonical?}The metric has an extremal characterization after normalization. The Haar operator uses no enumeration or chosen dense orbit. Arithmetic comparison by itself does not specify a unique spectral triple. The constructions and proofs below are proposals for scrutiny, with no claim of priority.
+
+\newpage
+\heading{02}{The cost of detecting a difference}{ARITHMETIC COMPARISON}
+Use \(|p|_p=p^{-1}\) and natural logarithms. A local ATG price \(P_{v,\lambda}\) is additive on products, has scalar value \(\lambda\log|c|_v\), and is monotone under norm-one or contractive maps at a single site. These are the only ATG rules used to extract the cost. They apply to every realization of the comparison laws in [1]. One may extend rational coefficients to \(\Q(i)\) there. The calculations here use the usual absolute values on \(\Q_v\).
+
+\subh{A price independent of the choice of spectral functional}
+For \(L_z=\diag(1,z)\) at one site, take the largest possible price increase over nonzero inputs, allowing extra tensor legs. Then
+\[
+ \frac{1}{\lambda}\sup_T\big\{P_{v,\lambda}((L_z\otimes1)T)-P_{v,\lambda}(T)\big\}
+       =\log^+|z|_v,\qquad \log^+ r=\log\max(1,r).
+\]
+Divide \(L_z\) by a diagonal entry of largest absolute value. The resulting map is contractive. Scalar covariance proves the upper bound, and the corresponding coordinate vector attains it. The same argument with \(M(z)=\diag(I_2,zI_3,z^2 I_2)\) from the \(G_2\) example gives twice the answer. In particular, the uniform gain uses only the extremal weights. The finer seven-weight loss can be restored on page 10.
+
+For \(x\in\A\) define \(H(x)=\sum_v\log^+|x_v|_v\). For an id\`ele \(u\in\Aunit\) use the reversible cost
+\[
+                L(u)=\max\{H(u),H(u^{-1})\}.
+\]
+Both sums for \(L\) are finite. Since \(H(xy)\le H(x)+H(y)\), \(L\) is symmetric and subadditive under multiplication. On a nonzero reduced rational \(q=m/n\), \(n>0\), the product formula gives \(L(q)=H(q)=\log\max(|m|,n)\). This is the maximum height. The boundary derivative \(\log(|m|n)\) in the first note is a different, comparable length.
+
+\subh{The first scale at which a difference is visible}
+Use the standard neighborhood \(W=(-1,1)\times\Zhat\), where \(\Zhat=\prod_p\Z_p\). Define \(k(0)=+\infty\). For \(z\ne0\), set
+\[
+ k(z)=\inf_{u\in\Aunit,\ uz\notin W} L(u).
+\]
+\panel{With \(k_v(0)=+\infty\) and \([r]_+=\max(0,r)\), the formula is
+\[
+ \begin{split}
+ k_\infty(t)&=[-\log|t|]_+,\qquad k_p(t)=[1+\ord_p t]_+\log p,\\
+ k(z)&=\inf_v k_v(z_v),\qquad d(x,y)=\frac{1}{1+k(x-y)}.
+ \end{split}
+\]}
+Indeed some coordinate must leave its local neighborhood. The least required local gain is the displayed value and is attained by changing only that coordinate. At \(p\) the extra one occurs because a unit still belongs to \(\Z_p\).
+
+\newpage
+\heading{03}{What fixes the metric}{NORMALIZATION AND RIGIDITY}
+For \(r>0\) put \(g(r)=1/(1+[-\log r]_+)\) and \(g(0)=0\). This is increasing in the weak sense, and \(g(r)/r\) is nonincreasing. Thus \(g(a+b)\le g(a)+g(b)\). The local real distance \(g(|x-y|)\) is a metric. At each prime the increasing transform of the absolute value given by \(1/(1+k_p)\) is an ultrametric. Their supremum \(d\) is a metric.
+
+For \(t>0\) the centered closed ball of radius \(1/(1+t)\) is
+\[
+ B_t=\{z:k(z)\ge t\}
+   =[-e^{-t},e^{-t}]\times\prod_p p^{m_p(t)}\Z_p,\qquad
+ m_p(t)=\left\lceil \frac{t}{\log p}\right\rceil-1.
+\]
+The exponents are nonnegative, and only finitely many are nonzero. These compact neighborhoods shrink to zero and are cofinal in the standard neighborhood base. In particular \(d\) induces the ad\`ele topology and every closed ball of radius less than one is compact.
+
+\subh{An extremal property}
+For \(u\in\Aunit\) and \(z\ne0\), composition of dilations gives
+\[
+            |k(uz)-k(z)|\le L(u).
+\]
+Consequently each dilation and its inverse are \((1+L(u))\)-Lipschitz for \(d\). The group \(\{\pm1\}\times\Zhat^\times\) acts by isometries.
+\panel{\topic{Maximal precision}Among nonnegative functions \(j\) on \(\A\setminus\{0\}\) vanishing outside \(W\) with \(|j(uz)-j(z)|\le L(u)\), \(k\) is the pointwise largest. Indeed \(j(z)\le L(u)\) whenever \(uz\notin W\). Take the infimum. Thus \(d\) is the smallest normalized distance of the form \(1/(1+j(x-y))\) with these properties.}
+
+\subh{Why imposing exact rational invariance fails}
+If all rational dilations acted isometrically, the distance from zero to \((1/n;0_f)\) would be independent of \(n\), contrary to convergence to zero. This also rules out a compatible point metric obtained from a Dirac operator commuting with every \(U_q\) on a dilation-stable algebra.
+
+A quantitative version explains the logarithm. Suppose \(f(0)=1\), \(f\) is supported inside \(W\), its dilates are allowed, and \([D,f]\) and \([D,U_p]\) are bounded. Let \(z_j\) have only its \(p\)-coordinate nonzero, equal to \(p^j\), \(j\ge0\). The function \(U_p^{j+1} f U_p^{-(j+1)}\) separates zero and \(z_j\) by one. For self-adjoint \(f\) the Leibniz rule gives
+\[
+ d_D(\omega_0,\omega_{z_j})\ \ge\
+     \frac{1}{\|[D,f]\|+2(j+1)\|[D,U_p]\|}.
+\]
+Our \(1/(1+(j+1)\log p)\) realizes the reciprocal-linear order in \(j\). The usual \(p^{-j}\) would decay too fast.
+
+
+\newpage
+\heading{04}{A triple on rational pairs}{THE DISCRETE CONSTRUCTION}
+Use \(\cA=\Lip_c(\A,d)\rtimes_{\rm alg}\Gr\), the finite sums of \(fU_q\) with compactly supported Lipschitz coefficients. The dilation bound gives a star algebra. Compact balls of radius less than one give Lipschitz cutoffs separating points and nonzero at any prescribed point. Hence it is dense in \(\B\). Our spectral triples consist of a faithful representation, a self-adjoint operator with compact resolvent, and bounded commutators preserving its domain on \(\cA\).
+
+\subh{A dense set requiring no enumeration}
+Let \(S=\{(a;b,b,\ldots):a,b\in\Q\}\). It is dense by density of \(\Q\) in \(\R\) and strong approximation in \(\A_f\), and is stable under rational dilation. Write \(J(s)=H(a)+H(b)\), evaluating both rationals globally, including \(H(0)=0\). For each \emph{ordered} pair \(s,t\in S\), \(s\ne t\), take a copy of \(\mathbb C^2\). Represent \(f\) by \(\diag(f(s),f(t))\), and let \(U_q\) transport this block to \((qs,qt)\) without interchanging entries. Define
+\[
+ b(s,t)=1+k(s-t),\qquad
+ D_{s,t}=\begin{pmatrix}J(s)+J(t)&b(s,t)\\ b(s,t)&-J(s)-J(t)\end{pmatrix}.
+\]
+Each pair orbit is free, even when one endpoint vanishes. Its representation is the sum of the two regular representations based at the endpoints and factors through the reduced algebra. Compression to a block keeps precisely the two evaluations of \(E\). Therefore density of \(S\) and faithfulness of \(E\) give faithfulness, by applying this to \(a^*a\).
+
+\subh{Compact resolvent and bounded commutators}
+The direct sum on its maximal domain is self-adjoint. Its square on each block is \(((J(s)+J(t))^2+b(s,t)^2)I_2\). There are \(O(e^{2R})\) rationals of height at most \(R\), by counting pairs of integers. Thus at most \(O(e^{8R})\) eigenvalues of \(|D|\) lie below \(R\), counting multiplicities. This proves compact resolvent and \(\tr(e^{-\tau D^2})<\infty\) for every \(\tau>0\).
+
+Since \(|H(qx)-H(x)|\le L(q)\), the diagonal part changes by at most \(4L(q)\) and the off-diagonal part by at most \(L(q)\). Hence \(\|[D,U_q]\|\le\sqrt{17}\,L(q)\). For a coefficient,
+\[
+ \|[D,\pi(f)]\|=\sup_{s\ne t\ \mathrm{in}\ S} b(s,t)|f(s)-f(t)|=\Lip_d(f).
+\]
+The finite-block core and these bounds give domain preservation. Compression gives \(\Lip_d(Ea)\le\|[D,\pi(a)]\|\). Page 7 proves the distance formula for both triples.
+
+For clarity, the distance on states in this note is Connes' formula
+\[
+   d_D(\varphi,\psi)=\sup\left\{|\varphi(a)-\psi(a)|:
+        a=a^*\in\cA,\quad\|[D,\pi(a)]\|\le1\right\}.
+\]
+We use the specified dense algebra throughout. A state on the base lifts to a state on \(\B\) by composition with \(E\).
+
+\panel{\topic{The price of this choice}The grid \(S\) uses the real and finite factors separately. A general finite unit id\`ele does not preserve it. The next construction uses every pair with Haar measure, which restores the unit symmetry.}
+
+\newpage
+\heading{05}{An operator on all pairs}{THE HAAR CONSTRUCTION}
+Normalize additive Haar measure on \(\A\) using Lebesgue measure and \(\vol(\Zhat)=1\). On \(\cH_0=L^2(\A^2)\otimes\mathbb C^2\) let \(f\) act as \(\diag(f(x),f(y))\). Take one copy of this space for each \(n\ge1\) and \(r\in\Gr\). Rational dilation acts by
+\[
+        (U_q\psi)_{n,r}(x,y)=\psi_{n,q^{-1}r}(q^{-1}x,q^{-1}y).
+\]
+The product formula makes these shifts unitary. In coordinates \(x=rs,y=rt\) this is the regular covariant representation built from the faithful multiplication representation in \(s,t\). In particular it is faithful on \(\B\), and compression to a fixed \(r\) retains \(E\).
+
+\subh{A frequency term from the same metric balls}
+For \(t>0\) let \(A_t\) average a function over translates of the ball \(B_t\) on page 3. It is a self-adjoint contraction. The nonnegative quadratic form
+\[
+  T=\int_0^\infty (I-A_t)\frac{dt}{1+t}
+\]
+is interpreted by its Fourier multiplier on page 6. The symbols \(T_x,T_y\) apply it to one variable at a time. This choice gives an exact commutator budget. For \(z\in B_t\), translation by \(z\) changes any Lipschitz function by at most \(\Lip_d(f)/(1+t)\). Thus
+\[
+ \|[A_t,M_f]\|\le\frac{\Lip_d(f)}{1+t},\qquad
+ \int_0^\infty\|[A_t,M_f]\|\frac{dt}{1+t}\le\Lip_d(f).
+\]
+
+\subh{The operator and its four terms}
+Let \(B(x,y)=b(x,y)\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)\) off the diagonal and set \(B=0\) on the null diagonal. Define \(D\) by the direct sum of the following positive form sums, with scalar operators acting on both components.
+\panel{\[
+ \begin{aligned}
+ D_{n,r}={}& n+H(r)+H(x)+H(y)\\
+            &+\frac1n(T_x+T_y)+\left(1-\frac1n\right)B(x,y).
+ \end{aligned}
+\]}
+Here \(n+H(r)\) bounds how many copies can occur below a given energy. The position heights confine \(x,y\). The frequency term controls oscillation. The off-diagonal term reads the difference \(f(x)-f(y)\). The weights \(1/n\) tend to zero but stay positive on each copy. This allows exact recovery of the Lipschitz norm while retaining compactness.
+
+The common form domain is dense. Compactly supported smooth real functions times locally constant compactly supported finite factors suffice in each variable. Indeed \(b(x,y)\le1+\log^+(1/|x_\infty-y_\infty|)\) almost everywhere, which is locally integrable. The frequency estimate on the next page handles the other term. A finite sum of closed nonnegative forms is closed on its intersection domain. The representation theorem for closed forms supplies a self-adjoint operator.
+
+\newpage
+\heading{06}{Why the resolvent is compact}{THE FOURIER ESTIMATE}
+Identify the additive dual of \(\A\) via the standard character with real factor \(e^{2\pi i x}\) and conductor \(\Z_p\) at finite places. We use the unitary Fourier transform. Define
+\[
+ a(\xi)=\sup_p\log^+|\xi_p|_p,\qquad
+ R(\xi)=\max\{a(\xi),\log^+|\xi_\infty|\}.
+\]
+Both \(H\) and \(R\) are proper on \(\A\). In fact \(R\le H\), and \(R\le M\) restricts the real coordinate to \([-e^M,e^M]\) and each \(p\)-coordinate to \(p^{-\lfloor M/\log p\rfloor}\Z_p\). The product is compact and involves only finitely many enlarged factors. Continuity follows locally from the restricted-product topology.
+
+\subh{The ball multiplier}
+The normalized Fourier transform of the ball \(B_t\), for almost every \(t>0\), is
+\[
+ \widehat A_t(\xi)=\one_{\{t>a(\xi)\}}\operatorname{sinc}(2\pi e^{-t}\xi_\infty),
+ \qquad \operatorname{sinc}(u)=\frac{\sin u}u,\quad \operatorname{sinc}(0)=1.
+\]
+Indeed the annihilator of \(p^{m_p(t)}\Z_p\) is \(p^{-m_p(t)}\Z_p\). A coordinate of absolute value \(p^j>1\) passes precisely when \(t>j\log p\). The real interval contributes the sinc factor. Thus \(T\) has nonnegative multiplier
+\[
+ \Psi(\xi)=\int_0^\infty \big(1-\widehat A_t(\xi)\big)\frac{dt}{1+t}.
+\]
+\panel{\topic{Uniform estimate}For \(C_*=(2\pi)^{-1}+\pi^2/3\),
+\[
+               |\Psi(\xi)-\log(1+R(\xi))|\le C_* .
+\]}
+To prove this, replace \(\widehat A_t\) by \(\one_{\{t>R(\xi)\}}\). Before \(R\), the error is zero unless the real coordinate dictates the threshold. In that case it is bounded by \(e^{t-R}/(2\pi)\). After \(R\), the inequality \(1-\operatorname{sinc}u\le u^2/6\) bounds the error by \((2\pi)^2e^{-2(t-R)}/6\). Integrating even without the weight gives the stated constant.
+
+\subh{Localization in position and frequency}
+On each fixed block, the unit ball in the form norm has uniformly small \(L^2\) tails outside large compact position sets, by \(H(x)+H(y)\). Its Fourier transforms have the same property by properness of \(\Psi(\xi)+\Psi(\eta)\) and the positive factor \(1/n\). Cutting off first in frequency and then in position gives a Hilbert--Schmidt operator, since both sets have finite measure. The total approximation error is bounded by the sum of the two tail norms. This proves precompactness of the form ball and hence compact resolvent on the block.
+
+Only finitely many blocks satisfy \(n+H(r)\le M\). The remaining resolvent norms are at most \(1/M\) for the resolvent at \(-1\). This proves compact resolvent for the direct sum.
+
+
+\newpage
+\heading{07}{Recovering the exact distance}{COMMUTATORS AND STATES}
+We give the domain details because adding a difference term to a Dirac operator need not preserve either bounded commutators or the distance formula.
+
+\topic{Form domains}For a nonnegative operator with closed form \(Q\), let a bounded operator \(A\) and its adjoint preserve the form domain. If the form commutator \(Q(u,Av)-Q(A^*u,v)\) is bounded by \(C\|u\|\|v\|\), then \(A\) preserves the operator domain and \(\|[D,A]\|\le C\). This follows by fixing \(v\in\Dom D\) and applying the definition of the operator associated to \(Q\).
+
+For \(T\), the integrand of its quadratic form is half the average of \(\|\psi(\cdot+z)-\psi\|_2^2\) over \(z\in B_t\). The product rule for differences and \(\int_0^\infty (1+t)^{-3}\,dt<\infty\) prove stability under bounded Lipschitz multipliers. The truncated commutator estimate on page 5 passes to the form limit. For \(B\) the form is \(\int b|\psi_1+\psi_2|^2\). Stability follows by writing \(f(x)\psi_1+f(y)\psi_2=f(x)(\psi_1+\psi_2)+(f(y)-f(x))\psi_2\) and using \(\sqrt b\,|f(y)-f(x)|\le\Lip_d(f)\).
+
+\topic{Two matching bounds}The commutator of \(T_x+T_y\) with \(\pi(f)\) is block diagonal in the two components. Each component sees only one averaging operator. Its norm is at most \(\Lip_d(f)\). The commutator of \(B\) is off-diagonal with norm
+\[
+                  \operatorname*{ess\,sup}_{x\ne y}
+             b(x,y)|f(x)-f(y)|=\Lip_d(f).
+\]
+Continuity off the diagonal and full support of Haar measure justify the last equality. The weights sum to one, giving the upper bound. Compress to the off-diagonal entry on copy \(n\) to obtain the lower bound \((1-1/n)\Lip_d(f)\). Taking \(n\to\infty\) proves equality.
+
+\topic{Dilations}In fact \(|\Psi(u\xi)-\Psi(\xi)|\le3L(u)\) for every id\`ele \(u\). Moving the finite cutoff \(a\) in the integral on page 6 costs at most \(|\Delta a|\le L(u)\) since \(|\operatorname{sinc}|\le1\). For a nonzero real frequency put \(v=\log|\xi_\infty|\) and \(F(t,v)=1-\operatorname{sinc}(2\pi e^{v-t})\). At fixed \(a\), integration by parts gives
+\[
+ \partial_v\int_a^\infty \frac{F(t,v)}{1+t}\,dt
+   =\frac{F(a,v)}{1+a}-\int_a^\infty\frac{F(t,v)}{(1+t)^2}\,dt .
+\]
+Here \(\partial_v F=-\partial_t F\), with exponential decay at infinity locally uniformly in \(v\). Both terms lie in \([0,2]\). The change is at most \(2L(u)\) and a zero frequency stays zero.
+
+Conjugation by \(U_q\) changes the three heights by at most \(3L(q)\) in total, the \(B\) term by at most \(2L(q)\), and the frequencies by at most \(6L(q)\). The form domains agree and \(\|[D,U_q]\|\le11L(q)\). For all id\`eles use the unitary \(V_u\psi(x,y)=|u|_\A^{-1}\psi(u^{-1}x,u^{-1}y)\), where \(|u|_\A=\prod_v|u_v|_v\), fixing \(r,n\). It commutes with the shifts. The same proof gives \(\|[D,V_u]\|\le10L(u)\), zero for \(u\in\{\pm1\}\times\Zhat^\times\).
+
+\panel{\topic{Exact Connes distance}In both triples, compression to a fixed pair block or a fixed \(r\) gives \(\Lip_d(Ea)\le\|[D,\pi(a)]\|\). Hence the supremum of \(|\omega_x(a)-\omega_y(a)|\) over self-adjoint \(a\in\cA\) with commutator norm at most one is at most \(d(x,y)\). For the reverse bound use \(f(z)=[s-d(x,z)]_+\), \(0<s<1\). It is compactly supported and 1-Lipschitz, and gives \(\min(s,d(x,y))\). Let \(s\uparrow1\).}
+
+\newpage
+\heading{08}{The state space beyond points}{TWO CONSEQUENCES}
+\subh{Probability measures on the ad\`eles}
+Let \(\mu,\nu\) be Borel probabilities on \(\A\). For both spectral triples the preceding distance result extends to
+\[
+  d_D(\mu\circ E,\nu\circ E)=W_1^d(\mu,\nu)
+    =\inf_{\theta\in\Pi(\mu,\nu)}\int_{\A^2}d(x,y)\,d\theta(x,y),
+\]
+where \(\Pi\) denotes the set of couplings. The commutator inequality and Kantorovich--Rubinstein duality give the upper bound. For the reverse bound it suffices to approximate each bounded 1-Lipschitz test by compactly supported ones in the two integrals.
+
+Translate the test by a constant and scale it slightly so that \(0\le f\le1-\varepsilon\). On a compact set \(K\) carrying almost all the mass of both measures, use
+\[
+            f_K(z)=\sup_{x\in K}\,[f(x)-d(x,z)]_+.
+\]
+It is 1-Lipschitz and agrees with \(f\) on \(K\). Its support lies in \(K\) plus the centered closed ball of radius \(1-\varepsilon\), a compact set. Exhaust the mass and send \(\varepsilon\) to zero. The bounded metric \(d\) is complete by compactness of subunit balls and separable by page 4. The resulting Wasserstein distance metrizes weak convergence of probabilities.
+
+\subh{A norm bound on the full crossed product}
+Write \(\rho_s\) for the regular representation based at \(s\in\A\), with \(f\) acting by \(f(rs)\) on the \(r\)-coordinate and \(U_q\) by left shift. In the Haar variables \(x=rs,\ y=rt\), compress \([D,\pi(a)]\) from the second component to the first on copy \(n\). On finite coordinate tests away from \(s=t\), the resulting operator is
+\[
+ \left(1-\frac1n\right)
+       \left(B_{s,t}\rho_t(a)-\rho_s(a)B_{s,t}\right),
+ \qquad B_{s,t}=\diag_{r\in\Gr} b(rs,rt).
+\]
+Only the off-diagonal part of \(D\) contributes. Fix \(a\in\cA\), a unit vector \(v\) of finite support and \(s\). Choose \(t_\infty\) large enough that \(\rho_t(a)v=0\) and \(B_{s,t}v=v\). Indeed, the finitely many output coordinates miss the compact supports of the coefficients, while all input real differences have absolute value at least one. The resulting norm is \((1-1/n)\|\rho_s(a)v\|\). The finite-coordinate expression is continuous off the diagonal, so its value is bounded by the essential supremum. Let \(n\) tend to infinity.
+
+On the grid the same computation holds on the orbit of \((s,t)\in S^2\), \(s\ne t\), with prefactor one. Density of \(S\) suffices by continuity on finite vectors. Taking the supremum in the reduced norm gives
+\[
+                 \|a\|\le\|[D,\pi(a)]\|\qquad(a\in\cA).
+\]
+Thus the spectral distance separates all states and is at most two. We have not proved that it induces the weak-star topology on the entire state space.
+
+\newpage
+\heading{09}{The heat-trace obstruction}{HOW MANY RESIDUES FIT?}
+Compact resolvent does not imply a finite heat trace. For the Haar construction a large number of independent residue tests fit in a very small Lipschitz budget. This observation rules out theta summability under the following precise hypotheses.
+
+\panel{\topic{Proposition}Suppose there is a unit vector \(\xi\) whose restriction to the base functions has distribution given by normalized Haar measure on \([0,1]\times\Zhat\). Assume all compactly supported Lipschitz coefficients act with \(\|[D,\pi(f)]\|\le C\Lip_d(f)\) for a fixed \(C\). Then \(\tr(e^{-\tau D^2})=\infty\) for every \(\tau>0\).}
+The Haar representation contains such a vector by taking the indicator of the displayed set in the first variable, a unit vector in the second variable, and the first component of one block. The proposition requires the commutator upper bound. A point-state distance formula alone would not supply that hypothesis.
+
+\subh{Many orthogonal tests at low cost}
+Let \(M_N=\operatorname{lcm}(1,\ldots,N)\), \(N\ge2\), and let \(h(t)=[1-\operatorname{dist}(t,[0,1])]_+\). For \(0\le j<M_N\) define
+\[
+ f_j(x)=h(x_\infty)\one_{\Zhat}(x_f)\,
+           \exp\!\left(2\pi i j\, [x_f]_{M_N}/M_N\right),
+\]
+where the function is zero outside \(\Zhat\) in the finite variable, and \([x_f]_{M_N}\) denotes reduction to \(\Z/M_N\Z\). Haar uniformity on this quotient makes \(\pi(f_j)\xi\) orthonormal.
+
+If two integral finite parts give different residues, some \(p\)-coordinates differ modulo \(p^e\) with \(p^e\le N\). Their precision is at most \(e\log p\le\log N\). If exactly one finite part is integral, distance is one. Otherwise identical residues leave only the real cutoff to compare, and \(g(r)\ge\min(r,1)\) in the notation of page 3. Thus
+\[
+                 \|f_j\|_\infty\le1,\qquad \Lip_d(f_j)\le 2(1+\log N).
+\]
+
+\subh{A lower bound on the counting function}
+Choose a vector \(\eta\in\Dom D\) within \(1/8\) of \(\xi\), independent of \(N\). Then \(\|D\pi(f_j)\eta\|\le C'(1+\log N)\) for some \(C'>0\). Let \(P\) project onto \(|D|\le 8C'(1+\log N)\). The norm of \((1-P)\pi(f_j)\eta\) is at most \(1/8\), so the corresponding norm for \(\xi\) is at most \(1/4\). Bessel's inequality gives \(\operatorname{rank} P\ge(15/16)M_N\).
+
+Every \(\binom{N}{k}\) divides \(M_N\). In the factorial valuation formula each power \(p^j\le N\) contributes at most one to its valuation. Hence \(M_N\ge2^N/(N+1)\). The heat trace is bounded below by \((15/16)M_N\exp(-64\tau C'^2(1+\log N)^2)\), which tends to infinity.\markend
+
+\newpage
+\heading{10}{Keeping the seven-weight information}{A LIE-THEORETIC REFINEMENT}
+The uniform gain on page 2 yields a metric without choosing local probability laws. It loses the multiplicities between the two extreme weights. Here is how to retain the entire \(G_2\) price as well, without changing the metric.
+
+\subh{A signed correction from the first note}
+For \(M(z)=\diag(I_2,zI_3,z^2I_2)\) let \(Z(u)=2+3u+2u^2\), \(w=3\sqrt2\), \(\lambda>0\), \(s_p=w\), and \(s_\infty=w+\lambda/2\). Let \(F_p(z)=\max(1,|z|_p^2)\), \(F_\infty(z)=\sqrt{Z(|z|^2)}\). The local and global functions of [2] are
+\[
+ \begin{split}
+ \gamma_v(z)&=w\log7+\lambda\log F_v(z)-s_v\log Z(|z|_v^{\lambda/s_v}),\\
+ c_\lambda(q,x)&=\sum_v\big(\gamma_v(qx_v)-\gamma_v(x_v)\big).
+ \end{split}
+\]
+The reference value stays \(w\log 7\) at zero. Only infinity and primes in \(q\) can contribute. Expanding the finite sum gives
+\(c_\lambda(qr,x)=c_\lambda(q,rx)+c_\lambda(r,x)\).
+
+As functions of \(\log|z|_v\), both \(\lambda\log F_v\) and \(s_v\log Z(|z|_v^{\lambda/s_v})\) have slopes in \([0,2\lambda]\) wherever differentiable. Thus their difference is \(2\lambda\)-Lipschitz in that variable, also across the corner. A zero component stays zero. By the product formula,
+\[
+  |c_\lambda(q,x)|\le2\lambda\sum_v|\log|q|_v|=4\lambda H(q).
+\]
+
+\subh{Putting the cocycle in the commutator}
+In the Haar construction on page 5, add the diagonal multiplication operator
+\[
+ A_{\lambda,r}(x,y)=H(r)I_2+\frac{1}{4\lambda}
+     \diag\!\left(c_\lambda(r,r^{-1}x),c_\lambda(r,r^{-1}y)\right).
+\]
+It lies between zero and \(2H(r)I_2\). The positive form sum still has compact resolvent, with the same form domain. The correction commutes with every base function, so it leaves the Lipschitz and distance formulas unchanged. On the block \(r\),
+\[
+ \begin{split}
+  U_q^*A_\lambda U_q-A_\lambda={}&\big(H(qr)-H(r)\big)I_2\\
+      &+\frac{1}{4\lambda}\diag(c_\lambda(q,x),c_\lambda(q,y)).
+ \end{split}
+\]
+The right side is bounded by \(2H(q)\) in norm. Thus rational shifts retain bounded commutators. Subtracting the known height increment recovers the signed tensor cocycle itself from the change in this extra term.
+
+\panel{\topic{Interpretation}The inverse-distance term detects which ad\`ele coordinates change. The diagonal correction records the representation-dependent cost along a rational arrow. In particular, the same transverse metric is compatible with different tensor dynamics.}
+
+
+\newpage
+\heading{11}{What the construction determines}{CONCLUSIONS AND REFERENCES}
+\subh{A precise answer to the canonicity question}
+The two triples measure transverse separation on the noncommutative quotient. They distinguish the states \(\omega_x\) and \(\omega_{qx}\) whenever \(x\ne qx\), although these states are related by a rational dilation. The distance is on states of the groupoid algebra. Passing to ordinary orbit classes would destroy this distinction. For instance the orbit of \((1;0_f)\) accumulates at zero.
+
+\topic{Determined by comparison}The uniform increase gives \(\log^+|z|_v\) without choosing a local price law. With the standard unit neighborhood, maximum of forward and reverse costs, and the reciprocal normalization, maximal precision yields exactly one metric. The Haar construction respects the distinguished local unit groups. No partition into arbitrary orbits or auxiliary enumeration enters it.
+
+\topic{Remaining choices}The neighborhood, conversion from precision to length, representation and frequency penalty are modeling choices. The proof works with other weights in place of \(1/n\) that stay positive, are at most one, and tend to zero. Replacing \(n\) by another positive sequence tending to infinity also preserves the distance. Thus neither the metric nor arithmetic comparison specifies a unique spectrum. The Haar operator is positive, so its bounded transform differs from the identity by a compact operator and has trivial odd \(K\)-homology class.
+
+\panel{\topic{A next question}Can one keep unit symmetry and the same point distances in a theta-summable triple with a different measure class or a weaker upper bound on commutators? Page 9 identifies which combination of hypotheses must be changed. A second question is whether arithmetic duality selects a nontrivial \(K\)-homology class.}
+
+\subh{Sources and scope}
+{\small
+[1] OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{\emph{Adelic comparison for tensors and Hodge filtrations}}, Theorem A.1. Only its local scalar and contraction rules enter the uniform gain. All operator estimates after that step use explicit functions. No independent verification of the general preprint is assumed.
+
+[2] \emph{From Dynkin mutations to ad\`ele classes}, companion note in the same repository, pp.~2--5, 7--8. The signed correction on page 10 is optional. The base metric uses no exceptional-group choice.
+
+[3] A.~Connes, C.~Consani and M.~Marcolli, \href{https://arxiv.org/abs/math/0703392}{\emph{The Weil proof and the geometry of the adeles class space}}, \S4, for the transformation groupoid and its crossed product.
+
+[4] E.~Christensen and C.~Ivan, \href{https://arxiv.org/abs/math/0601024}{\emph{Sums of two dimensional spectral triples}}, for the two-point spectral approach to prescribed metrics on compact spaces.
+
+[5] J.~V.~Bellissard, M.~Marcolli and K.~Reihani, \href{https://arxiv.org/abs/1008.4617}{\emph{Dynamical systems on spectral metric spaces}}, and A.~Hawkins, A.~Skalski, S.~White and J.~Zacharias, \href{https://arxiv.org/abs/1103.6199}{\emph{On spectral triples on crossed products arising from equicontinuous actions}}. These provide context for the equivariance issue. The dilation estimates here are direct.
+
+[6] C.~Villani, \emph{Optimal Transport: Old and New}, Springer, 2009, for duality and Wasserstein convergence. The accompanying numerical checks test finite examples and identities. The infinite-dimensional assertions rest on the arguments in this note.
+\par}
+\end{document}
