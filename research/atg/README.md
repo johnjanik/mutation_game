@@ -41,6 +41,8 @@ The twentieth note, [The trace, the state and ATG distance](measured/atg-measure
 
 The twenty-first note, [Relative entropy and ATG comparison](entropy/atg-entropy.pdf), measures copy overhead and both arithmetic errors with relative entropy. It recovers the full order for parallel wires, computes shared label extraction on three sites and shows why crossing cuts can fail on four. The [interactive examples](entropy/entropy.html) and [calculator and checks](entropy/) distinguish information supplied by the modular state from the choice of local operations.
 
+The twenty-second note, [Modular inclusions and local tensor maps](inclusions/atg-inclusions.pdf), derives linear dyadic height from preservation of invisible errors and recovers tensor locality from two-copy exchange expectations. It explains which choices remain in specifying the experiments and the sites. The [interactive examples](inclusions/inclusions.html) and [calculator and checks](inclusions/) give explicit witnesses for failed bounds and forbidden correlations.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modular inclusions and local tensor maps · Note 22</title>
+<style>
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+.chart{margin:8px 0}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.laws{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:17px 0 10px}
+.laws b{font-size:.86rem}
+.bar{display:flex;align-items:stretch;width:100%;height:20px;border-radius:4px;overflow:hidden;gap:2px;background:#e9eeee;margin:6px 0}
+.bar span{display:block;min-width:0;flex-basis:0;background:currentColor}
+.bar span:nth-child(even){opacity:.74}
+.laws small{overflow-wrap:anywhere}
+.error{font-weight:600;color:var(--rust);padding-top:12px}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}.laws{gap:10px}
+}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.laws small{font-size:.78rem}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+textarea{font:1rem/1.55 ui-monospace,monospace;width:100%;resize:vertical;border:1px solid #9db7b9;border-radius:6px;padding:10px;color:var(--ink);margin-top:.35rem}
+textarea:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+.hint,.note{overflow-wrap:anywhere}
+.formula.warn{background:#fff1e9;color:#843619}
+.meter{margin:16px 0;display:grid;grid-template-columns:1fr auto;gap:6px;font-size:.9rem}
+.meter strong{font-weight:650}
+.rail{grid-column:1 / -1;position:relative;height:13px;background:#e9eeee;border-radius:2px}
+.fill{position:absolute;height:100%;top:0;left:0;border-radius:2px;background:var(--teal)}
+.tick{height:21px;border-left:2px solid var(--ink);position:absolute;top:-4px}
+.matrixview{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start;margin:1rem 0}
+table{border-spacing:3px;width:100%;font-size:.85rem;table-layout:fixed;text-align:center;font-weight:600}
+th{font-weight:500;color:var(--muted)}
+td{height:34px;background:#f0f4f4;border-radius:3px;overflow-wrap:anywhere}
+td.pos{background:#d2eae4}td.plus{background:var(--teal);color:white}td.minus{background:var(--rust);color:white}
+caption{font-size:.86rem;color:var(--teal);font-weight:700;margin-bottom:.32rem}
+.trace{font-size:.94rem;border-top:1px solid var(--line);margin-top:1.1rem;padding-top:.65rem}
+button:disabled{opacity:.5;cursor:not-allowed}
+#rounded{font-family:ui-monospace,monospace}
+@media(max-width:1000px){.matrixview{gap:4px}table{font-size:.75rem;border-spacing:2px}}
+@media(min-width:781px) and (max-width:960px), (max-width:585px){.matrixview{grid-template-columns:1fr 1fr;gap:8px}.matrixview table:last-child{grid-column:1/-1;max-width:240px;margin:auto;width:75%}}
+@media(max-width:380px){.matrixview{grid-template-columns:1fr}.matrixview table{max-width:215px;margin:auto}}
+</style></head>
+<body><main>
+<header><div class="over"><span>Arithmetic tensor geometry</span><span>Research note 22</span></div>
+<h1>Which tensor maps preserve the clock?</h1>
+<p class="intro">Test how much precision a matrix needs, expose a hidden correlation with two copies, or try to approximate one from three.</p></header>
+<nav aria-label="Experiments">
+<button aria-controls="matrix" aria-pressed="true">Height</button>
+<button aria-controls="exchange" aria-pressed="false">Two copies</button>
+<button aria-controls="rounding" aria-pressed="false">Accuracy</button>
+</nav>
+<section id="matrix">
+<div class="grid">
+<div class="panel">
+<div class="tag">Pages 8–11</div><h2>Choose a matrix</h2>
+<p class="note">Write a row per line. Use integers or fractions, separated by commas. Try up to six rows and six columns.</p>
+<label for="entries">Coefficients</label>
+<textarea rows="2" id="entries" spellcheck="false">1, 1, 1, 1</textarea>
+<div class="controls"><button id="ones">Row of ones</button><button id="third">Odd denominator</button><button id="small">Dyadic</button></div>
+<label for="loss">Extra input bits L <output id="L"></output></label>
+<input type="range" min="0" max="24" step="1" value="1" id="loss">
+<label for="resolution">Output resolution s <output id="sVal"></output></label>
+<input type="range" min="0" max="12" value="3" step="1" id="resolution">
+<div class="controls"><button id="match">Use minimum extra bits</button></div>
+<div class="error" role="alert" id="message" hidden></div>
+</div>
+<div class="panel" id="matrixOutput">
+<div class="tag">Exact test at a quarter-turn tolerance</div>
+<h2 id="verdict"></h2>
+<p id="reason" class="note"></p>
+<div class="values" aria-live="polite">
+<div><small>ATG height</small><b id="height"></b></div>
+<div><small>Box loss</small><b id="required"></b></div>
+<div><small>Max row sum</small><b id="norm"></b></div>
+</div>
+<div id="meters"></div>
+<small>The dark line marks the proposed L. Single-coordinate tests measure height. Box loss allows simultaneous errors in every coordinate.</small>
+<div class="formula" id="witness"></div>
+<p class="hint" id="detail"></p>
+</div></div>
+<div class="strip"><p>A discrepancy is inside the box at resolution s if it differs from a multiple of 2<sup>s</sup> by at most 2<sup>−s</sup>/4 in each coordinate. The map must send the entire input box at resolution s + L into the output box at s.</p></div>
+</section>
+<section id="exchange" hidden>
+<div class="grid">
+<div class="panel">
+<div class="tag">Pages 12–16</div><h2>A shared bit flip</h2>
+<p class="note">Flip both bits together with probability q. The map preserves the uniform state and commutes with each single-site average.</p>
+<label for="prob">Flip probability q <output id="qVal"></output></label>
+<input type="range" id="prob" min="0" max="8" step="1" value="2">
+<div class="controls"><button id="identity">Identity</button><button id="quarter">One quarter</button><button id="half">One half</button></div>
+<label for="n">Tensor power n <output id="nVal"></output></label>
+<input type="range" id="n" min="1" max="12" step="1" value="1">
+<div class="formula">For two independent replicas, average with the operation that exchanges only the first site. A product map gives the same answer in either order.</div>
+</div>
+<div class="panel">
+<div class="tag">Exchange average and tensor square</div>
+<h2 id="local"></h2>
+<p class="note">The tables show n = 1 with input 00 in both copies. Rows and columns label the two output copies. Values are in units of 1/128.</p>
+<div class="matrixview" id="tables"></div>
+<p class="note">The difference is the second table minus the first. Green cells gained mass, orange cells lost it.</p>
+<p class="trace" id="replica"></p>
+<div class="formula" id="defect" aria-live="polite"></div>
+</div></div>
+<div class="strip"><p>The two single-site averages on one copy cannot see this correlation. On two copies, exchange at each site tests all the minors that characterize a product of local maps.</p></div>
+</section>
+<section id="rounding" hidden>
+<div class="grid">
+<div class="panel">
+<div class="tag">Pages 19–20</div><h2>Supply 3, demand 1</h2>
+<p class="note">Round 1/3<sup>n</sup> to a dyadic coefficient using b times n binary places. Increase the accuracy c while holding the bit budget fixed.</p>
+<label for="power">Power n <output id="powVal"></output></label>
+<input id="power" type="range" min="1" max="28" step="1" value="5">
+<label for="precision">Requested accuracy c <output id="accVal"></output></label>
+<input id="precision" type="range" min="1" max="12" value="2">
+<label for="budget">Bits per power b <output id="bitVal"></output></label>
+<input id="budget" type="range" min="1" max="15" value="5">
+<div class="controls"><button id="safe">Use b = c + 3</button><button id="tight">Use b = c</button></div>
+</div>
+<div class="panel">
+<div class="tag">Finite ATG tolerance</div>
+<h2 id="roundTitle"></h2>
+<p class="note" id="roundNote"></p>
+<div class="values" aria-live="polite">
+<div><small>Binary places</small><b id="places"></b></div>
+<div><small>Absolute error</small><b id="absolute"></b></div>
+<div><small>Allowed error</small><b id="allowed"></b></div>
+</div>
+<div id="roundMeters"></div>
+<small>Bars compare actual precision and requested precision in bits. More precision means a smaller discrepancy.</small>
+<div id="rounded" class="formula"></div>
+<p id="roundError" class="hint"></p>
+</div></div>
+<div class="strip"><p>For each fixed c, b = c + 3 suffices at every power. One fixed linear budget cannot meet all accuracy rates eventually. Exact equality would require 3<sup>n</sup> to divide a power of two.</p></div>
+</section>
+<footer><span>ATG · Modular inclusions</span><span>Exact rational decisions · Rounded display values</span></footer>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const show=(id,v)=>{$(id).textContent=v};
+const click=(id,fn)=>$(id).addEventListener("click",fn);
+const input=(id,fn)=>$(id).addEventListener("input",fn);
+const tabs=[...document.querySelectorAll("nav button")];
+for(const tab of tabs)tab.addEventListener("click",()=>{
+ for(const b of tabs){
+  b.setAttribute("aria-pressed",b===tab);
+  $(b.getAttribute("aria-controls")).hidden=b!==tab;
+ }
+});
+const abs=a=>a<0n?-a:a;
+function gcd(a,b){a=abs(a);while(b){[a,b]=[b,a%b]}return a}
+const two=n=>1n<<BigInt(n);
+function Q(a,b=1n){
+ if(!b)throw new Error("Use a nonzero denominator.");
+ let g=gcd(a,b);return [a/g,b/g]
+}
+const add=([a,b],[c,d])=>Q(a*d+b*c,b*d);
+const mul=([a,b],[c,d])=>Q(a*c,b*d);
+const numeric=([a,b])=>Number(a)/Number(b);
+const fmt=([a,b])=>String(a)+(b===1n?"":"/"+b);
+const dd=([a,b])=>Q(abs(a),b);
+const larger=(x,y)=>x[0]*y[1]>x[1]*y[0]?x:y;
+const norm=x=>x.map(dd).reduce(add,Q(0n));
+const maximum=a=>a.reduce(larger,Q(0n));
+const ceildiv=(a,b)=>(a+b-1n)/b;
+const bits=([a,b])=> a<=b ? 0 : (ceildiv(a,b)-1n).toString(2).length;
+const dexp=([a,b])=>b&(b-1n)?Infinity:b.toString(2).length-1;
+const dist=([a,b])=>{let r=abs(a)%b;return Q(r+r>b?b-r:r,b)};
+const number=x=>Number.isFinite(x)?x:"∞";
+function scientific(z){return Number(z.toPrecision(5)).toString().replace("e-","e−")}
+function parse(s){
+ let m=s.trim().match(/^([+-]?\d{1,6})(?:\/(\d{1,6}))?$/);
+ if(!m)throw new Error("Enter integers or fractions such as -1/8 with up to six digits per part.");
+ return Q(BigInt(m[1]),BigInt(m[2]||1))
+}
+function meter(id,heading,value,end,mark,ok){
+ let div=document.createElement("div");div.className="meter";
+ const w=Number.isFinite(value)?100*value/end:100;
+ div.innerHTML="<strong>"+heading+"</strong><span>"+number(value)+" bits</span>"+
+ '<div class="rail"><span class="fill" style="background:'+(ok?"var(--teal)":"var(--rust)")+
+ ';width:'+w+'%"></span>'+(mark===null?"":'<span class="tick" style="left:'+100*mark/end+'%"></span>')+"</div>";
+ $(id).append(div)
+}
+function test(){
+ let L=+$("loss").value,s=+$("resolution").value;
+ show("L",L);show("sVal",s);
+ let a=$("entries").value.trim().split(/\n/).map(r=>r.split(",").map(parse));
+ if(a.length>6||a[0].length>6||a.some(r=>r.length!==a[0].length))throw new Error("Use up to six rows and six columns, with the same number of entries in each row.");
+ let d=Math.max(...a.flat().map(dexp)),h=Math.max(d,bits(maximum(a.flat().map(dd))));
+ let row=maximum(a.map(norm)),loss=Math.max(d,bits(row)),S=two(L),passed=loss<=L;
+ $("match").disabled=!Number.isFinite(loss);$("match").dataset.need=loss;
+ show("height",number(h));show("required",number(loss));
+ show("norm",fmt(row).length<15?fmt(row):scientific(numeric(row)));
+ show("verdict",passed?"Every input passes":d>L?"Divisibility fails":"The row amplifies the error");
+ show("reason",passed?"Both the denominator and the absolute row sum fit the proposed loss.":d===Infinity?"An odd factor remains in a reduced denominator. No finite dyadic loss works.":d>L?"At least one denominator requires more powers of two.":"The row sum is too large for the input tolerance.");
+ $("meters").replaceChildren();
+ let max=Math.max(2,L+1,Number.isFinite(d)?d:0,bits(row));
+ meter("meters","Denominator exponent",d,max,L,d<=L);
+ meter("meters","Row amplification",bits(row),max,L,bits(row)<=L);
+ $("witness").classList.toggle("warn",!passed);
+ if(passed){
+  show("witness","At every output resolution s, the input box at s + "+L+" maps into the output box at s.");
+  show("detail","Try lowering L or changing a coefficient. The minimum L depends on the matrix and is independent of s.");
+  return
+ }
+ let x=a[0].map(()=>Q(0n)),i,phase,step;
+ if(d>L){
+  i=a.findIndex(r=>r.some(t=>dexp(t)>L));
+  let j=a[i].findIndex(t=>dexp(t)>L);
+  let [u,v]=dist(mul(a[i][j],Q(S)));
+  x[j]=Q(two(s+L)*ceildiv(v,3n*u));
+  step=-s;
+ }else{
+  i=a.findIndex(r=>bits(norm(r))>L);
+  let k=bits(norm(a[i]))-L-1;
+  x=a[i].map(([u])=>Q(u>0n?1n:u<0n?-1n:0n,two(s+L+k+2)));
+  step=s
+ }
+ const y=x.map((v,j)=>mul(v,a[i][j])).reduce(add,Q(0n));
+ phase=dist(mul(y,step>=0?Q(two(step)):Q(1n,two(-step))));
+ show("witness","Input ["+x.map(fmt).join(", ")+"] is inside the box at resolution "+(s+L)+". Output row "+(i+1)+" equals "+fmt(y)+".");
+ show("detail","At exponent "+step+", its phase is "+fmt(phase)+" turns from an integer. This exceeds 1/4. The normalized response is "+scientific(Math.sin(Math.PI*numeric(phase))**2)+".");
+}
+function matrix(){
+ $("matrixOutput").hidden=false;$("message").hidden=true;
+ try{test()}catch(e){$("matrixOutput").hidden=true;$("message").hidden=false;$("match").disabled=true;show("message",e.message)}
+}
+["entries","loss","resolution"].forEach(id=>input(id,matrix));
+function setup(text,l){$("entries").value=text;$("loss").value=l;matrix()}
+click("ones",()=>setup("1, 1, 1, 1",1));
+click("third",()=>setup("3/8, 1/2\n0, 1/3",4));
+click("small",()=>setup("1/8, 1/4\n-3/8, 1/2",2));
+click("match",()=>{$("loss").value=$("match").dataset.need;matrix()});
+function exchange(){
+ const w=+$("prob").value,n=+$("n").value;
+ show("qVal",fmt(Q(BigInt(w),8n)));show("nVal",n);
+ let p=[8-w,0,0,w],labs=["00","01","10","11"];
+ let before=[],after=[];
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+  before.push(2*p[i]*p[j]);
+  after.push(p[i]*p[j]+p[(i&1)+(j&2)]*p[(i&2)+(j&1)]);
+ }
+ let dif=after.map((z,i)=>z-before[i]);
+ const t=$("tables");t.replaceChildren();
+ [before,after,dif].forEach((arr,k)=>{
+  let table=document.createElement("table");
+  let title=["Average first","Apply map first","Difference"][k];
+  let content="<caption>"+title+"</caption><tr><th></th>"+labs.map(x=>"<th>"+x+"</th>").join("")+"</tr>";
+  for(let i=0;i<4;i++){
+   content+="<tr><th>"+labs[i]+"</th>";
+   for(let j=0;j<4;j++){
+    const v=arr[i*4+j],cls=!v?"":k<2?"pos":v>0?"plus":"minus";
+    content+='<td class="'+cls+'">'+(k===2&&v>0?"+":"")+v+"</td>"
+   }
+   content+="</tr>"
+  }
+  table.innerHTML=content;t.append(table);
+ });
+ let v=BigInt(w*(8-w))**BigInt(n),q=Q(-v,two(6*n+1));
+ show("local",v?"The site exchange detects a correlation":"The two orders agree");
+ show("replica","At power "+n+", take two all-zero inputs. Inspect the output with the first replica all zeros and the other all ones.");
+ show("defect",v?"Defect = "+fmt(q)+". Scaling by 2^"+(dexp(q)-1)+" gives an odd half-turn. The normalized response is 1.":"The defect is zero. A deterministic shared flip is a product of local permutations.");
+}
+["prob","n"].forEach(id=>input(id,exchange));
+for(let [id,w] of [["identity",0],["quarter",2],["half",4]])click(id,()=>{$("prob").value=w;exchange()});
+function rounding(){
+ const n=+$("power").value,c=+$("precision").value,b=+$("budget").value;
+ show("powVal",n);show("accVal",c);show("bitVal",b);
+ const den=two(n*b),target=3n**BigInt(n),m=(den+target/2n)/target;
+ const error=Q(den-m*target,den),value=numeric(dd(error)),pass=abs(error[0])*two(n*c)<=error[1];
+ show("roundTitle",pass?"Within the requested tolerance":"The remaining error is too large");
+ show("roundNote","Compare the absolute residual with 2^(−"+n*c+"). The nearest large multiple at this resolution can be chosen as zero.");
+ show("places",n*b);show("absolute",scientific(value));show("allowed",scientific(2**(-n*c)));
+ let achieved=Number((-Math.log2(value)).toFixed(3)),end=Math.max(achieved,n*c,1);
+ $("roundMeters").replaceChildren();
+ meter("roundMeters","Requested",n*c,end,null,true);
+ meter("roundMeters","Achieved",achieved,end,null,pass);
+ $("rounded").classList.toggle("warn",!pass);
+ show("rounded","a = "+fmt(Q(m,den))+"\n");
+ show("roundError","Exact signed residual = "+fmt(error)+". The decision uses integer arithmetic before any rounding for display.");
+}
+["power","precision","budget"].forEach(id=>input(id,rounding));
+click("safe",()=>{$("budget").value=3+(+$("precision").value);rounding()});
+click("tight",()=>{$("budget").value=$("precision").value;rounding()});
+matrix();exchange();rounding();
+</script>
+</body></html>
